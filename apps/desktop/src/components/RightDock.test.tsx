@@ -64,15 +64,15 @@ describe('RightDock', () => {
 
   describe('tab rendering per mode', () => {
     // For modes with >6 tabs, only the first 6 are shown plus a "More ▾" overflow trigger.
-    // animate has exactly 8 tabs but threshold is 6, so it also overflows.
+    // animate has exactly 9 tabs but threshold is 6, so it also overflows.
     const modeTabs: [WorkspaceMode, string[]][] = [
-      ['edit', ['Layers', 'Slices', 'Reference', 'Snapshots', 'Analysis', 'Character', 'More ▾']],
+      ['edit', ['Layers', 'Library', 'Slices', 'Reference', 'Snapshots', 'Parts', 'More ▾']],
       ['animate', ['Layers', 'Reference', 'Snapshots', 'Analysis', 'Character', 'Canvas Props', 'More ▾']],
-      ['palette', ['Palette Props', 'Validation']],
+      ['palette', ['Palette Props', 'Palette Sets', 'Validation']],
       ['ai', ['Copilot', 'Generate', 'Templates', 'AI Settings', 'Layers', 'Provenance']],
       ['locomotion', ['Locomotion', 'Layers', 'Validation']],
       ['validate', ['Validation', 'Sprite Props', 'Provenance']],
-      ['export', ['Export Settings']],
+      ['export', ['Export Settings', 'Bundle']],
       ['scene', ['Instances', 'Camera', 'Assets', 'Activity']],
     ];
 
@@ -90,15 +90,15 @@ describe('RightDock', () => {
   });
 
   describe('tab count per mode', () => {
-    it('edit shows 6 visible tabs + 1 overflow trigger (10 total tabs, overflow threshold=6)', () => {
+    it('edit shows 6 visible tabs + 1 overflow trigger (15 total tabs, overflow threshold=6)', () => {
       render(<RightDock activeMode="edit" />);
       // 6 visible + 1 "More ▾" overflow trigger = 7 buttons in the tab bar
       expect(screen.getAllByRole('button')).toHaveLength(7);
     });
 
-    it('export has 1 tab', () => {
+    it('export has 2 tabs', () => {
       render(<RightDock activeMode="export" />);
-      expect(screen.getAllByRole('button')).toHaveLength(1);
+      expect(screen.getAllByRole('button')).toHaveLength(2);
     });
 
     it('scene has 4 tabs (no overflow)', () => {
@@ -116,25 +116,26 @@ describe('RightDock', () => {
 
     it('clicking a tab switches active state', async () => {
       render(<RightDock activeMode="edit" />);
-      // 'Analysis' is visible tab index 3 (within the first 6)
-      const analysisTab = screen.getByText('Analysis');
+      // 'Slices' is visible tab index 2 (within the first 6)
+      const slicesTab = screen.getByText('Slices');
 
       await act(async () => {
-        await userEvent.click(analysisTab);
+        await userEvent.click(slicesTab);
       });
 
-      expect(analysisTab.className).toContain('active');
+      expect(slicesTab.className).toContain('active');
       // Previous tab should no longer be active
       expect(screen.getByText('Layers').className).not.toContain('active');
     });
 
     it('tab index resets when mode changes to one with fewer tabs', () => {
       const { rerender } = render(<RightDock activeMode="edit" />);
-      // edit has 4 tabs. Switch to export which has 1 tab.
+      // edit has 15 tabs (7 visible incl. overflow trigger). Switch to export,
+      // which has 2 tabs and no overflow.
       rerender(<RightDock activeMode="export" />);
-      // Should not crash and should show the single tab as active
+      // Should not crash and should show the first tab as active
       const buttons = screen.getAllByRole('button');
-      expect(buttons).toHaveLength(1);
+      expect(buttons).toHaveLength(2);
       expect(buttons[0].className).toContain('active');
     });
   });
@@ -147,6 +148,8 @@ describe('RightDock', () => {
 
     it('edit mode Character tab renders CharacterBuilderPanel', async () => {
       render(<RightDock activeMode="edit" />);
+      // 'Character' is in the overflow menu for edit mode
+      await act(async () => { await userEvent.click(screen.getByTestId('dock-overflow-btn')); });
       await act(async () => {
         await userEvent.click(screen.getByText('Character'));
       });
@@ -155,6 +158,8 @@ describe('RightDock', () => {
 
     it('edit mode Analysis tab renders AnalysisPanel', async () => {
       render(<RightDock activeMode="edit" />);
+      // 'Analysis' is in the overflow menu for edit mode
+      await act(async () => { await userEvent.click(screen.getByTestId('dock-overflow-btn')); });
       await act(async () => {
         await userEvent.click(screen.getByText('Analysis'));
       });
@@ -270,9 +275,10 @@ describe('RightDock', () => {
   describe('tab memory per mode', () => {
     it('returns to the previously selected tab when switching back to a mode', async () => {
       const { rerender } = render(<RightDock activeMode="edit" />);
-      // Select Analysis (visible tab index 3) in edit mode
+      // Select Analysis (in the overflow menu) in edit mode
+      await act(async () => { await userEvent.click(screen.getByTestId('dock-overflow-btn')); });
       await act(async () => { await userEvent.click(screen.getByText('Analysis')); });
-      expect(screen.getByText('Analysis').className).toContain('active');
+      expect(screen.getByTestId('dock-overflow-btn').textContent).toContain('Analysis');
 
       // Switch to scene mode
       rerender(<RightDock activeMode="scene" />);
@@ -280,13 +286,14 @@ describe('RightDock', () => {
 
       // Switch back to edit — Analysis should still be active
       rerender(<RightDock activeMode="edit" />);
-      expect(screen.getByText('Analysis').className).toContain('active');
+      expect(screen.getByTestId('dock-overflow-btn').textContent).toContain('Analysis');
       expect(screen.getByText('Layers').className).not.toContain('active');
     });
 
     it('each mode independently tracks its own tab', async () => {
       const { rerender } = render(<RightDock activeMode="edit" />);
-      // Select Character (visible tab index 4) in edit mode
+      // Select Character (in the overflow menu) in edit mode
+      await act(async () => { await userEvent.click(screen.getByTestId('dock-overflow-btn')); });
       await act(async () => { await userEvent.click(screen.getByText('Character')); });
 
       rerender(<RightDock activeMode="scene" />);
@@ -294,7 +301,7 @@ describe('RightDock', () => {
 
       // Back to edit — Character still active
       rerender(<RightDock activeMode="edit" />);
-      expect(screen.getByText('Character').className).toContain('active');
+      expect(screen.getByTestId('dock-overflow-btn').textContent).toContain('Character');
 
       // Back to scene — Camera still active
       rerender(<RightDock activeMode="scene" />);
@@ -337,9 +344,9 @@ describe('RightDock', () => {
       rerender(<RightDock activeMode="scene" />);
       rerender(<RightDock activeMode="validate" />);
       rerender(<RightDock activeMode="export" />);
-      // Should show single export tab, active
+      // Should show export's 2 tabs, with the first one active
       const buttons = screen.getAllByRole('button');
-      expect(buttons).toHaveLength(1);
+      expect(buttons).toHaveLength(2);
       expect(buttons[0].className).toContain('active');
     });
   });

@@ -35,7 +35,9 @@ describe('ProjectHome', () => {
     it('shows create form', () => {
       render(<ProjectHome onEnterWorkspace={vi.fn()} />);
       expect(screen.getByTestId('create-form')).toBeInTheDocument();
-      expect(screen.getByText('New Sprite')).toBeInTheDocument();
+      // The "New Sprite" heading was replaced by the Blank/Templates/Packs
+      // start-mode tabs; "Blank" is the tab that shows the create form.
+      expect(screen.getByText('Blank')).toBeInTheDocument();
     });
 
     it('shows name, width, height inputs', () => {

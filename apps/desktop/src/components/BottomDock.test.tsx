@@ -178,13 +178,14 @@ describe('BottomDock', () => {
     it('frame info shows count', () => {
       seedTimeline(3);
       render(<BottomDock activeMode="edit" />);
-      expect(screen.getByText('3 frames')).toBeInTheDocument();
+      // The counter reads "<active index>/<total>" — active frame 1 of 3.
+      expect(screen.getByText('1/3')).toBeInTheDocument();
     });
 
-    it('single frame says "frame" not "frames"', () => {
+    it('frame info reflects a single frame', () => {
       seedTimeline(1);
       render(<BottomDock activeMode="edit" />);
-      expect(screen.getByText('1 frame')).toBeInTheDocument();
+      expect(screen.getByText('1/1')).toBeInTheDocument();
     });
   });
 

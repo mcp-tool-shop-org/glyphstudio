@@ -47,7 +47,7 @@ const PRESETS: Preset[] = [
 ];
 
 export function OutputPresetsPanel() {
-  const projectName = useProjectStore((s) => s.projectName);
+  const projectName = useProjectStore((s) => s.name);
   const [busy, setBusy] = useState<OutputPreset | null>(null);
   const [lastResult, setLastResult] = useState<{ preset: OutputPreset; msg: string } | null>(null);
 

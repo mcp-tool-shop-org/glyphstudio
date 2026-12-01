@@ -1,19 +1,26 @@
 /**
  * Stage 37 — Benchmark Asset Materialization
  *
- * Writes all 5 benchmark sprites to disk as:
- *   - examples/benchmark-assets/<slug>/<slug>.glyph  (canonical source)
- *   - docs/benchmark-assets/<slug>/<slug>.png        (exported frame/sheet)
- *   - docs/benchmark-assets/<slug>/<slug>.gif        (animated only)
- *   - docs/benchmark-assets/<slug>/<slug>-sheet.png  (animated only)
- *   - docs/benchmark-assets/<slug>/metadata.json     (summary)
+ * Exercises the same build/save/export pipeline used to produce the 5
+ * benchmark sprites checked in under examples/benchmark-assets and
+ * docs/benchmark-assets:
+ *   - <slug>/<slug>.glyph  (canonical source)
+ *   - <slug>/<slug>.png        (exported frame/sheet)
+ *   - <slug>/<slug>.gif        (animated only)
+ *   - <slug>/<slug>-sheet.png  (animated only)
+ *   - <slug>/metadata.json     (summary)
  *
- * These become regression fixtures, visual proof, and demo assets.
+ * These assertions only check that the pipeline produces files and that
+ * their on-disk round-trip/regression behavior is correct — the tracked
+ * benchmark fixtures are not read back for comparison. So every run
+ * writes to a scratch directory under the OS temp dir rather than the
+ * real examples/docs trees, keeping `git status` clean after `pnpm test`.
  */
 
 import { describe, it, expect } from 'vitest';
 import { writeFileSync, mkdirSync, existsSync } from 'fs';
 import { resolve } from 'path';
+import { tmpdir } from 'os';
 import { encode } from 'fast-png';
 import {
   createHeadlessStore,
@@ -40,10 +47,13 @@ import { runSpriteValidation, flattenLayers } from '@glyphstudio/state';
 import type { SpriteColor, SpriteColorGroup } from '@glyphstudio/domain';
 
 // ── Paths ──
-
-const ROOT = resolve(__dirname, '..', '..', '..', '..');
-const EXAMPLES = resolve(ROOT, 'examples', 'benchmark-assets');
-const DOCS = resolve(ROOT, 'docs', 'benchmark-assets');
+//
+// Write to a scratch directory under the OS temp dir, not the tracked
+// examples/ and docs/ trees, so running the test suite never dirties
+// committed benchmark-asset fixtures.
+const SCRATCH = resolve(tmpdir(), 'glyphstudio-materialize-test');
+const EXAMPLES = resolve(SCRATCH, 'examples', 'benchmark-assets');
+const DOCS = resolve(SCRATCH, 'docs', 'benchmark-assets');
 
 // ── Palette (same as benchmarkPack.test.ts) ──
 

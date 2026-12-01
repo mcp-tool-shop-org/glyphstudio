@@ -120,9 +120,12 @@ describe('ExportPreviewPanel', () => {
       await act(async () => {
         await userEvent.selectOptions(scopeSelect, 'current_clip');
       });
-      // Clip selector should appear with clip names
+      // Clip selector should appear with clip names. Scoped to the clip
+      // <select> itself since the scope-truth readout below it also
+      // mentions the selected clip's name.
       await waitFor(() => {
-        expect(screen.getByText(/Walk/)).toBeInTheDocument();
+        const clipSelect = screen.getAllByRole('combobox')[1];
+        expect(within(clipSelect).getByText(/Walk/)).toBeInTheDocument();
       });
     });
   });

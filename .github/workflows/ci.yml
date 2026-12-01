@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'packages/**'
+      - 'apps/desktop/**'
       - 'pnpm-lock.yaml'
       - 'package.json'
       - '.github/workflows/ci.yml'
@@ -87,6 +88,30 @@ jobs:
           if-no-files-found: error
           retention-days: 3
           overwrite: true
+
+  desktop:
+    # apps/desktop has its own typecheck and vitest suite, separate from the
+    # Codecov-reporting packages above. No coverage/junit reporting here —
+    # just a required pass before merge.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+
+      - uses: pnpm/action-setup@0ebf47130e4866e96fce0953f49152a61190b271 # v6.0.9
+
+      - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck desktop
+        run: pnpm --filter @glyphstudio/desktop typecheck
+
+      - name: Test desktop
+        run: pnpm --filter @glyphstudio/desktop test
 
   codecov:
     # Uploads what the test job saved, from a job of its own, so the OIDC

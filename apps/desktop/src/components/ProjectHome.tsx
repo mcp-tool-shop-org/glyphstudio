@@ -326,7 +326,7 @@ export function ProjectHome({ onEnterWorkspace }: ProjectHomeProps) {
             </p>
             <div className="ph-open-row">
               <button className="btn-secondary ph-open-btn" onClick={handleOpen} data-testid="open-project-btn">
-                Open Project...
+                Open Project…
               </button>
             </div>
 
