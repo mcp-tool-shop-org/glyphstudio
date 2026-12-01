@@ -5,6 +5,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.0.3] - 2026-12-01
+
+- fix(desktop): fix tsc errors, desktop tests, benchmark dirtying, and wire CI (#14) (#16)
+- fix(deps): resolve 32 pnpm audit advisories incl. critical cross-spawn (#17)
+
 ## [1.0.2] - 2026-11-07
 
 ### Security
