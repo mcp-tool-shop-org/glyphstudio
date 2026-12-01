@@ -140,7 +140,7 @@ describe('Canvas component', () => {
     it('shows frame counter when multiple frames', () => {
       seedStores({ frameCount: 4, activeFrameIndex: 2 });
       render(<Canvas />);
-      expect(screen.getByTitle(', / . to switch')).toHaveTextContent('F3/4');
+      expect(screen.getByTitle(', / . to step · Ctrl+D to duplicate · O for onion skin')).toHaveTextContent('3/4 Frame 2');
     });
 
     it('hides frame counter with single frame', () => {
@@ -158,7 +158,7 @@ describe('Canvas component', () => {
     it('shows onion skin indicator when enabled with multiple frames', () => {
       seedStores({ onionSkinEnabled: true, frameCount: 3 });
       render(<Canvas />);
-      expect(screen.getByTitle('O to toggle')).toHaveTextContent('onion');
+      expect(screen.getByTitle('O to toggle onion skin')).toHaveTextContent('onion');
     });
 
     it('hides onion skin indicator with single frame', () => {

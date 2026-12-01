@@ -160,7 +160,7 @@ describe('SliceManagerPanel', () => {
       await userEvent.click(screen.getByTestId('slice-delete-r1'));
     });
     const calls = (invoke as ReturnType<typeof vi.fn>).mock.calls;
-    expect(calls.some(([cmd]: [string]) => cmd === 'delete_slice_region')).toBe(true);
+    expect(calls.some((call) => call[0] === 'delete_slice_region')).toBe(true);
   });
 
   it('deleting selected slice clears selectedSliceId', async () => {
@@ -185,9 +185,9 @@ describe('SliceManagerPanel', () => {
       await userEvent.click(screen.getByTestId('slice-create-from-sel-btn'));
     });
     const calls = (invoke as ReturnType<typeof vi.fn>).mock.calls;
-    const createCall = calls.find(([cmd]: [string]) => cmd === 'create_slice_region');
+    const createCall = calls.find((call) => call[0] === 'create_slice_region');
     expect(createCall).toBeDefined();
-    const args = createCall[1] as { x: number; y: number; width: number; height: number };
+    const args = createCall![1] as { x: number; y: number; width: number; height: number };
     expect(args.x).toBe(2);
     expect(args.y).toBe(3);
     expect(args.width).toBe(10);
@@ -229,7 +229,7 @@ describe('SliceManagerPanel', () => {
       await userEvent.click(screen.getByTestId('slice-clear-all-btn'));
     });
     const calls = (invoke as ReturnType<typeof vi.fn>).mock.calls;
-    expect(calls.some(([cmd]: [string]) => cmd === 'clear_slice_regions')).toBe(true);
+    expect(calls.some((call) => call[0] === 'clear_slice_regions')).toBe(true);
     expect(useSliceStore.getState().sliceRegions).toHaveLength(0);
   });
 
@@ -278,9 +278,9 @@ describe('SliceManagerPanel', () => {
       await userEvent.click(screen.getByTestId('slice-export-all-btn'));
     });
     const calls = (invoke as ReturnType<typeof vi.fn>).mock.calls;
-    const exportCall = calls.find(([cmd]: [string]) => cmd === 'export_slice_regions');
+    const exportCall = calls.find((call) => call[0] === 'export_slice_regions');
     expect(exportCall).toBeDefined();
-    expect((exportCall[1] as { sliceIds: string[] }).sliceIds).toEqual([]);
+    expect((exportCall![1] as { sliceIds: string[] }).sliceIds).toEqual([]);
   });
 
   it('clicking Exp Sel invokes export_slice_regions with the selected id', async () => {
@@ -294,9 +294,9 @@ describe('SliceManagerPanel', () => {
       await userEvent.click(screen.getByTestId('slice-export-selected-btn'));
     });
     const calls = (invoke as ReturnType<typeof vi.fn>).mock.calls;
-    const exportCall = calls.find(([cmd]: [string]) => cmd === 'export_slice_regions');
+    const exportCall = calls.find((call) => call[0] === 'export_slice_regions');
     expect(exportCall).toBeDefined();
-    expect((exportCall[1] as { sliceIds: string[] }).sliceIds).toEqual(['r1']);
+    expect((exportCall![1] as { sliceIds: string[] }).sliceIds).toEqual(['r1']);
   });
 
   it('shows success message after export', async () => {
@@ -321,6 +321,6 @@ describe('SliceManagerPanel', () => {
       await userEvent.click(screen.getByTestId('slice-export-all-btn'));
     });
     const calls = (invoke as ReturnType<typeof vi.fn>).mock.calls;
-    expect(calls.some(([cmd]: [string]) => cmd === 'export_slice_regions')).toBe(false);
+    expect(calls.some((call) => call[0] === 'export_slice_regions')).toBe(false);
   });
 });

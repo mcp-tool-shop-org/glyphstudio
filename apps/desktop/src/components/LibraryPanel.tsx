@@ -19,8 +19,8 @@ import {
   addPartToLibrary,
   generateDefaultPartName,
 } from '@glyphstudio/state';
-import type { LibraryItem, LibraryItemKind, LibraryViewMode, LibrarySortMode, ImportParseResult, CollisionStrategy } from '@glyphstudio/state';
-import type { PartLibrary, Part, SavedTemplate } from '@glyphstudio/domain';
+import type { LibraryItem, LibraryItemKind, LibraryViewMode, LibrarySortMode, ImportParseResult, CollisionStrategy, SavedTemplate } from '@glyphstudio/state';
+import type { PartLibrary, Part } from '@glyphstudio/domain';
 import { generatePartId, generatePaletteSetId } from '@glyphstudio/domain';
 import { loadPartLibrary, savePartLibrary } from '../lib/partLibraryStorage';
 import { loadTemplateLibrary, saveTemplateLibrary } from '../lib/templateLibraryStorage';

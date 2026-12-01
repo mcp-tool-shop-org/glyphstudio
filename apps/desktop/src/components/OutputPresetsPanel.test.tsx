@@ -25,7 +25,7 @@ vi.mock('@tauri-apps/api/core', () => ({
 // ── Helpers ─────────────────────────────────────────────────────────────────
 
 function seedStore(name?: string) {
-  useProjectStore.setState({ projectName: name ?? 'my_sprite' } as never);
+  useProjectStore.setState({ name: name ?? 'my_sprite' });
 }
 
 // ── Tests ────────────────────────────────────────────────────────────────────
@@ -55,9 +55,9 @@ describe('OutputPresetsPanel', () => {
       await userEvent.click(screen.getByTestId('preset-btn-static_sprite'));
     });
     const calls = (invoke as ReturnType<typeof vi.fn>).mock.calls;
-    const exportCall = calls.find(([cmd]: [string]) => cmd === 'export_preset');
+    const exportCall = calls.find((call) => call[0] === 'export_preset');
     expect(exportCall).toBeDefined();
-    expect((exportCall[1] as { preset: string }).preset).toBe('static_sprite');
+    expect((exportCall![1] as { preset: string }).preset).toBe('static_sprite');
   });
 
   it('clicking H. Strip invokes export_preset with horizontal_strip', async () => {
@@ -67,8 +67,9 @@ describe('OutputPresetsPanel', () => {
       await userEvent.click(screen.getByTestId('preset-btn-horizontal_strip'));
     });
     const calls = (invoke as ReturnType<typeof vi.fn>).mock.calls;
-    const exportCall = calls.find(([cmd]: [string]) => cmd === 'export_preset');
-    expect((exportCall[1] as { preset: string }).preset).toBe('horizontal_strip');
+    const exportCall = calls.find((call) => call[0] === 'export_preset');
+    expect(exportCall).toBeDefined();
+    expect((exportCall![1] as { preset: string }).preset).toBe('horizontal_strip');
   });
 
   it('clicking Sprite Sheet invokes export_preset with sprite_sheet', async () => {
@@ -78,8 +79,9 @@ describe('OutputPresetsPanel', () => {
       await userEvent.click(screen.getByTestId('preset-btn-sprite_sheet'));
     });
     const calls = (invoke as ReturnType<typeof vi.fn>).mock.calls;
-    const exportCall = calls.find(([cmd]: [string]) => cmd === 'export_preset');
-    expect((exportCall[1] as { preset: string }).preset).toBe('sprite_sheet');
+    const exportCall = calls.find((call) => call[0] === 'export_preset');
+    expect(exportCall).toBeDefined();
+    expect((exportCall![1] as { preset: string }).preset).toBe('sprite_sheet');
   });
 
   it('clicking Portrait Crop invokes export_preset with portrait_crop', async () => {
@@ -89,8 +91,9 @@ describe('OutputPresetsPanel', () => {
       await userEvent.click(screen.getByTestId('preset-btn-portrait_crop'));
     });
     const calls = (invoke as ReturnType<typeof vi.fn>).mock.calls;
-    const exportCall = calls.find(([cmd]: [string]) => cmd === 'export_preset');
-    expect((exportCall[1] as { preset: string }).preset).toBe('portrait_crop');
+    const exportCall = calls.find((call) => call[0] === 'export_preset');
+    expect(exportCall).toBeDefined();
+    expect((exportCall![1] as { preset: string }).preset).toBe('portrait_crop');
   });
 
   it('shows success result after export', async () => {
@@ -110,7 +113,7 @@ describe('OutputPresetsPanel', () => {
       await userEvent.click(screen.getByTestId('preset-btn-static_sprite'));
     });
     const calls = (invoke as ReturnType<typeof vi.fn>).mock.calls;
-    expect(calls.some(([cmd]: [string]) => cmd === 'export_preset')).toBe(false);
+    expect(calls.some((call) => call[0] === 'export_preset')).toBe(false);
   });
 
   it('shows error result when export fails', async () => {
