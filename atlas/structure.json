@@ -276,7 +276,7 @@
           "path": "apps/desktop/index.html"
         },
         {
-          "hash": "b48e9a16c73b097cb7c2756226a16bbcabc5532512a20e1d7081ccd85dea5449",
+          "hash": "50e2a90db748cc3c86377d916d2542748f76176e716e7502b86942a7682c8485",
           "path": "apps/desktop/package.json"
         },
         {
@@ -21986,11 +21986,11 @@
           "path": "llm-sync-drive.yaml"
         },
         {
-          "hash": "f7dcfcf54a857a91c2cbd52d96eb7ab4b7dac632b4fbe5d04735dd25430c37d9",
+          "hash": "7676be9d9c38e0c470c3f6a8a08f66cf646520037c91010fbf4c03f31ea92cfb",
           "path": "package.json"
         },
         {
-          "hash": "59c150dbc90e7b1dcd5d57d4b844aaf103662b1f5d1c7dc334ee9dd83bfc803e",
+          "hash": "e8a8f162bb02e7e7c93f36ecfee3e28954089ff958cc7ea9faef176bccd0e876",
           "path": "pnpm-lock.yaml"
         },
         {
@@ -34098,7 +34098,7 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "db0bc66622c637c903a94fe86650a54094cab8ce",
+    "commit": "3e055144cc7bc7edb8d4e56cde931f2eaf07979d",
     "tracked": 854
   },
   "landings": [
@@ -35114,8 +35114,8 @@
       "manifest": "apps/desktop/package.json",
       "name": "happy-dom",
       "purl": "pkg:npm/happy-dom",
-      "range": "^20.8.4",
-      "version": "20.14.6",
+      "range": "^21.0.4",
+      "version": "21.0.4",
       "versionFrom": "pnpm-lock.yaml"
     },
     {
