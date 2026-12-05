@@ -1,18 +1,14 @@
 # glyphstudio: how it works
 
-Mapped at 2026-12-05 from commit db0bc66 by Atlas 1.28.0.
+Mapped at 2026-12-05 from commit 3e05514 by Atlas 1.28.0.
 
 ## What this is
 
 15 parts, mostly TypeScript (426 files), Rust (46), JavaScript (20), CSS (4), Astro (1) and HTML (1). Work enters through 4 doors; the busiest is CI, which reaches 5 parts. It deploys a site to GitHub Pages. glyphstudio is a desktop app built from apps/desktop/src-tauri (nothing ships it).
 
-## What changed since 2026-11-11 (ad36a11)
+## What changed since 2026-12-05 (db0bc66)
 
-- CI's push trigger now also names `apps/desktop/**`.
-- CI now also runs apps/desktop/src/components/AISettingsPanel.test.tsx, apps/desktop/src/components/AnchorPanel.test.tsx, apps/desktop/src/components/AssetBrowserPanel.test.tsx and 61 more.
-- CI now also checks apps/desktop/src/.
-- examples was mixed and is now authored.
-- 24 files changed content, across 7 parts.
+Nothing structural changed since 2026-12-05; 3 files changed content.
 
 ## What comes in
 

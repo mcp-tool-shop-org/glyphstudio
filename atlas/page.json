@@ -69,124 +69,31 @@
     "fileCounts": {
       "added": 0,
       "assigned": 0,
-      "changed": 24,
+      "changed": 3,
       "moved": 0,
-      "parts": 7,
+      "parts": 2,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "door",
-        "sentence": "CI's push trigger now also names `apps/desktop/**`.",
-        "subjects": [
-          ".github/workflows/ci.yml"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "CI now also runs apps/desktop/src/components/AISettingsPanel.test.tsx, apps/desktop/src/components/AnchorPanel.test.tsx, apps/desktop/src/components/AssetBrowserPanel.test.tsx and 61 more.",
-        "subjects": [
-          ".github/workflows/ci.yml",
-          "apps/desktop/src/components/AISettingsPanel.test.tsx",
-          "apps/desktop/src/components/AnchorPanel.test.tsx",
-          "apps/desktop/src/components/AssetBrowserPanel.test.tsx",
-          "apps/desktop/src/components/BottomDock.test.tsx",
-          "apps/desktop/src/components/BundlePanel.test.tsx",
-          "apps/desktop/src/components/CameraKeyframePanel.test.tsx",
-          "apps/desktop/src/components/CameraTimelineLane.test.tsx",
-          "apps/desktop/src/components/Canvas.test.tsx",
-          "apps/desktop/src/components/CharacterBuilderPanel.test.tsx",
-          "apps/desktop/src/components/ClipPanel.test.tsx",
-          "apps/desktop/src/components/ColorPickerPopover.test.tsx",
-          "apps/desktop/src/components/ComfyUIGeneratePanel.test.tsx",
-          "apps/desktop/src/components/CopilotPanel.test.tsx",
-          "apps/desktop/src/components/EditorStatusBar.test.tsx",
-          "apps/desktop/src/components/ExportPreviewPanel.test.tsx",
-          "apps/desktop/src/components/LayerPanel.test.tsx",
-          "apps/desktop/src/components/LibraryPanel.test.tsx",
-          "apps/desktop/src/components/MotionPanel.test.tsx",
-          "apps/desktop/src/components/OutputPresetsPanel.test.tsx",
-          "apps/desktop/src/components/PalettePropsPanel.test.tsx",
-          "apps/desktop/src/components/PaletteSetsPanel.test.tsx",
-          "apps/desktop/src/components/PartsPanel.test.tsx",
-          "apps/desktop/src/components/PresetPanel.test.tsx",
-          "apps/desktop/src/components/ProjectHome.test.tsx",
-          "apps/desktop/src/components/QuickPaletteStrip.test.tsx",
-          "apps/desktop/src/components/RecoveryPrompt.test.tsx",
-          "apps/desktop/src/components/RightDock.test.tsx",
-          "apps/desktop/src/components/SandboxPanel.test.tsx",
-          "apps/desktop/src/components/SceneCanvas.test.tsx",
-          "apps/desktop/src/components/SceneInstancesPanel.test.tsx",
-          "apps/desktop/src/components/ScenePlaybackControls.test.tsx",
-          "apps/desktop/src/components/SceneProvenancePanel.test.tsx",
-          "apps/desktop/src/components/ShortcutHelpOverlay.test.tsx",
-          "apps/desktop/src/components/SliceManagerPanel.test.tsx",
-          "apps/desktop/src/components/TemplateBrowserPanel.test.tsx",
-          "apps/desktop/src/components/ToastStack.test.tsx",
-          "apps/desktop/src/components/ToolRail.test.tsx",
-          "apps/desktop/src/components/TopBar.test.tsx",
-          "apps/desktop/src/components/TransformBar.test.tsx",
-          "apps/desktop/src/components/ValidationPanel.test.tsx",
-          "apps/desktop/src/components/VariantBar.test.tsx",
-          "apps/desktop/src/components/VectorAICreationPanel.test.tsx",
-          "apps/desktop/src/components/VectorCopilotPanel.test.tsx",
-          "apps/desktop/src/components/VectorLivePreview.test.tsx",
-          "apps/desktop/src/components/VectorPropertiesPanel.test.tsx",
-          "apps/desktop/src/components/VectorReductionPanel.test.tsx",
-          "apps/desktop/src/components/VectorShapesPanel.test.tsx",
-          "apps/desktop/src/components/VectorSourceBanner.test.tsx",
-          "apps/desktop/src/lib/aiSettings.test.ts",
-          "apps/desktop/src/lib/aiSuggestions.test.ts",
-          "apps/desktop/src/lib/aiToolDispatcher.test.ts",
-          "apps/desktop/src/lib/aiToolRegistry.test.ts",
-          "apps/desktop/src/lib/animationPresetLibrary.test.ts",
-          "apps/desktop/src/lib/animationSequenceGenerator.test.ts",
-          "apps/desktop/src/lib/canvasPixelMath.test.ts",
-          "apps/desktop/src/lib/canvasRenderBenchmarks.test.ts",
-          "apps/desktop/src/lib/canvasRenderHelpers.test.ts",
-          "apps/desktop/src/lib/comfyuiWorkflows.test.ts",
-          "apps/desktop/src/lib/partLibraryStorage.test.ts",
-          "apps/desktop/src/lib/spriteTemplateLibrary.test.ts",
-          "apps/desktop/src/lib/spriteTemplateRenderer.test.ts",
-          "apps/desktop/src/lib/useCanvasPointerHandlers.test.ts",
-          "apps/desktop/src/test/smoke.test.ts",
-          "apps/desktop/src/workflows/definitions.test.ts"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "CI now also checks apps/desktop/src/.",
-        "subjects": [
-          ".github/workflows/ci.yml",
-          "apps/desktop/src/"
-        ]
-      },
-      {
-        "kind": "origin",
-        "sentence": "examples was mixed and is now authored.",
-        "subjects": [
-          "examples"
-        ]
-      },
-      {
         "kind": "counts",
-        "sentence": "24 files changed content, across 7 parts.",
+        "sentence": "Nothing structural changed since 2026-12-05; 3 files changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "ad36a11278a5727d7dbb39e06c4d835c053ea5f4",
-      "generatedAt": "2026-11-11T22:18:24.919Z"
+      "commit": "db0bc66622c637c903a94fe86650a54094cab8ce",
+      "generatedAt": "2026-12-05T18:16:40.080Z"
     },
-    "unchanged": false
+    "unchanged": true
   },
   "changesTogether": [],
   "changesTogetherNote": [
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "db0bc66622c637c903a94fe86650a54094cab8ce",
+  "commit": "3e055144cc7bc7edb8d4e56cde931f2eaf07979d",
   "defaultBranch": "main",
   "derived": "15 parts, mostly TypeScript (426 files), Rust (46), JavaScript (20), CSS (4), Astro (1) and HTML (1). Work enters through 4 doors; the busiest is CI, which reaches 5 parts. It deploys a site to GitHub Pages. glyphstudio is a desktop app built from apps/desktop/src-tauri (nothing ships it).",
   "doors": [
@@ -734,7 +641,7 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-05T18:16:40.080Z",
+  "generatedAt": "2026-12-05T18:58:53.547Z",
   "limits": [
     "17 imports could not be resolved: `scripts/critique-sprite.mjs` imports a path built at run time; `scripts/critique-sprite.mjs` loads `fast-png` when it is installed, which is not declared; `scripts/dogfood-43-creature.mjs` imports a path built at run time; and 14 more.",
     "59 writes and 10 reads use paths built at run time and are not named here.",
