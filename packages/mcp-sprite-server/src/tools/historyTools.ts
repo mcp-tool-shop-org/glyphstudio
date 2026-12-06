@@ -9,7 +9,7 @@ import { z } from 'zod';
 import type { SessionManager } from '../session/sessionManager.js';
 import { success, fail, ErrorCode } from '../schemas/result.js';
 import { sessionId, RgbaSchema } from '../schemas/toolSchemas.js';
-import { requireSession, jsonResult } from './shared.js';
+import { requireSession, jsonResult, READ_ONLY, ACCUMULATING_WRITE, DESTRUCTIVE_WRITE } from './shared.js';
 import {
   storeGetHistorySummary,
   storeUndo,
@@ -25,6 +25,7 @@ export function registerHistoryTools(server: McpServer, sessions: SessionManager
     'sprite_history_get_summary',
     'Get the current undo/redo history summary: stack sizes, can-undo/redo, latest operation.',
     { sessionId },
+    READ_ONLY,
     async ({ sessionId }) => {
       const req = requireSession(sessions, sessionId);
       if ('error' in req) return jsonResult(req.error);
@@ -39,6 +40,7 @@ export function registerHistoryTools(server: McpServer, sessions: SessionManager
     'sprite_history_undo',
     'Undo the last sprite editing operation. Returns whether the undo was applied and the updated history summary.',
     { sessionId },
+    ACCUMULATING_WRITE,
     async ({ sessionId }) => {
       const req = requireSession(sessions, sessionId);
       if ('error' in req) return jsonResult(req.error);
@@ -53,6 +55,7 @@ export function registerHistoryTools(server: McpServer, sessions: SessionManager
     'sprite_history_redo',
     'Redo a previously undone sprite editing operation. Returns whether the redo was applied and the updated history summary.',
     { sessionId },
+    ACCUMULATING_WRITE,
     async ({ sessionId }) => {
       const req = requireSession(sessions, sessionId);
       if ('error' in req) return jsonResult(req.error);
@@ -104,6 +107,7 @@ export function registerHistoryTools(server: McpServer, sessions: SessionManager
         }),
       ])).min(1).describe('Ordered list of drawing operations to apply atomically'),
     },
+    DESTRUCTIVE_WRITE,
     async ({ sessionId, operations }) => {
       const req = requireSession(sessions, sessionId);
       if ('error' in req) return jsonResult(req.error);

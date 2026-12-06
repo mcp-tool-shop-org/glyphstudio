@@ -12,7 +12,7 @@ import { z } from 'zod';
 import type { SessionManager } from '../session/sessionManager.js';
 import { success, fail, ErrorCode } from '../schemas/result.js';
 import { sessionId } from '../schemas/toolSchemas.js';
-import { requireSession, jsonResult } from './shared.js';
+import { requireSession, jsonResult, READ_ONLY, IDEMPOTENT_WRITE } from './shared.js';
 import {
   storeSetTool,
   storeGetTool,
@@ -34,6 +34,7 @@ export function registerToolSettingsTools(server: McpServer, sessions: SessionMa
       sessionId,
       tool: z.enum(['pencil', 'eraser', 'fill', 'eyedropper', 'select']).describe('Tool to activate'),
     },
+    IDEMPOTENT_WRITE,
     async ({ sessionId, tool }) => {
       const req = requireSession(sessions, sessionId);
       if ('error' in req) return jsonResult(req.error);
@@ -49,6 +50,7 @@ export function registerToolSettingsTools(server: McpServer, sessions: SessionMa
     'sprite_tool_get',
     'Get the current tool configuration.',
     { sessionId },
+    READ_ONLY,
     async ({ sessionId }) => {
       const req = requireSession(sessions, sessionId);
       if ('error' in req) return jsonResult(req.error);
@@ -64,6 +66,7 @@ export function registerToolSettingsTools(server: McpServer, sessions: SessionMa
       sessionId,
       size: z.number().int().min(1).describe('Brush size in pixels'),
     },
+    IDEMPOTENT_WRITE,
     async ({ sessionId, size }) => {
       const req = requireSession(sessions, sessionId);
       if ('error' in req) return jsonResult(req.error);
@@ -82,6 +85,7 @@ export function registerToolSettingsTools(server: McpServer, sessions: SessionMa
       sessionId,
       shape: z.enum(['square', 'circle']).describe('Brush shape'),
     },
+    IDEMPOTENT_WRITE,
     async ({ sessionId, shape }) => {
       const req = requireSession(sessions, sessionId);
       if ('error' in req) return jsonResult(req.error);
@@ -100,6 +104,7 @@ export function registerToolSettingsTools(server: McpServer, sessions: SessionMa
       sessionId,
       enabled: z.boolean().describe('Enable pixel-perfect mode'),
     },
+    IDEMPOTENT_WRITE,
     async ({ sessionId, enabled }) => {
       const req = requireSession(sessions, sessionId);
       if ('error' in req) return jsonResult(req.error);
@@ -119,6 +124,7 @@ export function registerToolSettingsTools(server: McpServer, sessions: SessionMa
       framesAfter: z.number().int().min(0).optional().describe('Frames to show after'),
       opacity: z.number().min(0).max(1).optional().describe('Onion skin opacity'),
     },
+    IDEMPOTENT_WRITE,
     async ({ sessionId, ...config }) => {
       const req = requireSession(sessions, sessionId);
       if ('error' in req) return jsonResult(req.error);
@@ -132,6 +138,7 @@ export function registerToolSettingsTools(server: McpServer, sessions: SessionMa
     'sprite_onion_get',
     'Get the current onion skin configuration.',
     { sessionId },
+    READ_ONLY,
     async ({ sessionId }) => {
       const req = requireSession(sessions, sessionId);
       if ('error' in req) return jsonResult(req.error);
@@ -147,6 +154,7 @@ export function registerToolSettingsTools(server: McpServer, sessions: SessionMa
       sessionId,
       zoom: z.number().int().min(1).max(64).describe('Zoom level'),
     },
+    IDEMPOTENT_WRITE,
     async ({ sessionId, zoom }) => {
       const req = requireSession(sessions, sessionId);
       if ('error' in req) return jsonResult(req.error);
@@ -166,6 +174,7 @@ export function registerToolSettingsTools(server: McpServer, sessions: SessionMa
       x: z.number().describe('Pan X offset'),
       y: z.number().describe('Pan Y offset'),
     },
+    IDEMPOTENT_WRITE,
     async ({ sessionId, x, y }) => {
       const req = requireSession(sessions, sessionId);
       if ('error' in req) return jsonResult(req.error);
@@ -179,6 +188,7 @@ export function registerToolSettingsTools(server: McpServer, sessions: SessionMa
     'sprite_canvas_reset_view',
     'Reset zoom to 8x and pan to (0,0). View-only, does not mutate document.',
     { sessionId },
+    IDEMPOTENT_WRITE,
     async ({ sessionId }) => {
       const req = requireSession(sessions, sessionId);
       if ('error' in req) return jsonResult(req.error);

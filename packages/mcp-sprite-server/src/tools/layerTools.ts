@@ -10,7 +10,7 @@ import { z } from 'zod';
 import type { SessionManager } from '../session/sessionManager.js';
 import { success, fail, ErrorCode } from '../schemas/result.js';
 import { sessionId } from '../schemas/toolSchemas.js';
-import { requireSession, jsonResult } from './shared.js';
+import { requireSession, jsonResult, IDEMPOTENT_WRITE, ACCUMULATING_WRITE, DESTRUCTIVE_IDEMPOTENT_WRITE } from './shared.js';
 import {
   storeAddLayer,
   storeRemoveLayer,
@@ -25,6 +25,7 @@ export function registerLayerTools(server: McpServer, sessions: SessionManager):
     'sprite_layer_add',
     'Add a new blank layer to the active frame.',
     { sessionId },
+    ACCUMULATING_WRITE,
     async ({ sessionId }) => {
       const req = requireSession(sessions, sessionId);
       if ('error' in req) return jsonResult(req.error);
@@ -44,6 +45,7 @@ export function registerLayerTools(server: McpServer, sessions: SessionManager):
       sessionId,
       layerId: z.string().describe('The layer ID to remove'),
     },
+    DESTRUCTIVE_IDEMPOTENT_WRITE,
     async ({ sessionId, layerId }) => {
       const req = requireSession(sessions, sessionId);
       if ('error' in req) return jsonResult(req.error);
@@ -63,6 +65,7 @@ export function registerLayerTools(server: McpServer, sessions: SessionManager):
       sessionId,
       layerId: z.string().describe('The layer ID to activate'),
     },
+    IDEMPOTENT_WRITE,
     async ({ sessionId, layerId }) => {
       const req = requireSession(sessions, sessionId);
       if ('error' in req) return jsonResult(req.error);
@@ -81,6 +84,7 @@ export function registerLayerTools(server: McpServer, sessions: SessionManager):
       sessionId,
       layerId: z.string().describe('The layer ID'),
     },
+    ACCUMULATING_WRITE,
     async ({ sessionId, layerId }) => {
       const req = requireSession(sessions, sessionId);
       if ('error' in req) return jsonResult(req.error);
@@ -103,6 +107,7 @@ export function registerLayerTools(server: McpServer, sessions: SessionManager):
       layerId: z.string().describe('The layer ID'),
       name: z.string().min(1).describe('New layer name'),
     },
+    ACCUMULATING_WRITE,
     async ({ sessionId, layerId, name }) => {
       const req = requireSession(sessions, sessionId);
       if ('error' in req) return jsonResult(req.error);

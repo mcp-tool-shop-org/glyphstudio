@@ -9,7 +9,7 @@ import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import type { SessionManager } from '../session/sessionManager.js';
 import { success, fail, ErrorCode } from '../schemas/result.js';
 import { sessionId, frameIndexOptional, frameIndexRequired } from '../schemas/toolSchemas.js';
-import { requireSession, jsonResult } from './shared.js';
+import { requireSession, jsonResult, READ_ONLY } from './shared.js';
 import {
   storeAnalyzeBounds,
   storeAnalyzeColors,
@@ -24,6 +24,7 @@ export function registerAnalysisTools(server: McpServer, sessions: SessionManage
       sessionId,
       frameIndex: frameIndexOptional,
     },
+    READ_ONLY,
     async ({ sessionId, frameIndex }) => {
       const req = requireSession(sessions, sessionId);
       if ('error' in req) return jsonResult(req.error);
@@ -41,6 +42,7 @@ export function registerAnalysisTools(server: McpServer, sessions: SessionManage
       sessionId,
       frameIndex: frameIndexOptional,
     },
+    READ_ONLY,
     async ({ sessionId, frameIndex }) => {
       const req = requireSession(sessions, sessionId);
       if ('error' in req) return jsonResult(req.error);
@@ -59,6 +61,7 @@ export function registerAnalysisTools(server: McpServer, sessions: SessionManage
       frameA: frameIndexRequired.describe('First frame index'),
       frameB: frameIndexRequired.describe('Second frame index'),
     },
+    READ_ONLY,
     async ({ sessionId, frameA, frameB }) => {
       const req = requireSession(sessions, sessionId);
       if ('error' in req) return jsonResult(req.error);

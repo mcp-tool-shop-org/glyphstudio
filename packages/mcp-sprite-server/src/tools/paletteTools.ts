@@ -10,7 +10,7 @@ import { z } from 'zod';
 import type { SessionManager } from '../session/sessionManager.js';
 import { success, fail, ErrorCode } from '../schemas/result.js';
 import { sessionId } from '../schemas/toolSchemas.js';
-import { requireSession, jsonResult } from './shared.js';
+import { requireSession, jsonResult, READ_ONLY, ACCUMULATING_WRITE } from './shared.js';
 import {
   storeSetForegroundColor,
   storeSetBackgroundColor,
@@ -25,6 +25,7 @@ export function registerPaletteTools(server: McpServer, sessions: SessionManager
       sessionId,
       index: z.number().int().min(0).describe('Palette color index'),
     },
+    ACCUMULATING_WRITE,
     async ({ sessionId, index }) => {
       const req = requireSession(sessions, sessionId);
       if ('error' in req) return jsonResult(req.error);
@@ -43,6 +44,7 @@ export function registerPaletteTools(server: McpServer, sessions: SessionManager
       sessionId,
       index: z.number().int().min(0).describe('Palette color index'),
     },
+    ACCUMULATING_WRITE,
     async ({ sessionId, index }) => {
       const req = requireSession(sessions, sessionId);
       if ('error' in req) return jsonResult(req.error);
@@ -58,6 +60,7 @@ export function registerPaletteTools(server: McpServer, sessions: SessionManager
     'sprite_palette_swap',
     'Swap foreground and background colors.',
     { sessionId },
+    ACCUMULATING_WRITE,
     async ({ sessionId }) => {
       const req = requireSession(sessions, sessionId);
       if ('error' in req) return jsonResult(req.error);
@@ -78,6 +81,7 @@ export function registerPaletteTools(server: McpServer, sessions: SessionManager
     'sprite_palette_list',
     'List all colors in the current palette.',
     { sessionId },
+    READ_ONLY,
     async ({ sessionId }) => {
       const req = requireSession(sessions, sessionId);
       if ('error' in req) return jsonResult(req.error);

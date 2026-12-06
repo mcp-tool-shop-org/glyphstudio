@@ -8,13 +8,14 @@ import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import type { SessionManager } from '../session/sessionManager.js';
 import { success, fail, ErrorCode } from '../schemas/result.js';
 import { sessionId } from '../schemas/toolSchemas.js';
-import { jsonResult } from './shared.js';
+import { jsonResult, READ_ONLY, ACCUMULATING_WRITE, DESTRUCTIVE_IDEMPOTENT_WRITE } from './shared.js';
 
 export function registerSessionTools(server: McpServer, sessions: SessionManager): void {
   server.tool(
     'sprite_session_new',
     'Create a new sprite editing session. Returns a session ID for use with other tools.',
     {},
+    ACCUMULATING_WRITE,
     async () => {
       const id = sessions.create();
       return jsonResult(success({ sessionId: id }));
@@ -25,6 +26,7 @@ export function registerSessionTools(server: McpServer, sessions: SessionManager
     'sprite_session_list',
     'List all active sprite editing sessions.',
     {},
+    READ_ONLY,
     async () => {
       const list = sessions.list();
       return jsonResult(success({ sessions: list, count: list.length }));
@@ -35,6 +37,7 @@ export function registerSessionTools(server: McpServer, sessions: SessionManager
     'sprite_session_close',
     'Close and destroy a sprite editing session. Unsaved changes are lost.',
     { sessionId: sessionId.describe('The session ID to close') },
+    DESTRUCTIVE_IDEMPOTENT_WRITE,
     async ({ sessionId }) => {
       if (!sessions.has(sessionId)) {
         return jsonResult(fail(ErrorCode.NO_SESSION, `Session not found: ${sessionId}`));

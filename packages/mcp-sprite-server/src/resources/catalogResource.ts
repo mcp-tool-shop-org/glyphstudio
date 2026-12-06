@@ -11,7 +11,7 @@
 
 import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { success } from '../schemas/result.js';
-import { jsonResult } from '../tools/shared.js';
+import { jsonResult, READ_ONLY } from '../tools/shared.js';
 
 /** Shape of a single tool entry in the catalog. */
 interface CatalogEntry {
@@ -68,6 +68,7 @@ export function registerCatalogResource(server: McpServer): void {
     'sprite_tools_get_catalog',
     'Get the machine-readable catalog of all available sprite tools with their input schemas.',
     {},
+    READ_ONLY,
     async () => {
       const catalog = buildCatalog(server);
       return jsonResult(success({ toolCount: catalog.length, tools: catalog }));
