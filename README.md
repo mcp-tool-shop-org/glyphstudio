@@ -15,6 +15,8 @@
   <a href="https://mcp-tool-shop-org.github.io/glyphstudio/"><img src="https://img.shields.io/badge/Landing_Page-live-blue?style=flat-square" alt="Landing Page"></a>
 </p>
 
+[![M8ven Score](https://m8ven.ai/badge/mcp/mcp-tool-shop-org/glyphstudio)](https://m8ven.ai/mcp/mcp-tool-shop-org/glyphstudio?s=readme)
+
 # GlyphStudio
 
 A governed pixel asset studio for stills, motion, variants, reusable parts, and structured output.
