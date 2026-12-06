@@ -10,7 +10,14 @@ import { z } from 'zod';
 import type { SessionManager } from '../session/sessionManager.js';
 import { success, fail, ErrorCode } from '../schemas/result.js';
 import { sessionId } from '../schemas/toolSchemas.js';
-import { requireSession, jsonResult } from './shared.js';
+import {
+  requireSession,
+  jsonResult,
+  READ_ONLY,
+  IDEMPOTENT_WRITE,
+  DESTRUCTIVE_WRITE,
+  DESTRUCTIVE_IDEMPOTENT_WRITE,
+} from './shared.js';
 import {
   storeNewDocument,
   storeCloseDocument,
@@ -29,6 +36,7 @@ export function registerDocumentTools(server: McpServer, sessions: SessionManage
       width: z.number().int().min(1).max(1024).describe('Canvas width in pixels'),
       height: z.number().int().min(1).max(1024).describe('Canvas height in pixels'),
     },
+    DESTRUCTIVE_WRITE,
     async ({ sessionId, name, width, height }) => {
       const req = requireSession(sessions, sessionId);
       if ('error' in req) return jsonResult(req.error);
@@ -47,6 +55,7 @@ export function registerDocumentTools(server: McpServer, sessions: SessionManage
       json: z.string().describe('The .glyph file JSON content'),
       filePath: z.string().describe('The file path for reference'),
     },
+    DESTRUCTIVE_IDEMPOTENT_WRITE,
     async ({ sessionId, json, filePath }) => {
       const req = requireSession(sessions, sessionId);
       if ('error' in req) return jsonResult(req.error);
@@ -63,6 +72,7 @@ export function registerDocumentTools(server: McpServer, sessions: SessionManage
     'sprite_document_save',
     'Serialize the current document as .glyph JSON. Returns the JSON string for the caller to persist.',
     { sessionId },
+    IDEMPOTENT_WRITE,
     async ({ sessionId }) => {
       const req = requireSession(sessions, sessionId);
       if ('error' in req) return jsonResult(req.error);
@@ -78,6 +88,7 @@ export function registerDocumentTools(server: McpServer, sessions: SessionManage
     'sprite_document_close',
     'Close the current document in a session without destroying the session.',
     { sessionId },
+    DESTRUCTIVE_IDEMPOTENT_WRITE,
     async ({ sessionId }) => {
       const req = requireSession(sessions, sessionId);
       if ('error' in req) return jsonResult(req.error);
@@ -91,6 +102,7 @@ export function registerDocumentTools(server: McpServer, sessions: SessionManage
     'sprite_document_summary',
     'Get a structured summary of the current document: dimensions, frames, layers, palette, dirty state.',
     { sessionId },
+    READ_ONLY,
     async ({ sessionId }) => {
       const req = requireSession(sessions, sessionId);
       if ('error' in req) return jsonResult(req.error);

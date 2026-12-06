@@ -12,7 +12,7 @@ import { z } from 'zod';
 import type { SessionManager } from '../session/sessionManager.js';
 import { success, fail, ErrorCode } from '../schemas/result.js';
 import { sessionId } from '../schemas/toolSchemas.js';
-import { requireSession, jsonResult } from './shared.js';
+import { requireSession, jsonResult, READ_ONLY, IDEMPOTENT_WRITE, ACCUMULATING_WRITE, DESTRUCTIVE_WRITE } from './shared.js';
 import {
   storeSetSelection,
   storeClearSelection,
@@ -36,6 +36,7 @@ export function registerSelectionTools(server: McpServer, sessions: SessionManag
       width: z.number().int().min(1).describe('Selection width'),
       height: z.number().int().min(1).describe('Selection height'),
     },
+    IDEMPOTENT_WRITE,
     async ({ sessionId, x, y, width, height }) => {
       const req = requireSession(sessions, sessionId);
       if ('error' in req) return jsonResult(req.error);
@@ -52,6 +53,7 @@ export function registerSelectionTools(server: McpServer, sessions: SessionManag
     'sprite_selection_clear',
     'Clear the current selection without modifying pixels.',
     { sessionId },
+    IDEMPOTENT_WRITE,
     async ({ sessionId }) => {
       const req = requireSession(sessions, sessionId);
       if ('error' in req) return jsonResult(req.error);
@@ -65,6 +67,7 @@ export function registerSelectionTools(server: McpServer, sessions: SessionManag
     'sprite_selection_get',
     'Get the current selection rect and dimensions, or null if none.',
     { sessionId },
+    READ_ONLY,
     async ({ sessionId }) => {
       const req = requireSession(sessions, sessionId);
       if ('error' in req) return jsonResult(req.error);
@@ -78,6 +81,7 @@ export function registerSelectionTools(server: McpServer, sessions: SessionManag
     'sprite_selection_copy',
     'Copy the current selection to the clipboard. Does not modify pixels.',
     { sessionId },
+    IDEMPOTENT_WRITE,
     async ({ sessionId }) => {
       const req = requireSession(sessions, sessionId);
       if ('error' in req) return jsonResult(req.error);
@@ -93,6 +97,7 @@ export function registerSelectionTools(server: McpServer, sessions: SessionManag
     'sprite_selection_cut',
     'Cut the current selection: copy to clipboard and clear selected pixels.',
     { sessionId },
+    DESTRUCTIVE_WRITE,
     async ({ sessionId }) => {
       const req = requireSession(sessions, sessionId);
       if ('error' in req) return jsonResult(req.error);
@@ -108,6 +113,7 @@ export function registerSelectionTools(server: McpServer, sessions: SessionManag
     'sprite_selection_paste',
     'Paste the clipboard as a new selection at (0,0).',
     { sessionId },
+    IDEMPOTENT_WRITE,
     async ({ sessionId }) => {
       const req = requireSession(sessions, sessionId);
       if ('error' in req) return jsonResult(req.error);
@@ -124,6 +130,7 @@ export function registerSelectionTools(server: McpServer, sessions: SessionManag
     'sprite_selection_flip_horizontal',
     'Flip the current selection buffer horizontally.',
     { sessionId },
+    ACCUMULATING_WRITE,
     async ({ sessionId }) => {
       const req = requireSession(sessions, sessionId);
       if ('error' in req) return jsonResult(req.error);
@@ -139,6 +146,7 @@ export function registerSelectionTools(server: McpServer, sessions: SessionManag
     'sprite_selection_flip_vertical',
     'Flip the current selection buffer vertically.',
     { sessionId },
+    ACCUMULATING_WRITE,
     async ({ sessionId }) => {
       const req = requireSession(sessions, sessionId);
       if ('error' in req) return jsonResult(req.error);
@@ -154,6 +162,7 @@ export function registerSelectionTools(server: McpServer, sessions: SessionManag
     'sprite_selection_commit',
     'Commit the current selection (blit) onto the active layer and clear selection state.',
     { sessionId },
+    DESTRUCTIVE_WRITE,
     async ({ sessionId }) => {
       const req = requireSession(sessions, sessionId);
       if ('error' in req) return jsonResult(req.error);

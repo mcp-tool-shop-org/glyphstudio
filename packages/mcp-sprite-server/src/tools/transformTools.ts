@@ -11,7 +11,7 @@ import { z } from 'zod';
 import type { SessionManager } from '../session/sessionManager.js';
 import { success, fail, ErrorCode } from '../schemas/result.js';
 import { sessionId } from '../schemas/toolSchemas.js';
-import { requireSession, jsonResult } from './shared.js';
+import { requireSession, jsonResult, ACCUMULATING_WRITE, DESTRUCTIVE_IDEMPOTENT_WRITE } from './shared.js';
 import {
   storeFlipCanvas,
   storeRotateCanvas,
@@ -34,6 +34,7 @@ export function registerTransformTools(server: McpServer, sessions: SessionManag
       sessionId,
       direction: z.enum(['horizontal', 'vertical']).describe('Flip direction'),
     },
+    ACCUMULATING_WRITE,
     async ({ sessionId, direction }) => {
       const req = requireSession(sessions, sessionId);
       if ('error' in req) return jsonResult(req.error);
@@ -54,6 +55,7 @@ export function registerTransformTools(server: McpServer, sessions: SessionManag
       sessionId,
       angle: z.union([z.literal(90), z.literal(180), z.literal(270)]).describe('Rotation angle clockwise'),
     },
+    ACCUMULATING_WRITE,
     async ({ sessionId, angle }) => {
       const req = requireSession(sessions, sessionId);
       if ('error' in req) return jsonResult(req.error);
@@ -75,6 +77,7 @@ export function registerTransformTools(server: McpServer, sessions: SessionManag
       width: z.number().int().min(1).max(1024).describe('New width in pixels'),
       height: z.number().int().min(1).max(1024).describe('New height in pixels'),
     },
+    DESTRUCTIVE_IDEMPOTENT_WRITE,
     async ({ sessionId, width, height }) => {
       const req = requireSession(sessions, sessionId);
       if ('error' in req) return jsonResult(req.error);
@@ -94,6 +97,7 @@ export function registerTransformTools(server: McpServer, sessions: SessionManag
     'sprite_frame_duplicate',
     'Duplicate the active frame with all its layers and pixel data. The copy is inserted after the active frame.',
     { sessionId },
+    ACCUMULATING_WRITE,
     async ({ sessionId }) => {
       const req = requireSession(sessions, sessionId);
       if ('error' in req) return jsonResult(req.error);
@@ -118,6 +122,7 @@ export function registerTransformTools(server: McpServer, sessions: SessionManag
       fromIndex: z.number().int().describe('Current frame index'),
       toIndex: z.number().int().describe('Target frame index'),
     },
+    ACCUMULATING_WRITE,
     async ({ sessionId, fromIndex, toIndex }) => {
       const req = requireSession(sessions, sessionId);
       if ('error' in req) return jsonResult(req.error);
@@ -139,6 +144,7 @@ export function registerTransformTools(server: McpServer, sessions: SessionManag
     'sprite_layer_duplicate',
     'Duplicate the active layer (copies pixel data). The new layer is added on top of the stack.',
     { sessionId },
+    ACCUMULATING_WRITE,
     async ({ sessionId }) => {
       const req = requireSession(sessions, sessionId);
       if ('error' in req) return jsonResult(req.error);
@@ -163,6 +169,7 @@ export function registerTransformTools(server: McpServer, sessions: SessionManag
       fromIndex: z.number().int().describe('Current layer index'),
       toIndex: z.number().int().describe('Target layer index'),
     },
+    ACCUMULATING_WRITE,
     async ({ sessionId, fromIndex, toIndex }) => {
       const req = requireSession(sessions, sessionId);
       if ('error' in req) return jsonResult(req.error);

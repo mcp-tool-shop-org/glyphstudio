@@ -12,7 +12,7 @@ import { z } from 'zod';
 import type { SessionManager } from '../session/sessionManager.js';
 import { success, fail, ErrorCode } from '../schemas/result.js';
 import { sessionId, frameIndexCompat } from '../schemas/toolSchemas.js';
-import { requireSession, jsonResult, resolveFrameIndex } from './shared.js';
+import { requireSession, jsonResult, resolveFrameIndex, READ_ONLY, IDEMPOTENT_WRITE, ACCUMULATING_WRITE } from './shared.js';
 import {
   storeGetPlaybackConfig,
   storeSetPlaybackConfig,
@@ -31,6 +31,7 @@ export function registerPlaybackTools(server: McpServer, sessions: SessionManage
     'sprite_playback_get_config',
     'Get authored playback configuration (looping, per-frame durations).',
     { sessionId },
+    READ_ONLY,
     async ({ sessionId }) => {
       const req = requireSession(sessions, sessionId);
       if ('error' in req) return jsonResult(req.error);
@@ -49,6 +50,7 @@ export function registerPlaybackTools(server: McpServer, sessions: SessionManage
       sessionId,
       isLooping: z.boolean().optional().describe('Whether playback loops'),
     },
+    IDEMPOTENT_WRITE,
     async ({ sessionId, isLooping }) => {
       const req = requireSession(sessions, sessionId);
       if ('error' in req) return jsonResult(req.error);
@@ -69,6 +71,7 @@ export function registerPlaybackTools(server: McpServer, sessions: SessionManage
     'sprite_preview_play',
     'Start animation preview playback. Transient state only — does not modify document.',
     { sessionId },
+    IDEMPOTENT_WRITE,
     async ({ sessionId }) => {
       const req = requireSession(sessions, sessionId);
       if ('error' in req) return jsonResult(req.error);
@@ -84,6 +87,7 @@ export function registerPlaybackTools(server: McpServer, sessions: SessionManage
     'sprite_preview_stop',
     'Stop animation preview playback. Transient state only — does not modify document.',
     { sessionId },
+    IDEMPOTENT_WRITE,
     async ({ sessionId }) => {
       const req = requireSession(sessions, sessionId);
       if ('error' in req) return jsonResult(req.error);
@@ -97,6 +101,7 @@ export function registerPlaybackTools(server: McpServer, sessions: SessionManage
     'sprite_preview_get_state',
     'Get the current transient preview state (playing, frame index).',
     { sessionId },
+    READ_ONLY,
     async ({ sessionId }) => {
       const req = requireSession(sessions, sessionId);
       if ('error' in req) return jsonResult(req.error);
@@ -113,6 +118,7 @@ export function registerPlaybackTools(server: McpServer, sessions: SessionManage
       frameIndex: z.number().int().min(0).optional().describe('Frame index to jump to'),
       index: frameIndexCompat,
     },
+    IDEMPOTENT_WRITE,
     async ({ sessionId, frameIndex, index }) => {
       const resolved = resolveFrameIndex({ frameIndex, index });
       if (resolved === undefined) return jsonResult(fail(ErrorCode.INVALID_INPUT, 'frameIndex is required'));
@@ -131,6 +137,7 @@ export function registerPlaybackTools(server: McpServer, sessions: SessionManage
     'sprite_preview_step_next',
     'Step the preview forward by one frame. Only works when not playing.',
     { sessionId },
+    ACCUMULATING_WRITE,
     async ({ sessionId }) => {
       const req = requireSession(sessions, sessionId);
       if ('error' in req) return jsonResult(req.error);
@@ -146,6 +153,7 @@ export function registerPlaybackTools(server: McpServer, sessions: SessionManage
     'sprite_preview_step_prev',
     'Step the preview backward by one frame. Only works when not playing.',
     { sessionId },
+    ACCUMULATING_WRITE,
     async ({ sessionId }) => {
       const req = requireSession(sessions, sessionId);
       if ('error' in req) return jsonResult(req.error);

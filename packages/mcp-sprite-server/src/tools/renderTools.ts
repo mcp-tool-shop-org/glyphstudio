@@ -12,7 +12,7 @@ import { encode } from 'fast-png';
 import type { SessionManager } from '../session/sessionManager.js';
 import { success, fail, ErrorCode } from '../schemas/result.js';
 import { sessionId, frameIndexOptional } from '../schemas/toolSchemas.js';
-import { requireSession, jsonResult } from './shared.js';
+import { requireSession, jsonResult, READ_ONLY, IDEMPOTENT_WRITE, DESTRUCTIVE_WRITE } from './shared.js';
 import {
   storeRenderFrame,
   storeRenderSheet,
@@ -39,6 +39,7 @@ export function registerRenderTools(server: McpServer, sessions: SessionManager)
       sessionId,
       frameIndex: frameIndexOptional,
     },
+    READ_ONLY,
     async ({ sessionId, frameIndex }) => {
       const req = requireSession(sessions, sessionId);
       if ('error' in req) return jsonResult(req.error);
@@ -63,6 +64,7 @@ export function registerRenderTools(server: McpServer, sessions: SessionManager)
     'sprite_render_sheet',
     'Assemble all frames into a horizontal sprite sheet. Returns PNG as base64 data URI.',
     { sessionId },
+    READ_ONLY,
     async ({ sessionId }) => {
       const req = requireSession(sessions, sessionId);
       if ('error' in req) return jsonResult(req.error);
@@ -86,6 +88,7 @@ export function registerRenderTools(server: McpServer, sessions: SessionManager)
     'sprite_render_overview',
     'Get a structured document overview with rendered thumbnails for each frame.',
     { sessionId },
+    READ_ONLY,
     async ({ sessionId }) => {
       const req = requireSession(sessions, sessionId);
       if ('error' in req) return jsonResult(req.error);
@@ -122,6 +125,7 @@ export function registerRenderTools(server: McpServer, sessions: SessionManager)
       frameWidth: z.number().int().min(1).describe('Width of each frame in the sheet'),
       frameHeight: z.number().int().min(1).describe('Height of each frame in the sheet'),
     },
+    DESTRUCTIVE_WRITE,
     async ({ sessionId, pngBase64, frameWidth, frameHeight }) => {
       const req = requireSession(sessions, sessionId);
       if ('error' in req) return jsonResult(req.error);
@@ -163,6 +167,7 @@ export function registerRenderTools(server: McpServer, sessions: SessionManager)
       sessionId,
       frameIndex: frameIndexOptional,
     },
+    IDEMPOTENT_WRITE,
     async ({ sessionId, frameIndex }) => {
       const req = requireSession(sessions, sessionId);
       if ('error' in req) return jsonResult(req.error);
@@ -188,6 +193,7 @@ export function registerRenderTools(server: McpServer, sessions: SessionManager)
     'sprite_export_sheet_png',
     'Export all frames as a horizontal sprite sheet PNG (base64).',
     { sessionId },
+    IDEMPOTENT_WRITE,
     async ({ sessionId }) => {
       const req = requireSession(sessions, sessionId);
       if ('error' in req) return jsonResult(req.error);
@@ -215,6 +221,7 @@ export function registerRenderTools(server: McpServer, sessions: SessionManager)
       sessionId,
       loop: z.boolean().optional().describe('Loop the GIF (default: true)'),
     },
+    IDEMPOTENT_WRITE,
     async ({ sessionId, loop }) => {
       const req = requireSession(sessions, sessionId);
       if ('error' in req) return jsonResult(req.error);
@@ -238,6 +245,7 @@ export function registerRenderTools(server: McpServer, sessions: SessionManager)
     'sprite_export_metadata_json',
     'Export sprite sheet metadata as JSON (frame positions, timing, layout for game engines).',
     { sessionId },
+    IDEMPOTENT_WRITE,
     async ({ sessionId }) => {
       const req = requireSession(sessions, sessionId);
       if ('error' in req) return jsonResult(req.error);

@@ -10,7 +10,7 @@ import { z } from 'zod';
 import type { SessionManager } from '../session/sessionManager.js';
 import { success, fail, ErrorCode } from '../schemas/result.js';
 import { sessionId, frameIndexCompat } from '../schemas/toolSchemas.js';
-import { requireSession, jsonResult, resolveFrameIndex } from './shared.js';
+import { requireSession, jsonResult, resolveFrameIndex, IDEMPOTENT_WRITE, ACCUMULATING_WRITE, DESTRUCTIVE_IDEMPOTENT_WRITE } from './shared.js';
 import {
   storeAddFrame,
   storeRemoveFrame,
@@ -24,6 +24,7 @@ export function registerFrameTools(server: McpServer, sessions: SessionManager):
     'sprite_frame_add',
     'Add a new blank frame after the active frame.',
     { sessionId },
+    ACCUMULATING_WRITE,
     async ({ sessionId }) => {
       const req = requireSession(sessions, sessionId);
       if ('error' in req) return jsonResult(req.error);
@@ -43,6 +44,7 @@ export function registerFrameTools(server: McpServer, sessions: SessionManager):
       sessionId,
       frameId: z.string().describe('The frame ID to remove'),
     },
+    DESTRUCTIVE_IDEMPOTENT_WRITE,
     async ({ sessionId, frameId }) => {
       const req = requireSession(sessions, sessionId);
       if ('error' in req) return jsonResult(req.error);
@@ -63,6 +65,7 @@ export function registerFrameTools(server: McpServer, sessions: SessionManager):
       frameIndex: z.number().int().min(0).optional().describe('Frame index to activate'),
       index: frameIndexCompat,
     },
+    IDEMPOTENT_WRITE,
     async ({ sessionId, frameIndex, index }) => {
       const resolved = resolveFrameIndex({ frameIndex, index });
       if (resolved === undefined) return jsonResult(fail(ErrorCode.INVALID_INPUT, 'frameIndex is required'));
@@ -86,6 +89,7 @@ export function registerFrameTools(server: McpServer, sessions: SessionManager):
       frameId: z.string().describe('The frame ID'),
       durationMs: z.number().int().min(1).describe('Frame duration in milliseconds'),
     },
+    ACCUMULATING_WRITE,
     async ({ sessionId, frameId, durationMs }) => {
       const req = requireSession(sessions, sessionId);
       if ('error' in req) return jsonResult(req.error);

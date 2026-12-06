@@ -10,7 +10,7 @@ import { z } from 'zod';
 import type { SessionManager } from '../session/sessionManager.js';
 import { success, fail, ErrorCode } from '../schemas/result.js';
 import { sessionId, RgbaSchema } from '../schemas/toolSchemas.js';
-import { requireSession, jsonResult } from './shared.js';
+import { requireSession, jsonResult, READ_ONLY, DESTRUCTIVE_WRITE } from './shared.js';
 import {
   storeDrawPixels,
   storeDrawLine,
@@ -33,6 +33,7 @@ export function registerDrawingTools(server: McpServer, sessions: SessionManager
       })).min(1).describe('Pixels to draw'),
       layerId: z.string().optional().describe('Target layer ID (defaults to active layer)'),
     },
+    DESTRUCTIVE_WRITE,
     async ({ sessionId, pixels, layerId }) => {
       const req = requireSession(sessions, sessionId);
       if ('error' in req) return jsonResult(req.error);
@@ -62,6 +63,7 @@ export function registerDrawingTools(server: McpServer, sessions: SessionManager
       rgba: RgbaSchema.describe('Line color [r,g,b,a]'),
       layerId: z.string().optional().describe('Target layer ID (defaults to active layer)'),
     },
+    DESTRUCTIVE_WRITE,
     async ({ sessionId, x0, y0, x1, y1, rgba, layerId }) => {
       const req = requireSession(sessions, sessionId);
       if ('error' in req) return jsonResult(req.error);
@@ -83,6 +85,7 @@ export function registerDrawingTools(server: McpServer, sessions: SessionManager
       rgba: RgbaSchema.describe('Fill color [r,g,b,a]'),
       layerId: z.string().optional().describe('Target layer ID (defaults to active layer)'),
     },
+    DESTRUCTIVE_WRITE,
     async ({ sessionId, x, y, rgba, layerId }) => {
       const req = requireSession(sessions, sessionId);
       if ('error' in req) return jsonResult(req.error);
@@ -105,6 +108,7 @@ export function registerDrawingTools(server: McpServer, sessions: SessionManager
       })).min(1).describe('Pixels to erase'),
       layerId: z.string().optional().describe('Target layer ID (defaults to active layer)'),
     },
+    DESTRUCTIVE_WRITE,
     async ({ sessionId, pixels, layerId }) => {
       const req = requireSession(sessions, sessionId);
       if ('error' in req) return jsonResult(req.error);
@@ -125,6 +129,7 @@ export function registerDrawingTools(server: McpServer, sessions: SessionManager
       y: z.number().int().describe('Y coordinate'),
       layerId: z.string().optional().describe('Target layer ID (defaults to active layer)'),
     },
+    READ_ONLY,
     async ({ sessionId, x, y, layerId }) => {
       const req = requireSession(sessions, sessionId);
       if ('error' in req) return jsonResult(req.error);
