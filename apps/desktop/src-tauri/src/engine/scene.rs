@@ -303,7 +303,7 @@ pub struct PersistedSceneProvenanceDrilldownSource {
 
 impl SceneDocument {
     pub fn new(name: String, width: u32, height: u32) -> Self {
-        let now = chrono::Utc::now().to_rfc3339();
+        let now = crate::time::utc_now_rfc3339();
         Self {
             scene_id: uuid::Uuid::new_v4().to_string(),
             name,

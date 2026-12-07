@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.0.4] - 2026-12-07
+
+### Security
+- Upgraded Rust backend dependencies (`tauri` 2.13, `zip` 9.9, `reqwest` 0.13, `tokio` 1.54, `serde_json` 1.0.157+, `serde_with` 3.25, `glib` 0.22, `urlpattern` 0.6) and replaced direct `chrono` usage with pure-`std` RFC 3339 UTC formatting (`src/time.rs`), clearing all 30 RustSec vulnerabilities and 15 transitive advisories in `apps/desktop/src-tauri/Cargo.lock` (documented inactive weak-optional `chrono` lockfile entry in `apps/desktop/src-tauri/osv-scanner.toml`).
+- Hardened GitHub Actions workflows (`ci.yml`, `dogfood.yml`, `pages.yml`) with top-level `permissions: {}` and explicit minimal job-level permissions, keeping all workflow actions 40-char SHA-pinned.
+- Added security-updates-only `.github/dependabot.yml` (`open-pull-requests-limit: 0`) across `github-actions`, `cargo`, and `npm` (`/` and `/site`).
+- Added standalone Rust `cargo-fuzz` harness (`fuzz/`) covering project IO, scene IO, and pixel buffer operations, backed by deterministic corpus tests in `apps/desktop/src-tauri/tests/fuzz_corpus.rs` and CI OSV/Rust checks.
+
+### Changed
+- Added OpenSSF Scorecard badge to `README.md`.
+- Bumped all workspace packages, desktop app, and Tauri manifests in lockstep to `1.0.4` and refreshed `atlas/`.
+
 ## [1.0.3] - 2026-12-01
 
 - fix(desktop): fix tsc errors, desktop tests, benchmark dirtying, and wire CI (#14) (#16)

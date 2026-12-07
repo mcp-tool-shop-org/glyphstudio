@@ -2,6 +2,7 @@ pub mod commands;
 pub mod engine;
 pub mod errors;
 pub mod persistence;
+pub mod time;
 pub mod types;
 
 use std::sync::Mutex;

@@ -1,6 +1,6 @@
 {
   "name": "@glyphstudio/mcp-sprite-server",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "MCP server exposing GlyphStudio sprite editor as 75 programmable tools",
   "type": "module",
   "main": "src/index.ts",

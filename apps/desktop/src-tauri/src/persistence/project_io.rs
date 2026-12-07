@@ -115,7 +115,7 @@ impl ProjectDocument {
         color_mode: ColorMode,
         created_at: &str,
     ) -> Self {
-        let now = chrono::Utc::now().to_rfc3339();
+        let now = crate::time::utc_now_rfc3339();
 
         // Serialize all frames. Active frame's data is in top-level fields,
         // inactive frames have their data stashed inside the frame structs.

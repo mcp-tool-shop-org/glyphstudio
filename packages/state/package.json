@@ -1,6 +1,6 @@
 {
   "name": "@glyphstudio/state",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "State management and raster operations for GlyphStudio sprite editor",
   "type": "module",
   "main": "src/index.ts",

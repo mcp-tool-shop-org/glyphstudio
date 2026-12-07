@@ -39,7 +39,7 @@ pub fn upsert_asset_catalog_entry(
 ) -> Result<AssetSummary, AppError> {
     let mut catalog = AssetCatalog::load();
 
-    let now = chrono::Utc::now().to_rfc3339();
+    let now = crate::time::utc_now_rfc3339();
     let resolved_id = id
         .or_else(|| catalog.find_by_path(&file_path).map(|e| e.id.clone()))
         .unwrap_or_else(|| uuid::Uuid::new_v4().to_string());

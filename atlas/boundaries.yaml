@@ -36,6 +36,10 @@ boundaries:
     globs:
       - examples/**
     role: config
+  - name: fuzz
+    globs:
+      - fuzz/**
+    role: code
   - name: mcp-sprite-server
     globs:
       - packages/mcp-sprite-server/**

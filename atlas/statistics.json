@@ -168,8 +168,24 @@
       "cohesionDropped": false,
       "confidence": "low",
       "highWater": null,
+      "name": "fuzz",
+      "qualifyingSourceCommits": 0,
+      "rebaseline": null
+    },
+    {
+      "breakage": {
+        "coChangesOnly": [],
+        "collapsed": false,
+        "confidence": "low",
+        "importsAndCoChanges": [],
+        "importsOnly": []
+      },
+      "cohesion": null,
+      "cohesionDropped": false,
+      "confidence": "low",
+      "highWater": null,
       "name": "mcp-sprite-server",
-      "qualifyingSourceCommits": 2,
+      "qualifyingSourceCommits": 3,
       "rebaseline": null
     },
     {
@@ -265,6 +281,11 @@
         "path": ".github/workflows/ci.yml"
       },
       {
+        "commits": 1,
+        "lines": 57,
+        "path": ".github/workflows/scorecard.yml"
+      },
+      {
         "commits": 2,
         "lines": 24,
         "path": "CHANGELOG.md"
@@ -295,8 +316,8 @@
         "path": "README.ja.md"
       },
       {
-        "commits": 1,
-        "lines": 2,
+        "commits": 2,
+        "lines": 4,
         "path": "README.md"
       },
       {
@@ -315,8 +336,8 @@
         "path": "TOOL-ENHANCEMENT-BRIEF.md"
       },
       {
-        "commits": 2,
-        "lines": 4,
+        "commits": 3,
+        "lines": 6,
         "path": "apps/desktop/package.json"
       },
       {
@@ -395,8 +416,8 @@
         "path": "apps/desktop/vitest.config.ts"
       },
       {
-        "commits": 11,
-        "lines": 565,
+        "commits": 12,
+        "lines": 575,
         "path": "atlas/README.md"
       },
       {
@@ -405,18 +426,18 @@
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 11,
-        "lines": 2439,
+        "commits": 12,
+        "lines": 2548,
         "path": "atlas/page.json"
       },
       {
-        "commits": 11,
-        "lines": 9932,
+        "commits": 12,
+        "lines": 9986,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 11,
-        "lines": 64350,
+        "commits": 12,
+        "lines": 64362,
         "path": "atlas/structure.json"
       },
       {
@@ -425,8 +446,8 @@
         "path": "codecov.yml"
       },
       {
-        "commits": 3,
-        "lines": 22,
+        "commits": 4,
+        "lines": 24,
         "path": "package.json"
       },
       {
@@ -456,6 +477,11 @@
       },
       {
         "commits": 1,
+        "lines": 3,
+        "path": "packages/mcp-sprite-server/src/resources/catalogResource.ts"
+      },
+      {
+        "commits": 1,
         "lines": 85,
         "path": "packages/mcp-sprite-server/src/schemaCompat.ts"
       },
@@ -470,13 +496,88 @@
         "path": "packages/mcp-sprite-server/src/server.ts"
       },
       {
+        "commits": 1,
+        "lines": 5,
+        "path": "packages/mcp-sprite-server/src/tools/analysisTools.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 244,
+        "path": "packages/mcp-sprite-server/src/tools/annotations.test.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 14,
+        "path": "packages/mcp-sprite-server/src/tools/documentTools.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 7,
+        "path": "packages/mcp-sprite-server/src/tools/drawingTools.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 6,
+        "path": "packages/mcp-sprite-server/src/tools/frameTools.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 6,
+        "path": "packages/mcp-sprite-server/src/tools/historyTools.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 7,
+        "path": "packages/mcp-sprite-server/src/tools/layerTools.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 6,
+        "path": "packages/mcp-sprite-server/src/tools/paletteTools.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 10,
+        "path": "packages/mcp-sprite-server/src/tools/playbackTools.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 10,
+        "path": "packages/mcp-sprite-server/src/tools/renderTools.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 11,
+        "path": "packages/mcp-sprite-server/src/tools/selectionTools.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 5,
+        "path": "packages/mcp-sprite-server/src/tools/sessionTools.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 114,
+        "path": "packages/mcp-sprite-server/src/tools/shared.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 12,
+        "path": "packages/mcp-sprite-server/src/tools/toolSettingsTools.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 9,
+        "path": "packages/mcp-sprite-server/src/tools/transformTools.ts"
+      },
+      {
         "commits": 4,
         "lines": 6,
         "path": "packages/state/package.json"
       },
       {
-        "commits": 6,
-        "lines": 8937,
+        "commits": 7,
+        "lines": 8965,
         "path": "pnpm-lock.yaml"
       },
       {
@@ -485,13 +586,13 @@
         "path": "site/astro.config.mjs"
       },
       {
-        "commits": 4,
-        "lines": 6379,
+        "commits": 5,
+        "lines": 7944,
         "path": "site/package-lock.json"
       },
       {
-        "commits": 1,
-        "lines": 6,
+        "commits": 2,
+        "lines": 8,
         "path": "site/package.json"
       }
     ]
@@ -500,9 +601,9 @@
     "level": "low",
     "reason": "fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions"
   },
-  "generatedAt": "2026-12-05T18:58:53.547Z",
+  "generatedAt": "2026-12-07T20:56:51.701Z",
   "generatedFrom": {
-    "commit": "3e055144cc7bc7edb8d4e56cde931f2eaf07979d"
+    "commit": "20b3c5465e010770dd91e8872003f6a2f92b7213"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -516,43 +617,43 @@
     {
       "a": "atlas/README.md",
       "b": "atlas/page.json",
-      "either": 7,
-      "shared": 7,
+      "either": 8,
+      "shared": 8,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/statistics.json",
-      "either": 7,
-      "shared": 7,
+      "either": 8,
+      "shared": 8,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/structure.json",
-      "either": 7,
-      "shared": 7,
+      "either": 8,
+      "shared": 8,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/statistics.json",
-      "either": 7,
-      "shared": 7,
+      "either": 8,
+      "shared": 8,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/structure.json",
-      "either": 7,
-      "shared": 7,
+      "either": 8,
+      "shared": 8,
       "strength": 1
     },
     {
       "a": "atlas/statistics.json",
       "b": "atlas/structure.json",
-      "either": 7,
-      "shared": 7,
+      "either": 8,
+      "shared": 8,
       "strength": 1
     }
   ],
@@ -566,16 +667,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "both",
-    "headDate": "2026-12-05T13:41:19-05:00",
-    "inScopeFiles": 859,
+    "headDate": "2026-12-07T09:45:13-05:00",
+    "inScopeFiles": 869,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 19,
+    "qualifyingCommits": 24,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-06-08T18:41:19.000Z",
+    "since": "2026-06-10T14:45:13.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",
