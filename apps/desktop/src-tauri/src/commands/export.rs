@@ -512,7 +512,7 @@ fn format_manifest(input: &ManifestInput, format: &ManifestFormat, fw: u32, fh: 
                         placements: input.clip_placements[i].clone(),
                     }
                 }).collect(),
-                generated_at: chrono::Utc::now().to_rfc3339(),
+                generated_at: crate::time::utc_now_rfc3339(),
             };
             serde_json::to_string_pretty(&manifest).map_err(|e| format!("Manifest serialization failed: {}", e))
         }

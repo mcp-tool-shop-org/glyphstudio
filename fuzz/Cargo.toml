@@ -1,0 +1,36 @@
+[package]
+name = "glyphstudio-fuzz"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+[workspace]
+
+[dependencies]
+libfuzzer-sys = "0.4"
+serde_json = "1"
+glyphstudio = { path = "../apps/desktop/src-tauri" }
+
+[[bin]]
+name = "fuzz_project_io"
+path = "fuzz_targets/fuzz_project_io.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "fuzz_scene_io"
+path = "fuzz_targets/fuzz_scene_io.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "fuzz_pixel_ops"
+path = "fuzz_targets/fuzz_pixel_ops.rs"
+test = false
+doc = false
+bench = false

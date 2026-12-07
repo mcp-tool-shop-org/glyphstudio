@@ -665,7 +665,7 @@ fn build_bundle_manifest(
         sheet_width: sheet_w,
         sheet_height: sheet_h,
         clips: manifest_clips,
-        generated_at: chrono::Utc::now().to_rfc3339(),
+        generated_at: crate::time::utc_now_rfc3339(),
         format: format_label.to_string(),
     }
 }

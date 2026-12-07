@@ -9,16 +9,24 @@
       "externals": 0,
       "files": [
         {
-          "hash": "e52b923d632aa111571792b4d17a3657679bb5fd16fe5a4f7f746c12d3f4368c",
+          "hash": "738ec49bd2462be6af6498bd76db60af6c1c4f325f09458ebe6d20d1af6ada2c",
+          "path": ".github/dependabot.yml"
+        },
+        {
+          "hash": "fbb122ab7a956a2c22586eca97063f210027e5282749023f842b07497ffb9eed",
           "path": ".github/workflows/ci.yml"
         },
         {
-          "hash": "fd3657725ea17ac4d7b07427fbf7a3d94ab041433203df626251e5c2e7a8c415",
+          "hash": "f9eb37a9b19de20bc62be7ec952cb2c23cb5ebf26592e855b3665611ca840c90",
           "path": ".github/workflows/dogfood.yml"
         },
         {
-          "hash": "93dc62c74dfddae3a1dc3291b236a3e266cc0f9963100f2967357b3f3833b310",
+          "hash": "7c862ad377e76a6c8d0338544199719d04e837835a51d6dd1387e9b9e85c3096",
           "path": ".github/workflows/pages.yml"
+        },
+        {
+          "hash": "97b5bc7e7a4c22355e6ae2a64b72eb4d763d21b87dacac1c050f1615d0be6261",
+          "path": ".github/workflows/scorecard.yml"
         }
       ],
       "globs": [
@@ -42,7 +50,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "310a015ea9c5d11190f092bc69baccc1d144bee2a28c29715e7c5bcce55bbaec",
+          "hash": "7166e038728d2a8f9c5bd8a74ba4014e94aec727994d85f9c059e43bc53eb5e0",
           "path": "packages/api-contract/package.json"
         },
         {
@@ -276,15 +284,15 @@
           "path": "apps/desktop/index.html"
         },
         {
-          "hash": "50e2a90db748cc3c86377d916d2542748f76176e716e7502b86942a7682c8485",
+          "hash": "e5a356b7a757e3b4140fdcb8b7bdfc08b8c4c361905c33cbd7e5cf3fc04d1f1a",
           "path": "apps/desktop/package.json"
         },
         {
-          "hash": "ab4c925189d793755af4f62d92a1fcac8fa14bf62741c42c3a3f274fcf4d5ae0",
+          "hash": "d9ea7749d80d4a0533dd4ee2a4de462d6df60cb41d62b563e57454d726f26225",
           "path": "apps/desktop/src-tauri/Cargo.lock"
         },
         {
-          "hash": "197a8b64b102b1cc79fa9e1d154909f5d76e8e5f661a8621e3f4a4b3643a02f9",
+          "hash": "a2792eaa53eeee71bd120ff6461bcce66089229b7fab98103e840c3808c4506a",
           "path": "apps/desktop/src-tauri/Cargo.toml"
         },
         {
@@ -297,7 +305,7 @@
           "path": "apps/desktop/src-tauri/capabilities/default.json"
         },
         {
-          "hash": "130fb077e332ebf82c8d24872b04935639d63ee69774cbf4387792cebc24b3f6",
+          "hash": "56a77ef06b907feb9c7f0bec412b572206412ce4f665504c102957e2f3225278",
           "path": "apps/desktop/src-tauri/gen/schemas/acl-manifests.json"
         },
         {
@@ -305,11 +313,11 @@
           "path": "apps/desktop/src-tauri/gen/schemas/capabilities.json"
         },
         {
-          "hash": "0ae9e6bfe1bd2865bf0b2645dc5f55aff61c1d2c0294f2dde53e616d9e075ebe",
+          "hash": "134acbd8a529ccb3050283acf6175a6b5e7ca250c6d1193d7d985b9468e5d9db",
           "path": "apps/desktop/src-tauri/gen/schemas/desktop-schema.json"
         },
         {
-          "hash": "0ae9e6bfe1bd2865bf0b2645dc5f55aff61c1d2c0294f2dde53e616d9e075ebe",
+          "hash": "134acbd8a529ccb3050283acf6175a6b5e7ca250c6d1193d7d985b9468e5d9db",
           "path": "apps/desktop/src-tauri/gen/schemas/windows-schema.json"
         },
         {
@@ -331,6 +339,10 @@
         {
           "hash": "ba464fd33b1af2fbb845127c69bda78e934124dfce0de3367ad2ef68872125c5",
           "path": "apps/desktop/src-tauri/icons/icon.png"
+        },
+        {
+          "hash": "9c518949e2b2e8685e7797d56605bcead1043565d44d3d1e967b07cc0faf817c",
+          "path": "apps/desktop/src-tauri/osv-scanner.toml"
         },
         {
           "exports": [
@@ -507,11 +519,12 @@
             "remove_asset_catalog_entry",
             "upsert_asset_catalog_entry"
           ],
-          "hash": "f7dc5aef83a145016b4eda111646070f518d40387abe03584beff1c649fe1ee1",
+          "hash": "445f8adc544a6f948166ae9a9572e9ddf8850d223fa1887003fa26aefd4a2d1b",
           "importsFiles": [
             "apps/desktop/src-tauri/src/engine/asset_catalog.rs",
             "apps/desktop/src-tauri/src/engine/canvas_state.rs",
-            "apps/desktop/src-tauri/src/errors.rs"
+            "apps/desktop/src-tauri/src/errors.rs",
+            "apps/desktop/src-tauri/src/time.rs"
           ],
           "path": "apps/desktop/src-tauri/src/commands/asset.rs"
         },
@@ -564,14 +577,15 @@
               "line": 932
             }
           ],
-          "hash": "d967fd55f23c420d89755bda0cf797d68bb881a6425b646aea8683aa482c674e",
+          "hash": "95956aa39c36ac7353a18a53852a0ec3766fe3b22d85591be3ec732f0017bc22",
           "importOrder": [
             "apps/desktop/src-tauri/src/engine/canvas_state.rs",
             "apps/desktop/src-tauri/src/engine/asset_catalog.rs",
             "apps/desktop/src-tauri/src/errors.rs",
             "apps/desktop/src-tauri/src/persistence/project_io.rs",
             "apps/desktop/src-tauri/src/commands/export.rs",
-            "apps/desktop/src-tauri/src/engine/clip.rs"
+            "apps/desktop/src-tauri/src/engine/clip.rs",
+            "apps/desktop/src-tauri/src/time.rs"
           ],
           "importsFiles": [
             "apps/desktop/src-tauri/src/commands/export.rs",
@@ -579,7 +593,8 @@
             "apps/desktop/src-tauri/src/engine/canvas_state.rs",
             "apps/desktop/src-tauri/src/engine/clip.rs",
             "apps/desktop/src-tauri/src/errors.rs",
-            "apps/desktop/src-tauri/src/persistence/project_io.rs"
+            "apps/desktop/src-tauri/src/persistence/project_io.rs",
+            "apps/desktop/src-tauri/src/time.rs"
           ],
           "path": "apps/desktop/src-tauri/src/commands/bundle.rs"
         },
@@ -742,16 +757,18 @@
               "line": 1337
             }
           ],
-          "hash": "0655e4db1e7ed81e01abc40251f52961e94cf23ac2fb3a054d4282624ac5b571",
+          "hash": "58680cf4838960d8d0b886cfa6c64631173393992b227919c84ca9b3572c6dfa",
           "importOrder": [
             "apps/desktop/src-tauri/src/engine/canvas_state.rs",
             "apps/desktop/src-tauri/src/errors.rs",
-            "apps/desktop/src-tauri/src/engine/clip.rs"
+            "apps/desktop/src-tauri/src/engine/clip.rs",
+            "apps/desktop/src-tauri/src/time.rs"
           ],
           "importsFiles": [
             "apps/desktop/src-tauri/src/engine/canvas_state.rs",
             "apps/desktop/src-tauri/src/engine/clip.rs",
-            "apps/desktop/src-tauri/src/errors.rs"
+            "apps/desktop/src-tauri/src/errors.rs",
+            "apps/desktop/src-tauri/src/time.rs"
           ],
           "path": "apps/desktop/src-tauri/src/commands/export.rs",
           "testsInside": true
@@ -945,7 +962,7 @@
               "line": 509
             }
           ],
-          "hash": "814ce0e5dff7116af7e5540e337776a253dc8f7f53e23556c4e9b306eeaa91dd",
+          "hash": "78e1885b5ae3b35002fa397ee0d6d8d51d60efece14fc17275760da8b5b90efc",
           "importOrder": [
             "apps/desktop/src-tauri/src/engine/canvas_state.rs",
             "apps/desktop/src-tauri/src/engine/asset_catalog.rs",
@@ -955,6 +972,7 @@
             "apps/desktop/src-tauri/src/types/api.rs",
             "apps/desktop/src-tauri/src/types/domain.rs",
             "apps/desktop/src-tauri/src/commands/canvas.rs",
+            "apps/desktop/src-tauri/src/time.rs",
             "apps/desktop/src-tauri/src/commands/asset.rs",
             "apps/desktop/src-tauri/src/persistence/autosave.rs",
             "apps/desktop/src-tauri/src/persistence/recovery.rs"
@@ -969,6 +987,7 @@
             "apps/desktop/src-tauri/src/persistence/autosave.rs",
             "apps/desktop/src-tauri/src/persistence/project_io.rs",
             "apps/desktop/src-tauri/src/persistence/recovery.rs",
+            "apps/desktop/src-tauri/src/time.rs",
             "apps/desktop/src-tauri/src/types/api.rs",
             "apps/desktop/src-tauri/src/types/domain.rs"
           ],
@@ -1085,11 +1104,12 @@
               "line": 776
             }
           ],
-          "hash": "a2392bc51c3daff9538620a2a97ae5b719c74adb6f800acbb7fbcf70c8beb7ef",
+          "hash": "f638dbb8408a479f598f1a6a3d49673d192dd8037bbdb1c02c5b63b8b10778f9",
           "importsFiles": [
             "apps/desktop/src-tauri/src/engine/scene.rs",
             "apps/desktop/src-tauri/src/errors.rs",
-            "apps/desktop/src-tauri/src/persistence/scene_io.rs"
+            "apps/desktop/src-tauri/src/persistence/scene_io.rs",
+            "apps/desktop/src-tauri/src/time.rs"
           ],
           "path": "apps/desktop/src-tauri/src/commands/scene.rs"
         },
@@ -1548,10 +1568,16 @@
               "line": 1034
             }
           ],
-          "hash": "bb29ec691e833cf0f89d36bd5d84eb21e5fed0634743a09a71914061abd3a939",
-          "importsFiles": [
+          "hash": "f6c36e2dba052aed8b56a49f1339d24d84405468a38fd6ec889d7f0e64c7fe5d",
+          "importOrder": [
+            "apps/desktop/src-tauri/src/time.rs",
             "apps/desktop/src-tauri/src/engine/clip.rs",
             "apps/desktop/src-tauri/src/persistence/project_io.rs"
+          ],
+          "importsFiles": [
+            "apps/desktop/src-tauri/src/engine/clip.rs",
+            "apps/desktop/src-tauri/src/persistence/project_io.rs",
+            "apps/desktop/src-tauri/src/time.rs"
           ],
           "path": "apps/desktop/src-tauri/src/engine/scene.rs",
           "testsInside": true
@@ -1589,7 +1615,7 @@
           "exports": [
             "run"
           ],
-          "hash": "e95b7b9cded6fca33f1c11c215143783233834d979120f7b7d1ccf1e54fca85c",
+          "hash": "5e6498745b404f901e2ec9e0839c31d372014b6058f6acf40457239a023a5b32",
           "importsFiles": [
             "apps/desktop/src-tauri/src/commands/ai.rs",
             "apps/desktop/src-tauri/src/commands/analysis.rs",
@@ -1617,6 +1643,7 @@
             "apps/desktop/src-tauri/src/engine/selection.rs",
             "apps/desktop/src-tauri/src/errors.rs",
             "apps/desktop/src-tauri/src/persistence/mod.rs",
+            "apps/desktop/src-tauri/src/time.rs",
             "apps/desktop/src-tauri/src/types/mod.rs"
           ],
           "path": "apps/desktop/src-tauri/src/lib.rs",
@@ -1624,21 +1651,21 @@
             {
               "calls": [
                 {
-                  "line": 20,
+                  "line": 21,
                   "name": "ManagedCanvasState",
                   "target": {
                     "file": "apps/desktop/src-tauri/src/engine/canvas_state.rs"
                   }
                 },
                 {
-                  "line": 21,
+                  "line": 22,
                   "name": "ManagedProjectMeta",
                   "target": {
                     "file": "apps/desktop/src-tauri/src/engine/canvas_state.rs"
                   }
                 },
                 {
-                  "line": 22,
+                  "line": 23,
                   "name": "new",
                   "receiver": "SelectionState",
                   "target": {
@@ -1646,28 +1673,28 @@
                   }
                 },
                 {
-                  "line": 22,
+                  "line": 23,
                   "name": "ManagedSelectionState",
                   "target": {
                     "file": "apps/desktop/src-tauri/src/engine/selection.rs"
                   }
                 },
                 {
-                  "line": 23,
+                  "line": 24,
                   "name": "ManagedMotionState",
                   "target": {
                     "file": "apps/desktop/src-tauri/src/engine/motion.rs"
                   }
                 },
                 {
-                  "line": 27,
+                  "line": 28,
                   "name": "ManagedSandboxState",
                   "target": {
                     "file": "apps/desktop/src-tauri/src/engine/sandbox.rs"
                   }
                 },
                 {
-                  "line": 28,
+                  "line": 29,
                   "name": "ManagedSceneState",
                   "target": {
                     "file": "apps/desktop/src-tauri/src/engine/scene.rs"
@@ -1696,21 +1723,21 @@
                 {
                   "inner": [
                     {
-                      "line": 20,
+                      "line": 21,
                       "name": "ManagedCanvasState",
                       "target": {
                         "file": "apps/desktop/src-tauri/src/engine/canvas_state.rs"
                       }
                     },
                     {
-                      "line": 21,
+                      "line": 22,
                       "name": "ManagedProjectMeta",
                       "target": {
                         "file": "apps/desktop/src-tauri/src/engine/canvas_state.rs"
                       }
                     },
                     {
-                      "line": 22,
+                      "line": 23,
                       "name": "new",
                       "receiver": "SelectionState",
                       "target": {
@@ -1718,28 +1745,28 @@
                       }
                     },
                     {
-                      "line": 22,
+                      "line": 23,
                       "name": "ManagedSelectionState",
                       "target": {
                         "file": "apps/desktop/src-tauri/src/engine/selection.rs"
                       }
                     },
                     {
-                      "line": 23,
+                      "line": 24,
                       "name": "ManagedMotionState",
                       "target": {
                         "file": "apps/desktop/src-tauri/src/engine/motion.rs"
                       }
                     },
                     {
-                      "line": 27,
+                      "line": 28,
                       "name": "ManagedSandboxState",
                       "target": {
                         "file": "apps/desktop/src-tauri/src/engine/sandbox.rs"
                       }
                     },
                     {
-                      "line": 28,
+                      "line": 29,
                       "name": "ManagedSceneState",
                       "target": {
                         "file": "apps/desktop/src-tauri/src/engine/scene.rs"
@@ -1831,14 +1858,15 @@
               "line": 234
             }
           ],
-          "hash": "d455188c743d3a54262269e42f81afa53817dc6f3b8340f9faeb2a633be741db",
+          "hash": "ec9af062cc31cd5311bf5fb8f481b6f8dd1edda0a77a9e7b222ddaa2e4102620",
           "importOrder": [
             "apps/desktop/src-tauri/src/engine/canvas_state.rs",
             "apps/desktop/src-tauri/src/types/domain.rs",
             "apps/desktop/src-tauri/src/engine/anchor.rs",
             "apps/desktop/src-tauri/src/engine/slice.rs",
             "apps/desktop/src-tauri/src/engine/clip.rs",
-            "apps/desktop/src-tauri/src/engine/pixel_buffer.rs"
+            "apps/desktop/src-tauri/src/engine/pixel_buffer.rs",
+            "apps/desktop/src-tauri/src/time.rs"
           ],
           "importsFiles": [
             "apps/desktop/src-tauri/src/engine/anchor.rs",
@@ -1846,6 +1874,7 @@
             "apps/desktop/src-tauri/src/engine/clip.rs",
             "apps/desktop/src-tauri/src/engine/pixel_buffer.rs",
             "apps/desktop/src-tauri/src/engine/slice.rs",
+            "apps/desktop/src-tauri/src/time.rs",
             "apps/desktop/src-tauri/src/types/domain.rs"
           ],
           "path": "apps/desktop/src-tauri/src/persistence/project_io.rs",
@@ -1891,6 +1920,15 @@
           "testsInside": true
         },
         {
+          "exports": [
+            "format_unix_rfc3339",
+            "utc_now_rfc3339"
+          ],
+          "hash": "da0ee96140466390e8386e167eb8f3a581ad3f0285e7808c5f74cb4609a617a4",
+          "path": "apps/desktop/src-tauri/src/time.rs",
+          "testsInside": true
+        },
+        {
           "hash": "0e20740e682c50bbd0b322bd051544a7fd85eb951bac5c6ec7f799d81a79cb43",
           "path": "apps/desktop/src-tauri/src/types/api.rs"
         },
@@ -1911,8 +1949,22 @@
           "path": "apps/desktop/src-tauri/src/types/mod.rs"
         },
         {
-          "hash": "484b2c9ee168813248fb4f647ae76787863ea68503ce6e97917d406b8d33b8d8",
+          "hash": "dd9f253201903e633a59654aee387d17fcdd5e6f9685dc76b92b0965d9d03aff",
           "path": "apps/desktop/src-tauri/tauri.conf.json"
+        },
+        {
+          "hash": "952ef62289f13c391efda89cd4ce26a16577f6167aac8321050f166f68373943",
+          "importsFiles": [
+            "apps/desktop/src-tauri/src/engine/canvas_state.rs",
+            "apps/desktop/src-tauri/src/engine/pixel_buffer.rs",
+            "apps/desktop/src-tauri/src/engine/scene.rs",
+            "apps/desktop/src-tauri/src/persistence/project_io.rs",
+            "apps/desktop/src-tauri/src/persistence/scene_io.rs",
+            "apps/desktop/src-tauri/src/types/domain.rs"
+          ],
+          "library": "apps/desktop/src-tauri/src/lib.rs",
+          "path": "apps/desktop/src-tauri/tests/fuzz_corpus.rs",
+          "testsInside": true
         },
         {
           "exports": [
@@ -17234,9 +17286,10 @@
       "outsideWrites": 9,
       "role": "code",
       "testRunners": [
+        "cargo test",
         "vitest"
       ],
-      "testedBy": 78,
+      "testedBy": 80,
       "unresolvedSites": 0
     },
     {
@@ -18152,7 +18205,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "160ae00eda7e7dddcf259024119eb152c5e2a9a439347941c657b1b0de576e73",
+          "hash": "21292c2df6cbc8da716d75c9ecbc96f6653ebf2b0d05ffc86ae6dac8b0ae38ae",
           "path": "packages/domain/package.json"
         },
         {
@@ -18706,6 +18759,62 @@
       "dynamicSpawnsInTests": 0,
       "dynamicWrites": 0,
       "entryPoints": [
+        "fuzz/fuzz_targets/fuzz_pixel_ops.rs",
+        "fuzz/fuzz_targets/fuzz_project_io.rs",
+        "fuzz/fuzz_targets/fuzz_scene_io.rs"
+      ],
+      "externals": 0,
+      "files": [
+        {
+          "hash": "dc13b1ef97a90f0431f8c1027456a0c5ae7a7d216ef262fb4d3d0ef08eea25f6",
+          "path": "fuzz/Cargo.toml"
+        },
+        {
+          "hash": "55d6173ff0192f3d354716dafbbde28530e52d32cc6f2d74fbe478195dca3afe",
+          "path": "fuzz/fuzz_targets/fuzz_pixel_ops.rs"
+        },
+        {
+          "hash": "b98af769f67ac8bb3556889e4209112c8876af09c018da47d4db5fcdd2a38b6f",
+          "path": "fuzz/fuzz_targets/fuzz_project_io.rs"
+        },
+        {
+          "hash": "ee59cbf93142e0e2fb21920d160381b0b7b95ac6573710c748c8a84667464c3d",
+          "path": "fuzz/fuzz_targets/fuzz_scene_io.rs"
+        }
+      ],
+      "globs": [
+        "fuzz/**"
+      ],
+      "importConfidence": "low",
+      "name": "fuzz",
+      "origin": "authored",
+      "role": "code",
+      "testedBy": 0,
+      "unresolvedNamed": [
+        {
+          "path": "fuzz/fuzz_targets/fuzz_pixel_ops.rs",
+          "specifier": "glyphstudio_lib::engine::canvas_state::CanvasState",
+          "why": "other"
+        },
+        {
+          "path": "fuzz/fuzz_targets/fuzz_pixel_ops.rs",
+          "specifier": "glyphstudio_lib::engine::pixel_buffer::Color",
+          "why": "other"
+        },
+        {
+          "path": "fuzz/fuzz_targets/fuzz_pixel_ops.rs",
+          "specifier": "glyphstudio_lib::engine::pixel_buffer::PixelBuffer",
+          "why": "other"
+        }
+      ],
+      "unresolvedSites": 6
+    },
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
+      "entryPoints": [
         "packages/mcp-sprite-server/src/index.ts"
       ],
       "externals": 0,
@@ -18903,7 +19012,7 @@
           "path": "packages/mcp-sprite-server/fixtures/output/.gitignore"
         },
         {
-          "hash": "d010c40453c213b77bf613710a3b8817fcbf5a2b159f66803e7e9777520ce3d3",
+          "hash": "5fc42cd07531675f67c39f29f7fded4ec3b491fad76518df2cb64d9c97765dd6",
           "path": "packages/mcp-sprite-server/package.json"
         },
         {
@@ -20045,7 +20154,7 @@
           "exports": [
             "registerCatalogResource"
           ],
-          "hash": "2ff8b71416d04a27f06c2c9eedc44bf9ce98d915046cd51afdc8121f12320e4a",
+          "hash": "7e120e32ea236c24a43539bdca5a95665b6426b5ce1b9936a7de4519a08f8088",
           "importNames": [
             {
               "form": "import",
@@ -20474,7 +20583,7 @@
           "exports": [
             "registerAnalysisTools"
           ],
-          "hash": "23b1442c2b50e1df99bb63413ea20ace01c5673bd31c157d8c9021d3d6b9f42f",
+          "hash": "58b6fceb0554377bb5b8252ab913964468ca5072c1061e2aa17e9b5ce0f291aa",
           "importNames": [
             {
               "form": "import",
@@ -20527,6 +20636,74 @@
             }
           ],
           "path": "packages/mcp-sprite-server/src/tools/analysisTools.ts"
+        },
+        {
+          "hash": "1f410245ed063d30902eefd11503bed1bc3f321a788957355dc92feb46b9a1e3",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 13,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "beforeEach"
+                },
+                {
+                  "name": "afterEach"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 14,
+              "names": [
+                {
+                  "name": "Client"
+                }
+              ],
+              "purl": "pkg:npm/%40modelcontextprotocol/sdk",
+              "specifier": "@modelcontextprotocol/sdk/client/index.js",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 15,
+              "names": [
+                {
+                  "name": "InMemoryTransport"
+                }
+              ],
+              "purl": "pkg:npm/%40modelcontextprotocol/sdk",
+              "specifier": "@modelcontextprotocol/sdk/inMemory.js",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "packages/mcp-sprite-server/src/server.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/mcp-sprite-server/package.json",
+              "purl": "pkg:npm/%40modelcontextprotocol/sdk"
+            },
+            {
+              "manifest": "packages/mcp-sprite-server/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/mcp-sprite-server/src/tools/annotations.test.ts",
+          "testFramework": "vitest"
         },
         {
           "hash": "22cf4890653a3868c8629d9df186f334e7b8999f42a46b916fe90d7df34476b6",
@@ -20601,7 +20778,7 @@
           "exports": [
             "registerDocumentTools"
           ],
-          "hash": "88b1c7e410c71a1431c00c81f05d60651d5e8c51ad266ba652b1cae5b55e181a",
+          "hash": "7301581027a3cab27b3f2beba6ab45256dd1b39399bc4fc3a4a7db837dd641b8",
           "importNames": [
             {
               "form": "import",
@@ -20659,7 +20836,7 @@
           "exports": [
             "registerDrawingTools"
           ],
-          "hash": "851ce52086e29b3c65a5663421ad94b1d93862ef3f1b252cc27e87b75ff18fd0",
+          "hash": "172729c4c75de414c30c9cb9c8db52d027bb3cfa1bf1727c4a8d556bc27c79b5",
           "importNames": [
             {
               "form": "import",
@@ -20717,7 +20894,7 @@
           "exports": [
             "registerFrameTools"
           ],
-          "hash": "9dc8cec597cb6c9115a81b11fb25f7ce57fb9a61cd51625a27b8107210da89a8",
+          "hash": "c33d754fb557db7d1c61e76ae37c13880a3eb897bad21ad94ff7dddf8e0ed06c",
           "importNames": [
             {
               "form": "import",
@@ -20775,7 +20952,7 @@
           "exports": [
             "registerHistoryTools"
           ],
-          "hash": "ff5c8aa7eeae144853ad83be7cc54f086357742e5514777e4dd852a282ae222f",
+          "hash": "65134e1bb09bdf573fce4b56a1657ff52c4a917d8d9d1766ffaa4403e7907e93",
           "importNames": [
             {
               "form": "import",
@@ -20833,7 +21010,7 @@
           "exports": [
             "registerLayerTools"
           ],
-          "hash": "dded87e4f8672c425c7cacb9f43c8a2cc8d1dea2c2fa0145d45c509ac9485ae7",
+          "hash": "c82166c4d83310f6ca16f1126cb46595d3b7cac9d99ea1d6592c46e70822eaba",
           "importNames": [
             {
               "form": "import",
@@ -20891,7 +21068,7 @@
           "exports": [
             "registerPaletteTools"
           ],
-          "hash": "4bc98278cde034b9c8f26ee1478198df91f3d8d1a8c382bb3b114523dfd6374a",
+          "hash": "11689bb2d1173b29c4c5b6aaabfdbb27bdb47eeac447494c71070cd269315115",
           "importNames": [
             {
               "form": "import",
@@ -20949,7 +21126,7 @@
           "exports": [
             "registerPlaybackTools"
           ],
-          "hash": "51d0cd4c9b705086b728258bfccb6d740e271ae0e45f4f758213669a5d301328",
+          "hash": "fa95d06076d0f55ee7bd6a5f8f4eb4e04e35a4fe7b52a460def538f91a36e501",
           "importNames": [
             {
               "form": "import",
@@ -21011,10 +21188,10 @@
             {
               "in": "registerRenderTools",
               "kind": "catch",
-              "line": 139
+              "line": 143
             }
           ],
-          "hash": "403b81957f5d5d57292f839a774aa088d4bc61cbf0b6c52bdc1a4c12515e9687",
+          "hash": "ae9717a32394778b456002598a18a25cf2c778eb72ca85ff3b7d2ce791908292",
           "importNames": [
             {
               "form": "import",
@@ -21055,7 +21232,7 @@
             },
             {
               "form": "dynamic",
-              "line": 133,
+              "line": 137,
               "names": [
                 {
                   "name": "decode"
@@ -21100,7 +21277,7 @@
           "exports": [
             "registerSelectionTools"
           ],
-          "hash": "7faaa80a7ddfd917dd2fb8124e37f52607071129848c10160ba24e46be70435f",
+          "hash": "6292a51a6c0cf7dafb7ef92723f06b09081f90f35cb5d5e37855870d5b781762",
           "importNames": [
             {
               "form": "import",
@@ -21158,7 +21335,7 @@
           "exports": [
             "registerSessionTools"
           ],
-          "hash": "c524f2fc5cb98c4e2fccc6282bd1deba3d1670cd7c64b59afa7ad1de6324a11c",
+          "hash": "3aad6a6b901ad25128ff0ce70f7c1c780d8022ce7a25846a65c0ae0f76372b1f",
           "importNames": [
             {
               "form": "import",
@@ -21276,7 +21453,7 @@
               "line": 67
             }
           ],
-          "hash": "3dd2b1d37b0e07853579c4a64b7c6a44812d128af49cb611332df5f23933cdfd",
+          "hash": "4632379f0300d6f83b5d7442f3a782871182686aeae1b81a5dc7749092f3be0c",
           "importOrder": [
             "packages/mcp-sprite-server/src/session/sessionManager.ts",
             "packages/mcp-sprite-server/src/schemas/result.ts"
@@ -21366,7 +21543,7 @@
           "exports": [
             "registerToolSettingsTools"
           ],
-          "hash": "a8bb40dfe4cda952e4609fa2443ab730b3d340729e85647c371ec8f45bed7b3b",
+          "hash": "c4e89f07acddf6c278248af74abe121a3f5884e532433dd7bbbfb586266f9725",
           "importNames": [
             {
               "form": "import",
@@ -21424,7 +21601,7 @@
           "exports": [
             "registerTransformTools"
           ],
-          "hash": "cac617759c1be63d65ab1c0cc38e4b8bd3dafba46132f802b884b89e8be9e1f4",
+          "hash": "55f87bb01d9453e3070d84ea98e87f86e46bb10170bbc1c43fe12cc906b1aa12",
           "importNames": [
             {
               "form": "import",
@@ -21894,7 +22071,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 24,
+      "testedBy": 25,
       "unresolvedSites": 0
     },
     {
@@ -21906,7 +22083,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "bdc4db638caf51fbd385ffccd711eb473314f81e69c09d9a06ac5d6fae68d19b",
+          "hash": "62cbed3d59099288394fbd8f2cd1d41dd1c3878194d04a4938fa202ec21d2d72",
           "path": ".gitignore"
         },
         {
@@ -21914,7 +22091,7 @@
           "path": ".prettierrc"
         },
         {
-          "hash": "8b7e3b3706f642a491d006dc740ed4ccb8c9ec1008a4e2882855ddd351c9531b",
+          "hash": "8f5c14d9e4b2b09510c9067c23775b19d8600cda3b46610a26cd3bea6b8c55fe",
           "path": "CHANGELOG.md"
         },
         {
@@ -21942,7 +22119,7 @@
           "path": "README.ja.md"
         },
         {
-          "hash": "6d5ba825297f8b27b2e4e675af0ec554c855b04940251c12998ca30e8d331fea",
+          "hash": "1904d9a5d2eef99d333f9076d635f442da0f2598aeecec7d3aa537776feb53ca",
           "path": "README.md"
         },
         {
@@ -21986,7 +22163,7 @@
           "path": "llm-sync-drive.yaml"
         },
         {
-          "hash": "7676be9d9c38e0c470c3f6a8a08f66cf646520037c91010fbf4c03f31ea92cfb",
+          "hash": "848cfaef6b989cf92759ab1f294813df22f1cdd067c9f8232bf53447db6fac00",
           "path": "package.json"
         },
         {
@@ -22363,11 +22540,11 @@
           "path": "site/astro.config.mjs"
         },
         {
-          "hash": "c6c51b3f73940d20432ccea006501ddd3b6e5afd767870bff96c64c85273fe0f",
+          "hash": "86d64bac657408aaf6a723b8e7719d5a30403385837bb6c3b956bda6920fdc8f",
           "path": "site/package-lock.json"
         },
         {
-          "hash": "17ed487ab5049bb52f8c5e35f77f21be7da639f1fb6a3fa70e9b02ffabfe7be6",
+          "hash": "98e663c9c801ec146544f8bfd19e45a3c101aa1ee0bc1888c47aae6392f2c3f6",
           "path": "site/package.json"
         },
         {
@@ -22599,7 +22776,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "c5e575ea9993b8095de2e7fdca304c39b9c93199f7e6ce175c63c4b7ba76b426",
+          "hash": "da13146deb4223b613377b2e5f4cdb8fd99921f8d68b24fd0cc8092d129cd54f",
           "path": "packages/state/package.json"
         },
         {
@@ -32214,6 +32391,14 @@
             "pnpm"
           ],
           "step": "Test desktop"
+        },
+        {
+          "dir": "apps/desktop/src-tauri",
+          "job": "rust",
+          "programs": [
+            "cargo"
+          ],
+          "step": "Test Rust backend and fuzz corpus"
         }
       ],
       "elsewhere": [],
@@ -32242,7 +32427,7 @@
                   "range": ">=22.0.0 <23.0.0-0"
                 }
               ],
-              "step": "2",
+              "step": "3",
               "uses": "actions/setup-node",
               "version": "22"
             }
@@ -32271,9 +32456,24 @@
                   "range": ">=22.0.0 <23.0.0-0"
                 }
               ],
-              "step": "2",
+              "step": "3",
               "uses": "actions/setup-node",
               "version": "22"
+            }
+          ]
+        },
+        {
+          "basis": "declared",
+          "name": "rust",
+          "runsOn": [
+            {
+              "labels": [
+                "windows-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "os": "win32"
+              }
             }
           ]
         },
@@ -32295,6 +32495,7 @@
         }
       ],
       "landings": [
+        "apps/desktop/src-tauri/gen/schemas",
         "packages/mcp-sprite-server/fixtures/golden"
       ],
       "mentions": [],
@@ -32308,7 +32509,7 @@
         {
           "boundary": "desktop",
           "depth": 0,
-          "files": 154
+          "files": 175
         },
         {
           "boundary": "domain",
@@ -32318,7 +32519,7 @@
         {
           "boundary": "mcp-sprite-server",
           "depth": 0,
-          "files": 58
+          "files": 59
         },
         {
           "boundary": "state",
@@ -32357,6 +32558,133 @@
         }
       ],
       "runs": [
+        {
+          "job": "rust",
+          "matched": true,
+          "path": "apps/desktop/src-tauri/build.rs",
+          "runKind": "executes",
+          "via": "cargo test"
+        },
+        {
+          "job": "rust",
+          "matched": true,
+          "path": "apps/desktop/src-tauri/src/commands/export.rs",
+          "runKind": "executes",
+          "via": "cargo test"
+        },
+        {
+          "job": "rust",
+          "matched": true,
+          "path": "apps/desktop/src-tauri/src/engine/anchor.rs",
+          "runKind": "executes",
+          "via": "cargo test"
+        },
+        {
+          "job": "rust",
+          "matched": true,
+          "path": "apps/desktop/src-tauri/src/engine/asset_catalog.rs",
+          "runKind": "executes",
+          "via": "cargo test"
+        },
+        {
+          "job": "rust",
+          "matched": true,
+          "path": "apps/desktop/src-tauri/src/engine/canvas_state.rs",
+          "runKind": "executes",
+          "via": "cargo test"
+        },
+        {
+          "job": "rust",
+          "matched": true,
+          "path": "apps/desktop/src-tauri/src/engine/clip.rs",
+          "runKind": "executes",
+          "via": "cargo test"
+        },
+        {
+          "job": "rust",
+          "matched": true,
+          "path": "apps/desktop/src-tauri/src/engine/motion.rs",
+          "runKind": "executes",
+          "via": "cargo test"
+        },
+        {
+          "job": "rust",
+          "matched": true,
+          "path": "apps/desktop/src-tauri/src/engine/pixel_buffer.rs",
+          "runKind": "executes",
+          "via": "cargo test"
+        },
+        {
+          "job": "rust",
+          "matched": true,
+          "path": "apps/desktop/src-tauri/src/engine/sandbox.rs",
+          "runKind": "executes",
+          "via": "cargo test"
+        },
+        {
+          "job": "rust",
+          "matched": true,
+          "path": "apps/desktop/src-tauri/src/engine/scene.rs",
+          "runKind": "executes",
+          "via": "cargo test"
+        },
+        {
+          "job": "rust",
+          "matched": true,
+          "path": "apps/desktop/src-tauri/src/engine/secondary_motion.rs",
+          "runKind": "executes",
+          "via": "cargo test"
+        },
+        {
+          "job": "rust",
+          "matched": true,
+          "path": "apps/desktop/src-tauri/src/engine/selection.rs",
+          "runKind": "executes",
+          "via": "cargo test"
+        },
+        {
+          "job": "rust",
+          "matched": true,
+          "path": "apps/desktop/src-tauri/src/persistence/autosave.rs",
+          "runKind": "executes",
+          "via": "cargo test"
+        },
+        {
+          "job": "rust",
+          "matched": true,
+          "path": "apps/desktop/src-tauri/src/persistence/project_io.rs",
+          "runKind": "executes",
+          "via": "cargo test"
+        },
+        {
+          "job": "rust",
+          "matched": true,
+          "path": "apps/desktop/src-tauri/src/persistence/recovery.rs",
+          "runKind": "executes",
+          "via": "cargo test"
+        },
+        {
+          "job": "rust",
+          "matched": true,
+          "path": "apps/desktop/src-tauri/src/persistence/scene_io.rs",
+          "runKind": "executes",
+          "via": "cargo test"
+        },
+        {
+          "job": "rust",
+          "matched": true,
+          "path": "apps/desktop/src-tauri/src/time.rs",
+          "runKind": "executes",
+          "via": "cargo test"
+        },
+        {
+          "directory": true,
+          "job": "rust",
+          "matched": true,
+          "path": "apps/desktop/src-tauri/tests/",
+          "runKind": "executes",
+          "via": "cargo test"
+        },
         {
           "directory": true,
           "job": "desktop",
@@ -32960,6 +33288,13 @@
           "job": "test",
           "matched": true,
           "path": "packages/mcp-sprite-server/src/session/sessionManager.test.ts",
+          "runKind": "executes",
+          "via": "vitest"
+        },
+        {
+          "job": "test",
+          "matched": true,
+          "path": "packages/mcp-sprite-server/src/tools/annotations.test.ts",
           "runKind": "executes",
           "via": "vitest"
         },
@@ -33628,65 +33963,10 @@
           "path": "packages/state/src/vectorComparison.test.ts",
           "runKind": "executes",
           "via": "vitest"
-        },
-        {
-          "job": "test",
-          "matched": true,
-          "path": "packages/state/src/vectorHandoff.test.ts",
-          "runKind": "executes",
-          "via": "vitest"
-        },
-        {
-          "job": "test",
-          "matched": true,
-          "path": "packages/state/src/vectorMasterStore.test.ts",
-          "runKind": "executes",
-          "via": "vitest"
-        },
-        {
-          "job": "test",
-          "matched": true,
-          "path": "packages/state/src/vectorRasterize.test.ts",
-          "runKind": "executes",
-          "via": "vitest"
-        },
-        {
-          "job": "test",
-          "matched": true,
-          "path": "packages/state/src/vectorRegenerate.test.ts",
-          "runKind": "executes",
-          "via": "vitest"
-        },
-        {
-          "job": "test",
-          "matched": true,
-          "path": "packages/state/src/workflowHints.test.ts",
-          "runKind": "executes",
-          "via": "vitest"
-        },
-        {
-          "job": "test",
-          "matched": true,
-          "path": "packages/state/src/workflowRegression.test.ts",
-          "runKind": "executes",
-          "via": "vitest"
-        },
-        {
-          "job": "test",
-          "matched": true,
-          "path": "packages/state/src/workflowStore.test.ts",
-          "runKind": "executes",
-          "via": "vitest"
-        },
-        {
-          "job": "test",
-          "matched": true,
-          "path": "packages/state/src/workspaceStore.test.ts",
-          "runKind": "executes",
-          "via": "vitest"
         }
       ],
-      "runsCount": 189,
+      "runsCount": 208,
+      "runsCut": true,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -33727,7 +34007,7 @@
         {
           "coverage": true,
           "dir": "packages/mcp-sprite-server",
-          "files": 24,
+          "files": 25,
           "job": "test",
           "junit": true,
           "runner": "vitest",
@@ -33746,6 +34026,13 @@
           "through": [
             "pnpm test (apps/desktop)"
           ]
+        },
+        {
+          "dir": "apps/desktop/src-tauri",
+          "files": 18,
+          "job": "rust",
+          "runner": "cargo test",
+          "step": "Test Rust backend and fuzz corpus"
         }
       ],
       "triggers": [
@@ -33765,6 +34052,7 @@
             "apps/desktop/**",
             "atlas/**",
             "codecov.yml",
+            "fuzz/**",
             "package.json",
             "packages/**",
             "pnpm-lock.yaml",
@@ -33778,11 +34066,14 @@
         }
       ],
       "uses": [
+        "Swatinem/rust-cache",
         "actions/checkout",
         "actions/download-artifact",
         "actions/setup-node",
         "actions/upload-artifact",
         "codecov/codecov-action",
+        "dtolnay/rust-toolchain",
+        "google/osv-scanner-action/osv-scanner-action",
         "pnpm/action-setup"
       ],
       "usesWorkflowToken": false
@@ -33835,7 +34126,9 @@
       "landings": [],
       "mentions": [],
       "name": "Dogfood",
-      "permissions": [],
+      "permissions": [
+        "contents:read"
+      ],
       "pushes": false,
       "reach": [],
       "readers": [],
@@ -34010,6 +34303,75 @@
       "usesWorkflowToken": false
     },
     {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
+      "file": ".github/workflows/scorecard.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "analysis",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "OpenSSF Scorecard",
+      "permissions": [
+        "actions:read",
+        "contents:read",
+        "id-token:write",
+        "security-events:write"
+      ],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "event": "branch_protection_rule"
+        },
+        {
+          "cron": "29 8 * * 6",
+          "event": "schedule"
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/upload-artifact",
+        "github/codeql-action/upload-sarif",
+        "ossf/scorecard-action"
+      ],
+      "usesWorkflowToken": false
+    },
+    {
       "app": "desktop",
       "checksCount": 0,
       "commands": [],
@@ -34025,13 +34387,142 @@
         {
           "boundary": "desktop",
           "depth": 0,
-          "files": 45
+          "files": 46
         }
       ],
       "readers": [],
       "runs": [
         {
           "path": "apps/desktop/src-tauri/src/main.rs",
+          "runKind": "executes"
+        }
+      ],
+      "runsCount": 1,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [],
+      "unshipped": true,
+      "uses": [],
+      "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
+      "file": "fuzz/Cargo.toml",
+      "kind": "command",
+      "landings": [],
+      "mentions": [],
+      "name": "fuzz_pixel_ops",
+      "permissions": [],
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "fuzz",
+          "depth": 0,
+          "files": 1
+        }
+      ],
+      "readers": [],
+      "runs": [
+        {
+          "path": "fuzz/fuzz_targets/fuzz_pixel_ops.rs",
+          "runKind": "executes"
+        }
+      ],
+      "runsCount": 1,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [],
+      "unshipped": true,
+      "uses": [],
+      "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
+      "file": "fuzz/Cargo.toml",
+      "kind": "command",
+      "landings": [],
+      "mentions": [],
+      "name": "fuzz_project_io",
+      "permissions": [],
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "fuzz",
+          "depth": 0,
+          "files": 1
+        }
+      ],
+      "readers": [],
+      "runs": [
+        {
+          "path": "fuzz/fuzz_targets/fuzz_project_io.rs",
+          "runKind": "executes"
+        }
+      ],
+      "runsCount": 1,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [],
+      "unshipped": true,
+      "uses": [],
+      "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
+      "file": "fuzz/Cargo.toml",
+      "kind": "command",
+      "landings": [],
+      "mentions": [],
+      "name": "fuzz_scene_io",
+      "permissions": [],
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "fuzz",
+          "depth": 0,
+          "files": 1
+        }
+      ],
+      "readers": [],
+      "runs": [
+        {
+          "path": "fuzz/fuzz_targets/fuzz_scene_io.rs",
           "runKind": "executes"
         }
       ],
@@ -34098,8 +34589,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "3e055144cc7bc7edb8d4e56cde931f2eaf07979d",
-    "tracked": 854
+    "commit": "20b3c5465e010770dd91e8872003f6a2f92b7213",
+    "tracked": 864
   },
   "landings": [
     {
@@ -34116,6 +34607,17 @@
         }
       ],
       "target": "apps/desktop/src",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "fuzz/Cargo.toml",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "apps/desktop/src-tauri",
       "writers": []
     },
     {
@@ -34649,6 +35151,39 @@
     {
       "readers": [
         {
+          "by": "fuzz/Cargo.toml",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "fuzz/fuzz_targets/fuzz_pixel_ops.rs",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "fuzz/Cargo.toml",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "fuzz/fuzz_targets/fuzz_project_io.rs",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "fuzz/Cargo.toml",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "fuzz/fuzz_targets/fuzz_scene_io.rs",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
           "by": "packages/mcp-sprite-server/examples/run-workflows.ts",
           "call": "literal",
           "confidence": "ast"
@@ -34889,7 +35424,7 @@
       "private": true,
       "role": "member",
       "roleFrom": "packages in pnpm-workspace.yaml",
-      "version": "1.0.3"
+      "version": "1.0.4"
     },
     {
       "name": "glyphstudio",
@@ -34897,35 +35432,35 @@
       "private": true,
       "role": "root",
       "roleFrom": "the root manifest",
-      "version": "1.0.3"
+      "version": "1.0.4"
     },
     {
       "name": "@glyphstudio/api-contract",
       "path": "packages/api-contract/package.json",
       "role": "member",
       "roleFrom": "packages in pnpm-workspace.yaml",
-      "version": "1.0.3"
+      "version": "1.0.4"
     },
     {
       "name": "@glyphstudio/domain",
       "path": "packages/domain/package.json",
       "role": "member",
       "roleFrom": "packages in pnpm-workspace.yaml",
-      "version": "1.0.3"
+      "version": "1.0.4"
     },
     {
       "name": "@glyphstudio/mcp-sprite-server",
       "path": "packages/mcp-sprite-server/package.json",
       "role": "member",
       "roleFrom": "packages in pnpm-workspace.yaml",
-      "version": "1.0.3"
+      "version": "1.0.4"
     },
     {
       "name": "@glyphstudio/state",
       "path": "packages/state/package.json",
       "role": "member",
       "roleFrom": "packages in pnpm-workspace.yaml",
-      "version": "1.0.3"
+      "version": "1.0.4"
     },
     {
       "name": "site",
@@ -35434,8 +35969,8 @@
       "manifest": "site/package.json",
       "name": "astro",
       "purl": "pkg:npm/astro",
-      "range": "^7.3.3",
-      "version": "7.3.3",
+      "range": "^7.4.14",
+      "version": "7.4.14",
       "versionFrom": "site/package-lock.json"
     },
     {
@@ -35453,7 +35988,7 @@
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 203,
+  "testFiles": 206,
   "unassigned": [],
   "workspaces": [
     "apps/desktop",

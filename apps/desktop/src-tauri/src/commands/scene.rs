@@ -37,7 +37,7 @@ pub fn open_scene(
     state: State<'_, ManagedSceneState>,
 ) -> Result<SceneInfo, AppError> {
     let mut doc = scene_io::load_scene(&file_path)?;
-    doc.updated_at = chrono::Utc::now().to_rfc3339();
+    doc.updated_at = crate::time::utc_now_rfc3339();
     let scene_state = SceneState {
         document: doc,
         file_path: Some(file_path),
@@ -63,7 +63,7 @@ pub fn save_scene(
         .as_ref()
         .ok_or_else(|| AppError::Internal("Scene has no file path — use save_scene_as".into()))?
         .clone();
-    scene.document.updated_at = chrono::Utc::now().to_rfc3339();
+    scene.document.updated_at = crate::time::utc_now_rfc3339();
     scene_io::save_scene(&scene.document, &path)?;
     scene.dirty = false;
     Ok(SceneInfo::from_state(scene))
@@ -79,7 +79,7 @@ pub fn save_scene_as(
     let scene = guard
         .as_mut()
         .ok_or_else(|| AppError::Internal("No scene is open".into()))?;
-    scene.document.updated_at = chrono::Utc::now().to_rfc3339();
+    scene.document.updated_at = crate::time::utc_now_rfc3339();
     scene_io::save_scene(&scene.document, &file_path)?;
     scene.file_path = Some(file_path);
     scene.dirty = false;

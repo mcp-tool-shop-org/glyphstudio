@@ -23,7 +23,7 @@ fn sync_to_catalog(canvas: &CanvasState, meta: &ProjectMeta) {
     };
 
     let mut catalog = AssetCatalog::load();
-    let now = chrono::Utc::now().to_rfc3339();
+    let now = crate::time::utc_now_rfc3339();
 
     // Preserve existing entry's user-managed fields (kind, tags, created_at)
     let existing = catalog.find_by_path(&file_path);
@@ -95,7 +95,7 @@ pub fn new_project(
     }
 
     let project_id = Uuid::new_v4().to_string();
-    let now = chrono::Utc::now().to_rfc3339();
+    let now = crate::time::utc_now_rfc3339();
 
     let canvas = CanvasState::new(input.width, input.height);
     let frame = build_frame(&canvas);
@@ -582,7 +582,7 @@ pub fn update_recents(file_path: &str, name: &str) {
         file_path: file_path.to_string(),
         name: name.to_string(),
         thumbnail_path: None,
-        last_modified_at: chrono::Utc::now().to_rfc3339(),
+        last_modified_at: crate::time::utc_now_rfc3339(),
     });
 
     // Keep only last 20
