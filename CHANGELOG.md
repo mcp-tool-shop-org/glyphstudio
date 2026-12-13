@@ -14,6 +14,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ### Fixed
 - **Standalone Node ESM MCP bundle:** Added `packages/mcp-sprite-server/scripts/bundle.mjs` to bundle workspace dependencies (`@glyphstudio/domain`, `@glyphstudio/api-contract`, `@glyphstudio/state`) into `packages/mcp-sprite-server/dist/`, allowing `node packages/mcp-sprite-server/dist/cli.js` to run natively under Node.js ESM without `tsx`.
 
+### Security
+- Overrode transitive `css-what` to `^8.1.0` in `site/package-lock.json` (`GHSA-2xp8-p559-r942`, `GHSA-4x64-245j-54h4`, `GHSA-9j36-46c5-8qff`), restoring 0 OSV advisories across all workspace lockfiles.
+
 ### Changed
 - Bumped all workspace packages, desktop app, and Tauri manifests in lockstep to `1.1.0` and refreshed `atlas/`.
 

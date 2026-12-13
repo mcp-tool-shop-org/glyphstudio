@@ -1,17 +1,14 @@
 # glyphstudio: how it works
 
-Mapped at 2026-12-13 from commit 5448c4d by Atlas 1.28.0.
+Mapped at 2026-12-13 from commit 044a0aa by Atlas 1.28.0.
 
 ## What this is
 
 16 parts, mostly TypeScript (430 files), Rust (51), JavaScript (21), CSS (4), Astro (1) and HTML (1). Work enters through 9 doors; the busiest is CI, which reaches 5 parts. It deploys a site to GitHub Pages. People run glyphstudio-mcp. fuzz_pixel_ops, fuzz_project_io and fuzz_scene_io are commands built from fuzz (nothing ships them). glyphstudio is a desktop app built from apps/desktop/src-tauri (nothing ships it).
 
-## What changed since 2026-12-07 (20b3c54)
+## What changed since 2026-12-13 (5448c4d)
 
-- CI runs 2 more files than before.
-- glyphstudio-mcp (packages/mcp-sprite-server/package.json) is a new command. It runs packages/mcp-sprite-server/src/cli.ts.
-- packages/mcp-sprite-server/package.json is now also read by packages/mcp-sprite-server/scripts/bundle.mjs.
-- 4 files added and 15 changed content, across 7 parts.
+Nothing structural changed since 2026-12-13; 3 files changed content.
 
 ## What comes in
 

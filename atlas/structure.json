@@ -22555,7 +22555,7 @@
           "path": ".prettierrc"
         },
         {
-          "hash": "12ba140aebc39a3cba3af7c2a91f39f235d86aa8948777288e04d3e632509f4e",
+          "hash": "f763a15f131af5ac6fd6b8f27232e78442e71c8b4a385c23e4f130d652e5a3e5",
           "path": "CHANGELOG.md"
         },
         {
@@ -23004,11 +23004,11 @@
           "path": "site/astro.config.mjs"
         },
         {
-          "hash": "86d64bac657408aaf6a723b8e7719d5a30403385837bb6c3b956bda6920fdc8f",
+          "hash": "9186604550ce8bf15278ff60db44dc33551b5a02fd2f28e21e5c46abfca492be",
           "path": "site/package-lock.json"
         },
         {
-          "hash": "98e663c9c801ec146544f8bfd19e45a3c101aa1ee0bc1888c47aae6392f2c3f6",
+          "hash": "b70dd4a122f00452414fb55ee0b2db3af51686cdc93c757d629d87db965c67be",
           "path": "site/package.json"
         },
         {
@@ -35122,7 +35122,7 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "5448c4d6b64cff567298126b67b7e9c901f6273c",
+    "commit": "044a0aad0d371db3736a694923393308e2eb502b",
     "tracked": 868
   },
   "landings": [

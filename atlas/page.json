@@ -83,56 +83,33 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 4,
+      "added": 0,
       "assigned": 0,
-      "changed": 15,
+      "changed": 3,
       "moved": 0,
-      "parts": 7,
+      "parts": 2,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "door",
-        "sentence": "CI runs 2 more files than before.",
-        "subjects": [
-          ".github/workflows/ci.yml"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "glyphstudio-mcp (packages/mcp-sprite-server/package.json) is a new command. It runs packages/mcp-sprite-server/src/cli.ts.",
-        "subjects": [
-          "packages/mcp-sprite-server/package.json",
-          "packages/mcp-sprite-server/src/cli.ts"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "packages/mcp-sprite-server/package.json is now also read by packages/mcp-sprite-server/scripts/bundle.mjs.",
-        "subjects": [
-          "packages/mcp-sprite-server/package.json",
-          "packages/mcp-sprite-server/scripts/bundle.mjs"
-        ]
-      },
-      {
         "kind": "counts",
-        "sentence": "4 files added and 15 changed content, across 7 parts.",
+        "sentence": "Nothing structural changed since 2026-12-13; 3 files changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "20b3c5465e010770dd91e8872003f6a2f92b7213",
-      "generatedAt": "2026-12-07T20:56:51.701Z"
+      "commit": "5448c4d6b64cff567298126b67b7e9c901f6273c",
+      "generatedAt": "2026-12-13T21:34:06.513Z"
     },
-    "unchanged": false
+    "unchanged": true
   },
   "changesTogether": [],
   "changesTogetherNote": [
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "5448c4d6b64cff567298126b67b7e9c901f6273c",
+  "commit": "044a0aad0d371db3736a694923393308e2eb502b",
   "defaultBranch": "main",
   "derived": "16 parts, mostly TypeScript (430 files), Rust (51), JavaScript (21), CSS (4), Astro (1) and HTML (1). Work enters through 9 doors; the busiest is CI, which reaches 5 parts. It deploys a site to GitHub Pages. People run glyphstudio-mcp. fuzz_pixel_ops, fuzz_project_io and fuzz_scene_io are commands built from fuzz (nothing ships them). glyphstudio is a desktop app built from apps/desktop/src-tauri (nothing ships it).",
   "doors": [
@@ -850,7 +827,7 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-13T21:34:06.513Z",
+  "generatedAt": "2026-12-13T21:39:55.228Z",
   "limits": [
     "23 imports could not be resolved: `fuzz/fuzz_targets/fuzz_pixel_ops.rs` imports `glyphstudio_lib::engine::canvas_state::CanvasState`; `fuzz/fuzz_targets/fuzz_pixel_ops.rs` imports `glyphstudio_lib::engine::pixel_buffer::Color`; `fuzz/fuzz_targets/fuzz_pixel_ops.rs` imports `glyphstudio_lib::engine::pixel_buffer::PixelBuffer`; and 20 more.",
     "59 writes and 10 reads use paths built at run time and are not named here.",
