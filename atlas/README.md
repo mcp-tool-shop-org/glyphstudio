@@ -1,38 +1,30 @@
 # glyphstudio: how it works
 
-Mapped at 2026-12-07 from commit 20b3c54 by Atlas 1.28.0.
+Mapped at 2026-12-13 from commit 044a0aa by Atlas 1.28.0.
 
 ## What this is
 
-16 parts, mostly TypeScript (427 files), Rust (51), JavaScript (20), CSS (4), Astro (1) and HTML (1). Work enters through 8 doors; the busiest is CI, which reaches 5 parts. It deploys a site to GitHub Pages. fuzz_pixel_ops, fuzz_project_io and fuzz_scene_io are commands built from fuzz (nothing ships them). glyphstudio is a desktop app built from apps/desktop/src-tauri (nothing ships it).
+16 parts, mostly TypeScript (430 files), Rust (51), JavaScript (21), CSS (4), Astro (1) and HTML (1). Work enters through 9 doors; the busiest is CI, which reaches 5 parts. It deploys a site to GitHub Pages. People run glyphstudio-mcp. fuzz_pixel_ops, fuzz_project_io and fuzz_scene_io are commands built from fuzz (nothing ships them). glyphstudio is a desktop app built from apps/desktop/src-tauri (nothing ships it).
 
-## What changed since 2026-12-05 (3e05514)
+## What changed since 2026-12-13 (5448c4d)
 
-- CI's push trigger now also names `fuzz/**`.
-- CI now also runs files in apps/desktop/src-tauri/, apps/desktop/src-tauri/src/, apps/desktop/src-tauri/src/commands/ and 3 more.
-- CI runs 19 more files than before.
-- And 4 more changes to doors.
-- apps/desktop/src-tauri/ is now read by fuzz/Cargo.toml.
-- fuzz/fuzz_targets/fuzz_pixel_ops.rs is now read by fuzz/Cargo.toml.
-- fuzz/fuzz_targets/fuzz_project_io.rs is now read by fuzz/Cargo.toml.
-- And 1 more new writer or reader of a place.
-- fuzz is a new part, drawn from `fuzz/**`.
-- 10 files added and 43 changed content, across 9 parts.
+Nothing structural changed since 2026-12-13; 3 files changed content.
 
 ## What comes in
 
-1. **CI.** On a pull request to main; on a push to main touching 11 paths; or by hand. Runs apps/desktop/src-tauri/build.rs, apps/desktop/src-tauri/src/commands/export.rs, apps/desktop/src-tauri/src/engine/anchor.rs and 202 more; checks apps/desktop/src/, packages/domain/src/, packages/mcp-sprite-server/src/ and 173 more.
+1. **CI.** On a pull request to main; on a push to main touching 11 paths; or by hand. Runs apps/desktop/src-tauri/build.rs, apps/desktop/src-tauri/src/commands/export.rs, apps/desktop/src-tauri/src/engine/anchor.rs and 204 more; checks apps/desktop/src/, packages/domain/src/, packages/mcp-sprite-server/src/ and 173 more.
 2. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
 3. **Dogfood.** By hand. Runs no file this map can see.
 4. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`29 8 * * 6`), Saturday at 08:29 UTC; or by hand. Runs no file this map can see.
-5. **fuzz_pixel_ops** (a command built from fuzz, which nothing ships). Runs fuzz/fuzz_targets/fuzz_pixel_ops.rs.
-6. **fuzz_project_io** (a command built from fuzz, which nothing ships). Runs fuzz/fuzz_targets/fuzz_project_io.rs.
-7. **fuzz_scene_io** (a command built from fuzz, which nothing ships). Runs fuzz/fuzz_targets/fuzz_scene_io.rs.
-8. **glyphstudio** (a desktop app built from apps/desktop/src-tauri, which nothing ships). Runs apps/desktop/src-tauri/src/main.rs.
+5. **glyphstudio-mcp** (a command people run). Runs packages/mcp-sprite-server/src/cli.ts.
+6. **fuzz_pixel_ops** (a command built from fuzz, which nothing ships). Runs fuzz/fuzz_targets/fuzz_pixel_ops.rs.
+7. **fuzz_project_io** (a command built from fuzz, which nothing ships). Runs fuzz/fuzz_targets/fuzz_project_io.rs.
+8. **fuzz_scene_io** (a command built from fuzz, which nothing ships). Runs fuzz/fuzz_targets/fuzz_scene_io.rs.
+9. **glyphstudio** (a desktop app built from apps/desktop/src-tauri, which nothing ships). Runs apps/desktop/src-tauri/src/main.rs.
 
 ## What happens through CI
 
-1. The workflow runs 82 files in desktop, 5 files in domain, 25 files in mcp-sprite-server, and 85 files in state; it checks apps/desktop/src/ in desktop, packages/domain/src/ in domain, packages/mcp-sprite-server/src/ in mcp-sprite-server and packages/state/src/ in state.
+1. The workflow runs 82 files in desktop, 5 files in domain, 27 files in mcp-sprite-server, and 83 files in state; it checks apps/desktop/src/ in desktop, packages/domain/src/ in domain, packages/mcp-sprite-server/src/ in mcp-sprite-server and packages/state/src/ in state.
 2. That reaches api-contract (4 files).
 3. It writes to apps/desktop/src-tauri/gen/schemas/ and packages/mcp-sprite-server/fixtures/golden/.
 4. It uploads coverage to Codecov.
@@ -50,6 +42,8 @@ Mapped at 2026-12-07 from commit 20b3c54 by Atlas 1.28.0.
 
 **OpenSSF Scorecard** runs no file this map can see and uploads a SARIF report to code scanning.
 
+**glyphstudio-mcp** (a command people run) runs packages/mcp-sprite-server/src/cli.ts and reaches api-contract, domain and state.
+
 **fuzz_pixel_ops** (a command built from fuzz, which nothing ships) runs fuzz/fuzz_targets/fuzz_pixel_ops.rs.
 
 **fuzz_project_io** (a command built from fuzz, which nothing ships) runs fuzz/fuzz_targets/fuzz_project_io.rs.
@@ -60,11 +54,12 @@ Mapped at 2026-12-07 from commit 20b3c54 by Atlas 1.28.0.
 
 ## What breaks what
 
-- **domain** is imported by 4 parts (api-contract, desktop, mcp-sprite-server, state) and sits on the path of 1 door.
-- **api-contract** is imported by 2 parts (desktop, state) and sits on the path of 1 door.
-- **state** is imported by 2 parts (desktop, mcp-sprite-server) and sits on the path of 1 door.
+- **domain** is imported by 4 parts (api-contract, desktop, mcp-sprite-server, state) and sits on the path of 2 doors.
+- **api-contract** is imported by 2 parts (desktop, state) and sits on the path of 2 doors.
+- **state** is imported by 2 parts (desktop, mcp-sprite-server) and sits on the path of 2 doors.
 - **fuzz** is imported by no other part and sits on the path of 3 doors.
 - **desktop** is imported by no other part and sits on the path of 2 doors.
+- **mcp-sprite-server** is imported by no other part and sits on the path of 2 doors.
 - **packages/mcp-sprite-server/fixtures/golden/** holds files written by mcp-sprite-server and read by mcp-sprite-server, and by 1 test; a hand edit reaches every reader.
 
 ## What tends to change together
@@ -135,18 +130,18 @@ People write .github/, audit/, examples/, the repository root and site/. The dat
 
 ## Where to start
 
-apps/desktop/src-tauri/src/main.rs → apps/desktop/src-tauri/src/lib.rs → apps/desktop/src-tauri/src/engine/canvas_state.rs → apps/desktop/src-tauri/src/engine/pixel_buffer.rs
+packages/mcp-sprite-server/src/cli.ts → packages/mcp-sprite-server/src/server.ts → packages/mcp-sprite-server/src/tools/sessionTools.ts → packages/mcp-sprite-server/src/session/sessionManager.ts → packages/mcp-sprite-server/src/adapters/storeAdapter.ts → packages/domain/src/anchor.ts
 
-Read those in order to follow one run of glyphstudio end to end. This path follows glyphstudio (a desktop app built from apps/desktop/src-tauri, which nothing ships) from its entry, since CI runs only tests, scripts that import no code here and checks.
+Read those in order to follow one run of glyphstudio-mcp end to end. This path follows glyphstudio-mcp (a command people run) from its entry, since CI runs only tests, scripts that import no code here and checks.
 
-Beside the path, apps/desktop/src-tauri/src/lib.rs also calls apps/desktop/src-tauri/src/engine/selection.rs, apps/desktop/src-tauri/src/engine/motion.rs, apps/desktop/src-tauri/src/engine/sandbox.rs and apps/desktop/src-tauri/src/engine/scene.rs.
+Beside the path, packages/mcp-sprite-server/src/cli.ts also calls packages/mcp-sprite-server/src/compass.ts. Beside the path, packages/mcp-sprite-server/src/server.ts also calls packages/mcp-sprite-server/src/tools/documentTools.ts, packages/mcp-sprite-server/src/tools/frameTools.ts, packages/mcp-sprite-server/src/tools/layerTools.ts, packages/mcp-sprite-server/src/tools/paletteTools.ts and 13 more files.
 
 ## What this map cannot see
 
 - 23 imports could not be resolved: `fuzz/fuzz_targets/fuzz_pixel_ops.rs` imports `glyphstudio_lib::engine::canvas_state::CanvasState`; `fuzz/fuzz_targets/fuzz_pixel_ops.rs` imports `glyphstudio_lib::engine::pixel_buffer::Color`; `fuzz/fuzz_targets/fuzz_pixel_ops.rs` imports `glyphstudio_lib::engine::pixel_buffer::PixelBuffer`; and 20 more.
 - 59 writes and 10 reads use paths built at run time and are not named here.
 - 13 writes and 31 reads go to a path their caller passes, not to this repository.
-- CI runs or checks 208 files and directories; the map records 200 of them, some from every directory, and walks its reach from all 208.
+- CI runs or checks 210 files and directories; the map records 200 of them, some from every directory, and walks its reach from all 210.
 - Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions.
 
 Regenerate with `npx --yes @dogfood-lab/atlas map`.
