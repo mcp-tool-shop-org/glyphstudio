@@ -101,11 +101,15 @@ Switch to the **Export** workspace mode. Choose your output format: single PNG, 
 
 ### Use the MCP server
 
-GlyphStudio ships with an MCP server (`@glyphstudio/mcp-sprite-server`) that exposes 76 tools and 6 resources over stdio. This lets LLMs create and edit sprites programmatically using the same domain logic as the desktop app. Install it via npm and connect it to Claude Desktop, Claude Code, or any MCP-compatible client:
+GlyphStudio ships with an MCP server (`@glyphstudio/mcp-sprite-server`) that exposes 76 tools and 6 resources over stdio. This lets LLMs create and edit sprites programmatically using the same domain logic as the desktop app. Build and connect it directly — or collapse all 76 tools behind `@mcptoolshop/tool-compass` (`v2.6.0+`) progressive discovery (13 gateway tools with 2-hop schema inlining and native PNG `ImageContent` passthrough):
 
 ```bash
-npm install @glyphstudio/mcp-sprite-server
-npx tsx packages/mcp-sprite-server/src/cli.ts
+pnpm --filter @glyphstudio/mcp-sprite-server build
+node packages/mcp-sprite-server/dist/cli.js
+
+# Optional: generate a Tool Compass v2.6.0+ gateway config & client snippet
+node packages/mcp-sprite-server/dist/cli.js compass --mode solo > compass_config.json
+node packages/mcp-sprite-server/dist/cli.js compass --client claude --config-path ./compass_config.json
 ```
 
 ## Next steps

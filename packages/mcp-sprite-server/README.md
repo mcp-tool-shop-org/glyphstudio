@@ -11,7 +11,7 @@
   <a href="https://github.com/mcp-tool-shop-org/glyphstudio/actions"><img src="https://img.shields.io/github/actions/workflow/status/mcp-tool-shop-org/glyphstudio/ci.yml?branch=main&style=flat-square&label=CI" alt="CI"></a>
   <img src="https://img.shields.io/badge/license-MIT-green?style=flat-square" alt="License">
   <img src="https://img.shields.io/badge/MCP-76%20tools-blueviolet?style=flat-square" alt="76 MCP Tools">
-  <img src="https://img.shields.io/badge/tests-292%20passing-brightgreen?style=flat-square" alt="Tests">
+  <img src="https://img.shields.io/badge/tests-321%20passing-brightgreen?style=flat-square" alt="Tests">
 </p>
 
 # @glyphstudio/mcp-sprite-server
@@ -53,10 +53,31 @@ Add to your MCP config (`claude_desktop_config.json` or `.mcp.json`):
 npx @glyphstudio/mcp-sprite-server
 ```
 
-### From source (development)
+### From source (monorepo build)
 
 ```bash
-npx tsx packages/mcp-sprite-server/src/cli.ts
+pnpm --filter @glyphstudio/mcp-sprite-server build
+node packages/mcp-sprite-server/dist/cli.js
+```
+
+### Progressive Discovery via Tool Compass (`v2.6.0+`)
+
+Exposing all 76 sprite tools directly to an LLM consumes ~18k+ schema tokens per turn — even worse when paired with World Forge, Storyboard OS, Voice Soundboard, or AI Jam Sessions. `glyphstudio-mcp compass` emits a zero-write [`@mcptoolshop/tool-compass`](https://github.com/mcp-tool-shop-org/tool-compass) (`v2.6.0+`) gateway manifest to stdout, collapsing all 76 sprite tools (plus optional sibling studio servers) behind 13 progressive gateway tools with 2-hop top-2 JSON schema inlining and native MCP `ImageContent` PNG passthrough (`sprite_render_frame`, `sprite_render_sheet`, `sprite_render_overview`):
+
+```bash
+# Default pixel-worlds bundle (glyph + world + storyboard + voice + humor + intern)
+node packages/mcp-sprite-server/dist/cli.js compass > compass_config.json
+
+# Standalone 76-tool sprite server with Intel AI Boost NPU or zero-daemon hash embeddings
+node packages/mcp-sprite-server/dist/cli.js compass --mode solo --embedder npu > compass_config.json
+node packages/mcp-sprite-server/dist/cli.js compass --mode solo --embedder hash > compass_config.json
+
+# Full 9-server creative studio bundle
+node packages/mcp-sprite-server/dist/cli.js compass --mode full-studio > compass_config.json
+
+# Emit ready-to-paste MCP client snippets (claude, antigravity, cursor, vscode)
+node packages/mcp-sprite-server/dist/cli.js compass --client claude --config-path ./compass_config.json
+node packages/mcp-sprite-server/dist/cli.js compass --client vscode --runner uvx --config-path ./compass_config.json
 ```
 
 ## Tool Inventory (76 tools)

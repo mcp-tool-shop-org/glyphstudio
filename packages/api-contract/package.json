@@ -1,6 +1,6 @@
 {
   "name": "@glyphstudio/api-contract",
-  "version": "1.0.4",
+  "version": "1.1.0",
   "description": "Tauri IPC contract types for GlyphStudio sprite editor",
   "type": "module",
   "main": "src/index.ts",

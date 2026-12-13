@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.1.0] - 2026-12-13
+
+### Added
+- **Tool Compass (`v2.6.0+`) Progressive Discovery (`@glyphstudio/mcp-sprite-server`):** Added pure in-memory `compass.ts` builders (`buildGlyphStudioCompassConfig`, `buildGlyphStudioCompassClientConfig`, `runCompassCliArgs`) and the `glyphstudio-mcp compass` CLI subcommand (`--version`, `--help`) for routing GlyphStudio's 76 sprite tools behind `@mcptoolshop/tool-compass` (13 gateway tools with 2-hop schema inlining and native MCP `ImageContent` PNG passthrough).
+- **Multi-server studio presets & client snippets:** Added `pixel-worlds` (default: `glyph`, `world`, `storyboard`, `voice`, `humor`, `intern`), `solo` (`glyph`), and `full-studio` (all 9 creative studio MCP servers) presets, `--servers <csv>` subset filtering, `ollama` / Intel AI Boost `npu` (`127.0.0.1:11491`) / `openai-compatible` / `hash` embedder modes, and `claude` / `antigravity` / `cursor` / `vscode` client configuration generators across `npx`, `uvx`, `python`, and `docker` runners.
+
+### Fixed
+- **Standalone Node ESM MCP bundle:** Added `packages/mcp-sprite-server/scripts/bundle.mjs` to bundle workspace dependencies (`@glyphstudio/domain`, `@glyphstudio/api-contract`, `@glyphstudio/state`) into `packages/mcp-sprite-server/dist/`, allowing `node packages/mcp-sprite-server/dist/cli.js` to run natively under Node.js ESM without `tsx`.
+
+### Changed
+- Bumped all workspace packages, desktop app, and Tauri manifests in lockstep to `1.1.0` and refreshed `atlas/`.
+
 ## [1.0.4] - 2026-12-07
 
 ### Security

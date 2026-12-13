@@ -84,7 +84,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "desktop",
-      "qualifyingSourceCommits": 2,
+      "qualifyingSourceCommits": 3,
       "rebaseline": null
     },
     {
@@ -169,7 +169,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "fuzz",
-      "qualifyingSourceCommits": 0,
+      "qualifyingSourceCommits": 1,
       "rebaseline": null
     },
     {
@@ -276,9 +276,24 @@
     "definition": "commits is how many commits in the window touch the file, including merges and commits dropped from coupling. lines is added plus deleted in those commits.",
     "files": [
       {
-        "commits": 17,
-        "lines": 312,
+        "commits": 1,
+        "lines": 33,
+        "path": ".github/dependabot.yml"
+      },
+      {
+        "commits": 18,
+        "lines": 355,
         "path": ".github/workflows/ci.yml"
+      },
+      {
+        "commits": 1,
+        "lines": 4,
+        "path": ".github/workflows/dogfood.yml"
+      },
+      {
+        "commits": 1,
+        "lines": 10,
+        "path": ".github/workflows/pages.yml"
       },
       {
         "commits": 1,
@@ -286,8 +301,13 @@
         "path": ".github/workflows/scorecard.yml"
       },
       {
-        "commits": 2,
-        "lines": 24,
+        "commits": 1,
+        "lines": 2,
+        "path": ".gitignore"
+      },
+      {
+        "commits": 3,
+        "lines": 36,
         "path": "CHANGELOG.md"
       },
       {
@@ -316,8 +336,8 @@
         "path": "README.ja.md"
       },
       {
-        "commits": 2,
-        "lines": 4,
+        "commits": 4,
+        "lines": 6,
         "path": "README.md"
       },
       {
@@ -336,24 +356,94 @@
         "path": "TOOL-ENHANCEMENT-BRIEF.md"
       },
       {
-        "commits": 3,
-        "lines": 6,
+        "commits": 4,
+        "lines": 8,
         "path": "apps/desktop/package.json"
       },
       {
-        "commits": 2,
-        "lines": 4,
+        "commits": 3,
+        "lines": 3308,
         "path": "apps/desktop/src-tauri/Cargo.lock"
       },
       {
-        "commits": 2,
-        "lines": 4,
+        "commits": 3,
+        "lines": 11,
         "path": "apps/desktop/src-tauri/Cargo.toml"
       },
       {
-        "commits": 2,
-        "lines": 4,
+        "commits": 1,
+        "lines": 2,
+        "path": "apps/desktop/src-tauri/gen/schemas/acl-manifests.json"
+      },
+      {
+        "commits": 1,
+        "lines": 360,
+        "path": "apps/desktop/src-tauri/gen/schemas/desktop-schema.json"
+      },
+      {
+        "commits": 1,
+        "lines": 360,
+        "path": "apps/desktop/src-tauri/gen/schemas/windows-schema.json"
+      },
+      {
+        "commits": 1,
+        "lines": 6,
+        "path": "apps/desktop/src-tauri/osv-scanner.toml"
+      },
+      {
+        "commits": 1,
+        "lines": 2,
+        "path": "apps/desktop/src-tauri/src/commands/asset.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 2,
+        "path": "apps/desktop/src-tauri/src/commands/bundle.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 2,
+        "path": "apps/desktop/src-tauri/src/commands/export.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 6,
+        "path": "apps/desktop/src-tauri/src/commands/project.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 6,
+        "path": "apps/desktop/src-tauri/src/commands/scene.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 2,
+        "path": "apps/desktop/src-tauri/src/engine/scene.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 1,
+        "path": "apps/desktop/src-tauri/src/lib.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 2,
+        "path": "apps/desktop/src-tauri/src/persistence/project_io.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 76,
+        "path": "apps/desktop/src-tauri/src/time.rs"
+      },
+      {
+        "commits": 3,
+        "lines": 6,
         "path": "apps/desktop/src-tauri/tauri.conf.json"
+      },
+      {
+        "commits": 1,
+        "lines": 174,
+        "path": "apps/desktop/src-tauri/tests/fuzz_corpus.rs"
       },
       {
         "commits": 1,
@@ -416,28 +506,28 @@
         "path": "apps/desktop/vitest.config.ts"
       },
       {
-        "commits": 12,
-        "lines": 575,
+        "commits": 13,
+        "lines": 620,
         "path": "atlas/README.md"
       },
       {
-        "commits": 2,
-        "lines": 124,
+        "commits": 3,
+        "lines": 128,
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 12,
-        "lines": 2548,
+        "commits": 13,
+        "lines": 2819,
         "path": "atlas/page.json"
       },
       {
-        "commits": 12,
-        "lines": 9986,
+        "commits": 13,
+        "lines": 10165,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 12,
-        "lines": 64362,
+        "commits": 13,
+        "lines": 65459,
         "path": "atlas/structure.json"
       },
       {
@@ -446,23 +536,43 @@
         "path": "codecov.yml"
       },
       {
-        "commits": 4,
-        "lines": 24,
+        "commits": 1,
+        "lines": 36,
+        "path": "fuzz/Cargo.toml"
+      },
+      {
+        "commits": 1,
+        "lines": 83,
+        "path": "fuzz/fuzz_targets/fuzz_pixel_ops.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 52,
+        "path": "fuzz/fuzz_targets/fuzz_project_io.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 22,
+        "path": "fuzz/fuzz_targets/fuzz_scene_io.rs"
+      },
+      {
+        "commits": 5,
+        "lines": 26,
         "path": "package.json"
       },
       {
-        "commits": 2,
-        "lines": 4,
+        "commits": 3,
+        "lines": 6,
         "path": "packages/api-contract/package.json"
       },
       {
-        "commits": 4,
-        "lines": 6,
+        "commits": 5,
+        "lines": 8,
         "path": "packages/domain/package.json"
       },
       {
-        "commits": 4,
-        "lines": 10,
+        "commits": 5,
+        "lines": 12,
         "path": "packages/mcp-sprite-server/package.json"
       },
       {
@@ -571,8 +681,8 @@
         "path": "packages/mcp-sprite-server/src/tools/transformTools.ts"
       },
       {
-        "commits": 4,
-        "lines": 6,
+        "commits": 5,
+        "lines": 8,
         "path": "packages/state/package.json"
       },
       {
@@ -601,9 +711,9 @@
     "level": "low",
     "reason": "fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions"
   },
-  "generatedAt": "2026-12-07T20:56:51.701Z",
+  "generatedAt": "2026-12-13T21:34:06.513Z",
   "generatedFrom": {
-    "commit": "20b3c5465e010770dd91e8872003f6a2f92b7213"
+    "commit": "5448c4d6b64cff567298126b67b7e9c901f6273c"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -617,43 +727,43 @@
     {
       "a": "atlas/README.md",
       "b": "atlas/page.json",
-      "either": 8,
-      "shared": 8,
+      "either": 9,
+      "shared": 9,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/statistics.json",
-      "either": 8,
-      "shared": 8,
+      "either": 9,
+      "shared": 9,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/structure.json",
-      "either": 8,
-      "shared": 8,
+      "either": 9,
+      "shared": 9,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/statistics.json",
-      "either": 8,
-      "shared": 8,
+      "either": 9,
+      "shared": 9,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/structure.json",
-      "either": 8,
-      "shared": 8,
+      "either": 9,
+      "shared": 9,
       "strength": 1
     },
     {
       "a": "atlas/statistics.json",
       "b": "atlas/structure.json",
-      "either": 8,
-      "shared": 8,
+      "either": 9,
+      "shared": 9,
       "strength": 1
     }
   ],
@@ -667,16 +777,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "both",
-    "headDate": "2026-12-07T09:45:13-05:00",
-    "inScopeFiles": 869,
+    "headDate": "2026-12-07T16:50:50-05:00",
+    "inScopeFiles": 873,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 24,
+    "qualifyingCommits": 26,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-06-10T14:45:13.000Z",
+    "since": "2026-06-10T21:50:50.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

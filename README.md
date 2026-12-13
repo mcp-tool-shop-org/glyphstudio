@@ -122,9 +122,10 @@ GlyphStudio shows relevant shortcuts based on what you are doing. The strip upda
 
 ### MCP Server (Node.js)
 - Headless Zustand store per session (no React, no browser)
-- 76 tools registered via `@modelcontextprotocol/sdk`
+- 76 tools registered via `@modelcontextprotocol/sdk` with explicit 4-hint `ToolAnnotations`
+- Built-in `glyphstudio-mcp compass` generator for [`@mcptoolshop/tool-compass`](https://github.com/mcp-tool-shop-org/tool-compass) (`v2.6.0+`) — collapses all 76 sprite tools (or the multi-server `pixel-worlds` / `full-studio` bundles) into 13 progressive gateway tools with 2-hop schema inlining and native `ImageContent` PNG passthrough
 - Same `@glyphstudio/domain` and `@glyphstudio/state` code as the desktop app
-- Runs over stdio — works with Claude Desktop, Claude Code, or any MCP client
+- Runs over stdio — works with Claude Desktop, Claude Code, Antigravity, Cursor, VS Code, or any MCP client
 
 See the [MCP server README](packages/mcp-sprite-server/README.md) for the full tool inventory.
 
@@ -164,10 +165,15 @@ pnpm install
 pnpm dev
 ```
 
-### Run MCP server (standalone)
+### Run MCP server (standalone or via Tool Compass)
 
 ```bash
-npx tsx packages/mcp-sprite-server/src/cli.ts
+pnpm --filter @glyphstudio/mcp-sprite-server build
+node packages/mcp-sprite-server/dist/cli.js
+
+# Or emit a Tool Compass (v2.6.0+) progressive gateway manifest:
+node packages/mcp-sprite-server/dist/cli.js compass --mode solo > compass_config.json
+node packages/mcp-sprite-server/dist/cli.js compass --client claude --config-path ./compass_config.json
 ```
 
 ### Typecheck

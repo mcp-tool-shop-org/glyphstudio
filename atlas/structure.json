@@ -50,7 +50,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "7166e038728d2a8f9c5bd8a74ba4014e94aec727994d85f9c059e43bc53eb5e0",
+          "hash": "6c044bb28d712205b1c9a367ad6321ce57b0032d9283ce0969aca5ae01182270",
           "path": "packages/api-contract/package.json"
         },
         {
@@ -284,15 +284,15 @@
           "path": "apps/desktop/index.html"
         },
         {
-          "hash": "e5a356b7a757e3b4140fdcb8b7bdfc08b8c4c361905c33cbd7e5cf3fc04d1f1a",
+          "hash": "f002ed25168b2e33c12922d54e2de1edbecc07568e1a45296d8d0b8561df4d3d",
           "path": "apps/desktop/package.json"
         },
         {
-          "hash": "d9ea7749d80d4a0533dd4ee2a4de462d6df60cb41d62b563e57454d726f26225",
+          "hash": "7b224f635d71e3a4f4b745a5f7ed1f3bae2f501b42879c158722b96501f70e3e",
           "path": "apps/desktop/src-tauri/Cargo.lock"
         },
         {
-          "hash": "a2792eaa53eeee71bd120ff6461bcce66089229b7fab98103e840c3808c4506a",
+          "hash": "8122510f5539cf0f2303b8475007c405a5a71d0cb0c39ef5cb0a58100139b090",
           "path": "apps/desktop/src-tauri/Cargo.toml"
         },
         {
@@ -1949,7 +1949,7 @@
           "path": "apps/desktop/src-tauri/src/types/mod.rs"
         },
         {
-          "hash": "dd9f253201903e633a59654aee387d17fcdd5e6f9685dc76b92b0965d9d03aff",
+          "hash": "37f66a7736fdf0858ba5721b100a61484be14021c2f1ad82fd45fe9e1f0ddff7",
           "path": "apps/desktop/src-tauri/tauri.conf.json"
         },
         {
@@ -18205,7 +18205,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "21292c2df6cbc8da716d75c9ecbc96f6653ebf2b0d05ffc86ae6dac8b0ae38ae",
+          "hash": "0d872e1e5f1cc03e819a098ed824f0671e12d09931a01da43db2766a3e5e4b4b",
           "path": "packages/domain/package.json"
         },
         {
@@ -18815,6 +18815,7 @@
       "dynamicSpawnsInTests": 0,
       "dynamicWrites": 0,
       "entryPoints": [
+        "packages/mcp-sprite-server/src/cli.ts",
         "packages/mcp-sprite-server/src/index.ts"
       ],
       "externals": 0,
@@ -18840,7 +18841,7 @@
           "path": "packages/mcp-sprite-server/README.ja.md"
         },
         {
-          "hash": "465846e365d3bd98739960aecdb6eedbec1f5f94a3eb3ddba1a261819e25925a",
+          "hash": "99484cda8abe61b44c56fe2cf5b377b2d7e3ec7d539afcf3d15ab79a6cf72f1b",
           "path": "packages/mcp-sprite-server/README.md"
         },
         {
@@ -19012,8 +19013,12 @@
           "path": "packages/mcp-sprite-server/fixtures/output/.gitignore"
         },
         {
-          "hash": "5fc42cd07531675f67c39f29f7fded4ec3b491fad76518df2cb64d9c97765dd6",
+          "hash": "740176199116deb662ba464256c339584c3e9d678499343db16c6eedf315255b",
           "path": "packages/mcp-sprite-server/package.json"
+        },
+        {
+          "hash": "940002bff5bb1f6f7e038b7852c60b55f6b29edd8432cc832e1cd640dfbb3681",
+          "path": "packages/mcp-sprite-server/scripts/bundle.mjs"
         },
         {
           "hash": "bd54de4f7085867b99de15c299abeddc7d886d0fc3ebdc8797967998bfd0b151",
@@ -19826,11 +19831,87 @@
           "path": "packages/mcp-sprite-server/src/adapters/storeAdapter.ts"
         },
         {
-          "hash": "f480c4ab81f3157cd27112b88885fad712329dafc11d45216e913f7d43cb5dda",
+          "hash": "4505f6efcd3136b7b71f67d8854bb2f93425c763e4e8e49cfaf155d64284760f",
           "importNames": [
             {
               "form": "import",
-              "line": 7,
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "vi"
+                },
+                {
+                  "name": "afterEach"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "Client"
+                }
+              ],
+              "purl": "pkg:npm/%40modelcontextprotocol/sdk",
+              "specifier": "@modelcontextprotocol/sdk/client/index.js",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 5,
+              "names": [
+                {
+                  "name": "InMemoryTransport"
+                }
+              ],
+              "purl": "pkg:npm/%40modelcontextprotocol/sdk",
+              "specifier": "@modelcontextprotocol/sdk/inMemory.js",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "packages/mcp-sprite-server/src/cli.ts",
+            "packages/mcp-sprite-server/src/version.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/mcp-sprite-server/package.json",
+              "purl": "pkg:npm/%40modelcontextprotocol/sdk"
+            },
+            {
+              "manifest": "packages/mcp-sprite-server/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/mcp-sprite-server/src/cli.test.ts",
+          "testFramework": "vitest"
+        },
+        {
+          "entry": "runCli",
+          "entryRule": 1,
+          "exports": [
+            "isExecutedDirectly",
+            "parseCliArgs",
+            "runCli"
+          ],
+          "hash": "f8f0a6dcc393aa8c99a0f86e4835caffc1d5bbc70760bdc1401c2a472da87d1c",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 10,
               "names": [
                 {
                   "name": "StdioServerTransport"
@@ -19839,10 +19920,25 @@
               "purl": "pkg:npm/%40modelcontextprotocol/sdk",
               "specifier": "@modelcontextprotocol/sdk/server/stdio.js",
               "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 11,
+              "names": [
+                {
+                  "name": "Transport",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40modelcontextprotocol/sdk",
+              "specifier": "@modelcontextprotocol/sdk/shared/transport.js",
+              "typeOnly": true
             }
           ],
           "importsFiles": [
-            "packages/mcp-sprite-server/src/server.ts"
+            "packages/mcp-sprite-server/src/compass.ts",
+            "packages/mcp-sprite-server/src/server.ts",
+            "packages/mcp-sprite-server/src/version.ts"
           ],
           "packages": [
             {
@@ -19850,7 +19946,257 @@
               "purl": "pkg:npm/%40modelcontextprotocol/sdk"
             }
           ],
-          "path": "packages/mcp-sprite-server/src/cli.ts"
+          "path": "packages/mcp-sprite-server/src/cli.ts",
+          "sequences": [
+            {
+              "calls": [
+                {
+                  "branch": "argv[0] === 'compass'",
+                  "line": 40,
+                  "name": "runCompassCliArgs",
+                  "target": {
+                    "file": "packages/mcp-sprite-server/src/compass.ts"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": true,
+              "isDefaultExport": false,
+              "name": "parseCliArgs"
+            },
+            {
+              "calls": [
+                {
+                  "branch": "argv[0] === 'compass'",
+                  "line": 40,
+                  "name": "runCompassCliArgs",
+                  "target": {
+                    "file": "packages/mcp-sprite-server/src/compass.ts"
+                  },
+                  "via": "parseCliArgs"
+                },
+                {
+                  "inner": [
+                    {
+                      "line": 51,
+                      "name": "registerSessionTools",
+                      "target": {
+                        "file": "packages/mcp-sprite-server/src/tools/sessionTools.ts"
+                      }
+                    },
+                    {
+                      "line": 52,
+                      "name": "registerDocumentTools",
+                      "target": {
+                        "file": "packages/mcp-sprite-server/src/tools/documentTools.ts"
+                      }
+                    },
+                    {
+                      "line": 53,
+                      "name": "registerFrameTools",
+                      "target": {
+                        "file": "packages/mcp-sprite-server/src/tools/frameTools.ts"
+                      }
+                    },
+                    {
+                      "line": 54,
+                      "name": "registerLayerTools",
+                      "target": {
+                        "file": "packages/mcp-sprite-server/src/tools/layerTools.ts"
+                      }
+                    },
+                    {
+                      "line": 55,
+                      "name": "registerPaletteTools",
+                      "target": {
+                        "file": "packages/mcp-sprite-server/src/tools/paletteTools.ts"
+                      }
+                    },
+                    {
+                      "line": 56,
+                      "name": "registerDrawingTools",
+                      "target": {
+                        "file": "packages/mcp-sprite-server/src/tools/drawingTools.ts"
+                      }
+                    },
+                    {
+                      "line": 57,
+                      "name": "registerSelectionTools",
+                      "target": {
+                        "file": "packages/mcp-sprite-server/src/tools/selectionTools.ts"
+                      }
+                    },
+                    {
+                      "line": 58,
+                      "name": "registerToolSettingsTools",
+                      "target": {
+                        "file": "packages/mcp-sprite-server/src/tools/toolSettingsTools.ts"
+                      }
+                    },
+                    {
+                      "line": 59,
+                      "name": "registerPlaybackTools",
+                      "target": {
+                        "file": "packages/mcp-sprite-server/src/tools/playbackTools.ts"
+                      }
+                    },
+                    {
+                      "line": 60,
+                      "name": "registerRenderTools",
+                      "target": {
+                        "file": "packages/mcp-sprite-server/src/tools/renderTools.ts"
+                      }
+                    },
+                    {
+                      "line": 61,
+                      "name": "registerHistoryTools",
+                      "target": {
+                        "file": "packages/mcp-sprite-server/src/tools/historyTools.ts"
+                      }
+                    },
+                    {
+                      "line": 62,
+                      "name": "registerAnalysisTools",
+                      "target": {
+                        "file": "packages/mcp-sprite-server/src/tools/analysisTools.ts"
+                      }
+                    }
+                  ],
+                  "innerTruncated": true,
+                  "line": 81,
+                  "name": "createGlyphStudioServer",
+                  "target": {
+                    "file": "packages/mcp-sprite-server/src/server.ts"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": true,
+              "isDefaultExport": false,
+              "name": "runCli"
+            }
+          ]
+        },
+        {
+          "hash": "bc691f0928f263017863e40b4452c832b10e7de955dcb75fc37ade5e4160f989",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "packages/mcp-sprite-server/src/compass.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/mcp-sprite-server/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/mcp-sprite-server/src/compass.test.ts",
+          "testFramework": "vitest"
+        },
+        {
+          "exports": [
+            "buildGlyphStudioCompassClientConfig",
+            "buildGlyphStudioCompassConfig",
+            "defaultLocalGlyphServerPath",
+            "runCompassCliArgs"
+          ],
+          "failurePaths": [
+            {
+              "in": "buildStudioBackendCatalog",
+              "kind": "throw",
+              "line": 185
+            },
+            {
+              "in": "buildStudioBackendCatalog",
+              "kind": "throw",
+              "line": 188
+            },
+            {
+              "in": "buildGlyphStudioCompassConfig",
+              "kind": "throw",
+              "line": 329
+            },
+            {
+              "in": "buildGlyphStudioCompassConfig",
+              "kind": "throw",
+              "line": 336
+            },
+            {
+              "in": "buildGlyphStudioCompassConfig",
+              "kind": "throw",
+              "line": 343
+            },
+            {
+              "in": "buildGlyphStudioCompassConfig",
+              "kind": "throw",
+              "line": 352
+            },
+            {
+              "in": "buildGlyphStudioCompassConfig",
+              "kind": "throw",
+              "line": 359
+            },
+            {
+              "in": "buildGlyphStudioCompassClientConfig",
+              "kind": "throw",
+              "line": 443
+            },
+            {
+              "in": "buildGlyphStudioCompassClientConfig",
+              "kind": "throw",
+              "line": 450
+            },
+            {
+              "in": "takeValue",
+              "kind": "throw",
+              "line": 562
+            },
+            {
+              "in": "runCompassCliArgs",
+              "kind": "throw",
+              "line": 600
+            },
+            {
+              "in": "runCompassCliArgs",
+              "kind": "throw",
+              "line": 618
+            },
+            {
+              "in": "runCompassCliArgs",
+              "kind": "throw",
+              "line": 625
+            },
+            {
+              "in": "runCompassCliArgs",
+              "kind": "catch",
+              "line": 654
+            },
+            {
+              "in": "runCompassCliArgs",
+              "kind": "throw",
+              "line": 662
+            }
+          ],
+          "hash": "8151722278a2a60f8ff5bec4a3bdf66d035004fc6462b16596049b1d2e7aaa6d",
+          "path": "packages/mcp-sprite-server/src/compass.ts"
         },
         {
           "hash": "5e0a9b30f25b30f98facde914c1844c3bb7eb0788be1778c31184e490c95e7b1",
@@ -20031,11 +20377,11 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "35705e3b922d7d1da3707c234b4e68dd9af64e63ca30ef75d6a71df69a764c96",
+          "hash": "f57b98cce956d8142738c449825ed747daf3d4e06153e45f037fccc6e3776911",
           "importNames": [
             {
               "form": "reexport",
-              "line": 13,
+              "line": 14,
               "names": [
                 {
                   "name": "SpriteBounds",
@@ -20064,10 +20410,12 @@
             "packages/mcp-sprite-server/src/session/sessionManager.ts",
             "packages/mcp-sprite-server/src/adapters/storeAdapter.ts",
             "packages/state/src/index.ts",
-            "packages/mcp-sprite-server/src/schemas/result.ts"
+            "packages/mcp-sprite-server/src/schemas/result.ts",
+            "packages/mcp-sprite-server/src/compass.ts"
           ],
           "importsFiles": [
             "packages/mcp-sprite-server/src/adapters/storeAdapter.ts",
+            "packages/mcp-sprite-server/src/compass.ts",
             "packages/mcp-sprite-server/src/schemas/result.ts",
             "packages/mcp-sprite-server/src/server.ts",
             "packages/mcp-sprite-server/src/session/sessionManager.ts",
@@ -20460,6 +20808,8 @@
           "testFramework": "vitest"
         },
         {
+          "entry": "createGlyphStudioServer",
+          "entryRule": 4,
           "exports": [
             "createGlyphStudioServer"
           ],
@@ -20477,28 +20827,6 @@
               "specifier": "@modelcontextprotocol/sdk/server/mcp.js",
               "typeOnly": false
             }
-          ],
-          "importOrder": [
-            "packages/mcp-sprite-server/src/version.ts",
-            "packages/mcp-sprite-server/src/session/sessionManager.ts",
-            "packages/mcp-sprite-server/src/tools/sessionTools.ts",
-            "packages/mcp-sprite-server/src/tools/documentTools.ts",
-            "packages/mcp-sprite-server/src/tools/frameTools.ts",
-            "packages/mcp-sprite-server/src/tools/layerTools.ts",
-            "packages/mcp-sprite-server/src/tools/paletteTools.ts",
-            "packages/mcp-sprite-server/src/tools/drawingTools.ts",
-            "packages/mcp-sprite-server/src/tools/selectionTools.ts",
-            "packages/mcp-sprite-server/src/tools/toolSettingsTools.ts",
-            "packages/mcp-sprite-server/src/tools/playbackTools.ts",
-            "packages/mcp-sprite-server/src/tools/renderTools.ts",
-            "packages/mcp-sprite-server/src/tools/historyTools.ts",
-            "packages/mcp-sprite-server/src/tools/analysisTools.ts",
-            "packages/mcp-sprite-server/src/tools/transformTools.ts",
-            "packages/mcp-sprite-server/src/resources/documentResource.ts",
-            "packages/mcp-sprite-server/src/resources/stateResource.ts",
-            "packages/mcp-sprite-server/src/resources/renderResource.ts",
-            "packages/mcp-sprite-server/src/resources/catalogResource.ts",
-            "packages/mcp-sprite-server/src/schemaCompat.ts"
           ],
           "importsFiles": [
             "packages/mcp-sprite-server/src/resources/catalogResource.ts",
@@ -20528,7 +20856,143 @@
               "purl": "pkg:npm/%40modelcontextprotocol/sdk"
             }
           ],
-          "path": "packages/mcp-sprite-server/src/server.ts"
+          "path": "packages/mcp-sprite-server/src/server.ts",
+          "sequences": [
+            {
+              "calls": [
+                {
+                  "line": 51,
+                  "name": "registerSessionTools",
+                  "target": {
+                    "file": "packages/mcp-sprite-server/src/tools/sessionTools.ts"
+                  }
+                },
+                {
+                  "line": 52,
+                  "name": "registerDocumentTools",
+                  "target": {
+                    "file": "packages/mcp-sprite-server/src/tools/documentTools.ts"
+                  }
+                },
+                {
+                  "line": 53,
+                  "name": "registerFrameTools",
+                  "target": {
+                    "file": "packages/mcp-sprite-server/src/tools/frameTools.ts"
+                  }
+                },
+                {
+                  "line": 54,
+                  "name": "registerLayerTools",
+                  "target": {
+                    "file": "packages/mcp-sprite-server/src/tools/layerTools.ts"
+                  }
+                },
+                {
+                  "line": 55,
+                  "name": "registerPaletteTools",
+                  "target": {
+                    "file": "packages/mcp-sprite-server/src/tools/paletteTools.ts"
+                  }
+                },
+                {
+                  "line": 56,
+                  "name": "registerDrawingTools",
+                  "target": {
+                    "file": "packages/mcp-sprite-server/src/tools/drawingTools.ts"
+                  }
+                },
+                {
+                  "line": 57,
+                  "name": "registerSelectionTools",
+                  "target": {
+                    "file": "packages/mcp-sprite-server/src/tools/selectionTools.ts"
+                  }
+                },
+                {
+                  "line": 58,
+                  "name": "registerToolSettingsTools",
+                  "target": {
+                    "file": "packages/mcp-sprite-server/src/tools/toolSettingsTools.ts"
+                  }
+                },
+                {
+                  "line": 59,
+                  "name": "registerPlaybackTools",
+                  "target": {
+                    "file": "packages/mcp-sprite-server/src/tools/playbackTools.ts"
+                  }
+                },
+                {
+                  "line": 60,
+                  "name": "registerRenderTools",
+                  "target": {
+                    "file": "packages/mcp-sprite-server/src/tools/renderTools.ts"
+                  }
+                },
+                {
+                  "line": 61,
+                  "name": "registerHistoryTools",
+                  "target": {
+                    "file": "packages/mcp-sprite-server/src/tools/historyTools.ts"
+                  }
+                },
+                {
+                  "line": 62,
+                  "name": "registerAnalysisTools",
+                  "target": {
+                    "file": "packages/mcp-sprite-server/src/tools/analysisTools.ts"
+                  }
+                },
+                {
+                  "line": 63,
+                  "name": "registerTransformTools",
+                  "target": {
+                    "file": "packages/mcp-sprite-server/src/tools/transformTools.ts"
+                  }
+                },
+                {
+                  "line": 66,
+                  "name": "installInputSchemaContract",
+                  "target": {
+                    "file": "packages/mcp-sprite-server/src/schemaCompat.ts"
+                  }
+                },
+                {
+                  "line": 69,
+                  "name": "registerResources",
+                  "target": {
+                    "file": "packages/mcp-sprite-server/src/resources/documentResource.ts"
+                  }
+                },
+                {
+                  "line": 70,
+                  "name": "registerStateResource",
+                  "target": {
+                    "file": "packages/mcp-sprite-server/src/resources/stateResource.ts"
+                  }
+                },
+                {
+                  "line": 71,
+                  "name": "registerRenderResources",
+                  "target": {
+                    "file": "packages/mcp-sprite-server/src/resources/renderResource.ts"
+                  }
+                },
+                {
+                  "line": 72,
+                  "name": "registerCatalogResource",
+                  "target": {
+                    "file": "packages/mcp-sprite-server/src/resources/catalogResource.ts"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "createGlyphStudioServer"
+            }
+          ]
         },
         {
           "hash": "32658bb66e78f0bd1a3d189dc851184f5e83f77cacddd93d28c0151e41cf1d18",
@@ -22071,7 +22535,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 25,
+      "testedBy": 27,
       "unresolvedSites": 0
     },
     {
@@ -22091,7 +22555,7 @@
           "path": ".prettierrc"
         },
         {
-          "hash": "8f5c14d9e4b2b09510c9067c23775b19d8600cda3b46610a26cd3bea6b8c55fe",
+          "hash": "12ba140aebc39a3cba3af7c2a91f39f235d86aa8948777288e04d3e632509f4e",
           "path": "CHANGELOG.md"
         },
         {
@@ -22119,7 +22583,7 @@
           "path": "README.ja.md"
         },
         {
-          "hash": "1904d9a5d2eef99d333f9076d635f442da0f2598aeecec7d3aa537776feb53ca",
+          "hash": "0208ba5e5a27d578369c8a44536470892eaec2516dab331807ba9b363207eda1",
           "path": "README.md"
         },
         {
@@ -22163,7 +22627,7 @@
           "path": "llm-sync-drive.yaml"
         },
         {
-          "hash": "848cfaef6b989cf92759ab1f294813df22f1cdd067c9f8232bf53447db6fac00",
+          "hash": "d01538f57809ba65f874a3eacca5097d34305ba2679113cbed484aaa8126866d",
           "path": "package.json"
         },
         {
@@ -22589,7 +23053,7 @@
           "path": "site/src/content/docs/handbook/architecture.md"
         },
         {
-          "hash": "4cda64234d694857c56bf079346dcb2ab817ef250b014d1cff7723bb8828280c",
+          "hash": "b3076367fa084e180ea0c520f7182dead7516cad2e17740d047e9a68ec0273f9",
           "path": "site/src/content/docs/handbook/beginners.md"
         },
         {
@@ -22776,7 +23240,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "da13146deb4223b613377b2e5f4cdb8fd99921f8d68b24fd0cc8092d129cd54f",
+          "hash": "a9caff4682be945b42690c6d4e46dc25a0baa426caa619e32a4aef40b5bd24f6",
           "path": "packages/state/package.json"
         },
         {
@@ -32519,7 +32983,7 @@
         {
           "boundary": "mcp-sprite-server",
           "depth": 0,
-          "files": 59
+          "files": 62
         },
         {
           "boundary": "state",
@@ -33256,6 +33720,20 @@
           "via": "vitest"
         },
         {
+          "job": "test",
+          "matched": true,
+          "path": "packages/mcp-sprite-server/src/cli.test.ts",
+          "runKind": "executes",
+          "via": "vitest"
+        },
+        {
+          "job": "test",
+          "matched": true,
+          "path": "packages/mcp-sprite-server/src/compass.test.ts",
+          "runKind": "executes",
+          "via": "vitest"
+        },
+        {
           "directory": true,
           "job": "test",
           "matched": true,
@@ -33949,23 +34427,9 @@
           "path": "packages/state/src/translationStore.test.ts",
           "runKind": "executes",
           "via": "vitest"
-        },
-        {
-          "job": "test",
-          "matched": true,
-          "path": "packages/state/src/validationExportStore.test.ts",
-          "runKind": "executes",
-          "via": "vitest"
-        },
-        {
-          "job": "test",
-          "matched": true,
-          "path": "packages/state/src/vectorComparison.test.ts",
-          "runKind": "executes",
-          "via": "vitest"
         }
       ],
-      "runsCount": 208,
+      "runsCount": 210,
       "runsCut": true,
       "secrets": [],
       "sends": {
@@ -34007,7 +34471,7 @@
         {
           "coverage": true,
           "dir": "packages/mcp-sprite-server",
-          "files": 25,
+          "files": 27,
           "job": "test",
           "junit": true,
           "runner": "vitest",
@@ -34543,6 +35007,75 @@
       "unshipped": true,
       "uses": [],
       "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
+      "file": "packages/mcp-sprite-server/package.json",
+      "kind": "command",
+      "landings": [],
+      "mentions": [],
+      "name": "glyphstudio-mcp",
+      "permissions": [],
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "mcp-sprite-server",
+          "depth": 0,
+          "files": 27
+        },
+        {
+          "boundary": "domain",
+          "depth": 4,
+          "enters": {
+            "file": "packages/domain/src/index.ts",
+            "from": "packages/mcp-sprite-server/src/adapters/storeAdapter.ts"
+          },
+          "files": 28
+        },
+        {
+          "boundary": "state",
+          "depth": 4,
+          "enters": {
+            "file": "packages/state/src/index.ts",
+            "from": "packages/mcp-sprite-server/src/adapters/storeAdapter.ts"
+          },
+          "files": 79
+        },
+        {
+          "boundary": "api-contract",
+          "depth": 6,
+          "enters": {
+            "file": "packages/api-contract/src/index.ts",
+            "from": "packages/state/src/aiStore.ts"
+          },
+          "files": 4
+        }
+      ],
+      "readers": [],
+      "runs": [
+        {
+          "path": "packages/mcp-sprite-server/src/cli.ts",
+          "runKind": "executes"
+        }
+      ],
+      "runsCount": 1,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [],
+      "uses": [],
+      "usesWorkflowToken": false
     }
   ],
   "edges": [
@@ -34589,8 +35122,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "20b3c5465e010770dd91e8872003f6a2f92b7213",
-    "tracked": 864
+    "commit": "5448c4d6b64cff567298126b67b7e9c901f6273c",
+    "tracked": 868
   },
   "landings": [
     {
@@ -35262,6 +35795,11 @@
     {
       "readers": [
         {
+          "by": "packages/mcp-sprite-server/scripts/bundle.mjs",
+          "call": "literal",
+          "confidence": "ast"
+        },
+        {
           "by": "packages/mcp-sprite-server/src/version.ts",
           "call": "readFileSync",
           "confidence": "ast"
@@ -35424,7 +35962,7 @@
       "private": true,
       "role": "member",
       "roleFrom": "packages in pnpm-workspace.yaml",
-      "version": "1.0.4"
+      "version": "1.1.0"
     },
     {
       "name": "glyphstudio",
@@ -35432,35 +35970,35 @@
       "private": true,
       "role": "root",
       "roleFrom": "the root manifest",
-      "version": "1.0.4"
+      "version": "1.1.0"
     },
     {
       "name": "@glyphstudio/api-contract",
       "path": "packages/api-contract/package.json",
       "role": "member",
       "roleFrom": "packages in pnpm-workspace.yaml",
-      "version": "1.0.4"
+      "version": "1.1.0"
     },
     {
       "name": "@glyphstudio/domain",
       "path": "packages/domain/package.json",
       "role": "member",
       "roleFrom": "packages in pnpm-workspace.yaml",
-      "version": "1.0.4"
+      "version": "1.1.0"
     },
     {
       "name": "@glyphstudio/mcp-sprite-server",
       "path": "packages/mcp-sprite-server/package.json",
       "role": "member",
       "roleFrom": "packages in pnpm-workspace.yaml",
-      "version": "1.0.4"
+      "version": "1.1.0"
     },
     {
       "name": "@glyphstudio/state",
       "path": "packages/state/package.json",
       "role": "member",
       "roleFrom": "packages in pnpm-workspace.yaml",
-      "version": "1.0.4"
+      "version": "1.1.0"
     },
     {
       "name": "site",
@@ -35988,7 +36526,7 @@
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 206,
+  "testFiles": 208,
   "unassigned": [],
   "workspaces": [
     "apps/desktop",
