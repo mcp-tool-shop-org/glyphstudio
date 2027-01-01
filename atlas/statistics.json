@@ -84,7 +84,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "desktop",
-      "qualifyingSourceCommits": 15,
+      "qualifyingSourceCommits": 16,
       "rebaseline": null
     },
     {
@@ -566,8 +566,8 @@
         "path": "apps/desktop/src/components/BottomDock.test.tsx"
       },
       {
-        "commits": 5,
-        "lines": 85,
+        "commits": 4,
+        "lines": 75,
         "path": "apps/desktop/src/components/BottomDock.tsx"
       },
       {
@@ -581,13 +581,13 @@
         "path": "apps/desktop/src/components/CameraTimelineLane.tsx"
       },
       {
-        "commits": 3,
-        "lines": 266,
+        "commits": 2,
+        "lines": 135,
         "path": "apps/desktop/src/components/Canvas.test.tsx"
       },
       {
-        "commits": 4,
-        "lines": 188,
+        "commits": 3,
+        "lines": 103,
         "path": "apps/desktop/src/components/Canvas.tsx"
       },
       {
@@ -842,7 +842,12 @@
       },
       {
         "commits": 1,
-        "lines": 2,
+        "lines": 88,
+        "path": "apps/desktop/src/components/TransformBar.test.tsx"
+      },
+      {
+        "commits": 2,
+        "lines": 55,
         "path": "apps/desktop/src/components/TransformBar.tsx"
       },
       {
@@ -911,8 +916,8 @@
         "path": "apps/desktop/src/components/WorkflowRunner.tsx"
       },
       {
-        "commits": 3,
-        "lines": 37,
+        "commits": 2,
+        "lines": 28,
         "path": "apps/desktop/src/lib/canvasFrameStore.ts"
       },
       {
@@ -946,8 +951,13 @@
         "path": "apps/desktop/src/lib/toast.ts"
       },
       {
+        "commits": 1,
+        "lines": 48,
+        "path": "apps/desktop/src/lib/useCanvasPointerHandlers.test.ts"
+      },
+      {
         "commits": 4,
-        "lines": 50,
+        "lines": 56,
         "path": "apps/desktop/src/lib/useCanvasPointerHandlers.ts"
       },
       {
@@ -966,8 +976,8 @@
         "path": "apps/desktop/src/styles/globals.css"
       },
       {
-        "commits": 2,
-        "lines": 217,
+        "commits": 3,
+        "lines": 231,
         "path": "apps/desktop/src/styles/layout.css"
       },
       {
@@ -976,8 +986,8 @@
         "path": "apps/desktop/vitest.config.ts"
       },
       {
-        "commits": 18,
-        "lines": 748,
+        "commits": 17,
+        "lines": 738,
         "path": "atlas/README.md"
       },
       {
@@ -986,18 +996,18 @@
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 18,
-        "lines": 3340,
+        "commits": 17,
+        "lines": 3281,
         "path": "atlas/page.json"
       },
       {
-        "commits": 18,
-        "lines": 11580,
+        "commits": 17,
+        "lines": 11407,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 18,
-        "lines": 68445,
+        "commits": 17,
+        "lines": 68186,
         "path": "atlas/structure.json"
       },
       {
@@ -1256,9 +1266,9 @@
     "level": "low",
     "reason": "fewer than 25 source files reach 10 revisions in the window"
   },
-  "generatedAt": "2027-01-01T08:56:12.370Z",
+  "generatedAt": "2027-01-01T09:02:34.285Z",
   "generatedFrom": {
-    "commit": "5a0f771f5c61c903b4d6f2b89e7d41715d76b6d5"
+    "commit": "78a5b75d787db1e75e832e661abe2e4bf3e0f9a7"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -1427,7 +1437,7 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "revision-depth",
-    "headDate": "2027-01-01T03:55:34-05:00",
+    "headDate": "2027-01-01T03:59:58-05:00",
     "inScopeFiles": 886,
     "pinnedStart": null,
     "priorFloor": "fallen",
@@ -1436,7 +1446,7 @@
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-07-05T08:55:34.000Z",
+    "since": "2026-07-05T08:59:58.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

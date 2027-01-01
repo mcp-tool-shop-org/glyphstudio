@@ -12581,7 +12581,7 @@
           "path": "apps/desktop/src/components/TopBar.tsx"
         },
         {
-          "hash": "7a9f7272770f744c42420291b0cdc8b85d3a4f394174aaec2abd75e8eccef7ce",
+          "hash": "852e0a73c99af71c771a5fec1345ff554c34e44b63e86c633bfe15a7a9c44c39",
           "importNames": [
             {
               "form": "import",
@@ -12597,7 +12597,7 @@
                   "name": "expect"
                 },
                 {
-                  "name": "vi"
+                  "name": "beforeEach"
                 },
                 {
                   "name": "afterEach"
@@ -12612,6 +12612,9 @@
               "line": 2,
               "names": [
                 {
+                  "name": "act"
+                },
+                {
                   "name": "render"
                 },
                 {
@@ -12619,6 +12622,9 @@
                 },
                 {
                   "name": "cleanup"
+                },
+                {
+                  "name": "fireEvent"
                 }
               ],
               "purl": "pkg:npm/%40testing-library/react",
@@ -12627,8 +12633,11 @@
             },
             {
               "form": "import",
-              "line": 4,
+              "line": 6,
               "names": [
+                {
+                  "name": "useProjectStore"
+                },
                 {
                   "name": "useSelectionStore"
                 }
@@ -12638,8 +12647,16 @@
               "typeOnly": false
             }
           ],
+          "importOrder": [
+            "apps/desktop/src/test/helpers.ts",
+            "apps/desktop/src/lib/canvasFrameStore.ts",
+            "apps/desktop/src/components/TransformBar.tsx",
+            "packages/state/src/index.ts"
+          ],
           "importsFiles": [
             "apps/desktop/src/components/TransformBar.tsx",
+            "apps/desktop/src/lib/canvasFrameStore.ts",
+            "apps/desktop/src/test/helpers.ts",
             "packages/state/src/index.ts"
           ],
           "packages": [
@@ -12667,20 +12684,20 @@
             {
               "in": "TransformBar",
               "kind": "catch",
-              "line": 52
+              "line": 68
             },
             {
               "in": "TransformBar",
               "kind": "catch",
-              "line": 66
+              "line": 84
             },
             {
               "in": "TransformBar",
               "kind": "catch",
-              "line": 78
+              "line": 96
             }
           ],
-          "hash": "a14bdce58296989fb24ab59f511654e1b77718045087e875e8d73052d87f9a85",
+          "hash": "56775c8608073e379f9ff3fc5d32870dc533808d26d5faf59a45f867063ef8b2",
           "importNames": [
             {
               "form": "import",
@@ -16825,7 +16842,7 @@
           "path": "apps/desktop/src/lib/toast.ts"
         },
         {
-          "hash": "dc7d44972faa8f03816623375082daab2760ca144b461215823106b6e4d0fb7f",
+          "hash": "8905de2b553de473a95ba29bdea634aa931ba1a4d58c5526f226d21fe0438101",
           "importNames": [
             {
               "form": "import",
@@ -16871,15 +16888,39 @@
               "line": 4,
               "names": [
                 {
+                  "name": "useCanvasViewStore"
+                },
+                {
                   "name": "useSelectionStore"
+                },
+                {
+                  "name": "useToolStore"
                 }
               ],
               "purl": "pkg:npm/%40glyphstudio/state",
               "specifier": "@glyphstudio/state",
               "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 5,
+              "names": [
+                {
+                  "name": "invoke"
+                }
+              ],
+              "purl": "pkg:npm/%40tauri-apps/api",
+              "specifier": "@tauri-apps/api/core",
+              "typeOnly": false
             }
           ],
+          "importOrder": [
+            "apps/desktop/src/lib/useCanvasPointerHandlers.ts",
+            "packages/state/src/index.ts",
+            "apps/desktop/src/lib/canvasFrameStore.ts"
+          ],
           "importsFiles": [
+            "apps/desktop/src/lib/canvasFrameStore.ts",
             "apps/desktop/src/lib/useCanvasPointerHandlers.ts",
             "packages/state/src/index.ts"
           ],
@@ -16887,6 +16928,10 @@
             {
               "manifest": "apps/desktop/package.json",
               "purl": "pkg:npm/%40glyphstudio/state"
+            },
+            {
+              "manifest": "apps/desktop/package.json",
+              "purl": "pkg:npm/%40tauri-apps/api"
             },
             {
               "manifest": "apps/desktop/package.json",
@@ -16913,50 +16958,50 @@
             {
               "in": "useCanvasPointerHandlers",
               "kind": "catch",
-              "line": 238
+              "line": 239
             },
             {
               "in": "useCanvasPointerHandlers",
               "kind": "catch",
-              "line": 263
+              "line": 268
             },
             {
               "in": "useCanvasPointerHandlers",
               "kind": "catch",
-              "line": 280
+              "line": 285
             },
             {
               "in": "useCanvasPointerHandlers",
               "kind": "catch",
-              "line": 298
+              "line": 303
             },
             {
               "in": "useCanvasPointerHandlers",
               "kind": "catch",
-              "line": 330
+              "line": 335
             },
             {
               "in": "useCanvasPointerHandlers",
               "kind": "catch",
-              "line": 366
+              "line": 371
             },
             {
               "in": "useCanvasPointerHandlers",
               "kind": "catch",
-              "line": 420
+              "line": 425
             },
             {
               "in": "useCanvasPointerHandlers",
               "kind": "catch",
-              "line": 666
+              "line": 671
             },
             {
               "in": "useCanvasPointerHandlers",
               "kind": "catch",
-              "line": 708
+              "line": 713
             }
           ],
-          "hash": "f2bcea177f53b5512afa4bb62de9f22c42855502af186317d3a2e0d80f925428",
+          "hash": "57d91b13a8d9c0cda5faa3569c41c85b65678bf7c3c295585cab5b60d7833938",
           "importNames": [
             {
               "form": "import",
@@ -17186,7 +17231,7 @@
           "path": "apps/desktop/src/styles/globals.css"
         },
         {
-          "hash": "6423e4086fe1977abc6f8e198da47ff54268a1402731b8f88c1c579e901d1e8c",
+          "hash": "6a4d7daca951452f041f452a56face24e95339dbf62271de89e1cce323820548",
           "path": "apps/desktop/src/styles/layout.css"
         },
         {
@@ -35783,7 +35828,7 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "5a0f771f5c61c903b4d6f2b89e7d41715d76b6d5",
+    "commit": "78a5b75d787db1e75e832e661abe2e4bf3e0f9a7",
     "tracked": 881
   },
   "landings": [

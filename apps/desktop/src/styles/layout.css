@@ -7118,7 +7118,8 @@
   padding: 2px 12px;
   background: var(--bg-panel, #222226);
   border-bottom: 1px solid var(--border-subtle, #333);
-  height: 30px;
+  min-height: 30px;
+  flex-wrap: wrap;
   flex-shrink: 0;
 }
 
@@ -7151,6 +7152,17 @@
   font-size: 11px;
   border-radius: 3px;
   cursor: pointer;
+}
+
+.transform-bar-nudge {
+  min-width: 28px;
+  min-height: 26px;
+  font-size: 15px;
+  touch-action: manipulation;
+}
+
+.transform-bar-nudge[aria-disabled="true"] {
+  cursor: progress;
 }
 
 .transform-bar-btn:hover {

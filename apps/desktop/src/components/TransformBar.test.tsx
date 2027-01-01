@@ -1,7 +1,9 @@
-import { describe, it, expect, vi, afterEach } from 'vitest';
-import { render, screen, cleanup } from '@testing-library/react';
+import { describe, it, expect, beforeEach, afterEach } from 'vitest';
+import { act, render, screen, cleanup, fireEvent } from '@testing-library/react';
+import { getMockInvoke } from '../test/helpers';
+import { useCanvasFrameStore } from '../lib/canvasFrameStore';
 import { TransformBar } from '../components/TransformBar';
-import { useSelectionStore } from '@glyphstudio/state';
+import { useProjectStore, useSelectionStore } from '@glyphstudio/state';
 
 function seedTransform(overrides?: Partial<{
   isTransforming: boolean;
@@ -77,6 +79,86 @@ describe('TransformBar', () => {
       render(<TransformBar />);
       expect(screen.getByTestId('hud-x').textContent).toContain('8');
       expect(screen.getByTestId('hud-y').textContent).toContain('4');
+    });
+  });
+
+  describe('click-only movement', () => {
+    const mock = getMockInvoke();
+    const click = async (name: string) => {
+      await act(async () => { fireEvent.click(screen.getByRole('button', { name })); });
+    };
+    const frame = {
+      width: 1, height: 1, data: [10, 20, 30, 255], layers: [], activeLayerId: null,
+      canUndo: false, canRedo: false, undoDepth: 0, redoDepth: 0,
+    };
+
+    beforeEach(() => {
+      mock.reset();
+      seedTransform();
+      useProjectStore.setState({ isDirty: false });
+      useSelectionStore.setState({ lastTransformCommand: 'flip_selection_horizontal' });
+      useCanvasFrameStore.setState({ frame });
+      mock.on('nudge_selection', args => {
+        const { dx, dy } = args as { dx: number; dy: number };
+        const preview = useSelectionStore.getState().transformPreview!;
+        return { ...preview, offsetX: preview.offsetX + dx, offsetY: preview.offsetY + dy, frame };
+      });
+    });
+
+    it('moves in all four directions and commits exactly once', async () => {
+      const committed = { ...frame, canUndo: true, undoDepth: 1 };
+      mock.on('commit_selection_transform', () => committed);
+      render(<TransformBar />);
+      for (const direction of ['left', 'up', 'right', 'down', 'right']) {
+        await click(`Move selection ${direction} one pixel`);
+      }
+      expect(mock.fn.mock.calls.filter(([cmd]) => cmd === 'nudge_selection').map(([, args]) => args))
+        .toEqual([{ dx: -1, dy: 0 }, { dx: 0, dy: -1 }, { dx: 1, dy: 0 }, { dx: 0, dy: 1 }, { dx: 1, dy: 0 }]);
+      expect(screen.getByTestId('hud-x')).toHaveTextContent('x:7');
+      expect(screen.getByTestId('hud-y')).toHaveTextContent('y:11');
+      expect(useSelectionStore.getState().lastTransformCommand).toBe('flip_selection_horizontal');
+      expect(useProjectStore.getState().isDirty).toBe(false);
+      await click('Commit');
+      expect(mock.fn.mock.calls.map(([cmd]) => cmd).slice(5)).toEqual(['commit_selection_transform', 'mark_dirty']);
+      expect(useCanvasFrameStore.getState().frame).toBe(committed);
+      expect(useProjectStore.getState().isDirty).toBe(true);
+      expect(useSelectionStore.getState().transformPreview).toBeNull();
+    });
+
+    it('cancels a moved preview without writing an edit', async () => {
+      const restored = { ...frame };
+      mock.on('cancel_selection_transform', () => restored);
+      render(<TransformBar />);
+      await click('Move selection up one pixel');
+      expect(screen.getByTestId('hud-y')).toHaveTextContent('y:10');
+      await click('Cancel');
+      expect(mock.fn.mock.calls.map(([cmd]) => cmd)).toEqual(['nudge_selection', 'cancel_selection_transform']);
+      expect(useCanvasFrameStore.getState().frame).toBe(restored);
+      expect(useProjectStore.getState().isDirty).toBe(false);
+      expect(screen.queryByTestId('transform-bar-hud')).toBeNull();
+    });
+
+    it('ignores a late nudge after cancellation', async () => {
+      const previous = useSelectionStore.getState().transformPreview!;
+      let finish!: () => void;
+      const pending = new Promise<void>(resolve => { finish = resolve; });
+      mock.on('nudge_selection', async () => { await pending; return { ...previous, offsetX: 3, frame }; });
+      mock.on('cancel_selection_transform', () => frame);
+      render(<TransformBar />);
+      await click('Move selection right one pixel');
+      await click('Cancel');
+      await act(async () => { finish(); });
+      expect(useSelectionStore.getState().isTransforming).toBe(false);
+      expect(useProjectStore.getState().isDirty).toBe(false);
+    });
+
+    it('keeps the last valid preview and reports a failed nudge', async () => {
+      mock.on('nudge_selection', () => { throw new Error('Move failed'); });
+      render(<TransformBar />);
+      await click('Move selection left one pixel');
+      expect(screen.getByRole('alert')).toHaveTextContent('Move failed');
+      expect(screen.getByTestId('hud-x')).toHaveTextContent('x:6');
+      expect(useProjectStore.getState().isDirty).toBe(false);
     });
   });
 
