@@ -286,7 +286,10 @@ export function SceneCanvas() {
     try {
       await invoke('set_scene_camera_position', { x: after.x, y: after.y });
       if (!current()) return;
-      useScenePlaybackStore.getState().setCamera(after.x, after.y, after.zoom);
+      // The displayed zoom can come from a keyframe. Panning only persists position.
+      const playback = useScenePlaybackStore.getState();
+      playback.setBaseCamera(after.x, after.y, playback.baseCameraZoom);
+      playback.setCameraPosition(after.x, after.y);
       const editor = useSceneEditorStore.getState();
       editor.loadCamera(before);
       applyEdit('set-scene-camera', editor.instances, {

@@ -283,6 +283,33 @@ describe('SceneCanvas', () => {
       expect(camera().baseCameraY).toBe(0.5);
     });
 
+    it('records one completed middle drag without copying the displayed zoom into the base camera', async () => {
+      const viewport = document.querySelector('.scene-viewport')!;
+      act(() => { camera().setCameraZoom(4); });
+      fireEvent.mouseDown(viewport, { button: 1, clientX: 32, clientY: 0 });
+      fireEvent.mouseMove(viewport, { clientX: 0, clientY: 8 });
+      await act(async () => { fireEvent.mouseUp(viewport); });
+      expect(mock.fn).toHaveBeenCalledWith('set_scene_camera_position', { x: 8, y: -2 });
+      expect(editor().provenance).toHaveLength(1);
+      expect(camera().baseCameraZoom).toBe(2);
+      expect(camera().cameraZoom).toBe(4);
+      expect(useProjectStore.getState().isDirty).toBe(true);
+    });
+
+    it('ignores a late camera reply after leaving the scene', async () => {
+      let finish!: () => void;
+      mock.on('set_scene_camera_position', () => new Promise<void>(resolve => { finish = resolve; }));
+      const right = button('Pan scene camera right 32 pixels');
+      fireEvent.click(right);
+      fireEvent.click(right);
+      expect(mock.fn.mock.calls.filter(([cmd]) => cmd === 'set_scene_camera_position')).toHaveLength(1);
+      cleanup();
+      await act(async () => { finish(); });
+      expect(camera().cameraX).toBe(0);
+      expect(editor().canUndo).toBe(false);
+      expect(useProjectStore.getState().isDirty).toBe(false);
+    });
+
     it('cancels a middle drag and restores a failed pan without a history entry', async () => {
       const viewport = document.querySelector('.scene-viewport')!;
       fireEvent.mouseDown(viewport, { button: 1, clientX: 0, clientY: 0 });
