@@ -40,6 +40,16 @@ const SELECTION_HANDLE_SIZE = 5;
 
 const SHAPE_TOOLS = new Set(['line', 'rectangle', 'ellipse']);
 
+// A slower response (including a failure) must not replace a newer overlay.
+function receiveOverlay<T>(request: Promise<T>, publish: (value: T | null) => void) {
+  let current = true;
+  request.then(
+    value => { if (current) publish(value); },
+    () => { if (current) publish(null); },
+  );
+  return () => { current = false; };
+}
+
 export function Canvas() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -103,6 +113,8 @@ export function Canvas() {
   const liveFrame = useCanvasFrameStore((s) => s.frame);
   const frameVersion = useCanvasFrameStore((s) => s.version);
   const committedVersion = useCanvasFrameStore((s) => s.committedVersion);
+  const contentVersion = useCanvasFrameStore((s) => s.contentVersion);
+  const projectId = useProjectStore((s) => s.projectId);
   const setFrame = useCanvasFrameStore((s) => s.setFrame);
 
   // zoom/panX/panY are read imperatively inside the render callback so that
@@ -168,7 +180,10 @@ export function Canvas() {
 
   const activeFrameIndex = useTimelineStore((s) => s.activeFrameIndex);
   const activeFrameName = useTimelineStore((s) => s.frames[s.activeFrameIndex]?.name ?? '');
-  const frameCount = useTimelineStore((s) => s.frames.length);
+  const frames = useTimelineStore((s) => s.frames);
+  const frameCount = frames.length;
+  // Playback sends fresh metadata objects. Only membership and order affect the trail.
+  const frameOrder = useMemo(() => JSON.stringify(frames.map(f => f.id)), [frames]);
   const selectedFrameCount = useTimelineStore((s) => s.selectedFrameIndices.length);
   const timelineFps = useTimelineStore((s) => s.fps);
   const activeFrameDurationMs = useTimelineStore((s) => s.frames[s.activeFrameIndex]?.durationMs ?? null);
@@ -216,63 +231,57 @@ export function Canvas() {
       setOnionSkinData(null);
       return;
     }
-    invoke<{ width: number; height: number; prevData: number[] | null; nextData: number[] | null }>('get_onion_skin_frames')
-      .then((data) => setOnionSkinData(data))
-      .catch(() => setOnionSkinData(null));
-  }, [onionSkinEnabled, activeFrameIndex, committedVersion, canvasReady, frameCount, setOnionSkinData]);
+    return receiveOverlay(
+      invoke<NonNullable<typeof onionSkinData>>('get_onion_skin_frames'),
+      setOnionSkinData,
+    );
+  }, [onionSkinEnabled, activeFrameIndex, committedVersion, canvasReady, frameOrder, projectId, setOnionSkinData]);
 
   // Reload slice regions when the committed frame changes (hook owns loadSliceRegions)
   useEffect(() => {
     if (canvasReady) loadSliceRegions();
-  }, [committedVersion, canvasReady, loadSliceRegions]);
+  }, [committedVersion, canvasReady, loadSliceRegions, activeFrameIndex, frameOrder, projectId]);
 
-  // Fetch motion trail data when enabled or frame changes
+  // The trail covers the whole timeline, independent of the displayed frame.
   useEffect(() => {
     if (!showMotionTrail || !canvasReady || frameCount <= 1) {
-      if (!showMotionTrail) setMotionTrailData(null);
+      setMotionTrailData(null);
       return;
     }
-    invoke<{ centroids: Array<{ frameIndex: number; cx: number; cy: number; empty: boolean }>; canvasWidth: number; canvasHeight: number }>('compute_motion_trail')
-      .then((result) => setMotionTrailData(result.centroids))
-      .catch(() => setMotionTrailData(null));
-  }, [showMotionTrail, canvasReady, frameCount, committedVersion, setMotionTrailData]);
+    return receiveOverlay(
+      invoke<{ centroids: NonNullable<typeof motionTrailData> }>('compute_motion_trail'),
+      result => setMotionTrailData(result?.centroids ?? null),
+    );
+  }, [showMotionTrail, canvasReady, frameCount, frameOrder, projectId, contentVersion, setMotionTrailData]);
 
   // Loop seam delta — compare first vs last frame
   const [seamDelta, setSeamDelta] = useState<{ changedPercent: number; changedPixelCount: number; identical: boolean } | null>(null);
   const [seamBaseline, setSeamBaseline] = useState<number | null>(null); // saved "before" seam %
+  const firstId = frames[0]?.id;
+  const lastId = frames[frameCount - 1]?.id;
   useEffect(() => {
     if (!loopSeamMode || !canvasReady || frameCount <= 1) {
       setSeamDelta(null);
       return;
     }
-    invoke<{ changedPixelCount: number; totalPixels: number; changedBounds: unknown; identical: boolean; changedPercent: number }>('compare_frames', {
-      frameA: 0,
-      frameB: frameCount - 1,
-    })
-      .then((result) => setSeamDelta({ changedPercent: result.changedPercent, changedPixelCount: result.changedPixelCount, identical: result.identical }))
-      .catch(() => setSeamDelta(null));
-  }, [loopSeamMode, canvasReady, frameCount, committedVersion]);
+    return receiveOverlay(
+      invoke<NonNullable<typeof seamDelta>>('compare_frames', { frameA: 0, frameB: frameCount - 1 }),
+      setSeamDelta,
+    );
+  }, [loopSeamMode, canvasReady, frameCount, firstId, lastId, projectId, contentVersion]);
 
-  // Loop seam overlay — composited data for the "other end" frame
+  // Moving between non-first frames keeps the same seam reference.
   const [loopSeamData, setLoopSeamData] = useState<{ width: number; height: number; data: number[] } | null>(null);
+  const targetIdx = activeFrameIndex === 0 ? frameCount - 1 : 0;
+  const targetId = frames[targetIdx]?.id;
   useEffect(() => {
-    if (!loopSeamMode || !canvasReady || frameCount <= 1) {
-      setLoopSeamData(null);
-      return;
-    }
-    // When on first frame, fetch last; when on last, fetch first; otherwise show first
-    const targetIdx = activeFrameIndex === 0 ? frameCount - 1
-      : activeFrameIndex === frameCount - 1 ? 0
-      : 0; // Default: show first frame as seam reference
-    invoke<{ centroids: never; canvasWidth: number; canvasHeight: number } | Array<{ frameIndex: number; data: number[]; width: number; height: number }>>('snapshot_frame_range', {
-      frameIndices: [targetIdx],
-    })
-      .then((result) => {
-        const arr = result as Array<{ frameIndex: number; data: number[]; width: number; height: number }>;
-        if (arr.length > 0) setLoopSeamData({ width: arr[0].width, height: arr[0].height, data: arr[0].data });
-      })
-      .catch(() => setLoopSeamData(null));
-  }, [loopSeamMode, canvasReady, frameCount, activeFrameIndex, committedVersion]);
+    setLoopSeamData(null);
+    if (!loopSeamMode || !canvasReady || frameCount <= 1) return;
+    return receiveOverlay(
+      invoke<Array<NonNullable<typeof loopSeamData>>>('snapshot_frame_range', { frameIndices: [targetIdx] }),
+      result => setLoopSeamData(result?.[0] ?? null),
+    );
+  }, [loopSeamMode, canvasReady, frameCount, targetIdx, targetId, projectId, contentVersion]);
 
   // Render
   const render = useCallback(() => {
