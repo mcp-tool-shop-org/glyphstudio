@@ -62,6 +62,7 @@ export function BottomDock({ activeMode }: BottomDockProps) {
   const setFrame = useCanvasFrameStore((s) => s.setFrame);
   const markDirty = useProjectStore((s) => s.markDirty);
   const projectName = useProjectStore((s) => s.name);
+  const projectId = useProjectStore((s) => s.projectId);
   const clearSelection = useSelectionStore((s) => s.clearSelection);
 
   // Playback loop refs
@@ -105,17 +106,20 @@ export function BottomDock({ activeMode }: BottomDockProps) {
       switchingRef.current = true;
       const { version } = useCanvasFrameStore.getState();
       const pixels = cache.lookup(frameId, version);
+      const isCurrent = () => useCanvasFrameStore.getState().version === version &&
+        useProjectStore.getState().projectId === projectId;
       invoke<ArrayBuffer>('playback_frame', { frameId, cached: !!pixels })
         .then((bytes) => {
-          if (useCanvasFrameStore.getState().version !== version) return;
+          if (!isCurrent()) return;
           const result = decodePlayback(bytes, pixels);
           const s = useTimelineStore.getState();
           s.setFrames(result.frames, result.activeFrameId, result.activeFrameIndex);
-          useCanvasFrameStore.getState().setFrame(result.frame);
+          useCanvasFrameStore.getState().setPlaybackFrame(result.frame);
           syncLayersFromFrame(result.frame);
           cache.record(frameId, result.frame.data, useCanvasFrameStore.getState().version);
         })
         .catch((error) => {
+          if (!isCurrent()) return;
           setPlaying(false);
           console.error('Playback frame failed', error);
         })
@@ -185,7 +189,7 @@ export function BottomDock({ activeMode }: BottomDockProps) {
         playbackRef.current = null;
       }
     };
-  }, [playing, frames.length, setPlaying]);
+  }, [playing, frames.length, setPlaying, projectId]);
 
   // --- Ensure playback paused before structural operations ---
   const pauseFirst = useCallback(() => {

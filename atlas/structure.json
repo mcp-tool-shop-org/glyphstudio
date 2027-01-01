@@ -3235,65 +3235,65 @@
             {
               "in": "BottomDock",
               "kind": "catch",
-              "line": 215
+              "line": 219
             },
             {
               "in": "BottomDock",
               "kind": "catch",
-              "line": 225
+              "line": 229
             },
             {
               "in": "BottomDock",
               "kind": "catch",
-              "line": 236
+              "line": 240
             },
             {
               "in": "BottomDock",
               "kind": "catch",
-              "line": 245
+              "line": 249
             },
             {
               "in": "BottomDock",
               "kind": "catch",
-              "line": 275
+              "line": 279
             },
             {
               "in": "BottomDock",
               "kind": "catch",
-              "line": 286
+              "line": 290
             },
             {
               "in": "BottomDock",
               "kind": "catch",
-              "line": 297
+              "line": 301
             },
             {
               "in": "BottomDock",
               "kind": "catch",
-              "line": 307
+              "line": 311
             },
             {
               "in": "BottomDock",
               "kind": "catch",
-              "line": 336
+              "line": 340
             },
             {
               "in": "BottomDock",
               "kind": "catch",
-              "line": 350
+              "line": 354
             },
             {
               "in": "BottomDock",
               "kind": "catch",
-              "line": 370
+              "line": 374
             },
             {
               "in": "BottomDock",
               "kind": "catch",
-              "line": 391
+              "line": 395
             }
           ],
-          "hash": "e4d53c3a4071f3785c3c9bb4c16b3b114036dac562d137b75964131c375cad39",
+          "hash": "d04a2f9948ccd4829f23a4858a46d83f34c74199c287e09e71c772e2894ed867",
           "importNames": [
             {
               "form": "import",
@@ -4155,7 +4155,7 @@
           "path": "apps/desktop/src/components/CameraTimelineLane.tsx"
         },
         {
-          "hash": "0e398220f58013a2e08a7d87c0329b21ee0712c762dc24685b08989efb8851b6",
+          "hash": "17cfdf2d7b71716037e617537ec5287f240a4b23a50997717f3f8baf4e0c0081",
           "importNames": [
             {
               "form": "import",
@@ -4207,22 +4207,13 @@
             },
             {
               "form": "import",
-              "line": 4,
-              "names": [
-                {
-                  "name": "useCanvasViewStore"
-                }
-              ],
-              "purl": "pkg:npm/%40glyphstudio/state",
-              "specifier": "@glyphstudio/state",
-              "typeOnly": false
-            },
-            {
-              "form": "import",
               "line": 5,
               "names": [
                 {
-                  "name": "useToolStore"
+                  "name": "useCanvasViewStore"
+                },
+                {
+                  "name": "useSliceStore"
                 }
               ],
               "purl": "pkg:npm/%40glyphstudio/state",
@@ -4234,7 +4225,7 @@
               "line": 6,
               "names": [
                 {
-                  "name": "useProjectStore"
+                  "name": "useToolStore"
                 }
               ],
               "purl": "pkg:npm/%40glyphstudio/state",
@@ -4246,7 +4237,7 @@
               "line": 7,
               "names": [
                 {
-                  "name": "useSelectionStore"
+                  "name": "useProjectStore"
                 }
               ],
               "purl": "pkg:npm/%40glyphstudio/state",
@@ -4258,6 +4249,18 @@
               "line": 8,
               "names": [
                 {
+                  "name": "useSelectionStore"
+                }
+              ],
+              "purl": "pkg:npm/%40glyphstudio/state",
+              "specifier": "@glyphstudio/state",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 9,
+              "names": [
+                {
                   "name": "useTimelineStore"
                 }
               ],
@@ -4267,7 +4270,7 @@
             },
             {
               "form": "import",
-              "line": 10,
+              "line": 11,
               "names": [
                 {
                   "name": "useSnapshotStore"
@@ -4279,7 +4282,7 @@
             },
             {
               "form": "import",
-              "line": 12,
+              "line": 13,
               "names": [
                 {
                   "name": "ToolId",
@@ -4292,7 +4295,7 @@
             },
             {
               "form": "import",
-              "line": 13,
+              "line": 14,
               "names": [
                 {
                   "name": "SHORTCUT_MANIFEST"
@@ -4305,12 +4308,14 @@
           ],
           "importOrder": [
             "apps/desktop/src/components/Canvas.tsx",
+            "apps/desktop/src/components/BottomDock.tsx",
             "packages/state/src/index.ts",
             "apps/desktop/src/lib/canvasFrameStore.ts",
             "apps/desktop/src/test/helpers.ts",
             "packages/domain/src/index.ts"
           ],
           "importsFiles": [
+            "apps/desktop/src/components/BottomDock.tsx",
             "apps/desktop/src/components/Canvas.tsx",
             "apps/desktop/src/lib/canvasFrameStore.ts",
             "apps/desktop/src/test/helpers.ts",
@@ -4346,120 +4351,120 @@
             {
               "in": "init",
               "kind": "catch",
-              "line": 206
+              "line": 221
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1066
+              "line": 1075
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1087
+              "line": 1096
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1107
+              "line": 1116
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1140
+              "line": 1149
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1169
+              "line": 1178
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1210
+              "line": 1219
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1240
+              "line": 1249
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1280
+              "line": 1289
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1297
+              "line": 1306
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1311
+              "line": 1320
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1321
+              "line": 1330
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1333
+              "line": 1342
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1345
+              "line": 1354
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1358
+              "line": 1367
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1390
+              "line": 1399
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1426
+              "line": 1435
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1465
+              "line": 1474
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1503
+              "line": 1512
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1516
+              "line": 1525
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1537
+              "line": 1546
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1563
+              "line": 1572
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1576
+              "line": 1585
             }
           ],
-          "hash": "e233be8371b8e7990a3b709aa9de8a12f692c9cd9f39e78c7b84caf354ffe289",
+          "hash": "a383c50f43e0c35c19047f0e7401ba45678e7e8e5d6eb05ddf2740cd4eff3db5",
           "importNames": [
             {
               "form": "import",
@@ -4625,7 +4630,7 @@
             },
             {
               "form": "dynamic",
-              "line": 1530,
+              "line": 1539,
               "names": [
                 {
                   "name": "useRangeSnapshotStore"
@@ -12112,7 +12117,7 @@
           "path": "apps/desktop/src/components/ToastStack.tsx"
         },
         {
-          "hash": "f92b66f30fea176889c6a1ca955015c044cde179823e0f1959d1767c7c0a909e",
+          "hash": "f75a85a18b25c99ce334798d21cfb4fbfa9502ed2bb297c0aff5f0d9d30225ec",
           "importNames": [
             {
               "form": "import",
@@ -12129,6 +12134,9 @@
                 },
                 {
                   "name": "afterEach"
+                },
+                {
+                  "name": "vi"
                 }
               ],
               "purl": "pkg:npm/vitest",
@@ -12137,7 +12145,7 @@
             },
             {
               "form": "import",
-              "line": 3,
+              "line": 2,
               "names": [
                 {
                   "name": "render"
@@ -12158,7 +12166,7 @@
             },
             {
               "form": "import",
-              "line": 4,
+              "line": 3,
               "names": [
                 {
                   "name": "default"
@@ -12170,7 +12178,7 @@
             },
             {
               "form": "import",
-              "line": 6,
+              "line": 5,
               "names": [
                 {
                   "name": "useToolStore"
@@ -12194,7 +12202,7 @@
             },
             {
               "form": "import",
-              "line": 7,
+              "line": 6,
               "names": [
                 {
                   "name": "SHORTCUT_MANIFEST"
@@ -15695,15 +15703,15 @@
             {
               "in": "previewStroke",
               "kind": "throw",
-              "line": 39
+              "line": 48
             },
             {
               "in": "previewStroke",
               "kind": "throw",
-              "line": 44
+              "line": 53
             }
           ],
-          "hash": "86ef5df0997b6fefcd85e320471f3127aaf285946b5feff8ec123a20645e18be",
+          "hash": "83e94f6a94d9a174cb6aa59c6abc09493032d381a4e51d04fb4566c7e0315d19",
           "importNames": [
             {
               "form": "import",
@@ -16900,55 +16908,55 @@
             {
               "in": "useCanvasPointerHandlers",
               "kind": "catch",
-              "line": 167
+              "line": 172
             },
             {
               "in": "useCanvasPointerHandlers",
               "kind": "catch",
-              "line": 233
+              "line": 238
             },
             {
               "in": "useCanvasPointerHandlers",
               "kind": "catch",
-              "line": 258
+              "line": 263
             },
             {
               "in": "useCanvasPointerHandlers",
               "kind": "catch",
-              "line": 275
+              "line": 280
             },
             {
               "in": "useCanvasPointerHandlers",
               "kind": "catch",
-              "line": 293
+              "line": 298
             },
             {
               "in": "useCanvasPointerHandlers",
               "kind": "catch",
-              "line": 325
+              "line": 330
             },
             {
               "in": "useCanvasPointerHandlers",
               "kind": "catch",
-              "line": 361
+              "line": 366
             },
             {
               "in": "useCanvasPointerHandlers",
               "kind": "catch",
-              "line": 415
+              "line": 420
             },
             {
               "in": "useCanvasPointerHandlers",
               "kind": "catch",
-              "line": 661
+              "line": 666
             },
             {
               "in": "useCanvasPointerHandlers",
               "kind": "catch",
-              "line": 703
+              "line": 708
             }
           ],
-          "hash": "85b0785951d3c09a46b26854886ebe2d814845be1d4f735ece4f721ec3ab7ae6",
+          "hash": "f2bcea177f53b5512afa4bb62de9f22c42855502af186317d3a2e0d80f925428",
           "importNames": [
             {
               "form": "import",
@@ -16962,6 +16970,9 @@
                 },
                 {
                   "name": "useCallback"
+                },
+                {
+                  "name": "useEffect"
                 }
               ],
               "purl": "pkg:npm/react",
@@ -35772,7 +35783,7 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "cdc054f5bf0a46e17c1eee4b1a0268cbace89c0d",
+    "commit": "5a719ef5b61547b872ab6f0f93ba050606c456dc",
     "tracked": 881
   },
   "landings": [
