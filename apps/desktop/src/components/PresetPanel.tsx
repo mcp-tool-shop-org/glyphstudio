@@ -457,8 +457,8 @@ export function PresetPanel() {
             </div>
           )}
 
-          {message && <div className="preset-success">{message}</div>}
-          {error && <div className="preset-error">{error}</div>}
+          {message && <div role="status" className="preset-success">{message}</div>}
+          {error && <div role="alert" className="preset-error">{error}</div>}
         </div>
       )}
     </div>

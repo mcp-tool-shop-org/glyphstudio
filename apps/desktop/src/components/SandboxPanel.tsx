@@ -365,7 +365,7 @@ export function SandboxPanel() {
         >
           Open All Frames in Sandbox
         </button>
-        {lastError && <p className="sandbox-error">{lastError}</p>}
+        {lastError && <p role="alert" className="sandbox-error">{lastError}</p>}
       </div>
     );
   }
@@ -444,7 +444,7 @@ export function SandboxPanel() {
           </button>
         </div>
 
-        {pathsError && <p className="sandbox-error">{pathsError}</p>}
+        {pathsError && <p role="alert" className="sandbox-error">{pathsError}</p>}
 
         {anchorPaths.length === 0 && !pathsLoading && !pathsError && (
           <p className="sandbox-diag-empty">Load paths to visualize anchor motion.</p>
@@ -501,7 +501,7 @@ export function SandboxPanel() {
           </button>
         </div>
 
-        {analysisError && <p className="sandbox-error">{analysisError}</p>}
+        {analysisError && <p role="alert" className="sandbox-error">{analysisError}</p>}
 
         {!metrics && !analysisLoading && !analysisError && (
           <p className="sandbox-diag-empty">Press Analyze to inspect motion quality.</p>
@@ -629,11 +629,11 @@ export function SandboxPanel() {
         </div>
 
         {applying && <p className="sandbox-action-loading">Applying timing...</p>}
-        {actionSuccess && <p className="sandbox-action-success">{actionSuccess}</p>}
-        {actionError && <p className="sandbox-error">{actionError}</p>}
+        {actionSuccess && <p role="status" className="sandbox-action-success">{actionSuccess}</p>}
+        {actionError && <p role="alert" className="sandbox-error">{actionError}</p>}
       </div>
 
-      {lastError && <p className="sandbox-error">{lastError}</p>}
+      {lastError && <p role="alert" className="sandbox-error">{lastError}</p>}
     </div>
   );
 }

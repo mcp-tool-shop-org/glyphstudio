@@ -163,7 +163,7 @@ export function CameraKeyframePanel() {
       <div className="camkf-panel">
         <div className="camkf-header">Camera Keyframes</div>
         <CameraKeyframeEmptyState onAdd={handleAddAtPlayhead} currentTick={currentTick} />
-        {error && <span className="camkf-error">{error}</span>}
+        {error && <span role="alert" className="camkf-error">{error}</span>}
       </div>
     );
   }
@@ -250,7 +250,7 @@ export function CameraKeyframePanel() {
         </span>
       </div>
 
-      {error && <span className="camkf-error">{error}</span>}
+      {error && <span role="alert" className="camkf-error">{error}</span>}
     </div>
   );
 }

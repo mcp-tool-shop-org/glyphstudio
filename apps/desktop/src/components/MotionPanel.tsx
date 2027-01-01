@@ -895,9 +895,9 @@ export function MotionPanel() {
             </button>
           )}
 
-          {savePresetMsg && <div className="motion-success">{savePresetMsg}</div>}
-          {commitMessage && <div className="motion-success">{commitMessage}</div>}
-          {lastError && <div className="motion-error">{lastError}</div>}
+          {savePresetMsg && <div role="status" className="motion-success">{savePresetMsg}</div>}
+          {commitMessage && <div role="status" className="motion-success">{commitMessage}</div>}
+          {lastError && <div role="alert" className="motion-error">{lastError}</div>}
         </div>
       </div>
     );
@@ -911,7 +911,7 @@ export function MotionPanel() {
           <span className="motion-session-label">
             Motion: {INTENTS.find((i) => i.id === intent)?.label ?? intent}
           </span>
-          <span className="motion-status">{status}</span>
+          <span role="status" className="motion-status">{status}</span>
           <span className="motion-preview-badge">Preview Only</span>
           <button className="motion-cancel-btn" onClick={handleCancel}>Cancel</button>
         </div>
@@ -996,7 +996,7 @@ export function MotionPanel() {
           </div>
         )}
 
-        {lastError && <div className="motion-error">{lastError}</div>}
+        {lastError && <div role="alert" className="motion-error">{lastError}</div>}
       </div>
     </div>
   );
