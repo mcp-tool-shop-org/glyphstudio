@@ -230,6 +230,7 @@ pub fn load_from_file(path: &Path) -> Result<ProjectDocument, String> {
     let doc: ProjectDocument = serde_json::from_str(&json)
         .map_err(|e| format!("Invalid project format: {}", e))?;
 
+    super::names::validate(&doc.project_id)?;
     if doc.schema_version > SCHEMA_VERSION {
         return Err(format!(
             "Project file version {} is newer than supported version {}",

@@ -11,12 +11,13 @@ pub fn recovery_dir() -> PathBuf {
 }
 
 /// Recovery file path for a given project.
-pub fn recovery_path(project_id: &str) -> PathBuf {
-    recovery_dir().join(format!("{}.pxs.recovery", project_id))
+pub fn recovery_path(project_id: &str) -> Result<PathBuf, String> {
+    super::names::file(&recovery_dir(), project_id, ".pxs.recovery")
 }
 
 /// Write a recovery snapshot of the current canvas state.
 pub fn write_recovery(canvas: &CanvasState, meta: &ProjectMeta) -> Result<(), String> {
+    let path = recovery_path(&meta.project_id)?;
     let doc = ProjectDocument::from_canvas_state(
         canvas,
         &meta.project_id,
@@ -24,14 +25,16 @@ pub fn write_recovery(canvas: &CanvasState, meta: &ProjectMeta) -> Result<(), St
         meta.color_mode,
         &meta.created_at,
     );
-    let path = recovery_path(&meta.project_id);
     project_io::save_to_file(&doc, &path)
 }
 
 /// Remove the recovery file for a project (called after clean save or discard).
-pub fn clear_recovery(project_id: &str) {
-    let path = recovery_path(project_id);
-    let _ = std::fs::remove_file(path);
+pub fn clear_recovery(project_id: &str) -> Result<(), String> {
+    match std::fs::remove_file(recovery_path(project_id)?) {
+        Ok(()) => Ok(()),
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(()),
+        Err(e) => Err(e.to_string()),
+    }
 }
 
 #[cfg(test)]
@@ -55,8 +58,16 @@ mod tests {
     }
 
     #[test]
+    fn invalid_ids_fail_before_storage_access() {
+        assert!(recovery_path("two/parts").is_err());
+        assert!(clear_recovery("two/parts").is_err());
+        assert!(crate::persistence::preset_io::load_preset("two/parts").is_err());
+        assert!(crate::persistence::preset_io::delete_preset("two/parts").is_err());
+    }
+
+    #[test]
     fn recovery_path_appends_correct_filename() {
-        let path = recovery_path("proj-123");
+        let path = recovery_path("proj-123").unwrap();
         assert_eq!(
             path.file_name().unwrap().to_str().unwrap(),
             "proj-123.pxs.recovery"
@@ -66,14 +77,14 @@ mod tests {
     #[test]
     fn recovery_path_is_inside_recovery_dir() {
         let dir = recovery_dir();
-        let path = recovery_path("some-id");
+        let path = recovery_path("some-id").unwrap();
         assert!(path.starts_with(&dir));
     }
 
     #[test]
     fn clear_recovery_nonexistent_does_not_panic() {
         // Clearing a project that was never saved should silently succeed
-        clear_recovery("nonexistent-project-id-that-surely-does-not-exist");
+        clear_recovery("nonexistent-project-id-that-surely-does-not-exist").unwrap();
     }
 
     #[test]
@@ -97,7 +108,7 @@ mod tests {
         write_recovery(&canvas, &meta).expect("write_recovery should succeed");
 
         // Verify file exists and is loadable
-        let path = recovery_path("test-autosave-roundtrip");
+        let path = recovery_path("test-autosave-roundtrip").unwrap();
         assert!(path.exists(), "recovery file should exist on disk");
 
         let doc = project_io::load_from_file(&path).expect("load recovery file");
@@ -107,7 +118,7 @@ mod tests {
         assert_eq!(doc.canvas_height, 16);
 
         // Clean up
-        clear_recovery("test-autosave-roundtrip");
+        clear_recovery("test-autosave-roundtrip").unwrap();
         assert!(!path.exists(), "recovery file should be removed after clear");
     }
 }
