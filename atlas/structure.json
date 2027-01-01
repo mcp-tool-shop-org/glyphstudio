@@ -17574,7 +17574,7 @@
         {
           "entry": "rgb",
           "entryRule": 1,
-          "hash": "23bdfa0545034776eaeeea834117ea9708a965a8f6f833e78d763f2528881213",
+          "hash": "e279a61b2d085d5a786c421c0e704bbd2020c10a342c68d7a672ac6a777cf076",
           "path": "apps/desktop/src/styles/contrast.test.mjs",
           "sequences": [],
           "testFramework": "node --test"
@@ -17584,7 +17584,7 @@
           "path": "apps/desktop/src/styles/globals.css"
         },
         {
-          "hash": "37370daf82bcaa5072628835d09474ca6bf1ff78e9af007af46ed2cbc083efb0",
+          "hash": "621b7ebf9546c749e903b8b3b19f054bd3d7601c3edd8376a9c542019794cd7d",
           "path": "apps/desktop/src/styles/layout.css"
         },
         {
@@ -36181,7 +36181,7 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "8e7a4b2469a17ac775483c8584d59345d778c5d9",
+    "commit": "8547b9947008601a20681cadf3330e77a5f75041",
     "tracked": 887
   },
   "landings": [
