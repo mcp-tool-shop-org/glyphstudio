@@ -395,7 +395,7 @@ After tool results come back, you may call more tools or give a text summary. Ma
 
       {/* Input */}
       <div className="copilot-input-row">
-        <textarea
+        <textarea aria-label="Copilot request"
           className="copilot-input"
           rows={2}
           value={input}

@@ -1,3 +1,4 @@
+import { renameKey } from '../lib/editorKeys';
 import { useCallback, useState } from 'react';
 import { useSpriteEditorStore } from '@glyphstudio/state';
 import type { PaletteSet } from '@glyphstudio/domain';
@@ -53,6 +54,7 @@ function PaletteSetRow({
       }}
       data-testid={`palette-set-${ps.id}`}
     >
+      <button type="button" className="row-select" aria-label={'Select ' + ps.name} aria-pressed={isActive} />
       <div className="palette-set-swatches">
         {swatches.map((c, i) => (
           <span
@@ -67,7 +69,7 @@ function PaletteSetRow({
       </div>
       <div className="palette-set-info">
         {editing ? (
-          <input
+          <input aria-label="Palette set name"
             className="palette-set-name-input"
             value={draft}
             autoFocus
@@ -81,7 +83,7 @@ function PaletteSetRow({
             data-testid={`palette-set-name-input-${ps.id}`}
           />
         ) : (
-          <span
+          <span role="button" tabIndex={0} aria-label={'Rename ' + ps.name} onKeyDown={renameKey}
             className="palette-set-name"
             onDoubleClick={(e) => { e.stopPropagation(); startRename(); }}
             data-testid={`palette-set-name-${ps.id}`}

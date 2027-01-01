@@ -347,7 +347,7 @@ export function AssetBrowserPanel() {
       <div className="asset-browser-header">
         <span className="asset-browser-title">Asset Library</span>
         <div className="asset-browser-header-actions">
-          <button
+          <button aria-pressed={multiSelect}
             className={`asset-browser-multi-btn ${multiSelect ? 'active' : ''}`}
             title={multiSelect ? 'Exit multi-select' : 'Multi-select for packaging'}
             onClick={toggleMultiSelect}
@@ -362,7 +362,7 @@ export function AssetBrowserPanel() {
 
       {/* Search + filters */}
       <div className="asset-browser-controls">
-        <input
+        <input aria-label="Search assets by name, tag or kind"
           type="text"
           className="asset-browser-search"
           placeholder="Search name, tag, kind..."
@@ -370,7 +370,7 @@ export function AssetBrowserPanel() {
           onChange={(e) => setSearch(e.target.value)}
         />
         <div className="asset-browser-filters">
-          <select
+          <select aria-label="Filter by asset kind"
             className="asset-browser-select"
             value={kindFilter}
             onChange={(e) => setKindFilter(e.target.value as AssetKind | 'all')}
@@ -383,7 +383,7 @@ export function AssetBrowserPanel() {
             <option value="ui">UI</option>
             <option value="custom">Custom</option>
           </select>
-          <select
+          <select aria-label="Filter by asset status"
             className="asset-browser-select"
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value as AssetStatus | 'all')}
@@ -392,7 +392,7 @@ export function AssetBrowserPanel() {
             <option value="ok">OK</option>
             <option value="missing">Missing</option>
           </select>
-          <select
+          <select aria-label="Sort assets"
             className="asset-browser-select"
             value={sortMode}
             onChange={(e) => setSortMode(e.target.value as SortMode)}
@@ -478,7 +478,7 @@ export function AssetBrowserPanel() {
         <div className="asset-catalog-package">
           <div className="asset-catalog-package-header">Package {selectedCount} asset{selectedCount !== 1 ? 's' : ''}</div>
           <div className="asset-catalog-package-controls">
-            <select
+            <select aria-label="Catalog bundle format"
               className="asset-browser-select"
               value={catalogBundleFormat}
               onChange={(e) => setCatalogBundleFormat(e.target.value as ExportBundleFormat)}
@@ -624,9 +624,10 @@ function AssetRow({
       className={`asset-row ${isMissing ? 'asset-row-missing' : ''} ${isCurrent ? 'asset-row-current' : ''} ${isSelected ? 'asset-row-selected' : ''}`}
       onClick={() => onSelect(asset.id)}
     >
+      {!isMultiSelect && <button type="button" className="row-select" aria-label={'Select ' + asset.name} aria-pressed={isSelected} />}
       {isMultiSelect && (
         <div className="asset-row-checkbox">
-          <input
+          <input aria-label={'Select ' + asset.name}
             type="checkbox"
             checked={isSelected}
             onChange={() => onSelect(asset.id)}

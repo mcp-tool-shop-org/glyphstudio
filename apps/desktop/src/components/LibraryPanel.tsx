@@ -1,3 +1,4 @@
+import { navigateChoices } from '../lib/editorKeys';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useSpriteEditorStore } from '@glyphstudio/state';
 import { buildLibraryIndex, filterLibraryItems, groupByKind, sortWithPriority, sortLibraryItems } from '@glyphstudio/state';
@@ -110,6 +111,7 @@ function LibraryItemRow({
       onClick={onClick}
       data-testid={`lib-item-${item.id}`}
     >
+      <button type="button" className="row-select" aria-label={'Select ' + item.name} aria-pressed={item.isActive} />
       {item.kind === 'part' && <PartThumb item={item} />}
       {item.kind === 'palette-set' && item.swatchColors && (
         <SwatchStrip colors={item.swatchColors} count={item.colorCount ?? 0} />
@@ -559,7 +561,7 @@ export function LibraryPanel() {
     <div className="lib-panel" data-testid="library-panel" ref={panelRef} onKeyDown={handleKeyDown}>
       {/* Search */}
       <div className="lib-search-bar">
-        <input
+        <input aria-label="Search assets"
           ref={searchRef}
           className="lib-search-input"
           type="text"
@@ -580,7 +582,7 @@ export function LibraryPanel() {
       <div className="lib-toolbar">
         <div className="lib-view-modes">
           {(['all', 'recent', 'pinned'] as LibraryViewMode[]).map((mode) => (
-            <button
+            <button aria-pressed={viewMode === mode} data-choice onKeyDown={navigateChoices}
               key={mode}
               className={`lib-view-btn${viewMode === mode ? ' active' : ''}`}
               onClick={() => setViewMode(mode)}
@@ -593,7 +595,7 @@ export function LibraryPanel() {
         {viewMode === 'all' && (
           <div className="lib-filters">
             {(['part', 'palette-set', 'variant'] as LibraryItemKind[]).map((kind) => (
-              <button
+              <button aria-pressed={activeKinds.has(kind)}
                 key={kind}
                 className={`lib-filter-btn${activeKinds.has(kind) ? ' active' : ''}`}
                 onClick={() => toggleKind(kind)}
@@ -607,7 +609,7 @@ export function LibraryPanel() {
         <div className="lib-sort-row">
           <span className="lib-sort-label">Sort:</span>
           {(['priority', 'name', 'recent'] as LibrarySortMode[]).map((mode) => (
-            <button
+            <button aria-pressed={sortMode === mode} data-choice onKeyDown={navigateChoices}
               key={mode}
               className={`lib-sort-btn${sortMode === mode ? ' active' : ''}`}
               onClick={() => setSortMode(mode)}

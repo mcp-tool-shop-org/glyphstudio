@@ -179,6 +179,15 @@ export function SceneProvenancePanel() {
               <div
                 key={entry.sequence}
                 className={rowClass}
+                role="button"
+                tabIndex={0}
+                aria-pressed={isSelected}
+                onKeyDown={(event) => {
+                  if (event.key !== 'Enter' && event.key !== ' ') return;
+                  event.preventDefault();
+                  event.stopPropagation();
+                  handleRowClick(entry.sequence);
+                }}
                 onClick={() => handleRowClick(entry.sequence)}
                 data-sequence={entry.sequence}
               >

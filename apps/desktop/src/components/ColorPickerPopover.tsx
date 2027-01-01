@@ -73,7 +73,7 @@ export function ColorPickerPopover({ color, onChange, onClose }: ColorPickerPopo
       <div className="cpp-preview" style={previewStyle} />
       <div className="cpp-row">
         <label className="cpp-label">Hex</label>
-        <input
+        <input aria-label="Hex color"
           className="cpp-hex-input"
           defaultValue={toHex(color)}
           key={toHex(color)}
@@ -86,7 +86,7 @@ export function ColorPickerPopover({ color, onChange, onClose }: ColorPickerPopo
       {(['r', 'g', 'b'] as const).map((ch) => (
         <div className="cpp-row" key={ch}>
           <label className="cpp-label">{ch.toUpperCase()}</label>
-          <input
+          <input aria-label={ch.toUpperCase() + ' channel'}
             type="range"
             className="cpp-slider"
             min={0}

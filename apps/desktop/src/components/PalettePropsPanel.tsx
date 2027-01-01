@@ -1,3 +1,4 @@
+import { renameKey } from '../lib/editorKeys';
 import { useState } from 'react';
 import { useSpriteEditorStore } from '@glyphstudio/state';
 import type { SpriteColor, SpriteColorGroup } from '@glyphstudio/domain';
@@ -41,12 +42,13 @@ function SlotRow({
       onClick={onSelect}
       data-testid={`palette-slot-${index}`}
     >
+      <button type="button" className="row-select" aria-label={'Select ' + (color.name || 'color ' + index)} aria-pressed={isSelected} />
       <span
         className="palette-slot-swatch"
         style={{ backgroundColor: rgbaToHex(color.rgba) }}
       />
       {editing ? (
-        <input
+        <input aria-label="Palette color name"
           className="palette-slot-name-input"
           value={draft}
           autoFocus
@@ -59,7 +61,7 @@ function SlotRow({
           data-testid={`palette-slot-name-input-${index}`}
         />
       ) : (
-        <span
+        <span role="button" tabIndex={0} aria-label={'Rename ' + (color.name || 'color ' + index)} onKeyDown={renameKey}
           className="palette-slot-name"
           onDoubleClick={startRename}
           data-testid={`palette-slot-name-${index}`}
@@ -70,7 +72,7 @@ function SlotRow({
       {color.semanticRole && (
         <span className="palette-slot-role">{color.semanticRole}</span>
       )}
-      <button
+      <button aria-pressed={color.locked}
         className={`palette-slot-lock-btn${color.locked ? ' active' : ''}`}
         title={color.locked ? 'Unlock' : 'Lock'}
         onClick={(e) => {
@@ -175,7 +177,7 @@ function GroupSection({
     <div className="palette-group-section" data-testid={`palette-group-${group.id}`}>
       <div className="palette-group-header">
         {editing ? (
-          <input
+          <input aria-label="Palette group name"
             className="palette-group-name-input"
             value={draft}
             autoFocus
@@ -193,7 +195,7 @@ function GroupSection({
             }}
           />
         ) : (
-          <span
+          <span role="button" tabIndex={0} aria-label={'Rename ' + group.name} onKeyDown={renameKey}
             className="palette-group-name"
             onDoubleClick={() => {
               setDraft(group.name);

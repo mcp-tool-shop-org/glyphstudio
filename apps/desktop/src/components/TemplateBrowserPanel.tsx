@@ -1,3 +1,4 @@
+import { navigateChoices } from '../lib/editorKeys';
 import { useState, useCallback, useMemo } from 'react';
 import { invoke } from '@tauri-apps/api/core';
 import type { SpriteTemplate, AnimationPreset, RGBA, TemplateArchetype } from '@glyphstudio/domain';
@@ -135,13 +136,13 @@ export function TemplateBrowserPanel() {
     <div className="template-browser-panel">
       {/* Mode toggle */}
       <div className="template-mode-toggle">
-        <button
+        <button aria-pressed={mode === 'template'} data-choice onKeyDown={navigateChoices}
           className={`template-mode-btn ${mode === 'template' ? 'active' : ''}`}
           onClick={() => setMode('template')}
         >
           Static
         </button>
-        <button
+        <button aria-pressed={mode === 'animation'} data-choice onKeyDown={navigateChoices}
           className={`template-mode-btn ${mode === 'animation' ? 'active' : ''}`}
           onClick={() => setMode('animation')}
         >
@@ -151,14 +152,14 @@ export function TemplateBrowserPanel() {
 
       {/* Search + filter bar */}
       <div className="template-filter-bar">
-        <input
+        <input aria-label="Search templates"
           type="text"
           className="template-search"
           placeholder="Search templates..."
           value={query}
           onChange={(e) => { setQuery(e.target.value); setSelectedId(null); }}
         />
-        <select
+        <select aria-label="Filter templates"
           className="template-archetype-filter"
           value={filter}
           onChange={(e) => { setFilter(e.target.value as FilterArchetype); setSelectedId(null); }}

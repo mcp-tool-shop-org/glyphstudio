@@ -38,6 +38,7 @@ function IssueRow({
       onClick={onSelect}
       data-testid={`validation-issue-${issue.id}`}
     >
+      <button type="button" className="row-select" aria-label={'Select ' + issue.message} aria-pressed={isActive} />
       <SeverityBadge severity={issue.severity} />
       <span className="validation-issue-category">{issue.category}</span>
       <span className="validation-issue-message">{issue.message}</span>
@@ -139,7 +140,7 @@ export function ValidationPanel() {
       {/* Category filters */}
       <div className="validation-filters" data-testid="validation-filters">
         {activeCategories.map((cat) => (
-          <button
+          <button aria-pressed={categoryFilter.has(cat)}
             key={cat}
             className={`validation-filter-btn${categoryFilter.has(cat) ? ' active' : ''}`}
             onClick={() => toggleCategory(cat)}

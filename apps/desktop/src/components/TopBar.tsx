@@ -1,3 +1,4 @@
+import { navigateChoices } from '../lib/editorKeys';
 import type { WorkspaceMode } from '@glyphstudio/domain';
 import { useProjectStore } from '@glyphstudio/state';
 
@@ -46,7 +47,7 @@ export function TopBar({ activeMode, onModeChange, onShowHelp, onSave }: TopBarP
       </div>
       <nav className="topbar-modes">
         {MODES.map((m) => (
-          <button
+          <button aria-pressed={activeMode === m.id} data-choice onKeyDown={navigateChoices}
             key={m.id}
             className={`topbar-mode-tab ${activeMode === m.id ? 'active' : ''}`}
             onClick={() => onModeChange(m.id)}

@@ -232,7 +232,7 @@ export function SceneRestorePreviewPane({
       </div>
       <div className="restore-preview-scope-selector" data-testid="scope-selector">
         {ALL_SCOPES.map((s) => (
-          <button
+          <button aria-pressed={scope === s}
             key={s}
             className={`restore-scope-btn${scope === s ? ' active' : ''}`}
             data-scope={s}

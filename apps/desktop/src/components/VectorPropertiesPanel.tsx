@@ -45,7 +45,7 @@ export function VectorPropertiesPanel() {
       {/* Name */}
       <div className="prop-group">
         <label className="prop-label">Name</label>
-        <input
+        <input aria-label="Shape name"
           className="prop-input"
           value={shape.name}
           onChange={(e) => setShapeName(shape.id, e.target.value)}
@@ -133,14 +133,14 @@ export function VectorPropertiesPanel() {
         <label className="prop-label">Position</label>
         <div className="prop-row">
           <label className="prop-mini-label">X</label>
-          <input
+          <input aria-label="X position"
             type="number"
             className="prop-input-num"
             value={Math.round(t.x)}
             onChange={(e) => setShapeTransform(shape.id, { x: parseFloat(e.target.value) || 0 })}
           />
           <label className="prop-mini-label">Y</label>
-          <input
+          <input aria-label="Y position"
             type="number"
             className="prop-input-num"
             value={Math.round(t.y)}
@@ -153,7 +153,7 @@ export function VectorPropertiesPanel() {
         <label className="prop-label">Scale</label>
         <div className="prop-row">
           <label className="prop-mini-label">X</label>
-          <input
+          <input aria-label="Horizontal scale"
             type="number"
             className="prop-input-num"
             value={t.scaleX}
@@ -161,7 +161,7 @@ export function VectorPropertiesPanel() {
             onChange={(e) => setShapeTransform(shape.id, { scaleX: parseFloat(e.target.value) || 1 })}
           />
           <label className="prop-mini-label">Y</label>
-          <input
+          <input aria-label="Vertical scale"
             type="number"
             className="prop-input-num"
             value={t.scaleY}
@@ -173,7 +173,7 @@ export function VectorPropertiesPanel() {
 
       <div className="prop-group">
         <label className="prop-label">Rotation</label>
-        <input
+        <input aria-label="Rotation"
           type="number"
           className="prop-input-num"
           value={t.rotation}
@@ -207,7 +207,7 @@ export function VectorPropertiesPanel() {
 
       <div className="prop-group">
         <label className="prop-label">Cue Tag</label>
-        <input
+        <input aria-label="Shape tags"
           className="prop-input"
           value={r.cueTag ?? ''}
           placeholder="e.g. hood, bow, cape"
@@ -217,7 +217,7 @@ export function VectorPropertiesPanel() {
 
       <div className="prop-group">
         <label className="prop-label">Survival</label>
-        <select
+        <select aria-label="Survival hint"
           className="prop-select"
           value={r.survivalHint ?? ''}
           onChange={(e) => setShapeReduction(shape.id, {
@@ -233,7 +233,7 @@ export function VectorPropertiesPanel() {
 
       <div className="prop-group">
         <label className="prop-label">Drop Priority</label>
-        <input
+        <input aria-label="Drop priority"
           type="number"
           className="prop-input-num"
           value={r.dropPriority ?? 0}
@@ -244,7 +244,7 @@ export function VectorPropertiesPanel() {
 
       <div className="prop-group">
         <label className="prop-label">Notes</label>
-        <textarea
+        <textarea aria-label="Reduction notes"
           className="prop-textarea"
           value={r.notes ?? ''}
           rows={2}
@@ -256,7 +256,7 @@ export function VectorPropertiesPanel() {
       {doc.groups.length > 0 && (
         <div className="prop-group">
           <label className="prop-label">Group</label>
-          <select
+          <select aria-label="Shape group"
             className="prop-select"
             value={shape.groupId ?? ''}
             onChange={(e) => setShapeGroup(shape.id, e.target.value || null)}

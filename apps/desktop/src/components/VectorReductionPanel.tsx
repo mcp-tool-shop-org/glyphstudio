@@ -259,14 +259,14 @@ export function VectorReductionPanel() {
 
       {showAddForm && (
         <div className="reduction-add-form">
-          <input
+          <input aria-label="Profile name"
             className="prop-input"
             placeholder="Name"
             value={newName}
             onChange={(e) => setNewName(e.target.value)}
           />
           <div className="reduction-add-dims">
-            <input
+            <input aria-label="Target width"
               className="prop-input-num"
               type="number"
               min={1}
@@ -275,7 +275,7 @@ export function VectorReductionPanel() {
               onChange={(e) => setNewWidth(e.target.value)}
             />
             <span className="reduction-dim-x">×</span>
-            <input
+            <input aria-label="Target height"
               className="prop-input-num"
               type="number"
               min={1}
@@ -345,7 +345,7 @@ export function VectorReductionPanel() {
         <>
           <div className="prop-section-header">Hand Off</div>
           <div className="reduction-handoff-section">
-            <select
+            <select aria-label="Handoff profile"
               className="prop-input"
               value={handoffProfileId}
               onChange={(e) => setHandoffProfileId(e.target.value)}

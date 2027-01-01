@@ -1,3 +1,4 @@
+import { navigateChoices } from '../lib/editorKeys';
 import { useState, useMemo, useCallback } from 'react';
 import {
   useVectorMasterStore,
@@ -232,25 +233,25 @@ export function VectorAICreationPanel() {
     <div className="vector-ai-creation-panel">
       {/* Mode selector */}
       <div className="ai-mode-selector">
-        <button
+        <button aria-pressed={generateMode === 'ai-generate'} data-choice onKeyDown={navigateChoices}
           className={`ai-mode-btn ${generateMode === 'ai-generate' ? 'active' : ''}`}
           onClick={() => setGenerateMode('ai-generate')}
         >
           AI Generate
         </button>
-        <button
+        <button aria-pressed={generateMode === 'silhouette'} data-choice onKeyDown={navigateChoices}
           className={`ai-mode-btn ${generateMode === 'silhouette' ? 'active' : ''}`}
           onClick={() => setGenerateMode('silhouette')}
         >
           Silhouettes
         </button>
-        <button
+        <button aria-pressed={generateMode === 'pose'} data-choice onKeyDown={navigateChoices}
           className={`ai-mode-btn ${generateMode === 'pose' ? 'active' : ''}`}
           onClick={() => setGenerateMode('pose')}
         >
           Pose
         </button>
-        <button
+        <button aria-pressed={generateMode === 'simplification'} data-choice onKeyDown={navigateChoices}
           className={`ai-mode-btn ${generateMode === 'simplification' ? 'active' : ''}`}
           onClick={() => setGenerateMode('simplification')}
         >
@@ -261,7 +262,7 @@ export function VectorAICreationPanel() {
       {/* AI Generate mode */}
       {generateMode === 'ai-generate' && (
         <div className="ai-generate-section">
-          <textarea
+          <textarea aria-label="Drawing description"
             className="ai-prompt-input"
             value={aiPrompt}
             onChange={(e) => setAiPrompt(e.target.value)}
@@ -272,7 +273,7 @@ export function VectorAICreationPanel() {
           <div className="ai-options-row">
             <div className="ai-option">
               <label className="prop-mini-label">Palette</label>
-              <select
+              <select aria-label="Generation palette"
                 className="prop-select"
                 value={aiPaletteKey}
                 onChange={(e) => setAiPaletteKey(e.target.value)}
@@ -285,7 +286,7 @@ export function VectorAICreationPanel() {
             </div>
             <div className="ai-option">
               <label className="prop-mini-label">Critique rounds</label>
-              <select
+              <select aria-label="Refinement count"
                 className="prop-select"
                 value={String(aiRefinements)}
                 onChange={(e) => setAiRefinements(Number(e.target.value))}
@@ -318,7 +319,7 @@ export function VectorAICreationPanel() {
       {generateMode === 'simplification' && (
         <div className="ai-profile-select">
           <label className="prop-mini-label">Target</label>
-          <select
+          <select aria-label="Simplification profile"
             className="prop-select"
             value={simplifyProfileId}
             onChange={(e) => setSimplifyProfileId(e.target.value)}
@@ -360,7 +361,7 @@ export function VectorAICreationPanel() {
       {session.sets.length > 0 && (
         <div className="ai-set-list">
           {session.sets.map((s) => (
-            <button
+            <button aria-pressed={selectedSetId === s.id}
               key={s.id}
               className={`ai-set-btn ${selectedSetId === s.id ? 'active' : ''}`}
               onClick={() => setSelectedSetId(s.id)}

@@ -1,3 +1,4 @@
+import { renameKey } from '../lib/editorKeys';
 import { useCallback, useState } from 'react';
 import { invoke } from '@tauri-apps/api/core';
 import { toast } from '../lib/toast';
@@ -133,7 +134,7 @@ export function SnapshotPanel() {
             <div key={snap.id} className={`snapshot-item ${isComparing ? 'comparing' : ''}`}>
               <div className="snapshot-item-info">
                 {renamingId === snap.id ? (
-                  <input
+                  <input aria-label="Snapshot name"
                     className="snapshot-rename-input"
                     value={renameValue}
                     onChange={(e) => setRenameValue(e.target.value)}
@@ -145,7 +146,7 @@ export function SnapshotPanel() {
                     autoFocus
                   />
                 ) : (
-                  <span
+                  <span role="button" tabIndex={0} aria-label={'Rename ' + snap.name} onKeyDown={renameKey}
                     className="snapshot-name"
                     onDoubleClick={() => handleStartRename(snap.id, snap.name)}
                     title="Double-click to rename"
@@ -158,7 +159,7 @@ export function SnapshotPanel() {
                 </span>
               </div>
               <div className="snapshot-item-actions">
-                <button
+                <button aria-pressed={isComparing}
                   className={`snapshot-compare-btn ${isComparing ? 'active' : ''}`}
                   onClick={() => handleToggleCompare(snap.id)}
                   title={isComparing ? 'Exit compare' : 'Compare with current canvas'}
