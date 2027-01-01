@@ -2075,6 +2075,84 @@
           "testsInside": true
         },
         {
+          "hash": "02d7ad006b89fac5115880773ca2aff3ca9d488d2d077ee1c7a9dd72c1ef120c",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "afterEach"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "vi"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "cleanup"
+                },
+                {
+                  "name": "fireEvent"
+                },
+                {
+                  "name": "render"
+                },
+                {
+                  "name": "screen"
+                }
+              ],
+              "purl": "pkg:npm/%40testing-library/react",
+              "specifier": "@testing-library/react",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40testing-library/user-event",
+              "specifier": "@testing-library/user-event",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "apps/desktop/src/app/AppShell.tsx"
+          ],
+          "packages": [
+            {
+              "manifest": "apps/desktop/package.json",
+              "purl": "pkg:npm/%40testing-library/react"
+            },
+            {
+              "manifest": "apps/desktop/package.json",
+              "purl": "pkg:npm/%40testing-library/user-event"
+            },
+            {
+              "manifest": "apps/desktop/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "apps/desktop/src/app/AppShell.shortcuts.test.tsx",
+          "testFramework": "vitest"
+        },
+        {
           "exports": [
             "AppShell"
           ],
@@ -2082,15 +2160,15 @@
             {
               "in": "AppShell",
               "kind": "catch",
-              "line": 91
+              "line": 92
             },
             {
               "in": "AppShell",
               "kind": "catch",
-              "line": 103
+              "line": 104
             }
           ],
-          "hash": "2d9f636301aea90c0dd1d43f5009ecd2426a4976c6d436ff8525772635c08a85",
+          "hash": "bdf74b1346cffc87fa781787bd05599b61b6bd8a7e1dabc9645de0d93a9fe453",
           "importNames": [
             {
               "form": "import",
@@ -2181,7 +2259,8 @@
             "apps/desktop/src/components/EditorStatusBar.tsx",
             "apps/desktop/src/components/ToastStack.tsx",
             "apps/desktop/src/components/ShortcutHelpOverlay.tsx",
-            "apps/desktop/src/lib/toast.ts"
+            "apps/desktop/src/lib/toast.ts",
+            "apps/desktop/src/lib/shortcutSettings.ts"
           ],
           "importsFiles": [
             "apps/desktop/src/components/BottomDock.tsx",
@@ -2202,6 +2281,7 @@
             "apps/desktop/src/components/VectorSourceBanner.tsx",
             "apps/desktop/src/components/VectorWorkspace.tsx",
             "apps/desktop/src/lib/seedSampleContent.ts",
+            "apps/desktop/src/lib/shortcutSettings.ts",
             "apps/desktop/src/lib/toast.ts",
             "packages/domain/src/index.ts",
             "packages/state/src/index.ts"
@@ -3885,7 +3965,7 @@
           "path": "apps/desktop/src/components/CameraKeyframePanel.tsx"
         },
         {
-          "hash": "a9c25a730f9f286501992004bad2b71ee8fbe339b493906ff003da027153361c",
+          "hash": "162f21e98de0134d2d1a1278b04d08dc0addd0ab8b86af60579aaca45782418b",
           "importNames": [
             {
               "form": "import",
@@ -3980,10 +4060,12 @@
             "packages/state/src/index.ts",
             "apps/desktop/src/test/helpers.ts",
             "packages/domain/src/index.ts",
-            "apps/desktop/src/components/CameraTimelineLane.tsx"
+            "apps/desktop/src/components/CameraTimelineLane.tsx",
+            "apps/desktop/src/lib/shortcutSettings.ts"
           ],
           "importsFiles": [
             "apps/desktop/src/components/CameraTimelineLane.tsx",
+            "apps/desktop/src/lib/shortcutSettings.ts",
             "apps/desktop/src/test/helpers.ts",
             "packages/domain/src/index.ts",
             "packages/state/src/index.ts"
@@ -4021,19 +4103,19 @@
             {
               "in": "CameraTimelineLane",
               "kind": "catch",
-              "line": 76
+              "line": 77
             },
             {
               "in": "CameraTimelineLane",
               "kind": "catch",
-              "line": 96
+              "line": 97
             }
           ],
-          "hash": "4b9996150ac6759dca71501fa5f9513b08b65563884a1590f2b785375f87df3a",
+          "hash": "70e4ee91fc7f93eafbd0a430708c017a1129edcfa50cb37d18173145e380fda2",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 2,
               "names": [
                 {
                   "name": "useCallback"
@@ -4057,7 +4139,7 @@
             },
             {
               "form": "import",
-              "line": 2,
+              "line": 3,
               "names": [
                 {
                   "name": "invoke"
@@ -4069,7 +4151,7 @@
             },
             {
               "form": "import",
-              "line": 3,
+              "line": 4,
               "names": [
                 {
                   "name": "useScenePlaybackStore"
@@ -4093,7 +4175,7 @@
             },
             {
               "form": "import",
-              "line": 10,
+              "line": 11,
               "names": [
                 {
                   "name": "CameraTimelineMarker",
@@ -4106,7 +4188,7 @@
             },
             {
               "form": "import",
-              "line": 11,
+              "line": 12,
               "names": [
                 {
                   "name": "SceneCameraKeyframe",
@@ -4127,10 +4209,12 @@
             }
           ],
           "importOrder": [
+            "apps/desktop/src/lib/shortcutSettings.ts",
             "packages/state/src/index.ts",
             "packages/domain/src/index.ts"
           ],
           "importsFiles": [
+            "apps/desktop/src/lib/shortcutSettings.ts",
             "packages/domain/src/index.ts",
             "packages/state/src/index.ts"
           ],
@@ -4155,7 +4239,7 @@
           "path": "apps/desktop/src/components/CameraTimelineLane.tsx"
         },
         {
-          "hash": "b0ae28f4434c1975ab3e5e87ec0f60962ddbc7269621ad1a88df3720118eafbd",
+          "hash": "3c10ccc2e21a74f8e3f5a8b1a9f9d3d15bf8894886f182608c08f89888efa2cf",
           "importNames": [
             {
               "form": "import",
@@ -4207,7 +4291,7 @@
             },
             {
               "form": "import",
-              "line": 4,
+              "line": 5,
               "names": [
                 {
                   "name": "default"
@@ -4219,7 +4303,7 @@
             },
             {
               "form": "import",
-              "line": 6,
+              "line": 7,
               "names": [
                 {
                   "name": "useCanvasViewStore"
@@ -4234,7 +4318,7 @@
             },
             {
               "form": "import",
-              "line": 7,
+              "line": 8,
               "names": [
                 {
                   "name": "useToolStore"
@@ -4246,7 +4330,7 @@
             },
             {
               "form": "import",
-              "line": 8,
+              "line": 9,
               "names": [
                 {
                   "name": "useProjectStore"
@@ -4258,7 +4342,7 @@
             },
             {
               "form": "import",
-              "line": 9,
+              "line": 10,
               "names": [
                 {
                   "name": "useSelectionStore"
@@ -4270,7 +4354,7 @@
             },
             {
               "form": "import",
-              "line": 10,
+              "line": 11,
               "names": [
                 {
                   "name": "useTimelineStore"
@@ -4282,7 +4366,7 @@
             },
             {
               "form": "import",
-              "line": 12,
+              "line": 13,
               "names": [
                 {
                   "name": "useSnapshotStore"
@@ -4294,7 +4378,7 @@
             },
             {
               "form": "import",
-              "line": 14,
+              "line": 15,
               "names": [
                 {
                   "name": "ToolId",
@@ -4307,7 +4391,7 @@
             },
             {
               "form": "import",
-              "line": 15,
+              "line": 16,
               "names": [
                 {
                   "name": "SHORTCUT_MANIFEST"
@@ -4320,6 +4404,7 @@
           ],
           "importOrder": [
             "apps/desktop/src/components/Canvas.tsx",
+            "apps/desktop/src/lib/shortcutSettings.ts",
             "apps/desktop/src/components/BottomDock.tsx",
             "packages/state/src/index.ts",
             "apps/desktop/src/lib/canvasFrameStore.ts",
@@ -4330,6 +4415,7 @@
             "apps/desktop/src/components/BottomDock.tsx",
             "apps/desktop/src/components/Canvas.tsx",
             "apps/desktop/src/lib/canvasFrameStore.ts",
+            "apps/desktop/src/lib/shortcutSettings.ts",
             "apps/desktop/src/test/helpers.ts",
             "packages/domain/src/index.ts",
             "packages/state/src/index.ts"
@@ -4367,124 +4453,124 @@
             {
               "in": "init",
               "kind": "catch",
-              "line": 222
+              "line": 223
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1076
+              "line": 1069
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1097
+              "line": 1090
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1117
+              "line": 1110
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1150
+              "line": 1143
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1179
+              "line": 1172
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1220
+              "line": 1213
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1250
+              "line": 1243
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1290
+              "line": 1283
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1307
+              "line": 1300
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1321
+              "line": 1314
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1331
+              "line": 1324
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1343
+              "line": 1336
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1355
+              "line": 1348
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1368
+              "line": 1361
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1400
+              "line": 1393
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1436
+              "line": 1429
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1475
+              "line": 1468
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1513
+              "line": 1506
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1526
+              "line": 1519
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1547
+              "line": 1540
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1573
+              "line": 1566
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1586
+              "line": 1579
             }
           ],
-          "hash": "2fcf4dc4615aede15a6f8ae6db3a7725db2b64289034b42c5991e7061150a70c",
+          "hash": "8eff11ffce61c85dc9f1099517de249426d32257f8aa477ecdd28ba7feaeba29",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 2,
               "names": [
                 {
                   "name": "useRef"
@@ -4508,7 +4594,7 @@
             },
             {
               "form": "import",
-              "line": 3,
+              "line": 4,
               "names": [
                 {
                   "name": "invoke"
@@ -4520,7 +4606,7 @@
             },
             {
               "form": "import",
-              "line": 4,
+              "line": 5,
               "names": [
                 {
                   "name": "useCanvasViewStore"
@@ -4532,7 +4618,7 @@
             },
             {
               "form": "import",
-              "line": 6,
+              "line": 7,
               "names": [
                 {
                   "name": "useToolStore"
@@ -4544,7 +4630,7 @@
             },
             {
               "form": "import",
-              "line": 7,
+              "line": 8,
               "names": [
                 {
                   "name": "useProjectStore"
@@ -4556,7 +4642,7 @@
             },
             {
               "form": "import",
-              "line": 8,
+              "line": 9,
               "names": [
                 {
                   "name": "useSelectionStore"
@@ -4568,7 +4654,7 @@
             },
             {
               "form": "import",
-              "line": 9,
+              "line": 10,
               "names": [
                 {
                   "name": "useTimelineStore"
@@ -4580,7 +4666,7 @@
             },
             {
               "form": "import",
-              "line": 10,
+              "line": 11,
               "names": [
                 {
                   "name": "useSnapshotStore"
@@ -4592,7 +4678,7 @@
             },
             {
               "form": "import",
-              "line": 11,
+              "line": 12,
               "names": [
                 {
                   "name": "useRangeSnapshotStore"
@@ -4604,7 +4690,7 @@
             },
             {
               "form": "import",
-              "line": 12,
+              "line": 13,
               "names": [
                 {
                   "name": "useAnchorStore"
@@ -4616,7 +4702,7 @@
             },
             {
               "form": "import",
-              "line": 13,
+              "line": 14,
               "names": [
                 {
                   "name": "useSliceStore"
@@ -4628,7 +4714,7 @@
             },
             {
               "form": "import",
-              "line": 14,
+              "line": 15,
               "names": [
                 {
                   "name": "isSketchTool"
@@ -4646,7 +4732,7 @@
             },
             {
               "form": "dynamic",
-              "line": 1540,
+              "line": 1533,
               "names": [
                 {
                   "name": "useRangeSnapshotStore"
@@ -4658,6 +4744,7 @@
             }
           ],
           "importOrder": [
+            "apps/desktop/src/lib/shortcutSettings.ts",
             "apps/desktop/src/components/LiveStatus.tsx",
             "packages/state/src/index.ts",
             "apps/desktop/src/components/PanControls.tsx",
@@ -4675,6 +4762,7 @@
             "apps/desktop/src/lib/canvasFrameStore.ts",
             "apps/desktop/src/lib/canvasPixelMath.ts",
             "apps/desktop/src/lib/canvasRenderHelpers.ts",
+            "apps/desktop/src/lib/shortcutSettings.ts",
             "apps/desktop/src/lib/syncLayers.ts",
             "apps/desktop/src/lib/toast.ts",
             "apps/desktop/src/lib/useCanvasPointerHandlers.ts",
@@ -11279,7 +11367,7 @@
           "path": "apps/desktop/src/components/SceneRestorePreviewPane.tsx"
         },
         {
-          "hash": "5c9dede9a6ac703551267c158c386ecfeef12dc55e5ffee204ef127fa2a2654e",
+          "hash": "f768ef2507f8ebc37cee9b8eb9c923438c630ca167f8dac0f2ae0277e5744213",
           "importNames": [
             {
               "form": "import",
@@ -11379,7 +11467,7 @@
           "exports": [
             "ShortcutHelpOverlay"
           ],
-          "hash": "9d9118ca6b5ec1e9f851bf4de0e499648f8b49612dd8963ab5734d2c522e5857",
+          "hash": "4b888a8c5fcbf3672cabc66dde29f05ff7a4b017d91f6ef55ddd87faa3360096",
           "importNames": [
             {
               "form": "import",
@@ -11390,12 +11478,18 @@
                 },
                 {
                   "name": "useRef"
+                },
+                {
+                  "name": "useState"
                 }
               ],
               "purl": "pkg:npm/react",
               "specifier": "react",
               "typeOnly": false
             }
+          ],
+          "importsFiles": [
+            "apps/desktop/src/lib/shortcutSettings.ts"
           ],
           "packages": [
             {
@@ -15149,11 +15243,11 @@
           "exports": [
             "VectorToolRail"
           ],
-          "hash": "c476079e7211efc8f4edba907c5f65634046683391e1b2b4365e72d541e65d28",
+          "hash": "a1cbe42a6a8518b8af1879a1df158e67fd45b4074220a375bec70e78b7cf2df9",
           "importNames": [
             {
               "form": "import",
-              "line": 2,
+              "line": 3,
               "names": [
                 {
                   "name": "useState"
@@ -15168,7 +15262,7 @@
             },
             {
               "form": "import",
-              "line": 4,
+              "line": 5,
               "names": [
                 {
                   "name": "Rgba",
@@ -15181,6 +15275,7 @@
             }
           ],
           "importOrder": [
+            "apps/desktop/src/lib/shortcutSettings.ts",
             "apps/desktop/src/lib/editorKeys.ts",
             "apps/desktop/src/components/VectorCanvas.tsx",
             "packages/domain/src/index.ts"
@@ -15188,6 +15283,7 @@
           "importsFiles": [
             "apps/desktop/src/components/VectorCanvas.tsx",
             "apps/desktop/src/lib/editorKeys.ts",
+            "apps/desktop/src/lib/shortcutSettings.ts",
             "packages/domain/src/index.ts"
           ],
           "packages": [
@@ -15206,11 +15302,11 @@
           "exports": [
             "VectorWorkspace"
           ],
-          "hash": "09da925a75e8d0241ed6b917345cef07e5c4d372ddecd13d07fcf835a3f76af9",
+          "hash": "42ae656fd0a2a4a3ed4e5897908d0f3e54683c850a9af989e61e4de6276c677e",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 2,
               "names": [
                 {
                   "name": "useState"
@@ -15228,7 +15324,7 @@
             },
             {
               "form": "import",
-              "line": 5,
+              "line": 6,
               "names": [
                 {
                   "name": "useVectorMasterStore"
@@ -15246,7 +15342,7 @@
             },
             {
               "form": "import",
-              "line": 6,
+              "line": 7,
               "names": [
                 {
                   "name": "CollapseOverlayData",
@@ -15259,7 +15355,7 @@
             },
             {
               "form": "import",
-              "line": 7,
+              "line": 8,
               "names": [
                 {
                   "name": "Rgba",
@@ -15276,6 +15372,7 @@
             }
           ],
           "importOrder": [
+            "apps/desktop/src/lib/shortcutSettings.ts",
             "apps/desktop/src/components/VectorCanvas.tsx",
             "apps/desktop/src/components/VectorToolRail.tsx",
             "apps/desktop/src/components/VectorLivePreview.tsx",
@@ -15286,6 +15383,7 @@
             "apps/desktop/src/components/VectorCanvas.tsx",
             "apps/desktop/src/components/VectorLivePreview.tsx",
             "apps/desktop/src/components/VectorToolRail.tsx",
+            "apps/desktop/src/lib/shortcutSettings.ts",
             "packages/domain/src/index.ts",
             "packages/state/src/index.ts"
           ],
@@ -16687,6 +16785,64 @@
           "path": "apps/desktop/src/lib/seedSampleContent.ts"
         },
         {
+          "hash": "6e5c5ff5da92b8e0c3b9fa20ef19619ef3c6e00969d168fe1979f4198926f8cb",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "afterEach"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "vi"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "apps/desktop/src/lib/shortcutSettings.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "apps/desktop/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "apps/desktop/src/lib/shortcutSettings.test.ts",
+          "testFramework": "vitest"
+        },
+        {
+          "exports": [
+            "characterShortcutsEnabled",
+            "ignoreEditorKey",
+            "setCharacterShortcuts"
+          ],
+          "failurePaths": [
+            {
+              "in": "characterShortcutsEnabled",
+              "kind": "catch",
+              "line": 8
+            },
+            {
+              "in": "setCharacterShortcuts",
+              "kind": "catch",
+              "line": 18
+            }
+          ],
+          "hash": "586c9b321aab36a0aa4cc22bc2e79023b5f1c8e4aa87b0d34943fe967b00ff31",
+          "path": "apps/desktop/src/lib/shortcutSettings.ts"
+        },
+        {
           "hash": "69c2aad4347b63337990bf44a8eb3b1f565e2872fc7bb402f0ca5d8a16f0fa43",
           "importNames": [
             {
@@ -17962,7 +18118,7 @@
         "node --test",
         "vitest"
       ],
-      "testedBy": 87,
+      "testedBy": 89,
       "unresolvedSites": 0
     },
     {
@@ -19384,7 +19540,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 142,
+      "testedBy": 143,
       "unresolvedSites": 0
     },
     {
@@ -33509,7 +33665,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 147,
+      "testedBy": 148,
       "unresolvedSites": 0
     }
   ],
@@ -33728,7 +33884,7 @@
         {
           "boundary": "desktop",
           "depth": 0,
-          "files": 208
+          "files": 211
         },
         {
           "boundary": "domain",
@@ -33937,6 +34093,13 @@
           "path": "apps/desktop/src/",
           "runKind": "checks",
           "via": "tsc apps/desktop/tsconfig.json"
+        },
+        {
+          "job": "desktop",
+          "matched": true,
+          "path": "apps/desktop/src/app/AppShell.shortcuts.test.tsx",
+          "runKind": "executes",
+          "via": "vitest apps/desktop/vitest.config.ts"
         },
         {
           "job": "desktop",
@@ -34362,6 +34525,13 @@
           "job": "desktop",
           "matched": true,
           "path": "apps/desktop/src/lib/playbackFrame.test.ts",
+          "runKind": "executes",
+          "via": "vitest apps/desktop/vitest.config.ts"
+        },
+        {
+          "job": "desktop",
+          "matched": true,
+          "path": "apps/desktop/src/lib/shortcutSettings.test.ts",
           "runKind": "executes",
           "via": "vitest apps/desktop/vitest.config.ts"
         },
@@ -35164,23 +35334,9 @@
           "path": "packages/state/src/spriteRaster.removeCorners.test.ts",
           "runKind": "executes",
           "via": "vitest"
-        },
-        {
-          "job": "test",
-          "matched": true,
-          "path": "packages/state/src/spriteRaster.test.ts",
-          "runKind": "executes",
-          "via": "vitest"
-        },
-        {
-          "job": "test",
-          "matched": true,
-          "path": "packages/state/src/spriteTransform.test.ts",
-          "runKind": "executes",
-          "via": "vitest"
         }
       ],
-      "runsCount": 220,
+      "runsCount": 222,
       "runsCut": true,
       "secrets": [],
       "sends": {
@@ -35240,7 +35396,7 @@
         {
           "config": "apps/desktop/vitest.config.ts",
           "dir": "apps/desktop",
-          "files": 68,
+          "files": 70,
           "job": "desktop",
           "runner": "vitest",
           "step": "Test desktop",
@@ -36025,8 +36181,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "19b3824a7454d61db3b0e8170dfbe7b2dcb834b7",
-    "tracked": 884
+    "commit": "8e7a4b2469a17ac775483c8584d59345d778c5d9",
+    "tracked": 887
   },
   "landings": [
     {
@@ -37453,7 +37609,7 @@
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 217,
+  "testFiles": 219,
   "unassigned": [],
   "workspaces": [
     "apps/desktop",

@@ -1,3 +1,4 @@
+import { ignoreEditorKey } from '../lib/shortcutSettings';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { invoke } from '@tauri-apps/api/core';
 import {
@@ -164,10 +165,7 @@ export function CameraTimelineLane() {
   // --- Keyboard shortcuts (scene mode only — component only renders in scene mode) ---
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      // Suppress when typing in input fields
-      const tag = (e.target as HTMLElement)?.tagName;
-      if (tag === 'INPUT' || tag === 'TEXTAREA' || (e.target as HTMLElement)?.isContentEditable) return;
-      if (e.repeat) return;
+      if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || ignoreEditorKey(e)) return;
 
       if (e.key === '[' && !e.shiftKey && !e.ctrlKey && !e.metaKey && !e.altKey) {
         e.preventDefault();

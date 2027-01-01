@@ -24,7 +24,12 @@ describe('ShortcutHelpOverlay', () => {
     const close = screen.getByRole('button', { name: 'Close shortcuts' });
     expect(close).toHaveFocus();
     await user.tab();
+    const toggle = screen.getByRole('checkbox', { name: 'Enable single-character shortcuts' });
+    expect(toggle).toHaveFocus();
+    await user.tab();
     expect(close).toHaveFocus();
+    await user.tab({ shift: true });
+    expect(toggle).toHaveFocus();
     await user.tab({ shift: true });
     expect(close).toHaveFocus();
     const editorKey = vi.fn();

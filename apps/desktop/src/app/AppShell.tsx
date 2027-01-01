@@ -22,6 +22,7 @@ import { EditorStatusBar } from '../components/EditorStatusBar';
 import { ToastStack } from '../components/ToastStack';
 import { ShortcutHelpOverlay } from '../components/ShortcutHelpOverlay';
 import { toast } from '../lib/toast';
+import { ignoreEditorKey } from '../lib/shortcutSettings';
 
 const AUTOSAVE_INTERVAL_MS = 30_000; // 30 seconds
 
@@ -110,15 +111,13 @@ export function AppShell() {
   // Ctrl+S keyboard shortcut
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.isComposing || e.keyCode === 229) return;
       if ((e.ctrlKey || e.metaKey) && e.code === 'KeyS' && !e.shiftKey) {
         e.preventDefault();
         handleSave();
       }
-      if (e.key === '?' && !e.ctrlKey && !e.metaKey) {
-        const tag = (e.target as HTMLElement).tagName;
-        if (tag !== 'INPUT' && tag !== 'TEXTAREA') {
-          setShowHelp((v) => !v);
-        }
+      if (e.key === '?' && !e.ctrlKey && !e.metaKey && !e.altKey && !e.repeat && !ignoreEditorKey(e)) {
+        setShowHelp((v) => !v);
       }
     };
     window.addEventListener('keydown', handleKeyDown);

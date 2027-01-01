@@ -6,6 +6,7 @@ import { getMockInvoke } from '../test/helpers';
 import type { SceneCameraKeyframe } from '@glyphstudio/domain';
 
 import { CameraTimelineLane } from '../components/CameraTimelineLane';
+import { setCharacterShortcuts } from '../lib/shortcutSettings';
 
 const KF_A: SceneCameraKeyframe = { tick: 0, x: 0, y: 0, zoom: 1.0, interpolation: 'linear', name: 'Start' };
 const KF_B: SceneCameraKeyframe = { tick: 24, x: 100, y: 50, zoom: 2.0, interpolation: 'hold', name: 'Mid' };
@@ -186,6 +187,23 @@ describe('CameraTimelineLane', () => {
       });
       window.dispatchEvent(event);
     }
+
+    it('guards scene navigation and key creation while disabled', () => {
+      seedStore({ cameraKeyframes: [KF_A, KF_B], totalTicks: 60, currentTick: 30, selectedKeyframeTick: 24 });
+      render(<CameraTimelineLane />);
+      setCharacterShortcuts(false);
+      act(() => {
+        pressKey('[');
+        pressKey('{', { shiftKey: true });
+        pressKey('j');
+        pressKey('K', { shiftKey: true });
+      });
+      expect(useScenePlaybackStore.getState().currentTick).toBe(30);
+      expect(mock.fn.mock.calls.map(c => c[0])).not.toContain('add_scene_camera_keyframe');
+      setCharacterShortcuts(true);
+      act(() => pressKey('['));
+      expect(useScenePlaybackStore.getState().currentTick).toBe(24);
+    });
 
     it('[ navigates to previous key', () => {
       seedStore({ cameraKeyframes: [KF_A, KF_B], totalTicks: 60, currentTick: 30 });

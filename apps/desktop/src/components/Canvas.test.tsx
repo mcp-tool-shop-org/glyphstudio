@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen, cleanup, act } from '@testing-library/react';
 import { Canvas } from '../components/Canvas';
+import { setCharacterShortcuts } from '../lib/shortcutSettings';
 import userEvent from '@testing-library/user-event';
 import { BottomDock } from './BottomDock';
 import { useCanvasViewStore, useSliceStore } from '@glyphstudio/state';
@@ -485,6 +486,28 @@ describe('Canvas component', () => {
   });
 
   describe('keyboard dispatch', () => {
+    it('applies the preference live to tools and shifted punctuation while keeping command undo', async () => {
+      seedStores();
+      useToolStore.setState({ activeTool: 'pencil', primaryColor: { r: 100, g: 100, b: 100, a: 255 } });
+      render(<Canvas />);
+      const press = (code: string, options: KeyboardEventInit = {}) =>
+        window.dispatchEvent(new KeyboardEvent('keydown', { code, bubbles: true, ...options }));
+      setCharacterShortcuts(false);
+      await act(async () => {
+        press('KeyE');
+        press('BracketLeft', { key: '{', shiftKey: true });
+        press('KeyZ', { metaKey: true });
+      });
+      expect(mock.fn).toHaveBeenCalledWith('undo');
+      expect(useToolStore.getState().activeTool).toBe('pencil');
+      expect(useToolStore.getState().primaryColor.r).toBe(100);
+      setCharacterShortcuts(true);
+      act(() => { press('KeyE', { isComposing: true }); });
+      expect(useToolStore.getState().activeTool).toBe('pencil');
+      act(() => { press('KeyE'); });
+      expect(useToolStore.getState().activeTool).toBe('eraser');
+    });
+
     it('Ctrl+Z invokes undo', async () => {
       seedStores();
       render(<Canvas />);

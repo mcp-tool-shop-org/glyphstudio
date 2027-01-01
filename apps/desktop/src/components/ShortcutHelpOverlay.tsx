@@ -1,4 +1,5 @@
-import { useLayoutEffect, useRef } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
+import { characterShortcutsEnabled, setCharacterShortcuts } from '../lib/shortcutSettings';
 
 interface ShortcutHelpOverlayProps {
   isOpen: boolean;
@@ -17,8 +18,8 @@ const SHORTCUT_SECTIONS: Array<{ heading: string; rows: Array<[string, string]> 
       ['L', 'Line'],
       ['M', 'Move'],
       ['V', 'Select'],
-      ['[', 'Decrease brush size'],
-      [']', 'Increase brush size'],
+      ['[', 'Darken primary color'],
+      [']', 'Lighten primary color'],
     ],
   },
   {
@@ -55,6 +56,8 @@ const SHORTCUT_SECTIONS: Array<{ heading: string; rows: Array<[string, string]> 
 export function ShortcutHelpOverlay({ isOpen, onClose }: ShortcutHelpOverlayProps) {
   const dialog = useRef<HTMLDialogElement>(null);
   const close = useRef<HTMLButtonElement>(null);
+  const [enabled, setEnabled] = useState(characterShortcutsEnabled);
+  const [saved, setSaved] = useState(true);
   useLayoutEffect(() => {
     if (!isOpen) return;
     const surface = dialog.current!;
@@ -77,7 +80,8 @@ export function ShortcutHelpOverlay({ isOpen, onClose }: ShortcutHelpOverlayProp
       onCancel={event => { event.preventDefault(); onClose(); }}
       onKeyDown={event => {
         event.stopPropagation();
-        if (event.key === 'Escape' || (event.key === '?' && !event.ctrlKey && !event.metaKey)) {
+        if (event.nativeEvent.isComposing) return;
+        if (event.key === 'Escape' || (enabled && event.key === '?' && !event.repeat && !event.ctrlKey && !event.metaKey && !event.altKey)) {
           event.preventDefault();
           onClose();
         } else if (event.key === 'Tab') {
@@ -118,6 +122,16 @@ export function ShortcutHelpOverlay({ isOpen, onClose }: ShortcutHelpOverlayProp
           </button>
         </div>
         <div className="shortcut-overlay-body">
+          <label>
+            <input type="checkbox" checked={enabled} onChange={event => {
+              const checked = event.currentTarget.checked;
+              setSaved(setCharacterShortcuts(checked));
+              setEnabled(checked);
+            }} /> Enable single-character shortcuts
+          </label>
+          <p>Includes letters, digits, punctuation, Space and shifted characters.
+            Ctrl and Command shortcuts stay available. Use the Help button to return here.</p>
+          {!saved && <p role="status">This setting applies only to this session because storage is unavailable.</p>}
           {SHORTCUT_SECTIONS.map((section) => (
             <section key={section.heading} className="shortcut-section">
               <h3 className="shortcut-section-heading">{section.heading}</h3>
