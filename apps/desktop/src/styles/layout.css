@@ -138,6 +138,7 @@
 .tool-btn {
   width: 100%;
   height: 26px;
+  min-height: 24px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -211,6 +212,7 @@
 
 .sketch-setting-row {
   display: flex;
+  min-height: 24px;
   align-items: center;
   gap: 2px;
   font-size: 10px;
@@ -242,6 +244,7 @@
 }
 
 .sketch-reset-btn {
+  min-height: 24px;
   background: none;
   border: 1px solid var(--border-panel);
   color: var(--text-secondary);
@@ -268,9 +271,27 @@
   padding: 6px 0;
 }
 
+/* Let the rail scroll instead of compressing adjacent actions. */
+.tool-rail .color-swap-btn,
+.tool-rail .color-replace-btn,
+.tool-rail .qps-swatch,
+.tool-rail .qps-swatch-remove,
+.tool-rail .brush-preset-btn,
+.tool-rail .dither-pattern-btn {
+  min-width: 24px;
+  min-height: 24px;
+}
+
+.tool-rail :is(.brush-presets, .dither-patterns, .qps-swatch-grid, .qps-swatch-wrap) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+
 .color-swatch {
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
   border-radius: 3px;
   border: 1px solid var(--border-panel);
 }
@@ -4043,6 +4064,8 @@
 }
 
 .asset-browser-refresh {
+  min-width: 24px;
+  min-height: 24px;
   background: none;
   border: none;
   color: var(--text-muted);
@@ -4556,6 +4579,7 @@
 }
 
 .asset-catalog-package-btn {
+  min-height: 24px;
   font-size: 10px;
   padding: 2px 8px;
   border: 1px solid var(--border);
@@ -10322,6 +10346,13 @@
 
 .path-point-row:hover {
   background: rgba(255, 255, 255, 0.05);
+}
+
+.path-point-row .path-point-type-btn,
+.path-point-row .shape-action-btn,
+.path-point-row .prop-action-btn-sm {
+  min-width: 24px;
+  min-height: 24px;
 }
 
 .path-point-idx {
