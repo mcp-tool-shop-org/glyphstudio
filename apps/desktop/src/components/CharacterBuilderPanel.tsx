@@ -376,7 +376,7 @@ export function CharacterBuilderPanel({ partCatalog = [], onLibraryChange, onPla
               Unsaved changes
             </span>
           )}
-          <span className="char-build-status" data-testid="char-build-status">
+          <span role="status" className="char-build-status" data-testid="char-build-status">
             {activeSavedBuildId ? (isDirty ? 'Modified' : 'Saved') : 'New build'}
           </span>
         </div>

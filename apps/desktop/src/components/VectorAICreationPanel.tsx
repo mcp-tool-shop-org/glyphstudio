@@ -305,9 +305,9 @@ export function VectorAICreationPanel() {
           >
             {aiLoading ? 'Generating...' : `Generate with Ollama (${aiRefinements} critique rounds)`}
           </button>
-          {aiError && <div className="ai-error">{aiError}</div>}
+          {aiError && <div role="alert" className="ai-error">{aiError}</div>}
           {aiLog.length > 0 && (
-            <div className="ai-log">
+            <div role="log" className="ai-log">
               {aiLog.map((line, i) => <div key={i} className="ai-log-line">{line}</div>)}
             </div>
           )}

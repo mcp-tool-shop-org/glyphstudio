@@ -190,7 +190,7 @@ export function SceneInstancesPanel({ partCatalog = [] }: { partCatalog?: Charac
         <span className="scene-instances-count">{instances.length}</span>
       </div>
 
-      {error && <span className="scene-instances-error">{error}</span>}
+      {error && <span role="alert" className="scene-instances-error">{error}</span>}
 
       <div className="scene-instances-list">
         {sorted.map((inst) => {

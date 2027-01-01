@@ -24,7 +24,7 @@ function StepRow({ label, description, result, isActive }: {
       <div className="wf-step-body">
         <span className="wf-step-label">{label}</span>
         {result?.summary && <span className="wf-step-summary">{result.summary}</span>}
-        {result?.error && <span className="wf-step-error">{result.error}</span>}
+        {result?.error && <span role="alert" className="wf-step-error">{result.error}</span>}
         {!result && !isActive && <span className="wf-step-desc">{description}</span>}
         {result?.durationMs !== undefined && result.durationMs > 0 && (
           <span className="wf-step-duration">{result.durationMs}ms</span>

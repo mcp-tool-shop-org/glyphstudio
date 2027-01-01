@@ -31,6 +31,36 @@ concurrency:
 permissions: {}
 
 jobs:
+  submission:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - name: Round-trip a local submission without dispatching
+        env:
+          INPUT_NOTES: |-
+            Exported "sky" and "sea"
+            Reopened the sprite
+          INPUT_BLOCKING_REASON: 'Missing preview'
+          INPUT_SCREENSHOT_URL: 'https://example.org/sprite.png'
+          INPUT_FAILED_STEPS: 'draw-content, verify-export'
+          INPUT_SCENARIO: export-roundtrip-16x16
+          INPUT_EXECUTION_MODE: human
+          INPUT_VERDICT: blocked
+        run: |
+          bash .github/scripts/build-submission.sh
+          jq -e '
+            .ref.branch == env.GITHUB_REF_NAME and
+            (.scenario_results[0] |
+              .notes == env.INPUT_NOTES and
+              .blocking_reason == env.INPUT_BLOCKING_REASON and
+              .evidence[0].url == env.INPUT_SCREENSHOT_URL and
+              [.step_results[].status] == ["pass","pass","fail","pass","fail"])
+          ' "$RUNNER_TEMP/submission.json"
+
   test:
     runs-on: ubuntu-latest
     permissions:
@@ -129,6 +159,9 @@ jobs:
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+
+      - name: Check desktop contrast against the source stylesheets
+        run: node --test apps/desktop/src/styles/contrast.test.mjs
 
       - name: Typecheck desktop
         run: pnpm --filter @glyphstudio/desktop typecheck
