@@ -246,7 +246,7 @@ export function AnalysisPanel() {
           </>
         )}
 
-        {error && <span className="analysis-error">{error}</span>}
+        {error && <span role="alert" className="analysis-error">{error}</span>}
       </div>
     </div>
   );

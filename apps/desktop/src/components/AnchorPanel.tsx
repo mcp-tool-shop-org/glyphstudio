@@ -461,9 +461,9 @@ export function AnchorPanel() {
         </button>
       )}
 
-      {savePresetMsg && <div className="anchor-success">{savePresetMsg}</div>}
-      {propagateMsg && <div className="anchor-success">{propagateMsg}</div>}
-      {error && <div className="anchor-error">{error}</div>}
+      {savePresetMsg && <div role="status" className="anchor-success">{savePresetMsg}</div>}
+      {propagateMsg && <div role="status" className="anchor-success">{propagateMsg}</div>}
+      {error && <div role="alert" className="anchor-error">{error}</div>}
     </div>
   );
 }

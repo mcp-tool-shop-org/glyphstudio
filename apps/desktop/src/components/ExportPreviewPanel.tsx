@@ -728,7 +728,7 @@ export function ExportPreviewPanel() {
           <span className="export-preview-loading">Calculating layout...</span>
         )}
         {previewState === 'error' && (
-          <span className="export-preview-error">{errorMsg}</span>
+          <span role="alert" className="export-preview-error">{errorMsg}</span>
         )}
         {(previewState === 'ready' || previewState === 'stale') && preview && (
           <>
@@ -837,7 +837,7 @@ export function ExportPreviewPanel() {
 
       {/* Export result summary */}
       {exportResult && (
-        <div className="export-result-summary">
+        <div role="status" className="export-result-summary">
           <span className="export-result-success">
             Exported {exportResult.frameCount} frame{exportResult.frameCount !== 1 ? 's' : ''}
             {exportResult.clipCount > 0 && ` from ${exportResult.clipCount} clip${exportResult.clipCount !== 1 ? 's' : ''}`}
@@ -1014,7 +1014,7 @@ export function ExportPreviewPanel() {
 
           {/* Bundle result */}
           {bundleResult && (
-            <div className="export-result-summary">
+            <div role="status" className="export-result-summary">
               <span className="export-result-success">
                 Bundle exported ({bundleResult.format})
                 {pkgMeta.packageName && ` — ${pkgMeta.packageName} v${pkgMeta.version}`}

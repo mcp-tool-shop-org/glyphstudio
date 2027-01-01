@@ -164,7 +164,7 @@ export function ReferencePanel() {
         style={{ display: 'none' }}
       />
 
-      {error && <div className="ref-error">{error}</div>}
+      {error && <div role="alert" className="ref-error">{error}</div>}
 
       {images.length === 0 ? (
         <div className="ref-empty">
