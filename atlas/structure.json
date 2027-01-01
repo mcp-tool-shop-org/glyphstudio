@@ -13527,10 +13527,112 @@
           "path": "apps/desktop/src/components/VectorAICreationPanel.tsx"
         },
         {
+          "hash": "dedf23b1b192357df46cdd3fc64a50e13d297c81c5dfa8bdb61651c4e5de21ca",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "afterEach"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "vi"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "act"
+                },
+                {
+                  "name": "cleanup"
+                },
+                {
+                  "name": "fireEvent"
+                },
+                {
+                  "name": "render"
+                },
+                {
+                  "name": "screen"
+                }
+              ],
+              "purl": "pkg:npm/%40testing-library/react",
+              "specifier": "@testing-library/react",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40testing-library/user-event",
+              "specifier": "@testing-library/user-event",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "useVectorMasterStore"
+                }
+              ],
+              "purl": "pkg:npm/%40glyphstudio/state",
+              "specifier": "@glyphstudio/state",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "packages/state/src/index.ts",
+            "apps/desktop/src/components/VectorCanvas.tsx"
+          ],
+          "importsFiles": [
+            "apps/desktop/src/components/VectorCanvas.tsx",
+            "packages/state/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "apps/desktop/package.json",
+              "purl": "pkg:npm/%40glyphstudio/state"
+            },
+            {
+              "manifest": "apps/desktop/package.json",
+              "purl": "pkg:npm/%40testing-library/react"
+            },
+            {
+              "manifest": "apps/desktop/package.json",
+              "purl": "pkg:npm/%40testing-library/user-event"
+            },
+            {
+              "manifest": "apps/desktop/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "apps/desktop/src/components/VectorCanvas.test.tsx",
+          "testFramework": "vitest"
+        },
+        {
           "exports": [
             "VectorCanvas"
           ],
-          "hash": "c92aff82e133b47eff11a6b26648512cd819366837eba6ef83580c47fc238b62",
+          "hash": "7ec118d329d3037443a3906534bf7c7f884d40228c052877c3466ee1733b4c5f",
           "importNames": [
             {
               "form": "import",
@@ -13575,7 +13677,7 @@
             },
             {
               "form": "import",
-              "line": 3,
+              "line": 4,
               "names": [
                 {
                   "name": "CollapseOverlayData",
@@ -13588,7 +13690,7 @@
             },
             {
               "form": "import",
-              "line": 4,
+              "line": 5,
               "names": [
                 {
                   "name": "VectorShape",
@@ -13625,7 +13727,7 @@
             },
             {
               "form": "import",
-              "line": 13,
+              "line": 14,
               "names": [
                 {
                   "name": "DEFAULT_VECTOR_TRANSFORM"
@@ -13647,9 +13749,11 @@
           ],
           "importOrder": [
             "packages/state/src/index.ts",
+            "apps/desktop/src/components/PanControls.tsx",
             "packages/domain/src/index.ts"
           ],
           "importsFiles": [
+            "apps/desktop/src/components/PanControls.tsx",
             "packages/domain/src/index.ts",
             "packages/state/src/index.ts"
           ],
@@ -17294,7 +17398,7 @@
           "path": "apps/desktop/src/styles/globals.css"
         },
         {
-          "hash": "a444b416821d63a4af04070ad15054eb87b600f6f28c888d190672f0fbe82fee",
+          "hash": "c3950fe8451d3a078acd4405a8e04a3b1ce2d434f719928645fcfa3004b54bb8",
           "path": "apps/desktop/src/styles/layout.css"
         },
         {
@@ -17828,7 +17932,7 @@
         "node --test",
         "vitest"
       ],
-      "testedBy": 86,
+      "testedBy": 87,
       "unresolvedSites": 0
     },
     {
@@ -19250,7 +19354,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 141,
+      "testedBy": 142,
       "unresolvedSites": 0
     },
     {
@@ -33375,7 +33479,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 146,
+      "testedBy": 147,
       "unresolvedSites": 0
     }
   ],
@@ -33594,7 +33698,7 @@
         {
           "boundary": "desktop",
           "depth": 0,
-          "files": 207
+          "files": 208
         },
         {
           "boundary": "domain",
@@ -34095,6 +34199,13 @@
           "job": "desktop",
           "matched": true,
           "path": "apps/desktop/src/components/VectorAICreationPanel.test.tsx",
+          "runKind": "executes",
+          "via": "vitest apps/desktop/vitest.config.ts"
+        },
+        {
+          "job": "desktop",
+          "matched": true,
+          "path": "apps/desktop/src/components/VectorCanvas.test.tsx",
           "runKind": "executes",
           "via": "vitest apps/desktop/vitest.config.ts"
         },
@@ -35037,16 +35148,9 @@
           "path": "packages/state/src/spriteTransform.test.ts",
           "runKind": "executes",
           "via": "vitest"
-        },
-        {
-          "job": "test",
-          "matched": true,
-          "path": "packages/state/src/spriteValidation.test.ts",
-          "runKind": "executes",
-          "via": "vitest"
         }
       ],
-      "runsCount": 219,
+      "runsCount": 220,
       "runsCut": true,
       "secrets": [],
       "sends": {
@@ -35106,7 +35210,7 @@
         {
           "config": "apps/desktop/vitest.config.ts",
           "dir": "apps/desktop",
-          "files": 67,
+          "files": 68,
           "job": "desktop",
           "runner": "vitest",
           "step": "Test desktop",
@@ -35891,8 +35995,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "6d593549e5249d06e758c0608b1d814311d3b5ae",
-    "tracked": 883
+    "commit": "2baf3876bea28d9c145f07d4915e2541cae2b17c",
+    "tracked": 884
   },
   "landings": [
     {
@@ -37319,7 +37423,7 @@
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 216,
+  "testFiles": 217,
   "unassigned": [],
   "workspaces": [
     "apps/desktop",
