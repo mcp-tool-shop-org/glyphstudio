@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen, cleanup, act } from '@testing-library/react';
 import { Canvas } from '../components/Canvas';
+import userEvent from '@testing-library/user-event';
 import { BottomDock } from './BottomDock';
 import { useCanvasViewStore, useSliceStore } from '@glyphstudio/state';
 import { useToolStore } from '@glyphstudio/state';
@@ -213,6 +214,28 @@ describe('Canvas component', () => {
     mock.on('list_slice_regions', () => []);
   });
   afterEach(cleanup);
+
+  it('pans the viewport at screen resolution without changing selection, frame or playback', async () => {
+    seedStores({ zoom: 8, hasSelection: true, frameCount: 3 });
+    const view = useCanvasViewStore.getState;
+    view().setPan(0, 0);
+    await act(async () => { render(<Canvas />); });
+    const version = useCanvasFrameStore.getState().committedVersion;
+    const user = userEvent.setup();
+    const pan = screen.getByRole('button', { name: 'Pan sprite viewport right 32 pixels' });
+    await user.click(pan);
+    expect(pan).toHaveFocus();
+    expect(view().panX).toBe(-32);
+    await user.click(screen.getByRole('button', { name: 'Use one-pixel steps for sprite viewport' }));
+    screen.getByRole('button', { name: 'Pan sprite viewport up one pixel' }).focus();
+    await user.keyboard(' ');
+    expect(view().panY).toBe(1);
+    expect(view().zoom).toBe(8);
+    expect(useSelectionStore.getState().hasSelection).toBe(true);
+    expect(useTimelineStore.getState().playing).toBe(false);
+    expect(useCanvasFrameStore.getState().committedVersion).toBe(version);
+    act(() => { view().setPan(0, 0); });
+  });
 
   describe('status bar rendering', () => {
     it('shows canvas dimensions', () => {
