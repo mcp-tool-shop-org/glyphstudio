@@ -112,6 +112,33 @@ describe('VectorPropertiesPanel — path controls', () => {
     expect(screen.getByText('path')).toBeTruthy();
   });
 
+  it('nudges a single vertex without moving its neighbors or curve handles', async () => {
+    const user = userEvent.setup();
+    const id = seedPathShape();
+    const editor = useVectorMasterStore.getState;
+    const before = editor().document!.shapes[0].geometry;
+    if (before.kind !== 'path') throw new Error('Expected path');
+    render(<VectorPropertiesPanel />);
+    await user.click(screen.getByLabelText('Move point 0', { selector: 'summary' }));
+    const left = screen.getByRole('button', { name: 'Move point 0 left one unit' });
+    await user.click(left);
+    expect(left).toHaveFocus();
+    await user.keyboard('{Enter}');
+    const after = editor().document!.shapes[0].geometry;
+    if (after.kind !== 'path') throw new Error('Expected path');
+    expect(after.points[0]).toEqual({ ...before.points[0], x: -2 });
+    expect(after.points.slice(1)).toEqual(before.points.slice(1));
+    expect(after.segments).toEqual(before.segments);
+    expect(editor().selectedShapeIds).toEqual([id]);
+  });
+
+  it('does not expose point movement for a locked shape', () => {
+    const id = seedPathShape();
+    useVectorMasterStore.getState().setShapeLocked(id, true);
+    render(<VectorPropertiesPanel />);
+    expect(screen.queryByLabelText('Move point 0', { selector: 'summary' })).toBeNull();
+  });
+
   it('can delete a point from path', async () => {
     const user = userEvent.setup();
     const id = seedPathShape();

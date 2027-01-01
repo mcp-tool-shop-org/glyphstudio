@@ -10275,8 +10275,19 @@
   overflow-y: auto;
 }
 
+.path-movement summary {
+  cursor: pointer;
+  min-height: 24px;
+  line-height: 24px;
+  padding: 0 4px;
+  color: var(--text-primary);
+}
+
+.path-movement[open] { flex-basis: 100%; }
+
 .path-point-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 4px;
   font-size: 10px;
