@@ -4155,7 +4155,7 @@
           "path": "apps/desktop/src/components/CameraTimelineLane.tsx"
         },
         {
-          "hash": "17cfdf2d7b71716037e617537ec5287f240a4b23a50997717f3f8baf4e0c0081",
+          "hash": "b0ae28f4434c1975ab3e5e87ec0f60962ddbc7269621ad1a88df3720118eafbd",
           "importNames": [
             {
               "form": "import",
@@ -4207,7 +4207,19 @@
             },
             {
               "form": "import",
-              "line": 5,
+              "line": 4,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40testing-library/user-event",
+              "specifier": "@testing-library/user-event",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 6,
               "names": [
                 {
                   "name": "useCanvasViewStore"
@@ -4222,7 +4234,7 @@
             },
             {
               "form": "import",
-              "line": 6,
+              "line": 7,
               "names": [
                 {
                   "name": "useToolStore"
@@ -4234,7 +4246,7 @@
             },
             {
               "form": "import",
-              "line": 7,
+              "line": 8,
               "names": [
                 {
                   "name": "useProjectStore"
@@ -4246,7 +4258,7 @@
             },
             {
               "form": "import",
-              "line": 8,
+              "line": 9,
               "names": [
                 {
                   "name": "useSelectionStore"
@@ -4258,7 +4270,7 @@
             },
             {
               "form": "import",
-              "line": 9,
+              "line": 10,
               "names": [
                 {
                   "name": "useTimelineStore"
@@ -4270,7 +4282,7 @@
             },
             {
               "form": "import",
-              "line": 11,
+              "line": 12,
               "names": [
                 {
                   "name": "useSnapshotStore"
@@ -4282,7 +4294,7 @@
             },
             {
               "form": "import",
-              "line": 13,
+              "line": 14,
               "names": [
                 {
                   "name": "ToolId",
@@ -4295,7 +4307,7 @@
             },
             {
               "form": "import",
-              "line": 14,
+              "line": 15,
               "names": [
                 {
                   "name": "SHORTCUT_MANIFEST"
@@ -4337,6 +4349,10 @@
             },
             {
               "manifest": "apps/desktop/package.json",
+              "purl": "pkg:npm/%40testing-library/user-event"
+            },
+            {
+              "manifest": "apps/desktop/package.json",
               "purl": "pkg:npm/vitest"
             }
           ],
@@ -4351,120 +4367,120 @@
             {
               "in": "init",
               "kind": "catch",
-              "line": 221
+              "line": 222
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1075
+              "line": 1076
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1096
+              "line": 1097
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1116
+              "line": 1117
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1149
+              "line": 1150
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1178
+              "line": 1179
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1219
+              "line": 1220
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1249
+              "line": 1250
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1289
+              "line": 1290
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1306
+              "line": 1307
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1320
+              "line": 1321
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1330
+              "line": 1331
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1342
+              "line": 1343
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1354
+              "line": 1355
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1367
+              "line": 1368
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1399
+              "line": 1400
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1435
+              "line": 1436
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1474
+              "line": 1475
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1512
+              "line": 1513
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1525
+              "line": 1526
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1546
+              "line": 1547
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1572
+              "line": 1573
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1585
+              "line": 1586
             }
           ],
-          "hash": "a383c50f43e0c35c19047f0e7401ba45678e7e8e5d6eb05ddf2740cd4eff3db5",
+          "hash": "2fcf4dc4615aede15a6f8ae6db3a7725db2b64289034b42c5991e7061150a70c",
           "importNames": [
             {
               "form": "import",
@@ -4516,7 +4532,7 @@
             },
             {
               "form": "import",
-              "line": 5,
+              "line": 6,
               "names": [
                 {
                   "name": "useToolStore"
@@ -4528,7 +4544,7 @@
             },
             {
               "form": "import",
-              "line": 6,
+              "line": 7,
               "names": [
                 {
                   "name": "useProjectStore"
@@ -4540,7 +4556,7 @@
             },
             {
               "form": "import",
-              "line": 7,
+              "line": 8,
               "names": [
                 {
                   "name": "useSelectionStore"
@@ -4552,7 +4568,7 @@
             },
             {
               "form": "import",
-              "line": 8,
+              "line": 9,
               "names": [
                 {
                   "name": "useTimelineStore"
@@ -4564,7 +4580,7 @@
             },
             {
               "form": "import",
-              "line": 9,
+              "line": 10,
               "names": [
                 {
                   "name": "useSnapshotStore"
@@ -4576,7 +4592,7 @@
             },
             {
               "form": "import",
-              "line": 10,
+              "line": 11,
               "names": [
                 {
                   "name": "useRangeSnapshotStore"
@@ -4588,7 +4604,7 @@
             },
             {
               "form": "import",
-              "line": 11,
+              "line": 12,
               "names": [
                 {
                   "name": "useAnchorStore"
@@ -4600,7 +4616,7 @@
             },
             {
               "form": "import",
-              "line": 12,
+              "line": 13,
               "names": [
                 {
                   "name": "useSliceStore"
@@ -4612,7 +4628,7 @@
             },
             {
               "form": "import",
-              "line": 13,
+              "line": 14,
               "names": [
                 {
                   "name": "isSketchTool"
@@ -4630,7 +4646,7 @@
             },
             {
               "form": "dynamic",
-              "line": 1539,
+              "line": 1540,
               "names": [
                 {
                   "name": "useRangeSnapshotStore"
@@ -4644,6 +4660,7 @@
           "importOrder": [
             "apps/desktop/src/components/LiveStatus.tsx",
             "packages/state/src/index.ts",
+            "apps/desktop/src/components/PanControls.tsx",
             "packages/domain/src/index.ts",
             "apps/desktop/src/lib/canvasFrameStore.ts",
             "apps/desktop/src/lib/syncLayers.ts",
@@ -4654,6 +4671,7 @@
           ],
           "importsFiles": [
             "apps/desktop/src/components/LiveStatus.tsx",
+            "apps/desktop/src/components/PanControls.tsx",
             "apps/desktop/src/lib/canvasFrameStore.ts",
             "apps/desktop/src/lib/canvasPixelMath.ts",
             "apps/desktop/src/lib/canvasRenderHelpers.ts",
@@ -17276,7 +17294,7 @@
           "path": "apps/desktop/src/styles/globals.css"
         },
         {
-          "hash": "72c450a1f423ff57d012baa36e36b47a0795c1b7d6dc7128e72633f22f793106",
+          "hash": "a444b416821d63a4af04070ad15054eb87b600f6f28c888d190672f0fbe82fee",
           "path": "apps/desktop/src/styles/layout.css"
         },
         {
@@ -35873,7 +35891,7 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "ab342f0ac544c1a326a8b4cceca2f06c8fb377f0",
+    "commit": "6d593549e5249d06e758c0608b1d814311d3b5ae",
     "tracked": 883
   },
   "landings": [

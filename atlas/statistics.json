@@ -581,13 +581,13 @@
         "path": "apps/desktop/src/components/CameraTimelineLane.tsx"
       },
       {
-        "commits": 2,
-        "lines": 135,
+        "commits": 4,
+        "lines": 197,
         "path": "apps/desktop/src/components/Canvas.test.tsx"
       },
       {
-        "commits": 3,
-        "lines": 103,
+        "commits": 4,
+        "lines": 107,
         "path": "apps/desktop/src/components/Canvas.tsx"
       },
       {
@@ -761,13 +761,13 @@
         "path": "apps/desktop/src/components/SandboxPanel.tsx"
       },
       {
-        "commits": 4,
-        "lines": 264,
+        "commits": 2,
+        "lines": 246,
         "path": "apps/desktop/src/components/SceneCanvas.test.tsx"
       },
       {
-        "commits": 6,
-        "lines": 245,
+        "commits": 4,
+        "lines": 223,
         "path": "apps/desktop/src/components/SceneCanvas.tsx"
       },
       {
@@ -991,8 +991,8 @@
         "path": "apps/desktop/src/styles/globals.css"
       },
       {
-        "commits": 5,
-        "lines": 280,
+        "commits": 6,
+        "lines": 286,
         "path": "apps/desktop/src/styles/layout.css"
       },
       {
@@ -1002,7 +1002,7 @@
       },
       {
         "commits": 20,
-        "lines": 758,
+        "lines": 760,
         "path": "atlas/README.md"
       },
       {
@@ -1012,7 +1012,7 @@
       },
       {
         "commits": 20,
-        "lines": 3323,
+        "lines": 3329,
         "path": "atlas/page.json"
       },
       {
@@ -1281,9 +1281,9 @@
     "level": "low",
     "reason": "fewer than 25 source files reach 10 revisions in the window"
   },
-  "generatedAt": "2027-01-01T09:46:14.062Z",
+  "generatedAt": "2027-01-01T09:50:23.418Z",
   "generatedFrom": {
-    "commit": "ab342f0ac544c1a326a8b4cceca2f06c8fb377f0"
+    "commit": "6d593549e5249d06e758c0608b1d814311d3b5ae"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -1452,16 +1452,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "revision-depth",
-    "headDate": "2027-01-01T04:46:04-05:00",
+    "headDate": "2027-01-01T04:50:09-05:00",
     "inScopeFiles": 888,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 49,
+    "qualifyingCommits": 48,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-07-05T09:46:04.000Z",
+    "since": "2026-07-05T09:50:09.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",
