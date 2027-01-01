@@ -262,6 +262,7 @@ describe('SceneCanvas', () => {
       editor().resetHistory();
       useProjectStore.setState({ isDirty: false });
       mock.on('get_scene_info', () => ({ ...MOCK_SCENE_INFO, cameraZoom: 2 }));
+      mock.on('set_scene_camera_position', args => ({ ...(args as object), zoom: 2 }));
       await act(async () => { render(<SceneCanvas />); });
     });
 
@@ -283,17 +284,66 @@ describe('SceneCanvas', () => {
       expect(camera().baseCameraY).toBe(0.5);
     });
 
-    it('records one completed middle drag without copying the displayed zoom into the base camera', async () => {
-      const viewport = document.querySelector('.scene-viewport')!;
-      act(() => { camera().setCameraZoom(4); });
-      fireEvent.mouseDown(viewport, { button: 1, clientX: 32, clientY: 0 });
-      fireEvent.mouseMove(viewport, { clientX: 0, clientY: 8 });
-      await act(async () => { fireEvent.mouseUp(viewport); });
-      expect(mock.fn).toHaveBeenCalledWith('set_scene_camera_position', { x: 8, y: -2 });
+    it.each(['drag', 'button'])('replays persisted camera values after a %s at an interpolated pose', async (mode) => {
+      const saved = { x: 12, y: -6, zoom: 2 };
+      act(() => {
+        editor().loadCamera(saved);
+        camera().setCamera(saved.x, saved.y, saved.zoom);
+        camera().setCameraPosition(-20, 14);
+        camera().setCameraZoom(4);
+      });
+      const target = { x: -12, y: mode === 'drag' ? 12 : 14 };
+      mock.fn.mockClear();
+      if (mode === 'drag') {
+        const viewport = document.querySelector('.scene-viewport')!;
+        fireEvent.mouseDown(viewport, { button: 1, clientX: 32, clientY: 0 });
+        fireEvent.mouseMove(viewport, { clientX: 0, clientY: 8 });
+        await act(async () => { fireEvent.mouseUp(viewport); });
+      } else {
+        await userEvent.click(button('Pan scene camera right 32 pixels'));
+      }
+      expect(mock.fn).toHaveBeenCalledWith('set_scene_camera_position', target);
+      expect(mock.fn.mock.calls.some(([cmd]) => cmd === 'set_scene_camera_zoom')).toBe(false);
       expect(editor().provenance).toHaveLength(1);
-      expect(camera().baseCameraZoom).toBe(2);
-      expect(camera().cameraZoom).toBe(4);
+      expect(editor().camera).toEqual({ ...target, zoom: 2 });
+      expect(camera()).toMatchObject({
+        baseCameraX: target.x, baseCameraY: target.y, baseCameraZoom: 2, cameraZoom: 4,
+      });
       expect(useProjectStore.getState().isDirty).toBe(true);
+
+      for (const [action, expected] of [['Undo', saved], ['Redo', target]] as const) {
+        mock.fn.mockClear();
+        if (mode === 'drag') {
+          await userEvent.click(button(`${action} scene change`));
+        } else {
+          await act(async () => {
+            fireEvent.keyDown(window, { key: action === 'Undo' ? 'z' : 'y', ctrlKey: true });
+          });
+        }
+        expect(mock.fn.mock.calls.filter(([cmd]) => cmd === 'set_scene_camera_position')).toEqual([
+          ['set_scene_camera_position', { x: expected.x, y: expected.y }],
+        ]);
+        expect(mock.fn.mock.calls.filter(([cmd]) => cmd === 'set_scene_camera_zoom')).toEqual([
+          ['set_scene_camera_zoom', { zoom: 2 }],
+        ]);
+        expect(editor().camera).toEqual({ x: expected.x, y: expected.y, zoom: 2 });
+        expect(camera()).toMatchObject({
+          baseCameraX: expected.x, baseCameraY: expected.y, baseCameraZoom: 2,
+          cameraX: expected.x, cameraY: expected.y, cameraZoom: 2,
+        });
+      }
+    });
+
+    it('uses the native zoom for pan history even after a separate zoom edit', async () => {
+      await userEvent.click(button('Zoom in on scene'));
+      mock.on('set_scene_camera_position', args => ({ ...(args as object), zoom: 2.5 }));
+      act(() => { camera().setCameraZoom(4); });
+      await userEvent.click(button('Pan scene camera right 32 pixels'));
+      expect(editor().camera).toEqual({ x: 8, y: 0, zoom: 2.5 });
+      mock.fn.mockClear();
+      await userEvent.click(button('Undo scene change'));
+      expect(mock.fn).toHaveBeenCalledWith('set_scene_camera_zoom', { zoom: 2.5 });
+      expect(camera().baseCameraZoom).toBe(2.5);
     });
 
     it('ignores a late camera reply after leaving the scene', async () => {

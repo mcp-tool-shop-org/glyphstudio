@@ -277,18 +277,23 @@ export function SceneCanvas() {
     setDragging({ ...dragging, x: newX, y: newY });
   }, [dragging, panning, setCameraPosition]);
 
-  const commitPan = useCallback(async (before: SceneCamera, after: SceneCamera) => {
-    if (moving || (before.x === after.x && before.y === after.y)) return;
+  const commitPan = useCallback(async (origin: Pick<SceneCamera, 'x' | 'y'>, target: Pick<SceneCamera, 'x' | 'y'>) => {
+    if (moving || (origin.x === target.x && origin.y === target.y)) return;
+    // The displayed camera may be interpolated. Only the destination position
+    // is written by a pan. Undo and redo must replay the persisted cameras.
+    const { baseCameraX, baseCameraY } = useScenePlaybackStore.getState();
     const projectId = useProjectStore.getState().projectId;
     const current = () => containerRef.current && useProjectStore.getState().projectId === projectId;
     setMoving(true);
     setError('');
     try {
-      await invoke('set_scene_camera_position', { x: after.x, y: after.y });
+      const after = await invoke<SceneCamera>('set_scene_camera_position', { x: target.x, y: target.y });
       if (!current()) return;
-      // The displayed zoom can come from a keyframe. Panning only persists position.
+      // The native position command returns the saved camera without changing
+      // zoom, including any zoom saved since the last playback refresh.
+      const before: SceneCamera = { x: baseCameraX, y: baseCameraY, zoom: after.zoom };
       const playback = useScenePlaybackStore.getState();
-      playback.setBaseCamera(after.x, after.y, playback.baseCameraZoom);
+      playback.setBaseCamera(after.x, after.y, after.zoom);
       playback.setCameraPosition(after.x, after.y);
       const editor = useSceneEditorStore.getState();
       editor.loadCamera(before);
@@ -299,7 +304,7 @@ export function SceneCanvas() {
       invoke('mark_dirty').catch(() => {});
     } catch (err) {
       if (!current()) return;
-      setCameraPosition(before.x, before.y);
+      setCameraPosition(origin.x, origin.y);
       setError(String(err));
     } finally {
       setMoving(false);
@@ -317,8 +322,8 @@ export function SceneCanvas() {
       const cam = useScenePlaybackStore.getState();
       setPanning(null);
       await commitPan(
-        { x: panning.origCamX, y: panning.origCamY, zoom: cam.cameraZoom },
-        { x: cam.cameraX, y: cam.cameraY, zoom: cam.cameraZoom },
+        { x: panning.origCamX, y: panning.origCamY },
+        { x: cam.cameraX, y: cam.cameraY },
       );
       return;
     }
@@ -667,8 +672,10 @@ export function SceneCanvas() {
         </div>
         <PanControls view="scene camera" busy={editing}
           onPan={(dx, dy) => {
-            const before = { x: cameraX, y: cameraY, zoom: cameraZoom };
-            void commitPan(before, { ...before, x: cameraX + dx / cameraZoom, y: cameraY + dy / cameraZoom });
+            void commitPan(
+              { x: cameraX, y: cameraY },
+              { x: cameraX + dx / cameraZoom, y: cameraY + dy / cameraZoom },
+            );
           }}
         />
         <div className="scene-camera-controls">
