@@ -112,6 +112,17 @@ it('preserves keyboard focus', () => {
   assert.ok(globals.includes('outline-color: Highlight'));
 });
 
+it('lets shell controls wrap and scroll without removing frame-strip panning', () => {
+  for (const selector of ['.project-home', '.app-shell', '.bottom-dock']) {
+    assert.equal(rules.get(selector)['overflow-y'], 'auto', selector);
+  }
+  for (const selector of ['.topbar', '.topbar-modes', '.dock-tabs', '.timeline-actions', '.timeline-controls']) {
+    assert.equal(rules.get(selector)['flex-wrap'], 'wrap', selector);
+  }
+  assert.equal(rules.get('.timeline-frames')['overflow-x'], 'auto');
+  assert.equal(rules.get('.canvas-container').overflow, 'hidden');
+});
+
 // Guard the sizing rules that prevent flex shrink. Real spacing and hit areas
 // still need browser verification with a populated, scrollable rail.
 it('keeps compact desktop actions at least 24 CSS pixels across the constrained axes', () => {
