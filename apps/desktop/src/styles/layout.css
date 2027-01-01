@@ -1,14 +1,18 @@
 /* App Shell Layout */
 .app-shell {
-  display: grid;
-  grid-template-rows: var(--topbar-height) 1fr var(--bottombar-height);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
   height: 100%;
   width: 100%;
 }
 
+.app-shell > * { flex-shrink: 0; }
+
 .workspace-body {
   display: grid;
-  grid-template-columns: var(--rail-width) 1fr var(--panel-min-width);
+  flex: 1 0 240px;
+  grid-template-columns: var(--rail-width) minmax(0, 1fr) var(--panel-min-width);
   overflow: hidden;
 }
 
@@ -40,12 +44,13 @@
 
 .topbar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 12px;
   padding: 0 12px;
   background: var(--bg-panel);
   border-bottom: 1px solid var(--border-subtle);
-  height: var(--topbar-height);
+  min-height: var(--topbar-height);
 }
 
 .topbar-project {
@@ -73,6 +78,7 @@
 
 .topbar-modes {
   display: flex;
+  flex-wrap: wrap;
   gap: 2px;
   flex: 1;
   justify-content: center;
@@ -137,8 +143,9 @@
 
 .tool-btn {
   width: 100%;
-  height: 26px;
-  min-height: 24px;
+  min-height: 26px;
+  flex-shrink: 0;
+  flex-wrap: wrap;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -166,9 +173,7 @@
 
 .tool-label {
   font-size: 11px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
 }
 
 .tool-shortcut {
@@ -330,7 +335,11 @@
   left: 50%;
   transform: translateX(-50%);
   display: flex;
-  gap: 12px;
+  width: max-content;
+  max-width: 100%;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px 12px;
   font-size: 10px;
   color: var(--text-muted);
   background: rgba(17, 17, 20, 0.8);
@@ -416,6 +425,7 @@
 
 .dock-tabs {
   display: flex;
+  flex-wrap: wrap;
   gap: 1px;
   padding: 4px 4px 0;
   overflow-x: auto;
@@ -458,6 +468,7 @@
 
 .layer-panel-header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   padding-bottom: 6px;
@@ -478,7 +489,7 @@
   border: 1px solid var(--border-panel);
   color: var(--text-secondary);
   width: 22px;
-  height: 22px;
+  min-height: 22px;
   border-radius: 3px;
   font-size: 14px;
   cursor: pointer;
@@ -600,7 +611,7 @@
   padding: 2px;
   cursor: pointer;
   flex-shrink: 0;
-  width: 20px;
+  min-width: 20px;
   text-align: center;
 }
 
@@ -617,7 +628,7 @@
 }
 
 .layer-name {
-  flex: 1;
+  flex: 1 0 5em;
   font-size: 11px;
   color: var(--text-primary);
   overflow: hidden;
@@ -1072,13 +1083,19 @@
 .bottom-dock {
   background: var(--bg-panel);
   border-top: 1px solid var(--border-subtle);
-  overflow: hidden;
+  height: var(--bottombar-height);
+  overflow-y: auto;
 }
 
 .timeline-panel {
-  height: 100%;
+  min-height: 100%;
   display: flex;
   flex-direction: column;
+}
+
+.timeline-controls, .timeline-actions, .timeline-onion, .timeline-view-toggles,
+.export-preview-row, .clip-panel-header {
+  flex-wrap: wrap;
 }
 
 .timeline-controls {
@@ -1112,6 +1129,7 @@
 
 .timeline-frames {
   display: flex;
+  min-height: 88px; /* 52px frame, padding and a horizontal scrollbar */
   gap: 2px;
   padding: 8px;
   overflow-x: auto;
@@ -1333,7 +1351,8 @@
 /* Project Home */
 .project-home {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  overflow-y: auto;
   height: 100%;
   padding: 48px;
   gap: 48px;
@@ -4858,7 +4877,7 @@
 
 .direction-buttons button {
   width: 28px;
-  height: 28px;
+  min-height: 28px;
   padding: 0;
   border: 1px solid var(--border);
   border-radius: 3px;
@@ -8991,6 +9010,7 @@
   color: var(--text-primary);
 }
 .ph-field {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -8999,6 +9019,7 @@
   flex: 1;
 }
 .ph-field input {
+  min-width: 0;
   padding: 4px 6px;
   font-size: 12px;
   background: var(--bg-input);
@@ -9008,6 +9029,7 @@
 }
 .ph-field-row {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
 }
 .ph-mode-toggle {
@@ -9091,8 +9113,30 @@
 }
 .ph-recipe-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 6px;
+}
+
+/* Keep scrolling local to the artwork and frame strip. The surrounding
+   controls can flow vertically even when browser zoom reduces the viewport. */
+@media (max-width: 760px) {
+  .project-home {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 12px;
+    gap: 16px;
+    overflow-wrap: anywhere;
+  }
+  .ph-recipe-grid { grid-template-columns: minmax(0, 1fr); }
+  .ph-start-tabs, .ph-mode-toggle { flex-wrap: wrap; }
+  .topbar { padding: 4px; gap: 4px; }
+  .topbar-modes { flex-basis: 100%; }
+  .workspace-body {
+    flex-basis: auto;
+    grid-template-columns: var(--rail-width) minmax(0, 1fr);
+    grid-template-rows: 260px;
+  }
+  .right-dock { grid-column: 1 / -1; height: 300px; }
+  .bottom-dock { height: auto; }
 }
 .ph-recipe-card {
   display: flex;
@@ -12094,6 +12138,7 @@
 
 .mirror-toggles {
   display: flex;
+  flex-wrap: wrap;
   gap: 4px;
   padding: 4px 6px;
 }
