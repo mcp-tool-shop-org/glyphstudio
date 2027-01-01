@@ -1424,7 +1424,46 @@ impl CanvasState {
         self.layers.iter().find(|l| l.id == id)
     }
 
-    /// Composite all visible layers into a single RGBA frame, bottom to top.
+    /// Blend a single layer pixel into a full frame or a preview record.
+    fn blend_pixel(dst: &mut [u8], src: &[u8], opacity: f32) {
+        let sa = (src[3] as f32 / 255.0) * opacity;
+        if sa == 0.0 {
+            return;
+        }
+
+        let da = dst[3] as f32 / 255.0;
+        let out_a = sa + da * (1.0 - sa);
+
+        if out_a > 0.0 {
+            dst[0] = ((src[0] as f32 * sa + dst[0] as f32 * da * (1.0 - sa)) / out_a) as u8;
+            dst[1] = ((src[1] as f32 * sa + dst[1] as f32 * da * (1.0 - sa)) / out_a) as u8;
+            dst[2] = ((src[2] as f32 * sa + dst[2] as f32 * da * (1.0 - sa)) / out_a) as u8;
+            dst[3] = (out_a * 255.0) as u8;
+        }
+    }
+
+    /// Emit only newly changed pixels. Each record is a little-endian linear
+    /// pixel index followed by four composited RGBA bytes.
+    pub fn stroke_delta(&mut self, points: &[(u32, u32)]) -> Result<Vec<u8>, String> {
+        let start = self.active_stroke.as_ref().ok_or("No active stroke")?.patches.len();
+        self.stroke_points(points)?;
+        let stroke = self.active_stroke.as_ref().ok_or("No active stroke")?;
+        let changed = &stroke.patches[start..];
+        let mut out = Vec::with_capacity(changed.len() * 8);
+        for patch in changed {
+            let index = patch.y * self.width + patch.x;
+            let offset = index as usize * 4;
+            let mut pixel = [0u8; 4];
+            for layer in self.layers.iter().filter(|l| l.visible) {
+                let bytes = &layer.buffer.as_bytes()[offset..offset + 4];
+                Self::blend_pixel(&mut pixel, bytes, layer.opacity);
+            }
+            out.extend_from_slice(&index.to_le_bytes());
+            out.extend_from_slice(&pixel);
+        }
+        Ok(out)
+    }
+
     pub fn composite_frame(&self) -> Vec<u8> {
         let size = (self.width as usize) * (self.height as usize) * 4;
         let mut frame = vec![0u8; size];
@@ -1437,20 +1476,7 @@ impl CanvasState {
             let opacity = layer.opacity;
 
             for i in (0..size).step_by(4) {
-                let sa = (src[i + 3] as f32 / 255.0) * opacity;
-                if sa == 0.0 {
-                    continue;
-                }
-
-                let da = frame[i + 3] as f32 / 255.0;
-                let out_a = sa + da * (1.0 - sa);
-
-                if out_a > 0.0 {
-                    frame[i] = ((src[i] as f32 * sa + frame[i] as f32 * da * (1.0 - sa)) / out_a) as u8;
-                    frame[i + 1] = ((src[i + 1] as f32 * sa + frame[i + 1] as f32 * da * (1.0 - sa)) / out_a) as u8;
-                    frame[i + 2] = ((src[i + 2] as f32 * sa + frame[i + 2] as f32 * da * (1.0 - sa)) / out_a) as u8;
-                    frame[i + 3] = (out_a * 255.0) as u8;
-                }
+                Self::blend_pixel(&mut frame[i..i + 4], &src[i..i + 4], opacity);
             }
         }
 
@@ -1557,6 +1583,28 @@ mod tests {
     }
 
     // --- Undo/Redo laws ---
+
+    #[test]
+    fn stroke_delta_matches_full_composite_and_skips_repeated_points() {
+        let mut canvas = CanvasState::new(512, 512);
+        canvas.begin_stroke("pencil".into(), [20, 50, 10, 255]).unwrap();
+        canvas.stroke_points(&[(1, 2)]).unwrap();
+        canvas.end_stroke().unwrap();
+        let top = canvas.create_layer(None);
+        canvas.set_layer_opacity(&top, 0.5).unwrap();
+        canvas.begin_stroke("pencil".into(), [160, 90, 60, 140]).unwrap();
+        let delta = canvas.stroke_delta(&[(1, 2), (1, 2), (999, 0)]).unwrap();
+        assert_eq!(delta.len(), 8);
+        assert_eq!(&delta[..4], &1025u32.to_le_bytes());
+        let full = canvas.composite_frame();
+        assert_eq!(&delta[4..], &full[4100..4104]);
+        assert!(canvas.stroke_delta(&[(1, 2)]).unwrap().is_empty());
+        canvas.end_stroke().unwrap();
+        canvas.undo().unwrap();
+        assert_ne!(canvas.composite_frame(), full);
+        canvas.redo().unwrap();
+        assert_eq!(canvas.composite_frame(), full);
+    }
 
     #[test]
     fn undo_reverts_stroke() {

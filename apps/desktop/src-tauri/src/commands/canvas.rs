@@ -214,6 +214,20 @@ pub fn stroke_points(
     Ok(build_frame(canvas))
 }
 
+/// Binary preview for the interactive brush. Automation retains stroke_points.
+#[command]
+pub fn stroke_delta(
+    input: StrokePointsInput,
+    state: State<'_, ManagedCanvasState>,
+) -> Result<tauri::ipc::Response, AppError> {
+    let mut guard = state.0.lock().unwrap();
+    let canvas = guard.as_mut()
+        .ok_or_else(|| AppError::Internal("No canvas initialized".to_string()))?;
+    let points: Vec<_> = input.points.into_iter().map(|p| (p[0], p[1])).collect();
+    let bytes = canvas.stroke_delta(&points).map_err(AppError::Internal)?;
+    Ok(tauri::ipc::Response::new(bytes))
+}
+
 #[command]
 pub fn end_stroke(
     state: State<'_, ManagedCanvasState>,

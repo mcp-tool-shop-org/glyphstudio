@@ -48,6 +48,7 @@ pub fn run() {
             canvas::read_pixel,
             canvas::begin_stroke,
             canvas::stroke_points,
+            canvas::stroke_delta,
             canvas::end_stroke,
             canvas::undo,
             canvas::redo,
