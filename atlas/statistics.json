@@ -84,7 +84,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "desktop",
-      "qualifyingSourceCommits": 23,
+      "qualifyingSourceCommits": 24,
       "rebaseline": null
     },
     {
@@ -532,7 +532,12 @@
       },
       {
         "commits": 1,
-        "lines": 13,
+        "lines": 65,
+        "path": "apps/desktop/src/app/AppShell.shortcuts.test.tsx"
+      },
+      {
+        "commits": 2,
+        "lines": 22,
         "path": "apps/desktop/src/app/AppShell.tsx"
       },
       {
@@ -576,18 +581,23 @@
         "path": "apps/desktop/src/components/CameraKeyframePanel.tsx"
       },
       {
-        "commits": 2,
-        "lines": 7,
-        "path": "apps/desktop/src/components/CameraTimelineLane.tsx"
+        "commits": 1,
+        "lines": 18,
+        "path": "apps/desktop/src/components/CameraTimelineLane.test.tsx"
       },
       {
         "commits": 3,
-        "lines": 171,
-        "path": "apps/desktop/src/components/Canvas.test.tsx"
+        "lines": 13,
+        "path": "apps/desktop/src/components/CameraTimelineLane.tsx"
       },
       {
         "commits": 4,
-        "lines": 107,
+        "lines": 194,
+        "path": "apps/desktop/src/components/Canvas.test.tsx"
+      },
+      {
+        "commits": 5,
+        "lines": 118,
         "path": "apps/desktop/src/components/Canvas.tsx"
       },
       {
@@ -801,13 +811,13 @@
         "path": "apps/desktop/src/components/SceneRestorePreviewPane.tsx"
       },
       {
-        "commits": 1,
-        "lines": 36,
+        "commits": 2,
+        "lines": 41,
         "path": "apps/desktop/src/components/ShortcutHelpOverlay.test.tsx"
       },
       {
-        "commits": 1,
-        "lines": 52,
+        "commits": 2,
+        "lines": 74,
         "path": "apps/desktop/src/components/ShortcutHelpOverlay.tsx"
       },
       {
@@ -936,13 +946,13 @@
         "path": "apps/desktop/src/components/VectorShapesPanel.tsx"
       },
       {
-        "commits": 2,
-        "lines": 24,
+        "commits": 3,
+        "lines": 26,
         "path": "apps/desktop/src/components/VectorToolRail.tsx"
       },
       {
-        "commits": 1,
-        "lines": 2,
+        "commits": 2,
+        "lines": 5,
         "path": "apps/desktop/src/components/VectorWorkspace.tsx"
       },
       {
@@ -969,6 +979,16 @@
         "commits": 1,
         "lines": 47,
         "path": "apps/desktop/src/lib/playbackFrame.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 30,
+        "path": "apps/desktop/src/lib/shortcutSettings.test.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 39,
+        "path": "apps/desktop/src/lib/shortcutSettings.ts"
       },
       {
         "commits": 1,
@@ -1021,8 +1041,8 @@
         "path": "apps/desktop/vitest.config.ts"
       },
       {
-        "commits": 24,
-        "lines": 794,
+        "commits": 25,
+        "lines": 800,
         "path": "atlas/README.md"
       },
       {
@@ -1031,18 +1051,18 @@
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 24,
-        "lines": 3421,
+        "commits": 25,
+        "lines": 3433,
         "path": "atlas/page.json"
       },
       {
-        "commits": 24,
-        "lines": 11838,
+        "commits": 25,
+        "lines": 11924,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 24,
-        "lines": 68686,
+        "commits": 25,
+        "lines": 68728,
         "path": "atlas/structure.json"
       },
       {
@@ -1301,9 +1321,9 @@
     "level": "low",
     "reason": "fewer than 25 source files reach 10 revisions in the window"
   },
-  "generatedAt": "2027-01-01T10:21:01.887Z",
+  "generatedAt": "2027-01-01T10:29:31.980Z",
   "generatedFrom": {
-    "commit": "19b3824a7454d61db3b0e8170dfbe7b2dcb834b7"
+    "commit": "8e7a4b2469a17ac775483c8584d59345d778c5d9"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -1380,43 +1400,43 @@
     {
       "a": "atlas/README.md",
       "b": "atlas/page.json",
-      "either": 20,
-      "shared": 20,
+      "either": 21,
+      "shared": 21,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/statistics.json",
-      "either": 20,
-      "shared": 20,
+      "either": 21,
+      "shared": 21,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/structure.json",
-      "either": 20,
-      "shared": 20,
+      "either": 21,
+      "shared": 21,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/statistics.json",
-      "either": 20,
-      "shared": 20,
+      "either": 21,
+      "shared": 21,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/structure.json",
-      "either": 20,
-      "shared": 20,
+      "either": 21,
+      "shared": 21,
       "strength": 1
     },
     {
       "a": "atlas/statistics.json",
       "b": "atlas/structure.json",
-      "either": 20,
-      "shared": 20,
+      "either": 21,
+      "shared": 21,
       "strength": 1
     },
     {
@@ -1472,16 +1492,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "revision-depth",
-    "headDate": "2027-01-01T05:20:52-05:00",
-    "inScopeFiles": 889,
+    "headDate": "2027-01-01T05:29:22-05:00",
+    "inScopeFiles": 892,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 51,
+    "qualifyingCommits": 52,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-07-05T10:20:52.000Z",
+    "since": "2026-07-05T10:29:22.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",
