@@ -23,6 +23,31 @@ import {
 import type { HeadlessStore, BatchOperation } from './storeAdapter.js';
 import { samplePixel } from '@glyphstudio/state';
 
+it('shares untouched layers across edits and isolates earlier pixels on a new undo branch', () => {
+  const store = createHeadlessStore();
+  storeNewDocument(store, 'Shared', 32, 32);
+  const first = store.getState().activeLayerId!;
+  for (let i = 0; i < 10; i++) storeAddFrame(store);
+  const original = store.getState();
+  const last = original.activeLayerId!;
+  expect(first).not.toBe(last);
+  storeDrawPixels(store, [{ x: 1, y: 2, rgba: [1, 2, 3, 255] }]);
+  const { past } = store.getState().history;
+  const entry = past[past.length - 1];
+  expect(entry.before.document).toBe(original.document);
+  expect(entry.before.pixelBuffers).toBe(original.pixelBuffers);
+  expect(entry.after.pixelBuffers[first]).toBe(original.pixelBuffers[first]);
+  expect(entry.after.pixelBuffers[last]).not.toBe(original.pixelBuffers[last]);
+  storeFill(store, 0, 0, [50, 60, 70, 255]);
+  storeUndo(store);
+  storeUndo(store);
+  expect(samplePixel(store.getState().pixelBuffers[last], 1, 2)).toEqual([0, 0, 0, 0]);
+  storeRedo(store);
+  storeDrawPixels(store, [{ x: 1, y: 2, rgba: [4, 5, 6, 255] }]);
+  expect(samplePixel(entry.after.pixelBuffers[last], 1, 2)).toEqual([1, 2, 3, 255]);
+  expect(storeGetHistorySummary(store).canRedo).toBe(false);
+});
+
 describe('storeGetHistorySummary', () => {
   let store: HeadlessStore;
 

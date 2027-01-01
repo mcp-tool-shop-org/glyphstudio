@@ -1,16 +1,15 @@
 import { useCallback, useState } from 'react';
 import { invoke } from '@tauri-apps/api/core';
-import { save } from '@tauri-apps/plugin-dialog';
+import { open } from '@tauri-apps/plugin-dialog';
 import { useSliceStore, useCanvasViewStore } from '@glyphstudio/state';
 import { useSelectionStore } from '@glyphstudio/state';
-import type { CanvasFrameData } from '../lib/canvasFrameStore';
 import { useCanvasFrameStore } from '../lib/canvasFrameStore';
-import { syncLayersFromFrame } from '../lib/syncLayers';
+import { toast } from '../lib/toast';
 import { useProjectStore } from '@glyphstudio/state';
 
 interface ExportResult {
   files: Array<{ path: string; width: number; height: number }>;
-  frame_count: number;
+  frameCount: number;
 }
 
 export function SliceManagerPanel() {
@@ -20,7 +19,6 @@ export function SliceManagerPanel() {
   const setHoveredSliceId = useSliceStore((s) => s.setHoveredSliceId);
   const setSliceRegions = useSliceStore((s) => s.setSliceRegions);
   const selectionBounds = useSelectionStore((s) => s.selectionBounds);
-  const setFrame = useCanvasFrameStore((s) => s.setFrame);
   const markDirty = useProjectStore((s) => s.markDirty);
   const setPan = useCanvasViewStore((s) => s.setPan);
   const [exporting, setExporting] = useState(false);
@@ -42,7 +40,7 @@ export function SliceManagerPanel() {
   const reload = useCallback(() => {
     invoke<typeof sliceRegions>('list_slice_regions')
       .then(setSliceRegions)
-      .catch(() => {});
+      .catch(err => toast.error(String(err)));
   }, [setSliceRegions]);
 
   const handleCreateFromSelection = useCallback(async () => {
@@ -50,57 +48,48 @@ export function SliceManagerPanel() {
     const { x, y, width, height } = selectionBounds;
     const count = sliceRegions.length + 1;
     try {
-      const f = await invoke<CanvasFrameData>('create_slice_region', {
+      await invoke<typeof sliceRegions[number]>('create_slice_region', {
         name: `slice_${count}`,
         x, y, width, height,
       });
-      setFrame(f);
-      syncLayersFromFrame(f);
       markDirty();
-      invoke('mark_dirty').catch(() => {});
       reload();
-    } catch {
-      // silently ignore
+    } catch (err) {
+      toast.error(String(err));
     }
-  }, [selectionBounds, sliceRegions.length, setFrame, markDirty, reload]);
+  }, [selectionBounds, sliceRegions.length, markDirty, reload]);
 
   const handleDelete = useCallback(async (id: string, e: React.MouseEvent) => {
     e.stopPropagation();
     try {
-      const f = await invoke<CanvasFrameData>('delete_slice_region', { id });
-      setFrame(f);
-      syncLayersFromFrame(f);
+      await invoke<void>('delete_slice_region', { regionId: id });
       markDirty();
-      invoke('mark_dirty').catch(() => {});
       if (selectedSliceId === id) setSelectedSliceId(null);
       reload();
-    } catch {
-      // silently ignore
+    } catch (err) {
+      toast.error(String(err));
     }
-  }, [selectedSliceId, setSelectedSliceId, setFrame, markDirty, reload]);
+  }, [selectedSliceId, setSelectedSliceId, markDirty, reload]);
 
   const handleClearAll = useCallback(async () => {
     try {
-      const f = await invoke<CanvasFrameData>('clear_slice_regions');
-      setFrame(f);
-      syncLayersFromFrame(f);
+      await invoke<void>('clear_slice_regions');
       markDirty();
-      invoke('mark_dirty').catch(() => {});
       setSelectedSliceId(null);
       setSliceRegions([]);
-    } catch {
-      // silently ignore
+    } catch (err) {
+      toast.error(String(err));
     }
-  }, [setFrame, markDirty, setSelectedSliceId, setSliceRegions]);
+  }, [markDirty, setSelectedSliceId, setSliceRegions]);
 
   const handleExport = useCallback(async (ids: string[]) => {
     setExportMsg('');
-    const dirPath = await save({ title: 'Export Slice PNGs — Choose output folder' });
-    if (!dirPath) return;
     setExporting(true);
     try {
+      const dirPath = await open({ directory: true, multiple: false, title: 'Export Slice PNGs — Choose output folder' });
+      if (!dirPath) return;
       const result = await invoke<ExportResult>('export_slice_regions', { sliceIds: ids, dirPath });
-      setExportMsg(`Exported ${result.frame_count} PNG${result.frame_count !== 1 ? 's' : ''}`);
+      setExportMsg(`Exported ${result.frameCount} PNG${result.frameCount !== 1 ? 's' : ''}`);
     } catch (err) {
       setExportMsg(`Error: ${String(err)}`);
     } finally {
@@ -157,7 +146,7 @@ export function SliceManagerPanel() {
         </div>
       )}
       {exportMsg && (
-        <div className="slice-export-msg" data-testid="slice-export-msg">{exportMsg}</div>
+        <div role="status" className="slice-export-msg" data-testid="slice-export-msg">{exportMsg}</div>
       )}
 
       {sliceRegions.length === 0 ? (

@@ -90,7 +90,7 @@ pub fn create_anchor(
     // Mark dirty
     if let Ok(mut meta) = project_meta.0.lock() {
         if let Some(m) = meta.as_mut() {
-            m.is_dirty = true;
+            m.mark_dirty();
         }
     }
 
@@ -155,7 +155,7 @@ pub fn update_anchor(
 
     if let Ok(mut meta) = project_meta.0.lock() {
         if let Some(m) = meta.as_mut() {
-            m.is_dirty = true;
+            m.mark_dirty();
         }
     }
 
@@ -194,7 +194,7 @@ pub fn delete_anchor(
 
     if let Ok(mut meta) = project_meta.0.lock() {
         if let Some(m) = meta.as_mut() {
-            m.is_dirty = true;
+            m.mark_dirty();
         }
     }
 
@@ -259,7 +259,7 @@ pub fn bind_anchor_to_selection(
 
     if let Ok(mut meta) = project_meta.0.lock() {
         if let Some(m) = meta.as_mut() {
-            m.is_dirty = true;
+            m.mark_dirty();
         }
     }
 
@@ -291,7 +291,7 @@ pub fn clear_anchor_binding(
 
     if let Ok(mut meta) = project_meta.0.lock() {
         if let Some(m) = meta.as_mut() {
-            m.is_dirty = true;
+            m.mark_dirty();
         }
     }
 
@@ -330,7 +330,7 @@ pub fn move_anchor(
 
     if let Ok(mut meta) = project_meta.0.lock() {
         if let Some(m) = meta.as_mut() {
-            m.is_dirty = true;
+            m.mark_dirty();
         }
     }
 
@@ -373,7 +373,7 @@ pub fn resize_anchor_bounds(
 
     if let Ok(mut meta) = project_meta.0.lock() {
         if let Some(m) = meta.as_mut() {
-            m.is_dirty = true;
+            m.mark_dirty();
         }
     }
 
@@ -503,7 +503,7 @@ pub fn copy_anchors_to_frame(
     if result.copied > 0 || result.replaced > 0 {
         if let Ok(mut meta) = project_meta.0.lock() {
             if let Some(m) = meta.as_mut() {
-                m.is_dirty = true;
+                m.mark_dirty();
             }
         }
     }
@@ -548,7 +548,7 @@ pub fn copy_anchors_to_all_frames(
     if total_copied > 0 || total_replaced > 0 {
         if let Ok(mut meta) = project_meta.0.lock() {
             if let Some(m) = meta.as_mut() {
-                m.is_dirty = true;
+                m.mark_dirty();
             }
         }
     }
@@ -606,7 +606,7 @@ pub fn propagate_anchor_updates(
     if updated > 0 {
         if let Ok(mut meta) = project_meta.0.lock() {
             if let Some(m) = meta.as_mut() {
-                m.is_dirty = true;
+                m.mark_dirty();
             }
         }
     }
@@ -718,7 +718,7 @@ pub fn set_anchor_parent(
 
     if let Ok(mut meta) = project_meta.0.lock() {
         if let Some(m) = meta.as_mut() {
-            m.is_dirty = true;
+            m.mark_dirty();
         }
     }
 
@@ -746,7 +746,7 @@ pub fn clear_anchor_parent(
 
     if let Ok(mut meta) = project_meta.0.lock() {
         if let Some(m) = meta.as_mut() {
-            m.is_dirty = true;
+            m.mark_dirty();
         }
     }
 
@@ -775,7 +775,7 @@ pub fn set_anchor_falloff(
 
     if let Ok(mut meta) = project_meta.0.lock() {
         if let Some(m) = meta.as_mut() {
-            m.is_dirty = true;
+            m.mark_dirty();
         }
     }
 
