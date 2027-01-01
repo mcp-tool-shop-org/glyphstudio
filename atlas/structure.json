@@ -9785,7 +9785,7 @@
           "path": "apps/desktop/src/components/SandboxPanel.tsx"
         },
         {
-          "hash": "1ebffa791d4df3743b7f1243dd0de750fbdf2a1fbcf08566e6e03a887a14c7c7",
+          "hash": "d7f0d4ded15461a0e2cdf1371279653c38ae02c66259fa47445a3115d162600d",
           "importNames": [
             {
               "form": "import",
@@ -9931,60 +9931,60 @@
             {
               "in": "SceneCanvas",
               "kind": "catch",
-              "line": 300
+              "line": 305
             },
             {
               "in": "SceneCanvas",
               "kind": "catch",
-              "line": 370
+              "line": 375
             },
             {
               "in": "SceneCanvas",
               "kind": "catch",
-              "line": 391
+              "line": 396
             },
             {
               "in": "handler",
               "kind": "catch",
-              "line": 433
+              "line": 438
             },
             {
               "in": "handler",
               "kind": "catch",
-              "line": 450
+              "line": 455
             },
             {
               "in": "SceneCanvas",
               "kind": "catch",
-              "line": 477
+              "line": 482
             },
             {
               "in": "SceneCanvas",
               "kind": "catch",
-              "line": 638
+              "line": 643
             },
             {
               "in": "SceneCanvas",
               "kind": "catch",
-              "line": 661
+              "line": 666
             },
             {
               "in": "SceneCanvas",
               "kind": "catch",
-              "line": 698
+              "line": 705
             },
             {
               "in": "SceneCanvas",
               "kind": "catch",
-              "line": 725
+              "line": 732
             },
             {
               "in": "SceneAddAssetButton",
               "kind": "catch",
-              "line": 754
+              "line": 761
             }
           ],
-          "hash": "3d070bf47886fc64219e3a5ec2970118975958a56b7d742841ba4d6e7b174164",
+          "hash": "ce760e62a6777c9c458aeed02896b7b3efc2af4cb2fb9b970c81c28da189b340",
           "importNames": [
             {
               "form": "import",
@@ -35873,7 +35873,7 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "fc6b8750da5afad8bcc7d8458c84242c477ef4e6",
+    "commit": "ab342f0ac544c1a326a8b4cceca2f06c8fb377f0",
     "tracked": 883
   },
   "landings": [
