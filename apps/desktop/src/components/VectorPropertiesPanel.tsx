@@ -1,6 +1,8 @@
 import { useVectorMasterStore } from '@glyphstudio/state';
 import type { SurvivalHint, PathGeometry } from '@glyphstudio/domain';
-import { pathToggleClosed, pathConvertSegment, pathSetPointType, pathDeletePoint, pathMovePoint } from '@glyphstudio/domain';
+import {
+  pathToggleClosed, pathConvertSegment, pathSetPointType, pathDeletePoint, pathMovePoint, pathMoveControlPoint,
+} from '@glyphstudio/domain';
 import { DirectionButtons } from './DirectionButtons';
 
 function PathMovement({ target, onMove }: {
@@ -144,6 +146,12 @@ export function VectorPropertiesPanel() {
                     >
                       {seg.kind === 'line' ? '\u2192 Curve' : '\u2192 Line'}
                     </button>
+                    {canMove && seg.kind === 'quadratic' && i < segCount && (
+                      <PathMovement key={shape.id} target={`curve handle ${i}`}
+                        onMove={(dx, dy) => setShapeGeometry(shape.id,
+                          pathMoveControlPoint(geo, i, seg.cpX + dx, seg.cpY + dy))}
+                      />
+                    )}
                   </div>
                 ))}
               </div>

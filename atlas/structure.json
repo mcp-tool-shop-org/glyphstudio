@@ -14253,7 +14253,7 @@
           "path": "apps/desktop/src/components/VectorLivePreview.tsx"
         },
         {
-          "hash": "c8bcd1473316d10da29e2c4ff6c2b44ccb46578c7a84f2e4c27be421c9610079",
+          "hash": "5dd0d0d357968e741aa63fb72487c45759fd1d8cac4506e04c34717e0fd23ba6",
           "importNames": [
             {
               "form": "import",
@@ -14399,7 +14399,7 @@
           "exports": [
             "VectorPropertiesPanel"
           ],
-          "hash": "00076577ee39a90d6e05a5f77102e7eb7145d523bea75226e78fb947b38fb0e7",
+          "hash": "50ce1836e679a24848aa97b829f66af27f1e841f6a2d28aedb53ddc49f319277",
           "importNames": [
             {
               "form": "import",
@@ -14448,6 +14448,9 @@
                 },
                 {
                   "name": "pathMovePoint"
+                },
+                {
+                  "name": "pathMoveControlPoint"
                 }
               ],
               "purl": "pkg:npm/%40glyphstudio/domain",
@@ -36000,7 +36003,7 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "5ab8f1cf5aa887ae36fdffca496e82ba93b9c745",
+    "commit": "c0c66500639c8426b97016fefcaafc3a2c3c0571",
     "tracked": 884
   },
   "landings": [

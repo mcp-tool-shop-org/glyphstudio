@@ -164,13 +164,66 @@ describe('VectorPropertiesPanel — path controls', () => {
     render(<VectorPropertiesPanel />);
     await user.click(screen.getByLabelText('Move point 0', { selector: 'summary' }));
     expect(screen.getByRole('button', { name: 'Move point 0 left one unit' })).toBeTruthy();
+    await user.click(screen.getByLabelText('Move curve handle 1', { selector: 'summary' }));
+    expect(screen.getByRole('button', { name: 'Move curve handle 1 up one unit' })).toBeTruthy();
     act(() => {
       if (target === 'shape') editor.setShapeLocked(id, true);
       else editor.setGroupLocked(groupId, true);
     });
     expect(screen.queryByLabelText(/^Move point /, { selector: 'summary' })).toBeNull();
     expect(screen.queryByRole('button', { name: /^Move point / })).toBeNull();
+    expect(screen.queryByLabelText(/^Move curve handle /, { selector: 'summary' })).toBeNull();
+    expect(screen.queryByRole('button', { name: /^Move curve handle / })).toBeNull();
     expect(useVectorMasterStore.getState().selectedShapeIds).toEqual([id]);
+  });
+
+  it('nudges a curve by click and keyboard, then removes movement after conversion to a line', async () => {
+    const user = userEvent.setup();
+    const id = seedPathShape();
+    const editor = useVectorMasterStore.getState;
+    const before = editor().document!.shapes[0].geometry;
+    if (before.kind !== 'path') throw new Error('Expected path');
+    render(<VectorPropertiesPanel />);
+    expect(screen.queryByLabelText('Move curve handle 0', { selector: 'summary' })).toBeNull();
+    await user.click(screen.getByLabelText('Move curve handle 1', { selector: 'summary' }));
+    const down = screen.getByRole('button', { name: 'Move curve handle 1 down one unit' });
+    await user.click(down);
+    expect(down).toHaveFocus();
+    await user.keyboard('{Enter}');
+    expect(down).toHaveFocus();
+    await user.tab();
+    const right = screen.getByRole('button', { name: 'Move curve handle 1 right one unit' });
+    expect(right).toHaveFocus();
+    await user.keyboard(' ');
+    expect(right).toHaveFocus();
+    expect(editor().document!.shapes[0].geometry).toEqual({
+      ...before, segments: [before.segments[0], { kind: 'quadratic', cpX: 151, cpY: 52 }],
+    });
+    expect(editor().selectedShapeIds).toEqual([id]);
+    await user.click(screen.getByRole('button', { name: /Line/ }));
+    expect(screen.queryByLabelText('Move curve handle 1', { selector: 'summary' })).toBeNull();
+  });
+
+  it('moves the closing handle through zero without changing endpoints or adjacent curves', async () => {
+    const user = userEvent.setup();
+    const id = seedPathShape();
+    const editor = useVectorMasterStore.getState;
+    const geo = editor().document!.shapes[0].geometry;
+    if (geo.kind !== 'path') throw new Error('Expected path');
+    const segments: PathSegment[] = [
+      { kind: 'quadratic', cpX: 12, cpY: 30 },
+      geo.segments[1],
+      { kind: 'quadratic', cpX: 0, cpY: 0 },
+    ];
+    editor().setShapeGeometry(id, { ...geo, closed: true, segments });
+    render(<VectorPropertiesPanel />);
+    await user.click(screen.getByLabelText('Move curve handle 2', { selector: 'summary' }));
+    await user.click(screen.getByRole('button', { name: 'Move curve handle 2 left one unit' }));
+    await user.click(screen.getByRole('button', { name: 'Move curve handle 2 up one unit' }));
+    expect(editor().document!.shapes[0].geometry).toEqual({
+      ...geo, closed: true,
+      segments: [segments[0], segments[1], { kind: 'quadratic', cpX: -1, cpY: -1 }],
+    });
   });
 
   it('can delete a point from path', async () => {
