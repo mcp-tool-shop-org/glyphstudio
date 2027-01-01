@@ -208,9 +208,10 @@ describe('BottomDock', () => {
       seedTimeline(3);
       render(<BottomDock activeMode="edit" />);
       await act(async () => {
-        await userEvent.click(screen.getByTitle('Play (Space)'));
+        await userEvent.click(screen.getByRole('button', { name: 'Play timeline' }));
       });
       expect(useTimelineStore.getState().playing).toBe(true);
+      expect(screen.getByRole('button', { name: 'Pause timeline' })).toBeInTheDocument();
     });
 
     it('play blocked when isTransforming', async () => {
@@ -257,7 +258,7 @@ describe('BottomDock', () => {
     it('shows delete frame button when >1 frame', () => {
       seedTimeline(3);
       render(<BottomDock activeMode="edit" />);
-      expect(screen.getByTitle('Delete frame')).toBeInTheDocument();
+      expect(screen.getByTitle('Delete frame')).toHaveAccessibleName('Delete frame 1');
     });
 
     it('hides delete frame button with single frame', () => {

@@ -302,6 +302,7 @@ export function AnchorPanel() {
       <div className="anchor-panel-header">
         <span className="anchor-panel-title">Anchors</span>
         <button aria-pressed={overlayVisible}
+          aria-label={overlayVisible ? 'Hide anchors' : 'Show anchors'}
           className={`anchor-overlay-toggle ${overlayVisible ? 'active' : ''}`}
           onClick={toggleOverlay}
           title={overlayVisible ? 'Hide anchor overlay' : 'Show anchor overlay'}
@@ -320,7 +321,7 @@ export function AnchorPanel() {
             <option key={k} value={k}>{ANCHOR_KIND_LABELS[k]}</option>
           ))}
         </select>
-        <button className="anchor-add-btn" onClick={handleCreate} title="Add anchor">+</button>
+        <button aria-label="Add anchor to frame" className="anchor-add-btn" onClick={handleCreate} title="Add anchor">+</button>
       </div>
 
       {anchors.length === 0 && (
@@ -356,6 +357,7 @@ export function AnchorPanel() {
               )
             )}
             <button
+              aria-label={`Delete anchor ${a.name}`}
               className="anchor-delete-btn"
               onClick={(e) => { e.stopPropagation(); handleDelete(a.id); }}
               title="Delete anchor"

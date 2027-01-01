@@ -88,6 +88,7 @@ export function VectorPropertiesPanel() {
                       {Math.round(pt.x)},{Math.round(pt.y)}
                     </span>
                     <button
+                      aria-label={`Make point ${i} ${pt.pointType === 'smooth' ? 'a corner' : 'smooth'}`}
                       className={`path-point-type-btn ${pt.pointType === 'smooth' ? 'smooth' : 'corner'}`}
                       title={pt.pointType === 'smooth' ? 'Smooth (click for corner)' : 'Corner (click for smooth)'}
                       onClick={() => setShapeGeometry(shape.id, pathSetPointType(geo, i, pt.pointType === 'smooth' ? 'corner' : 'smooth'))}
@@ -96,6 +97,7 @@ export function VectorPropertiesPanel() {
                     </button>
                     {geo.points.length > 2 && (
                       <button
+                        aria-label={`Delete point ${i}`}
                         className="shape-action-btn danger"
                         title="Delete point"
                         onClick={() => setShapeGeometry(shape.id, pathDeletePoint(geo, i))}

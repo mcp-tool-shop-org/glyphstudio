@@ -425,6 +425,7 @@ export function CharacterBuilderPanel({ partCatalog = [], onLibraryChange, onPla
             </span>
           )}
           <button
+            aria-label="New character build"
             className="char-builder-action-btn"
             title="New build"
             onClick={() => {
@@ -436,6 +437,7 @@ export function CharacterBuilderPanel({ partCatalog = [], onLibraryChange, onPla
             +
           </button>
           <button
+            aria-label={confirmingClear ? 'Confirm clear build' : 'Clear build'}
             className={`char-builder-action-btn${confirmingClear ? ' char-btn-confirm' : ''}`}
             title={confirmingClear ? 'Click again to confirm' : 'Clear build'}
             onClick={handleClear}
@@ -605,6 +607,7 @@ export function CharacterBuilderPanel({ partCatalog = [], onLibraryChange, onPla
                   Choose part for {CHARACTER_SLOT_LABELS[selectedSlot]}
                 </span>
                 <button
+                  aria-label="Close part picker"
                   className="char-builder-action-btn char-preset-picker-close"
                   onClick={() => setShowingPicker(false)}
                   data-testid="char-picker-close-btn"

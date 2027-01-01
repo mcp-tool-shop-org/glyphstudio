@@ -71,6 +71,7 @@ function VariantTab({
         <div className="variant-tab-actions" onClick={(e) => e.stopPropagation()}>
           {onCompare && (
             <button aria-pressed={isComparing}
+              aria-label={`${isComparing ? 'Stop comparing' : 'Compare'} variant ${label}`}
               className={`variant-tab-btn compare${isComparing ? ' active' : ''}`}
               title={isComparing ? 'Stop comparing' : 'Compare'}
               onClick={onCompare}
@@ -81,6 +82,7 @@ function VariantTab({
           )}
           {onDuplicate && (
             <button
+              aria-label={`Duplicate variant ${label}`}
               className="variant-tab-btn"
               title="Duplicate"
               onClick={onDuplicate}
@@ -91,6 +93,7 @@ function VariantTab({
           )}
           {onDelete && (
             <button
+              aria-label={`Delete variant ${label}`}
               className="variant-tab-btn delete"
               title="Delete"
               onClick={onDelete}
@@ -167,6 +170,7 @@ export function VariantBar() {
         />
       ))}
       <button
+        aria-label="Create sequence variant"
         className="variant-bar-add-btn"
         onClick={handleCreate}
         title="Create variant from current sequence"

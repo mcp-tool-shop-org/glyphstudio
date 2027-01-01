@@ -553,7 +553,7 @@ describe('preset picker', () => {
     });
     expect(screen.getByTestId('char-preset-picker')).toBeInTheDocument();
     await act(async () => {
-      await userEvent.click(screen.getByTestId('char-picker-close-btn'));
+      await userEvent.click(screen.getByRole('button', { name: 'Close part picker' }));
     });
     expect(screen.queryByTestId('char-preset-picker')).toBeNull();
   });

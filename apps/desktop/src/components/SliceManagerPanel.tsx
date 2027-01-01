@@ -174,6 +174,7 @@ export function SliceManagerPanel() {
               <span className="slice-item-dims">{s.width}×{s.height}</span>
               <span className="slice-item-pos">({s.x},{s.y})</span>
               <button
+                aria-label={`Delete slice ${s.name}`}
                 className="slice-item-delete"
                 onClick={(e) => handleDelete(s.id, e)}
                 title={`Delete ${s.name}`}

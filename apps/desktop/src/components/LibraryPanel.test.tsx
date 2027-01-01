@@ -9,6 +9,7 @@ function resetStore() {
   useSpriteEditorStore.getState().closeDocument();
   useLibraryStore.setState({ recentIds: [], pinnedIds: [], viewMode: 'all' });
   localStorage.removeItem('glyphstudio_part_library');
+  localStorage.removeItem('glyphstudio_pack_library');
 }
 
 function openTestDoc() {
@@ -40,6 +41,28 @@ describe('LibraryPanel', () => {
     openTestDoc();
     render(<LibraryPanel />);
     expect(screen.getByText('No authored assets yet.')).toBeTruthy();
+  });
+
+  it('names both close icons and keeps the item pin action current', () => {
+    openTestDoc();
+    savePartLibrary({ schemaVersion: 1, parts: [makePart({ id: 'p1', name: 'Helmet' })] });
+    const first = render(<LibraryPanel />);
+    const button = (name: string) => screen.getByRole('button', { name });
+    fireEvent.click(button('Pin Helmet'));
+    expect(button('Unpin Helmet')).toBeInTheDocument();
+    fireEvent.click(button('Pack'));
+    first.unmount();
+
+    // Saved packs are loaded on mount.
+    render(<LibraryPanel />);
+    fireEvent.click(button('Apply'));
+    fireEvent.click(button('Close Apply to Project'));
+    expect(screen.queryByTestId('lib-apply-panel')).toBeNull();
+    fireEvent.click(button('Apply'));
+    fireEvent.click(screen.getByRole('button', { name: /test Pack/ }));
+    fireEvent.click(button('Close Import Review'));
+    expect(screen.queryByTestId('lib-import-review')).toBeNull();
+    localStorage.removeItem('glyphstudio_pack_library');
   });
 
   it('shows parts section when parts exist', () => {

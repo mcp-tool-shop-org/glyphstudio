@@ -96,6 +96,7 @@ function PaletteSetRow({
       </div>
       <div className="palette-set-actions" onClick={(e) => e.stopPropagation()}>
         <button
+          aria-label={`Duplicate palette ${ps.name}`}
           className="palette-set-action-btn"
           title="Duplicate"
           onClick={onDuplicate}
@@ -104,6 +105,7 @@ function PaletteSetRow({
           ⧉
         </button>
         <button
+          aria-label={`Delete palette ${ps.name}`}
           className="palette-set-action-btn delete"
           title="Delete"
           onClick={onDelete}

@@ -51,6 +51,7 @@ function ShapeRow({ shape, isSelected, riskLevel }: { shape: VectorShape; isSele
       )}
       <span className="shape-actions">
         <button
+          aria-label={`${shape.visible ? 'Hide' : 'Show'} shape ${shape.name}`}
           className="shape-action-btn"
           title={shape.visible ? 'Hide' : 'Show'}
           onClick={(e) => { e.stopPropagation(); setShapeVisible(shape.id, !shape.visible); }}
@@ -58,6 +59,7 @@ function ShapeRow({ shape, isSelected, riskLevel }: { shape: VectorShape; isSele
           {'\u25C9'}
         </button>
         <button
+          aria-label={`${shape.locked ? 'Unlock' : 'Lock'} shape ${shape.name}`}
           className="shape-action-btn"
           title={shape.locked ? 'Unlock' : 'Lock'}
           onClick={(e) => { e.stopPropagation(); setShapeLocked(shape.id, !shape.locked); }}
@@ -65,6 +67,7 @@ function ShapeRow({ shape, isSelected, riskLevel }: { shape: VectorShape; isSele
           {shape.locked ? '\u{1F512}' : '\u{1F513}'}
         </button>
         <button
+          aria-label={`Move shape ${shape.name} up`}
           className="shape-action-btn"
           title="Move up"
           onClick={(e) => { e.stopPropagation(); moveShapeUp(shape.id); }}
@@ -72,6 +75,7 @@ function ShapeRow({ shape, isSelected, riskLevel }: { shape: VectorShape; isSele
           {'\u2191'}
         </button>
         <button
+          aria-label={`Move shape ${shape.name} down`}
           className="shape-action-btn"
           title="Move down"
           onClick={(e) => { e.stopPropagation(); moveShapeDown(shape.id); }}
@@ -79,6 +83,7 @@ function ShapeRow({ shape, isSelected, riskLevel }: { shape: VectorShape; isSele
           {'\u2193'}
         </button>
         <button
+          aria-label={`Delete shape ${shape.name}`}
           className="shape-action-btn danger"
           title="Delete"
           onClick={(e) => { e.stopPropagation(); removeShape(shape.id); }}
@@ -100,6 +105,7 @@ function GroupRow({ group }: { group: VectorGroup }) {
       <span className="group-name">{group.name}</span>
       <span className="shape-actions">
         <button
+          aria-label={`${group.visible ? 'Hide' : 'Show'} group ${group.name}`}
           className="shape-action-btn"
           title={group.visible ? 'Hide group' : 'Show group'}
           onClick={() => setGroupVisible(group.id, !group.visible)}
@@ -107,6 +113,7 @@ function GroupRow({ group }: { group: VectorGroup }) {
           {group.visible ? '\u25C9' : '\u25CB'}
         </button>
         <button
+          aria-label={`${group.locked ? 'Unlock' : 'Lock'} group ${group.name}`}
           className="shape-action-btn"
           title={group.locked ? 'Unlock group' : 'Lock group'}
           onClick={() => setGroupLocked(group.id, !group.locked)}
@@ -114,6 +121,7 @@ function GroupRow({ group }: { group: VectorGroup }) {
           {group.locked ? '\u{1F512}' : '\u{1F513}'}
         </button>
         <button
+          aria-label={`Delete group ${group.name} and ungroup shapes`}
           className="shape-action-btn danger"
           title="Delete group (shapes become ungrouped)"
           onClick={() => removeGroup(group.id)}
@@ -174,6 +182,7 @@ export function VectorShapesPanel() {
           </span>
         )}
         <button
+          aria-label="New shape group"
           className="panel-action-btn"
           title="New group"
           onClick={() => addGroup(`group ${doc.groups.length + 1}`)}

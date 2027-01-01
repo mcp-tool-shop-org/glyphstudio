@@ -140,6 +140,7 @@ function PartRow({
       </div>
       <div className="parts-item-actions" onClick={(e) => e.stopPropagation()}>
         <button
+          aria-label={`Duplicate part ${part.name}`}
           className="parts-action-btn"
           title="Duplicate"
           onClick={onDuplicate}
@@ -148,6 +149,7 @@ function PartRow({
           &#x29C9;
         </button>
         <button
+          aria-label={`Delete part ${part.name}`}
           className="parts-action-btn delete"
           title="Delete"
           onClick={onDelete}

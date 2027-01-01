@@ -58,6 +58,9 @@ describe('VectorShapesPanel', () => {
     });
     render(<VectorShapesPanel />);
     expect(screen.getByText('big-body')).toBeTruthy();
+    for (const name of ['Hide shape big-body', 'Lock shape big-body', 'Delete shape big-body']) {
+      expect(screen.getByRole('button', { name })).toBeInTheDocument();
+    }
   });
 
   it('shows risk badge X for collapsing shapes', () => {

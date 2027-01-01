@@ -577,6 +577,7 @@ export function SceneCanvas() {
         <SceneAddAssetButton onAdd={handleAddAsset} />
         <div className="scene-history-controls">
           <button
+            aria-label="Undo scene change"
             className="scene-history-btn"
             title="Undo (Ctrl+Z)"
             disabled={!sceneCanUndo}
@@ -599,6 +600,7 @@ export function SceneCanvas() {
             }}
           >{'\u21A9'}</button>
           <button
+            aria-label="Redo scene change"
             className="scene-history-btn"
             title="Redo (Ctrl+Shift+Z)"
             disabled={!sceneCanRedo}
@@ -624,6 +626,7 @@ export function SceneCanvas() {
         <div className="scene-camera-controls">
           <span className="scene-camera-label">{Math.round(cameraZoom * 100)}%</span>
           <button
+            aria-label="Zoom in on scene"
             className="scene-camera-btn"
             title="Zoom in"
             onClick={async () => {
@@ -649,6 +652,7 @@ export function SceneCanvas() {
             }}
           >+</button>
           <button
+            aria-label="Zoom out of scene"
             className="scene-camera-btn"
             title="Zoom out"
             onClick={async () => {
@@ -674,6 +678,7 @@ export function SceneCanvas() {
             }}
           >{'\u2212'}</button>
           <button
+            aria-label="Reset scene camera"
             className="scene-camera-btn"
             title="Reset camera"
             onClick={handleResetCamera}

@@ -191,6 +191,7 @@ export function ScenePlaybackControls() {
     <div className="scene-playback-controls">
       <div className="scene-transport">
         <button
+          aria-label="Stop and reset scene"
           className="scene-transport-btn"
           title="Stop and reset"
           onClick={handleStop}
@@ -199,6 +200,7 @@ export function ScenePlaybackControls() {
           {'\u23F9'}
         </button>
         <button
+          aria-label="Step back one tick"
           className="scene-transport-btn"
           title="Step back"
           onClick={handleStepBack}
@@ -207,6 +209,7 @@ export function ScenePlaybackControls() {
           {'\u23EE'}
         </button>
         <button aria-pressed={isPlaying}
+          aria-label={isPlaying ? 'Pause scene' : 'Play scene'}
           className={`scene-transport-btn scene-transport-play ${isPlaying ? 'active' : ''}`}
           title={isPlaying ? 'Pause' : 'Play'}
           onClick={handlePlayPause}
@@ -215,6 +218,7 @@ export function ScenePlaybackControls() {
           {isPlaying ? '\u23F8' : '\u25B6'}
         </button>
         <button
+          aria-label="Step forward one tick"
           className="scene-transport-btn"
           title="Step forward"
           onClick={handleStepForward}
@@ -223,6 +227,7 @@ export function ScenePlaybackControls() {
           {'\u23ED'}
         </button>
         <button aria-pressed={looping}
+          aria-label="Loop scene"
           className={`scene-transport-btn ${looping ? 'active' : ''}`}
           title="Toggle loop"
           onClick={handleLoopToggle}
@@ -247,6 +252,7 @@ export function ScenePlaybackControls() {
       {/* Scene scrubber */}
       <div className="scene-scrubber-group">
         <button
+          aria-label="Jump to scene start"
           className="scene-scrubber-jump"
           title="Jump to start"
           onClick={handleJumpStart}
@@ -265,6 +271,7 @@ export function ScenePlaybackControls() {
           title={`Tick ${currentTick} / ${totalTicks}`}
         />
         <button
+          aria-label="Jump to scene end"
           className="scene-scrubber-jump"
           title="Jump to end"
           onClick={handleJumpEnd}

@@ -400,11 +400,11 @@ export function SandboxPanel() {
       </div>
 
       <div className="sandbox-controls">
-        <button className="sandbox-ctrl-btn" onClick={handlePrev} title="Previous frame">&larr;</button>
-        <button className="sandbox-ctrl-btn" onClick={handleTogglePlay} title={playing ? 'Pause' : 'Play'}>
+        <button aria-label="Previous sandbox frame" className="sandbox-ctrl-btn" onClick={handlePrev} title="Previous frame">&larr;</button>
+        <button aria-label={playing ? 'Pause sandbox' : 'Play sandbox'} className="sandbox-ctrl-btn" onClick={handleTogglePlay} title={playing ? 'Pause' : 'Play'}>
           {playing ? '\u23F8' : '\u25B6'}
         </button>
-        <button className="sandbox-ctrl-btn" onClick={handleNext} title="Next frame">&rarr;</button>
+        <button aria-label="Next sandbox frame" className="sandbox-ctrl-btn" onClick={handleNext} title="Next frame">&rarr;</button>
         <span className="sandbox-frame-label">
           {currentFrame + 1}/{session.frameCount}
         </span>

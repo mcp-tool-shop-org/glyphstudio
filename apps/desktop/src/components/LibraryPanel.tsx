@@ -129,6 +129,7 @@ function LibraryItemRow({
       </div>
       {item.isActive && <span className="lib-active-badge">Active</span>}
       <button
+        aria-label={`${item.isPinned ? 'Unpin' : 'Pin'} ${item.name}`}
         className={`lib-pin-btn${item.isPinned ? ' pinned' : ''}`}
         onClick={(e) => { e.stopPropagation(); onTogglePin(); }}
         title={item.isPinned ? 'Unpin' : 'Pin'}
@@ -725,7 +726,7 @@ export function LibraryPanel() {
         <div className="lib-apply-panel" data-testid="lib-apply-panel">
           <div className="lib-apply-header">
             <span className="lib-apply-title">Apply to Project</span>
-            <button className="lib-import-close" onClick={() => setShowApplyPanel(false)}>&#x2715;</button>
+            <button aria-label="Close Apply to Project" className="lib-import-close" onClick={() => setShowApplyPanel(false)}>&#x2715;</button>
           </div>
           {savedPacks.length > 0 && (
             <div className="lib-apply-section">
@@ -769,7 +770,7 @@ export function LibraryPanel() {
         <div className="lib-import-review" data-testid="lib-import-review">
           <div className="lib-import-review-header">
             <span className="lib-import-review-title">Import Review</span>
-            <button className="lib-import-close" onClick={() => setImportReview(null)}>&#x2715;</button>
+            <button aria-label="Close Import Review" className="lib-import-close" onClick={() => setImportReview(null)}>&#x2715;</button>
           </div>
           <div className="lib-import-review-summary">
             {importReview.paletteSets.length > 0 && (

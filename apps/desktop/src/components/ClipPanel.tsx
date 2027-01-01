@@ -401,6 +401,7 @@ function ClipTagEditor({
             <span key={tag} className="clip-tag-chip">
               {tag}
               <button
+                aria-label={`Remove tag ${tag} from ${clip.name}`}
                 className="clip-tag-remove"
                 onClick={() => onRemoveTag(clip.id, tag)}
                 title={`Remove "${tag}"`}

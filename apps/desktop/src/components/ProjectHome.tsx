@@ -139,6 +139,7 @@ function StartCard({
         {description && <span className="ph-start-card-desc">{description}</span>}
       </button>
       <button
+        aria-label={`${isPinned ? 'Unpin' : 'Pin'} ${name}`}
         className={`ph-start-pin${isPinned ? ' pinned' : ''}`}
         onClick={(e) => { e.stopPropagation(); onTogglePin(); }}
         title={isPinned ? 'Unpin' : 'Pin to top'}

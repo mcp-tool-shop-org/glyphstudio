@@ -116,10 +116,8 @@ describe('VectorPropertiesPanel — path controls', () => {
     const user = userEvent.setup();
     const id = seedPathShape();
     render(<VectorPropertiesPanel />);
-    // Find delete buttons (✕) — there should be 3 (one per point, all > 2 points)
-    const deleteBtns = screen.getAllByTitle('Delete point');
-    expect(deleteBtns.length).toBe(3);
-    await user.click(deleteBtns[1]); // Delete middle point
+    expect(screen.getAllByRole('button', { name: /^Delete point \d+$/ })).toHaveLength(3);
+    await user.click(screen.getByRole('button', { name: 'Delete point 1' }));
     const doc = useVectorMasterStore.getState().document;
     const shape = doc!.shapes.find((s) => s.id === id);
     if (shape?.geometry.kind === 'path') {

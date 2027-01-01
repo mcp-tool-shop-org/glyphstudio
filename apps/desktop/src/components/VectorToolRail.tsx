@@ -5,13 +5,13 @@ import type { Rgba } from '@glyphstudio/domain';
 
 // ── Tool definitions ──
 
-const VECTOR_TOOLS: { id: VectorToolId; label: string; key: string; title: string }[] = [
-  { id: 'v-select', label: 'V', key: 'V', title: 'Select / Move (V) — click path points to edit' },
-  { id: 'v-rect', label: 'R', key: 'R', title: 'Rectangle (R)' },
-  { id: 'v-ellipse', label: 'E', key: 'E', title: 'Ellipse (E)' },
-  { id: 'v-line', label: 'L', key: 'L', title: 'Line (L)' },
-  { id: 'v-polygon', label: 'P', key: 'P', title: 'Polygon (P) — click to add points, double-click to close' },
-  { id: 'v-path', label: 'Q', key: 'Q', title: 'Path (Q) — click to add points, Shift+click for curve, double-click to close, Enter for open' },
+const VECTOR_TOOLS: { id: VectorToolId; label: string; name: string; key: string; title: string }[] = [
+  { id: 'v-select', label: 'V', key: 'V', name: 'Select / Move', title: 'Select / Move (V) — click path points to edit' },
+  { id: 'v-rect', label: 'R', key: 'R', name: 'Rectangle', title: 'Rectangle (R)' },
+  { id: 'v-ellipse', label: 'E', key: 'E', name: 'Ellipse', title: 'Ellipse (E)' },
+  { id: 'v-line', label: 'L', key: 'L', name: 'Line', title: 'Line (L)' },
+  { id: 'v-polygon', label: 'P', key: 'P', name: 'Polygon', title: 'Polygon (P) — click to add points, double-click to close' },
+  { id: 'v-path', label: 'Q', key: 'Q', name: 'Path', title: 'Path (Q) — click to add points, Shift+click for curve, double-click to close, Enter for open' },
 ];
 
 function rgbaToHex(c: Rgba): string {
@@ -58,6 +58,7 @@ export function VectorToolRail({
       <div className="tool-rail-section">
         {VECTOR_TOOLS.map((tool) => (
           <button aria-pressed={activeTool === tool.id} data-choice onKeyDown={navigateChoices}
+            aria-label={tool.name}
             key={tool.id}
             className={`tool-btn ${activeTool === tool.id ? 'active' : ''} vector-tool`}
             title={tool.title}

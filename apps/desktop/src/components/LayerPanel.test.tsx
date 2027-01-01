@@ -178,9 +178,9 @@ describe('LayerPanel', () => {
     it('clicking delete invokes delete_layer', async () => {
       seedLayers();
       render(<LayerPanel />);
-      const delBtns = screen.getAllByTitle('Delete layer');
+      expect(screen.getByRole('button', { name: 'Delete layer Background' })).toBeInTheDocument();
       await act(async () => {
-        await userEvent.click(delBtns[0]); // First rendered = Foreground (reversed)
+        await userEvent.click(screen.getByRole('button', { name: 'Delete layer Foreground' }));
       });
       await waitFor(() => {
         expect(mock.fn).toHaveBeenCalledWith('delete_layer', { layerId: 'L2' });

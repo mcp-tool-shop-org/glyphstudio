@@ -59,6 +59,7 @@ export function HintBar() {
         <div key={hint.id} className="hint-item" data-testid={`hint-${hint.id}`}>
           <span className="hint-text">{hint.text}</span>
           <button
+            aria-label="Dismiss hint"
             className="hint-dismiss"
             onClick={() => dismissHint(hint.id)}
             title="Dismiss"
