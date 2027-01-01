@@ -1,5 +1,4 @@
-import { describe, it, expect, afterEach } from 'vitest';
-import { readFileSync } from 'node:fs';
+import { describe, it, expect, afterEach, vi } from 'vitest';
 import { render, screen, cleanup, act } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { ToolRail } from '../components/ToolRail';
@@ -47,10 +46,13 @@ describe('ToolRail', () => {
       expect(sketchEraseBtn.textContent).toBe('S.EraseShift+N');
     });
 
-    it('keeps both sketch shortcuts at full contrast before and after selection', () => {
+    it('keeps both sketch shortcuts at full contrast before and after selection', async () => {
       seed();
       const style = document.createElement('style');
       // Vitest stubs CSS imports, so read the same files as contrast.test.mjs.
+      const { readFileSync } = await vi.importActual<{
+        readFileSync(path: string, encoding: 'utf8'): string;
+      }>('node:fs');
       const layout = readFileSync('src/styles/layout.css', 'utf8');
       const globals = readFileSync('src/styles/globals.css', 'utf8');
       style.textContent = layout + '\n' + globals.replace(/@import[^;]+;/, '');
