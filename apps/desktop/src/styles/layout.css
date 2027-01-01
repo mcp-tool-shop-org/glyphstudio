@@ -4773,6 +4773,28 @@
 }
 
 /* Scene toolbar */
+.pan-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  background: var(--bg-panel, #222226);
+  color: var(--text-primary);
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.pan-step {
+  color: inherit;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  min-width: 44px;
+  min-height: 28px;
+  cursor: pointer;
+}
+
+.pan-step[aria-pressed="true"] { border-color: var(--accent); }
+
 .direction-buttons {
   display: flex;
   gap: 2px;

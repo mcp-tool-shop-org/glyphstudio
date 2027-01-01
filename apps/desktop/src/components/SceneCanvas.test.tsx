@@ -253,6 +253,54 @@ describe('SceneCanvas', () => {
     });
   });
 
+  describe('camera panning', () => {
+    const camera = useScenePlaybackStore.getState;
+    const editor = useSceneEditorStore.getState;
+    const button = (name: string) => screen.getByRole('button', { name });
+
+    beforeEach(async () => {
+      editor().resetHistory();
+      useProjectStore.setState({ isDirty: false });
+      mock.on('get_scene_info', () => ({ ...MOCK_SCENE_INFO, cameraZoom: 2 }));
+      await act(async () => { render(<SceneCanvas />); });
+    });
+
+    it('pans at the current zoom, with fine steps, history and keyboard activation', async () => {
+      const left = button('Pan scene camera left 32 pixels');
+      await userEvent.click(left);
+      expect(left).toHaveFocus();
+      expect(camera().cameraX).toBe(-16);
+      expect(mock.fn).toHaveBeenCalledWith('set_scene_camera_position', { x: -16, y: 0 });
+      expect(editor().provenance).toHaveLength(1);
+      await userEvent.click(button('Undo scene change'));
+      expect(camera().cameraX).toBe(0);
+      await userEvent.click(button('Redo scene change'));
+      expect(camera().cameraX).toBe(-16);
+      await userEvent.click(button('Use one-pixel steps for scene camera'));
+      button('Pan scene camera down one pixel').focus();
+      await userEvent.keyboard('{Enter}');
+      expect(camera().cameraY).toBe(0.5);
+      expect(camera().baseCameraY).toBe(0.5);
+    });
+
+    it('cancels a middle drag and restores a failed pan without a history entry', async () => {
+      const viewport = document.querySelector('.scene-viewport')!;
+      fireEvent.mouseDown(viewport, { button: 1, clientX: 0, clientY: 0 });
+      fireEvent.mouseMove(viewport, { clientX: 32, clientY: 0 });
+      expect(camera().cameraX).toBe(-16);
+      fireEvent.keyDown(window, { key: 'Escape' });
+      fireEvent.mouseUp(viewport);
+      expect(camera().cameraX).toBe(0);
+      expect(mock.fn.mock.calls.some(([cmd]) => cmd === 'set_scene_camera_position')).toBe(false);
+      mock.on('set_scene_camera_position', () => { throw new Error('Pan failed'); });
+      await userEvent.click(button('Pan scene camera left 32 pixels'));
+      expect(screen.getByRole('alert')).toHaveTextContent('Pan failed');
+      expect(camera().cameraX).toBe(0);
+      expect(editor().canUndo).toBe(false);
+      expect(useProjectStore.getState().isDirty).toBe(false);
+    });
+  });
+
   describe('pure functions', () => {
     it('frameCacheKey formats correctly', () => {
       // Testing the same logic as the component's internal function

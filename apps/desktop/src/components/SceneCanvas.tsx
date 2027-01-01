@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { invoke } from '@tauri-apps/api/core';
 import { DirectionButtons } from './DirectionButtons';
+import { PanControls } from './PanControls';
 import type {
   SceneAssetInstance, SceneCamera, SceneCameraKeyframe, SceneInfo, SourceAssetFrames,
   PersistedSceneProvenanceEntry, PersistedSceneProvenanceDrilldownSource,
@@ -276,34 +277,52 @@ export function SceneCanvas() {
     setDragging({ ...dragging, x: newX, y: newY });
   }, [dragging, panning, setCameraPosition]);
 
+  const commitPan = useCallback(async (before: SceneCamera, after: SceneCamera) => {
+    if (moving || (before.x === after.x && before.y === after.y)) return;
+    const projectId = useProjectStore.getState().projectId;
+    const current = () => containerRef.current && useProjectStore.getState().projectId === projectId;
+    setMoving(true);
+    setError('');
+    try {
+      await invoke('set_scene_camera_position', { x: after.x, y: after.y });
+      if (!current()) return;
+      useScenePlaybackStore.getState().setCamera(after.x, after.y, after.zoom);
+      const editor = useSceneEditorStore.getState();
+      editor.loadCamera(before);
+      applyEdit('set-scene-camera', editor.instances, {
+        changedFields: ['x', 'y'], beforeCamera: before, afterCamera: after,
+      }, after);
+      useProjectStore.getState().markDirty();
+      invoke('mark_dirty').catch(() => {});
+    } catch (err) {
+      if (!current()) return;
+      setCameraPosition(before.x, before.y);
+      setError(String(err));
+    } finally {
+      setMoving(false);
+    }
+  }, [moving, setCameraPosition, applyEdit]);
+
+  const cancelDrag = useCallback(() => {
+    if (panning) setCameraPosition(panning.origCamX, panning.origCamY);
+    setPanning(null);
+    setDragging(null);
+  }, [panning, setCameraPosition]);
+
   const handleMouseUp = useCallback(async () => {
     if (panning) {
-      // Commit camera pan through lawful edit seam
       const cam = useScenePlaybackStore.getState();
-      const beforeCam: SceneCamera = { x: panning.origCamX, y: panning.origCamY, zoom: cam.cameraZoom };
-      const afterCam: SceneCamera = { x: cam.cameraX, y: cam.cameraY, zoom: cam.cameraZoom };
-      try {
-        await invoke('set_scene_camera_position', { x: afterCam.x, y: afterCam.y });
-        useProjectStore.getState().markDirty();
-        invoke('mark_dirty').catch(() => {});
-        // Record via editor store — use loadCamera to set before, then applyEdit with after
-        useSceneEditorStore.getState().loadCamera(beforeCam);
-        applyEdit('set-scene-camera', instances, {
-          changedFields: ['x', 'y'],
-          beforeCamera: beforeCam,
-          afterCamera: afterCam,
-        }, afterCam);
-      } catch {
-        // Restore camera on failure
-        useScenePlaybackStore.getState().setCameraPosition(panning.origCamX, panning.origCamY);
-      }
       setPanning(null);
+      await commitPan(
+        { x: panning.origCamX, y: panning.origCamY, zoom: cam.cameraZoom },
+        { x: cam.cameraX, y: cam.cameraY, zoom: cam.cameraZoom },
+      );
       return;
     }
     if (!dragging) return;
     setDragging(null);
     await moveInstance(dragging.instanceId, dragging.x, dragging.y);
-  }, [dragging, panning, instances, moveInstance, applyEdit]);
+  }, [dragging, panning, moveInstance, commitPan]);
 
   const handleCanvasClick = useCallback(() => {
     if (!dragging && !panning) setSelectedId(null);
@@ -311,7 +330,7 @@ export function SceneCanvas() {
 
   // Middle-click to start camera pan
   const handleViewportMouseDown = useCallback((e: React.MouseEvent) => {
-    if (e.button === 1) {
+    if (e.button === 1 && !moving && !dragging) {
       // Middle click — pan
       e.preventDefault();
       const cam = useScenePlaybackStore.getState();
@@ -322,11 +341,12 @@ export function SceneCanvas() {
         origCamY: cam.cameraY,
       });
     }
-  }, []);
+  }, [moving, dragging]);
 
   // Wheel zoom (centered on mouse position)
   const handleWheel = useCallback(async (e: React.WheelEvent) => {
     e.preventDefault();
+    if (moving || panning || dragging) return;
     const cam = useScenePlaybackStore.getState();
     const oldZoom = cam.cameraZoom;
     const factor = e.deltaY < 0 ? 1.15 : 1 / 1.15;
@@ -347,7 +367,7 @@ export function SceneCanvas() {
     } catch {
       setCameraZoom(oldZoom);
     }
-  }, [setCameraZoom, instances, applyEdit]);
+  }, [setCameraZoom, instances, applyEdit, moving, panning, dragging]);
 
   // Reset camera handler
   const handleResetCamera = useCallback(async () => {
@@ -387,11 +407,11 @@ export function SceneCanvas() {
         target.isContentEditable
       ) return;
 
-      if (e.key === 'Escape' && dragging) {
-        setDragging(null);
+      if (e.key === 'Escape' && (dragging || panning)) {
+        cancelDrag();
         return;
       }
-      if (moving || dragging) return;
+      if (moving || dragging || panning) return;
       const mod = e.ctrlKey || e.metaKey;
       if (!mod) return;
       if (e.key === 'z' && !e.shiftKey) {
@@ -432,10 +452,11 @@ export function SceneCanvas() {
     };
     window.addEventListener('keydown', handler);
     return () => window.removeEventListener('keydown', handler);
-  }, [sceneUndo, sceneRedo, moving, dragging]);
+  }, [sceneUndo, sceneRedo, moving, dragging, panning, cancelDrag]);
 
   // Sort instances by z-order for rendering
   const sortedInstances = [...instances].sort((a, b) => a.zOrder - b.zOrder);
+  const editing = moving || !!dragging || !!panning;
 
   if (!sceneInfo) {
     return (
@@ -469,7 +490,7 @@ export function SceneCanvas() {
       onMouseMove={handleMouseMove}
       onMouseUp={handleMouseUp}
       onMouseLeave={handleMouseUp}
-      onPointerCancel={() => setDragging(null)}
+      onPointerCancel={cancelDrag}
     >
       <div className="scene-canvas-header">
         <span className="scene-canvas-name">
@@ -589,7 +610,7 @@ export function SceneCanvas() {
       <div className="scene-canvas-toolbar">
         <SceneAddAssetButton onAdd={handleAddAsset} />
         {selected && (
-          <DirectionButtons action={`Move ${selected.name}`} busy={moving || !!dragging}
+          <DirectionButtons action={`Move ${selected.name}`} busy={editing}
             onStep={(dx, dy) => moveInstance(selected.instanceId, selected.x + dx, selected.y + dy)}
           />
         )}
@@ -598,7 +619,7 @@ export function SceneCanvas() {
             aria-label="Undo scene change"
             className="scene-history-btn"
             title="Undo (Ctrl+Z)"
-            disabled={moving || !!dragging || !sceneCanUndo}
+            disabled={editing || !sceneCanUndo}
             onClick={async () => {
               const result = sceneUndo();
               if (result) {
@@ -621,7 +642,7 @@ export function SceneCanvas() {
             aria-label="Redo scene change"
             className="scene-history-btn"
             title="Redo (Ctrl+Shift+Z)"
-            disabled={moving || !!dragging || !sceneCanRedo}
+            disabled={editing || !sceneCanRedo}
             onClick={async () => {
               const result = sceneRedo();
               if (result) {
@@ -641,10 +662,17 @@ export function SceneCanvas() {
             }}
           >{'\u21AA'}</button>
         </div>
+        <PanControls view="scene camera" busy={editing}
+          onPan={(dx, dy) => {
+            const before = { x: cameraX, y: cameraY, zoom: cameraZoom };
+            void commitPan(before, { ...before, x: cameraX + dx / cameraZoom, y: cameraY + dy / cameraZoom });
+          }}
+        />
         <div className="scene-camera-controls">
           <span className="scene-camera-label">{Math.round(cameraZoom * 100)}%</span>
           <button
             aria-label="Zoom in on scene"
+            disabled={editing}
             className="scene-camera-btn"
             title="Zoom in"
             onClick={async () => {
@@ -671,6 +699,7 @@ export function SceneCanvas() {
           >+</button>
           <button
             aria-label="Zoom out of scene"
+            disabled={editing}
             className="scene-camera-btn"
             title="Zoom out"
             onClick={async () => {
@@ -697,6 +726,7 @@ export function SceneCanvas() {
           >{'\u2212'}</button>
           <button
             aria-label="Reset scene camera"
+            disabled={editing}
             className="scene-camera-btn"
             title="Reset camera"
             onClick={handleResetCamera}
