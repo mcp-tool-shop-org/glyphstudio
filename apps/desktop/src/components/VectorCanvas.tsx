@@ -1,5 +1,6 @@
 import { useRef, useEffect, useCallback, useState, type PointerEvent as ReactPointerEvent, type WheelEvent } from 'react';
 import { useVectorMasterStore } from '@glyphstudio/state';
+import { PanControls } from './PanControls';
 import type { CollapseOverlayData } from '@glyphstudio/state';
 import type {
   VectorShape,
@@ -1011,10 +1012,14 @@ export function VectorCanvas({ activeTool, fillColor, strokeColor, strokeWidth, 
     }
   }, [activeTool, doc, toArtboard, selectShape, deselectAllShapes, selectedIds, zoom, pathPoints]);
 
+  const panBy = useCallback((screenX: number, screenY: number) => {
+    setPanX(prev => prev + screenX / zoom);
+    setPanY(prev => prev + screenY / zoom);
+  }, [zoom]);
+
   const handlePointerMove = useCallback((e: ReactPointerEvent<HTMLCanvasElement>) => {
     if (isPanning) {
-      setPanX((prev) => prev + e.movementX / zoom);
-      setPanY((prev) => prev + e.movementY / zoom);
+      panBy(e.movementX, e.movementY);
       return;
     }
 
@@ -1070,7 +1075,7 @@ export function VectorCanvas({ activeTool, fillColor, strokeColor, strokeWidth, 
         setHoveredShapeId(found);
       }
     }
-  }, [isPanning, zoom, toArtboard, activeTool, dragStart, drawStart, selectedIds, setShapeTransform, polyPoints, pathPoints, editingPoint, doc, setShapeGeometry, hoveredShapeId]);
+  }, [isPanning, panBy, toArtboard, activeTool, dragStart, drawStart, selectedIds, setShapeTransform, polyPoints, pathPoints, editingPoint, doc, setShapeGeometry, hoveredShapeId]);
 
   const handlePointerUp = useCallback((e: ReactPointerEvent<HTMLCanvasElement>) => {
     if (isPanning) {
@@ -1246,6 +1251,7 @@ export function VectorCanvas({ activeTool, fillColor, strokeColor, strokeWidth, 
         onDoubleClick={handleDoubleClick}
         onWheel={handleWheel}
       />
+      {doc && <PanControls view="vector viewport" onPan={(dx, dy) => panBy(-dx, -dy)} />}
       {doc && (
         <div className="vector-canvas-status">
           <span>{doc.artboardWidth}×{doc.artboardHeight}</span>

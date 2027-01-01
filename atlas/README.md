@@ -1,18 +1,19 @@
 # glyphstudio: how it works
 
-Mapped at 2027-01-01 from commit 6d59354 by Atlas 1.28.0.
+Mapped at 2027-01-01 from commit 2baf387 by Atlas 1.28.0.
 
 ## What this is
 
-16 parts, mostly TypeScript (440 files), Rust (52), JavaScript (23), CSS (4), Astro (1), HTML (1) and shell (1). Work enters through 10 doors; the busiest is CI, which reaches 6 parts. It deploys a site to GitHub Pages. People run glyphstudio-mcp. fuzz_pixel_ops, fuzz_project_io and fuzz_scene_io are commands built from fuzz (nothing ships them). glyphstudio is a desktop app built from apps/desktop/src-tauri (nothing ships it).
+16 parts, mostly TypeScript (441 files), Rust (52), JavaScript (23), CSS (4), Astro (1), HTML (1) and shell (1). Work enters through 10 doors; the busiest is CI, which reaches 6 parts. It deploys a site to GitHub Pages. People run glyphstudio-mcp. fuzz_pixel_ops, fuzz_project_io and fuzz_scene_io are commands built from fuzz (nothing ships them). glyphstudio is a desktop app built from apps/desktop/src-tauri (nothing ships it).
 
-## What changed since 2027-01-01 (ab342f0)
+## What changed since 2027-01-01 (6d59354)
 
-Nothing structural changed since 2027-01-01; 3 files changed content.
+- CI runs 1 more file than before.
+- 1 file added and 2 changed content, across 1 part.
 
 ## What comes in
 
-1. **CI.** On a pull request to main; on a push to main touching 11 paths; or by hand. Runs .github/scripts/build-submission.sh, apps/desktop/src/styles/contrast.test.mjs, apps/desktop/src-tauri/build.rs and 213 more; checks apps/desktop/src/, packages/domain/src/, packages/mcp-sprite-server/src/ and 174 more.
+1. **CI.** On a pull request to main; on a push to main touching 11 paths; or by hand. Runs .github/scripts/build-submission.sh, apps/desktop/src/styles/contrast.test.mjs, apps/desktop/src-tauri/build.rs and 214 more; checks apps/desktop/src/, packages/domain/src/, packages/mcp-sprite-server/src/ and 174 more.
 2. **Handbook.** On a pull request touching 2 paths; on a push to main touching 2 paths. Runs site/check-contrast.mjs, site/astro.config.mjs and site/src/.
 3. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
 4. **Dogfood.** By hand. Runs .github/scripts/build-submission.sh.
@@ -25,7 +26,7 @@ Nothing structural changed since 2027-01-01; 3 files changed content.
 
 ## What happens through CI
 
-1. The workflow runs .github/scripts/build-submission.sh in .github, 89 files in desktop, 5 files in domain, 27 files in mcp-sprite-server, and 75 files in state; it checks apps/desktop/src/ in desktop, packages/domain/src/ in domain, packages/mcp-sprite-server/src/ in mcp-sprite-server and packages/state/src/ in state.
+1. The workflow runs .github/scripts/build-submission.sh in .github, 90 files in desktop, 5 files in domain, 27 files in mcp-sprite-server, and 74 files in state; it checks apps/desktop/src/ in desktop, packages/domain/src/ in domain, packages/mcp-sprite-server/src/ in mcp-sprite-server and packages/state/src/ in state.
 2. That reaches api-contract (4 files).
 3. It writes to apps/desktop/src-tauri/gen/schemas/ and packages/mcp-sprite-server/fixtures/golden/.
 4. It uploads coverage to Codecov.
@@ -146,7 +147,7 @@ Beside the path, packages/mcp-sprite-server/src/cli.ts also calls packages/mcp-s
 - 60 writes and 12 reads use paths built at run time and are not named here.
 - 12 writes and 33 reads go to a path their caller passes, not to this repository.
 - 1 command is built at run time and not followed.
-- CI runs or checks 219 files and directories; the map records 200 of them, some from every directory, and walks its reach from all 219.
+- CI runs or checks 220 files and directories; the map records 200 of them, some from every directory, and walks its reach from all 220.
 - Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window.
 
 Regenerate with `npx --yes @dogfood-lab/atlas map`.
