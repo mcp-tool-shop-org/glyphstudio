@@ -169,6 +169,38 @@ describe('ToolRail', () => {
       expect(screen.getByTestId('mirror-v-btn').className).toContain('active');
     });
 
+    it('returns to the invoking swatch on Escape and leaves outside focus alone', async () => {
+      seed();
+      const user = userEvent.setup();
+      render(<><ToolRail /><button>Outside</button></>);
+      const swatch = screen.getByTestId('swatch-secondary');
+      await user.click(swatch);
+      expect(screen.getByRole('dialog', { name: 'Color picker' })).toBeTruthy();
+      const hex = screen.getByLabelText('Hex color');
+      expect(hex).toHaveFocus();
+      const editorKey = vi.fn();
+      window.addEventListener('keydown', editorKey);
+      try {
+        await user.clear(hex);
+        await user.keyboard('eebbcc{Enter}');
+        expect(hex).toHaveFocus();
+        expect(useToolStore.getState().secondaryColor.r).toBe(238);
+        await user.tab();
+        expect(screen.getByLabelText('R channel')).toHaveFocus();
+        await user.keyboard('{Escape}');
+        expect(editorKey).not.toHaveBeenCalled();
+      } finally {
+        window.removeEventListener('keydown', editorKey);
+      }
+      expect(swatch).toHaveFocus();
+      expect(screen.queryByRole('dialog')).toBeNull();
+      await user.click(swatch);
+      const outside = screen.getByText('Outside');
+      await user.click(outside);
+      expect(outside).toHaveFocus();
+      expect(screen.queryByRole('dialog')).toBeNull();
+    });
+
     it('clicking primary swatch opens color picker', async () => {
       seed();
       render(<ToolRail />);

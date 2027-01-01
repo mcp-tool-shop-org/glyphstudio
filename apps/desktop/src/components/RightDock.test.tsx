@@ -224,6 +224,34 @@ describe('RightDock', () => {
   });
 
   describe('overflow menu', () => {
+    it('focuses the active choice and respects Escape, selection and outside clicks', async () => {
+      const user = userEvent.setup();
+      render(<><RightDock activeMode="edit" /><button>Outside</button></>);
+      const trigger = screen.getByTestId('dock-overflow-btn');
+      await user.click(trigger);
+      expect(screen.getByRole('group', { name: 'More panels' })).toBeTruthy();
+      expect(screen.getByText('Analysis')).toHaveFocus();
+      const editorKey = vi.fn();
+      window.addEventListener('keydown', editorKey);
+      try {
+        await user.keyboard('b{Escape}');
+        expect(editorKey).not.toHaveBeenCalled();
+      } finally {
+        window.removeEventListener('keydown', editorKey);
+      }
+      expect(trigger).toHaveFocus();
+      expect(trigger).toHaveAttribute('aria-expanded', 'false');
+      await user.click(trigger);
+      await user.click(screen.getByText('Copilot'));
+      expect(trigger).toHaveFocus();
+      await user.click(trigger);
+      expect(screen.getByRole('button', { name: 'Copilot' })).toHaveFocus();
+      const outside = screen.getByText('Outside');
+      await user.click(outside);
+      expect(outside).toHaveFocus();
+      expect(screen.queryByTestId('dock-overflow-menu')).toBeNull();
+    });
+
     it('shows overflow trigger button for edit mode', () => {
       render(<RightDock activeMode="edit" />);
       expect(screen.getByTestId('dock-overflow-btn')).toBeInTheDocument();
