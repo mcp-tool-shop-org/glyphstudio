@@ -211,7 +211,7 @@ export function SceneProvenancePanel() {
                 onRestore={handleRestore}
               />
               {restoreError && (
-                <div className="restore-error-message" data-testid="restore-error">
+                <div role="alert" className="restore-error-message" data-testid="restore-error">
                   {restoreError}
                 </div>
               )}

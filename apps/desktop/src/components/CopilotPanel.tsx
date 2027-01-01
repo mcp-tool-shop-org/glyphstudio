@@ -336,11 +336,11 @@ After tool results come back, you may call more tools or give a text summary. Ma
 
       {/* Connection status */}
       {ollamaOnline === false && (
-        <div className="ai-settings-error">Ollama is offline. Check AI Settings.</div>
+        <div role="alert" className="ai-settings-error">Ollama is offline. Check AI Settings.</div>
       )}
 
       {/* Chat messages */}
-      <div className="copilot-messages">
+      <div role="log" className="copilot-messages">
         {messages.length === 0 && (
           <div className="copilot-empty">
             Ask the copilot to edit your sprite. It can draw pixels, manage layers, analyze colors, and more.

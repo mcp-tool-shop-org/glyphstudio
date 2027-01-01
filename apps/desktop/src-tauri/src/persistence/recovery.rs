@@ -25,10 +25,11 @@ pub fn detect_recoverable_projects() -> Vec<RecoverableProject> {
     if let Ok(entries) = std::fs::read_dir(&dir) {
         for entry in entries.flatten() {
             let path = entry.path();
-            if path.extension().and_then(|e| e.to_str()) != Some("recovery") {
+            if !entry.file_type().is_ok_and(|t| t.is_file()) || path.extension().and_then(|e| e.to_str()) != Some("recovery") {
                 continue;
             }
             if let Ok(doc) = project_io::load_from_file(&path) {
+                if autosave::recovery_path(&doc.project_id).ok().as_ref() != Some(&path) { continue; }
                 results.push(RecoverableProject {
                     project_id: doc.project_id,
                     name: doc.name,
@@ -43,8 +44,8 @@ pub fn detect_recoverable_projects() -> Vec<RecoverableProject> {
 }
 
 /// Discard a recovery file (user chose not to restore).
-pub fn discard_recovery(project_id: &str) {
-    autosave::clear_recovery(project_id);
+pub fn discard_recovery(project_id: &str) -> Result<(), String> {
+    autosave::clear_recovery(project_id)
 }
 
 #[cfg(test)]
@@ -68,7 +69,7 @@ mod tests {
     }
 
     fn cleanup(project_id: &str) {
-        autosave::clear_recovery(project_id);
+        autosave::clear_recovery(project_id).unwrap();
     }
 
     #[test]
@@ -121,10 +122,10 @@ mod tests {
         let id = "test-recovery-discard-xyz";
         write_test_recovery(id, "Discard Me");
 
-        let path = autosave::recovery_path(id);
+        let path = autosave::recovery_path(id).unwrap();
         assert!(path.exists());
 
-        discard_recovery(id);
+        discard_recovery(id).unwrap();
         assert!(!path.exists(), "file should be removed after discard");
     }
 

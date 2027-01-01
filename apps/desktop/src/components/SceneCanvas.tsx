@@ -451,7 +451,7 @@ export function SceneCanvas() {
           }}>
             New Scene
           </button>
-          {error && <span className="scene-error">{error}</span>}
+          {error && <span role="alert" className="scene-error">{error}</span>}
         </div>
       </div>
     );
@@ -681,7 +681,7 @@ export function SceneCanvas() {
         </div>
       </div>
 
-      {error && <span className="scene-error">{error}</span>}
+      {error && <span role="alert" className="scene-error">{error}</span>}
     </div>
   );
 }
