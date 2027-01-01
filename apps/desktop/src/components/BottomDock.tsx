@@ -7,7 +7,7 @@ import { useProjectStore } from '@glyphstudio/state';
 import { useSelectionStore } from '@glyphstudio/state';
 import { useScenePlaybackStore } from '@glyphstudio/state';
 import { useCanvasViewStore } from '@glyphstudio/state';
-import { useCanvasFrameStore, type CanvasFrameData } from '../lib/canvasFrameStore';
+import { useCanvasFrameStore } from '../lib/canvasFrameStore';
 import { syncLayersFromFrame } from '../lib/syncLayers';
 import { MotionPanel } from './MotionPanel';
 import { AnchorPanel } from './AnchorPanel';
@@ -18,12 +18,7 @@ import { ExportPreviewPanel } from './ExportPreviewPanel';
 import { ScenePlaybackControls } from './ScenePlaybackControls';
 import { CameraTimelineLane } from './CameraTimelineLane';
 
-interface TimelineResult {
-  frames: Array<{ id: string; name: string; index: number; durationMs: number | null }>;
-  activeFrameIndex: number;
-  activeFrameId: string;
-  frame: CanvasFrameData;
-}
+import { decodePlayback, PlaybackCache, type TimelineResult } from '../lib/playbackFrame';
 
 interface BottomDockProps {
   activeMode: WorkspaceMode;
@@ -105,16 +100,25 @@ export function BottomDock({ activeMode }: BottomDockProps) {
 
     lastTickRef.current = 0;
 
+    const cache = new PlaybackCache();
     const switchTo = (frameId: string) => {
       switchingRef.current = true;
-      invoke<TimelineResult>('select_frame', { frameId })
-        .then((result) => {
+      const { version } = useCanvasFrameStore.getState();
+      const pixels = cache.lookup(frameId, version);
+      invoke<ArrayBuffer>('playback_frame', { frameId, cached: !!pixels })
+        .then((bytes) => {
+          if (useCanvasFrameStore.getState().version !== version) return;
+          const result = decodePlayback(bytes, pixels);
           const s = useTimelineStore.getState();
           s.setFrames(result.frames, result.activeFrameId, result.activeFrameIndex);
           useCanvasFrameStore.getState().setFrame(result.frame);
           syncLayersFromFrame(result.frame);
+          cache.record(frameId, result.frame.data, useCanvasFrameStore.getState().version);
         })
-        .catch(() => {})
+        .catch((error) => {
+          setPlaying(false);
+          console.error('Playback frame failed', error);
+        })
         .finally(() => { switchingRef.current = false; });
     };
 

@@ -458,11 +458,15 @@ export function useCanvasPointerHandlers({
         if (current && start) {
           const newOffsetX = start.offsetX + (current.x - start.x);
           const newOffsetY = start.offsetY + (current.y - start.y);
-          invoke<{ sourceX: number; sourceY: number; payloadWidth: number; payloadHeight: number; offsetX: number; offsetY: number; payloadData: number[]; frame: CanvasFrameData }>('move_selection_preview', { offsetX: newOffsetX, offsetY: newOffsetY })
-            .then((result) => {
-              setTransform({ sourceX: result.sourceX, sourceY: result.sourceY, payloadWidth: result.payloadWidth, payloadHeight: result.payloadHeight, offsetX: result.offsetX, offsetY: result.offsetY, payloadData: result.payloadData });
-            })
-            .catch(() => {});
+          const preview = useSelectionStore.getState().transformPreview;
+          if (preview && (preview.offsetX !== newOffsetX || preview.offsetY !== newOffsetY)) {
+            const next = { ...preview, offsetX: newOffsetX, offsetY: newOffsetY };
+            setTransform(next);
+            invoke('set_selection_offset', { offsetX: newOffsetX, offsetY: newOffsetY })
+              .catch(() => {
+                if (useSelectionStore.getState().transformPreview === next) setTransform(preview);
+              });
+          }
         }
         return;
       }

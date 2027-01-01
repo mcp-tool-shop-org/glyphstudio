@@ -39,6 +39,13 @@ pub struct OnionSkinData {
 fn build_timeline_state(
     canvas: &crate::engine::canvas_state::CanvasState,
 ) -> TimelineState {
+    timeline_with_frame(canvas, build_frame(canvas))
+}
+
+fn timeline_with_frame(
+    canvas: &crate::engine::canvas_state::CanvasState,
+    frame: CanvasFrame,
+) -> TimelineState {
     let frames: Vec<FrameInfo> = canvas.frames.iter().enumerate().map(|(i, f)| FrameInfo {
         id: f.id.clone(),
         name: f.name.clone(),
@@ -50,7 +57,7 @@ fn build_timeline_state(
         frames,
         active_frame_index: canvas.active_frame_index,
         active_frame_id: canvas.active_frame_id().to_string(),
-        frame: build_frame(canvas),
+        frame,
     }
 }
 
@@ -136,6 +143,58 @@ pub fn select_frame(
 
     canvas.select_frame(&frame_id).map_err(AppError::Internal)?;
     Ok(build_timeline_state(canvas))
+}
+
+/// Prefix the compact JSON metadata with its byte length, then append raw RGBA.
+fn playback_bytes(mut timeline: TimelineState) -> Result<Vec<u8>, AppError> {
+    let pixels = std::mem::take(&mut timeline.frame.data);
+    let mut bytes = vec![0; 4];
+    serde_json::to_writer(&mut bytes, &timeline)
+        .map_err(|e| AppError::Internal(e.to_string()))?;
+    let size = (bytes.len() - 4) as u32;
+    bytes[..4].copy_from_slice(&size.to_le_bytes());
+    bytes.extend_from_slice(&pixels);
+    Ok(bytes)
+}
+
+#[command]
+pub fn playback_frame(
+    frame_id: String,
+    cached: bool,
+    canvas_state: State<'_, ManagedCanvasState>,
+    selection_state: State<'_, ManagedSelectionState>,
+) -> Result<tauri::ipc::Response, AppError> {
+    clear_transient_state(&selection_state);
+    let timeline = {
+        let mut guard = canvas_state.0.lock().unwrap();
+        let canvas = guard.as_mut()
+            .ok_or_else(|| AppError::Internal("No canvas initialized".to_string()))?;
+        canvas.select_frame(&frame_id).map_err(AppError::Internal)?;
+        timeline_with_frame(canvas, super::canvas::build_frame_info(canvas, cached))
+    };
+    Ok(tauri::ipc::Response::new(playback_bytes(timeline)?))
+}
+
+#[cfg(test)]
+mod playback_tests {
+    use super::*;
+
+    #[test]
+    fn packet_keeps_pixel_bytes_out_of_metadata_and_skips_cached_artwork() {
+        let mut canvas = crate::engine::canvas_state::CanvasState::new(64, 64);
+        canvas.begin_stroke("pencil".into(), [123, 45, 67, 255]).unwrap();
+        canvas.stroke_points(&[(0, 0)]).unwrap();
+        canvas.end_stroke().unwrap();
+        let packet = playback_bytes(build_timeline_state(&canvas)).unwrap();
+        let start = 4 + u32::from_le_bytes(packet[..4].try_into().unwrap()) as usize;
+        let meta: serde_json::Value = serde_json::from_slice(&packet[4..start]).unwrap();
+        assert_eq!(meta["frame"]["data"], serde_json::json!([]));
+        assert_eq!(&packet[start..], canvas.composite_frame().as_slice());
+        let cached = super::super::canvas::build_frame_info(&canvas, true);
+        assert!(cached.data.is_empty());
+        let header = playback_bytes(timeline_with_frame(&canvas, cached)).unwrap();
+        assert_eq!(header, packet[..start]);
+    }
 }
 
 /// Get composited RGBA data for onion skin (previous and/or next frame).

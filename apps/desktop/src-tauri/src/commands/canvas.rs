@@ -275,6 +275,7 @@ pub fn delete_layer(
 pub fn rename_layer(
     layer_id: String,
     name: String,
+    metadata_only: Option<bool>,
     state: State<'_, ManagedCanvasState>,
 ) -> Result<CanvasFrame, AppError> {
     let mut guard = state.0.lock().unwrap();
@@ -282,12 +283,13 @@ pub fn rename_layer(
         .ok_or_else(|| AppError::Internal("No canvas initialized".to_string()))?;
 
     canvas.rename_layer(&layer_id, name).map_err(AppError::Internal)?;
-    Ok(build_frame(canvas))
+    Ok(build_frame_info(canvas, metadata_only.unwrap_or(false)))
 }
 
 #[command]
 pub fn select_layer(
     layer_id: String,
+    metadata_only: Option<bool>,
     state: State<'_, ManagedCanvasState>,
 ) -> Result<CanvasFrame, AppError> {
     let mut guard = state.0.lock().unwrap();
@@ -295,7 +297,7 @@ pub fn select_layer(
         .ok_or_else(|| AppError::Internal("No canvas initialized".to_string()))?;
 
     canvas.select_layer(&layer_id).map_err(AppError::Internal)?;
-    Ok(build_frame(canvas))
+    Ok(build_frame_info(canvas, metadata_only.unwrap_or(false)))
 }
 
 #[command]
@@ -316,6 +318,7 @@ pub fn set_layer_visibility(
 pub fn set_layer_lock(
     layer_id: String,
     locked: bool,
+    metadata_only: Option<bool>,
     state: State<'_, ManagedCanvasState>,
 ) -> Result<CanvasFrame, AppError> {
     let mut guard = state.0.lock().unwrap();
@@ -323,7 +326,7 @@ pub fn set_layer_lock(
         .ok_or_else(|| AppError::Internal("No canvas initialized".to_string()))?;
 
     canvas.set_layer_lock(&layer_id, locked).map_err(AppError::Internal)?;
-    Ok(build_frame(canvas))
+    Ok(build_frame_info(canvas, metadata_only.unwrap_or(false)))
 }
 
 #[command]
@@ -917,10 +920,14 @@ pub fn render_template(
 // --- Helpers ---
 
 pub fn build_frame(canvas: &CanvasState) -> CanvasFrame {
+    build_frame_info(canvas, false)
+}
+
+pub fn build_frame_info(canvas: &CanvasState, metadata_only: bool) -> CanvasFrame {
     CanvasFrame {
         width: canvas.width,
         height: canvas.height,
-        data: canvas.composite_frame(),
+        data: if metadata_only { Vec::new() } else { canvas.composite_frame() },
         layers: canvas.layers.iter().map(|l| LayerInfo {
             id: l.id.clone(),
             name: l.name.clone(),
