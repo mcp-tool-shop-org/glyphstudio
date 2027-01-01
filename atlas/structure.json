@@ -5400,7 +5400,7 @@
           "exports": [
             "ColorPickerPopover"
           ],
-          "hash": "6814ba4ed6b08ca47b5b76541464c1562b354f75670100efa456f20a0a39c7f0",
+          "hash": "2c7b40e79a2a0a8b18a02e2dd8162e54e7a3ce549041241c781fe3e3f31735fc",
           "importNames": [
             {
               "form": "import",
@@ -5408,6 +5408,9 @@
               "names": [
                 {
                   "name": "useEffect"
+                },
+                {
+                  "name": "useLayoutEffect"
                 },
                 {
                   "name": "useRef"
@@ -9244,7 +9247,7 @@
           "path": "apps/desktop/src/components/ReferencePanel.tsx"
         },
         {
-          "hash": "4bbb461bf79eec7053e4320174a823de25a76dcfc2acdcf5452fa7d4a4bd79f1",
+          "hash": "af61cce40e8b1582df100b9bbb9016d51f3139e08ae96603ba4d914900ea4d83",
           "importNames": [
             {
               "form": "import",
@@ -9350,7 +9353,7 @@
           "exports": [
             "RightDock"
           ],
-          "hash": "42365bcde6103e4713848e14f58960cf1220de9092593c6c8ea92cb4474e3285",
+          "hash": "c54e007f46c26e5bb57f6e154bf00ac20782c1c310f1e1cf3cca4eee07658fc4",
           "importNames": [
             {
               "form": "import",
@@ -11276,7 +11279,7 @@
           "path": "apps/desktop/src/components/SceneRestorePreviewPane.tsx"
         },
         {
-          "hash": "b96d4c260052cdce7b2a7f2d6cbcb27759d9641a541c814a635066ba420ccf68",
+          "hash": "5c9dede9a6ac703551267c158c386ecfeef12dc55e5ffee204ef127fa2a2654e",
           "importNames": [
             {
               "form": "import",
@@ -11334,6 +11337,18 @@
               "purl": "pkg:npm/%40testing-library/user-event",
               "specifier": "@testing-library/user-event",
               "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 5,
+              "names": [
+                {
+                  "name": "useState"
+                }
+              ],
+              "purl": "pkg:npm/react",
+              "specifier": "react",
+              "typeOnly": false
             }
           ],
           "importsFiles": [
@@ -11350,6 +11365,10 @@
             },
             {
               "manifest": "apps/desktop/package.json",
+              "purl": "pkg:npm/react"
+            },
+            {
+              "manifest": "apps/desktop/package.json",
               "purl": "pkg:npm/vitest"
             }
           ],
@@ -11360,14 +11379,17 @@
           "exports": [
             "ShortcutHelpOverlay"
           ],
-          "hash": "bdbac5eaa00b7da4bd951113404c6ec4137a7c94fd0dfcd3ca686b9d25882a78",
+          "hash": "9d9118ca6b5ec1e9f851bf4de0e499648f8b49612dd8963ab5734d2c522e5857",
           "importNames": [
             {
               "form": "import",
               "line": 1,
               "names": [
                 {
-                  "name": "useEffect"
+                  "name": "useLayoutEffect"
+                },
+                {
+                  "name": "useRef"
                 }
               ],
               "purl": "pkg:npm/react",
@@ -12180,7 +12202,7 @@
           "path": "apps/desktop/src/components/ToastStack.tsx"
         },
         {
-          "hash": "c1c75b135ab7a81dbd78a3666570b12bdb6a5e452d286e69cd468c678c2b9555",
+          "hash": "5d0ac01c3d1cd4fea43c3989b30faeb865841ef1f29e299ed8475654ed121415",
           "importNames": [
             {
               "form": "import",
@@ -12333,7 +12355,7 @@
               "line": 92
             }
           ],
-          "hash": "e65c0e51fe73a3849c292abb75a5413ebbc8749326796b668fe985c8eb2302f2",
+          "hash": "d0788db75315e4e5f6c8e5d8f2745b424c49278b240731e10d7d06852429361e",
           "importNames": [
             {
               "form": "import",
@@ -17406,7 +17428,7 @@
           "path": "apps/desktop/src/styles/globals.css"
         },
         {
-          "hash": "b0905d3dea836cdcd5e4cbf31200c0ca33905eff18240892f41b63ec38c71000",
+          "hash": "37370daf82bcaa5072628835d09474ca6bf1ff78e9af007af46ed2cbc083efb0",
           "path": "apps/desktop/src/styles/layout.css"
         },
         {
@@ -36003,7 +36025,7 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "c0c66500639c8426b97016fefcaafc3a2c3c0571",
+    "commit": "19b3824a7454d61db3b0e8170dfbe7b2dcb834b7",
     "tracked": 884
   },
   "landings": [

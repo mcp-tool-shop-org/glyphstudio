@@ -84,7 +84,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "desktop",
-      "qualifyingSourceCommits": 22,
+      "qualifyingSourceCommits": 23,
       "rebaseline": null
     },
     {
@@ -606,8 +606,8 @@
         "path": "apps/desktop/src/components/ClipPanel.tsx"
       },
       {
-        "commits": 1,
-        "lines": 4,
+        "commits": 2,
+        "lines": 50,
         "path": "apps/desktop/src/components/ColorPickerPopover.tsx"
       },
       {
@@ -741,13 +741,13 @@
         "path": "apps/desktop/src/components/ReferencePanel.tsx"
       },
       {
-        "commits": 1,
-        "lines": 49,
+        "commits": 2,
+        "lines": 77,
         "path": "apps/desktop/src/components/RightDock.test.tsx"
       },
       {
-        "commits": 2,
-        "lines": 8,
+        "commits": 3,
+        "lines": 38,
         "path": "apps/desktop/src/components/RightDock.tsx"
       },
       {
@@ -802,6 +802,16 @@
       },
       {
         "commits": 1,
+        "lines": 36,
+        "path": "apps/desktop/src/components/ShortcutHelpOverlay.test.tsx"
+      },
+      {
+        "commits": 1,
+        "lines": 52,
+        "path": "apps/desktop/src/components/ShortcutHelpOverlay.tsx"
+      },
+      {
+        "commits": 1,
         "lines": 1,
         "path": "apps/desktop/src/components/ShortcutStrip.tsx"
       },
@@ -836,13 +846,13 @@
         "path": "apps/desktop/src/components/ToastStack.tsx"
       },
       {
-        "commits": 3,
-        "lines": 43,
+        "commits": 4,
+        "lines": 75,
         "path": "apps/desktop/src/components/ToolRail.test.tsx"
       },
       {
-        "commits": 3,
-        "lines": 28,
+        "commits": 4,
+        "lines": 30,
         "path": "apps/desktop/src/components/ToolRail.tsx"
       },
       {
@@ -1001,8 +1011,8 @@
         "path": "apps/desktop/src/styles/globals.css"
       },
       {
-        "commits": 8,
-        "lines": 300,
+        "commits": 9,
+        "lines": 325,
         "path": "apps/desktop/src/styles/layout.css"
       },
       {
@@ -1011,8 +1021,8 @@
         "path": "apps/desktop/vitest.config.ts"
       },
       {
-        "commits": 23,
-        "lines": 788,
+        "commits": 24,
+        "lines": 794,
         "path": "atlas/README.md"
       },
       {
@@ -1021,18 +1031,18 @@
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 23,
-        "lines": 3409,
+        "commits": 24,
+        "lines": 3421,
         "path": "atlas/page.json"
       },
       {
-        "commits": 23,
-        "lines": 11784,
+        "commits": 24,
+        "lines": 11838,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 23,
-        "lines": 68677,
+        "commits": 24,
+        "lines": 68686,
         "path": "atlas/structure.json"
       },
       {
@@ -1291,9 +1301,9 @@
     "level": "low",
     "reason": "fewer than 25 source files reach 10 revisions in the window"
   },
-  "generatedAt": "2027-01-01T10:13:34.681Z",
+  "generatedAt": "2027-01-01T10:21:01.887Z",
   "generatedFrom": {
-    "commit": "c0c66500639c8426b97016fefcaafc3a2c3c0571"
+    "commit": "19b3824a7454d61db3b0e8170dfbe7b2dcb834b7"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -1370,43 +1380,43 @@
     {
       "a": "atlas/README.md",
       "b": "atlas/page.json",
-      "either": 19,
-      "shared": 19,
+      "either": 20,
+      "shared": 20,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/statistics.json",
-      "either": 19,
-      "shared": 19,
+      "either": 20,
+      "shared": 20,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/structure.json",
-      "either": 19,
-      "shared": 19,
+      "either": 20,
+      "shared": 20,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/statistics.json",
-      "either": 19,
-      "shared": 19,
+      "either": 20,
+      "shared": 20,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/structure.json",
-      "either": 19,
-      "shared": 19,
+      "either": 20,
+      "shared": 20,
       "strength": 1
     },
     {
       "a": "atlas/statistics.json",
       "b": "atlas/structure.json",
-      "either": 19,
-      "shared": 19,
+      "either": 20,
+      "shared": 20,
       "strength": 1
     },
     {
@@ -1462,16 +1472,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "revision-depth",
-    "headDate": "2027-01-01T05:13:02-05:00",
+    "headDate": "2027-01-01T05:20:52-05:00",
     "inScopeFiles": 889,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 50,
+    "qualifyingCommits": 51,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-07-05T10:13:02.000Z",
+    "since": "2026-07-05T10:20:52.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",
