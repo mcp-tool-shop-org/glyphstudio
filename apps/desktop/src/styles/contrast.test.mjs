@@ -111,3 +111,28 @@ it('preserves keyboard focus', () => {
   assert.ok(globals.includes(':focus-visible'));
   assert.ok(globals.includes('outline-color: Highlight'));
 });
+
+// Guard the sizing rules that prevent flex shrink. Real spacing and hit areas
+// still need browser verification with a populated, scrollable rail.
+it('keeps compact desktop actions at least 24 CSS pixels across the constrained axes', () => {
+  function floor(selector, property) {
+    const value = rules.get(selector)?.[property];
+    assert.match(value ?? '', /^\d+(\.\d+)?px$/, selector + ' ' + property);
+    assert.ok(parseFloat(value) >= 24, selector + ' ' + property);
+  }
+  for (const selector of ['.tool-btn', '.sketch-setting-row', '.sketch-reset-btn', '.asset-catalog-package-btn']) {
+    floor(selector, 'min-height');
+  }
+  for (const selector of [
+    '.tool-rail .color-swap-btn', '.tool-rail .color-replace-btn', '.tool-rail .qps-swatch',
+    '.tool-rail .qps-swatch-remove', '.tool-rail .brush-preset-btn', '.tool-rail .dither-pattern-btn',
+    '.path-point-row .path-point-type-btn', '.path-point-row .shape-action-btn',
+    '.path-point-row .prop-action-btn-sm', '.asset-browser-refresh',
+  ]) {
+    floor(selector, 'min-width');
+    floor(selector, 'min-height');
+  }
+  floor('.color-swatch', 'width');
+  floor('.color-swatch', 'height');
+  assert.equal(rules.get('.color-swatch')['flex-shrink'], '0');
+});
