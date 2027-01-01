@@ -168,7 +168,7 @@ export function ToolRail() {
             {hasSelection ? 'Repl Sel' : 'Repl'}
           </button>
         )}
-        {replaceError && <span className="color-replace-error" title={replaceError}>!</span>}
+        {replaceError && <span role="alert" className="color-replace-error" title={replaceError}>!<span className="sr-only">{replaceError}</span></span>}
         {pickerTarget && (
           <ColorPickerPopover
             color={pickerTarget === 'primary' ? primaryColor : secondaryColor}

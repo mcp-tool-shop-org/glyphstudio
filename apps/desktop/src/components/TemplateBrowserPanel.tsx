@@ -318,7 +318,7 @@ export function TemplateBrowserPanel() {
                       </button>
 
                       {animResult && (
-                        <div className="template-anim-result">
+                        <div role="status" className="template-anim-result">
                           <div className="template-anim-result-header">Animation Generated</div>
                           <div className="template-anim-result-stats">
                             {animResult.frameCount} frames · {animResult.totalPixels} pixels
@@ -339,7 +339,7 @@ export function TemplateBrowserPanel() {
             </div>
           )}
 
-          {status && <div className="template-status">{status}</div>}
+          {status && <div role="status" className="template-status">{status}</div>}
         </div>
       )}
     </div>
