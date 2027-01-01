@@ -271,7 +271,8 @@
   image-rendering: pixelated;
 }
 
-.canvas-container > .pan-controls {
+.canvas-container > .pan-controls,
+.vector-canvas-container > .pan-controls {
   position: absolute;
   top: 6px;
   right: 6px;
