@@ -22,7 +22,7 @@ vi.mock('@tauri-apps/api/core', () => ({
 // save dialog returns a path by default; tests can override via saveMock
 let saveMockValue: string | null = '/tmp/export';
 vi.mock('@tauri-apps/plugin-dialog', () => ({
-  save: vi.fn(() => Promise.resolve(saveMockValue)),
+  open: vi.fn(() => Promise.resolve(saveMockValue)),
 }));
 
 function onCmd(cmd: string, fn: InvokeHandler) {
@@ -56,11 +56,11 @@ describe('SliceManagerPanel', () => {
   beforeEach(async () => {
     invokeHandlers.clear();
     onCmd('list_slice_regions', () => []);
-    onCmd('create_slice_region', () => EMPTY_FRAME);
-    onCmd('delete_slice_region', () => EMPTY_FRAME);
-    onCmd('clear_slice_regions', () => EMPTY_FRAME);
+    onCmd('create_slice_region', () => ({ id: 'new', name: 'slice_1', width: 8, height: 8, x: 0, y: 0 }));
+    onCmd('delete_slice_region', () => undefined);
+    onCmd('clear_slice_regions', () => undefined);
     onCmd('mark_dirty', () => null);
-    onCmd('export_slice_regions', () => ({ files: [{ path: '/tmp/export/slice_1.png', width: 8, height: 8 }], frame_count: 1 }));
+    onCmd('export_slice_regions', () => ({ files: [{ path: '/tmp/export/slice_1.png', width: 8, height: 8 }], frameCount: 1 }));
     saveMockValue = '/tmp/export';
     // Reset mock call history before each test
     const { invoke } = await import('@tauri-apps/api/core');
@@ -160,7 +160,8 @@ describe('SliceManagerPanel', () => {
       await userEvent.click(screen.getByTestId('slice-delete-r1'));
     });
     const calls = (invoke as ReturnType<typeof vi.fn>).mock.calls;
-    expect(calls.some((call) => call[0] === 'delete_slice_region')).toBe(true);
+    expect(calls).toContainEqual(['delete_slice_region', { regionId: 'r1' }]);
+    expect(useCanvasFrameStore.getState().frame).toBe(EMPTY_FRAME);
   });
 
   it('deleting selected slice clears selectedSliceId', async () => {

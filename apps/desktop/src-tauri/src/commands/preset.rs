@@ -225,7 +225,7 @@ pub fn apply_motion_preset(
     if dirty {
         if let Ok(mut meta) = project_meta.0.lock() {
             if let Some(m) = meta.as_mut() {
-                m.is_dirty = true;
+                m.mark_dirty();
             }
         }
     }
@@ -316,7 +316,7 @@ pub fn apply_motion_preset_to_span(
     if any_dirty {
         if let Ok(mut meta) = project_meta.0.lock() {
             if let Some(m) = meta.as_mut() {
-                m.is_dirty = true;
+                m.mark_dirty();
             }
         }
     }
@@ -388,7 +388,7 @@ pub fn apply_motion_preset_to_all_frames(
     if any_dirty {
         if let Ok(mut meta) = project_meta.0.lock() {
             if let Some(m) = meta.as_mut() {
-                m.is_dirty = true;
+                m.mark_dirty();
             }
         }
     }

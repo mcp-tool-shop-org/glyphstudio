@@ -213,7 +213,7 @@ pub fn save_to_file(doc: &ProjectDocument, path: &Path) -> Result<(), String> {
         std::fs::create_dir_all(parent)
             .map_err(|e| format!("Failed to create directory: {}", e))?;
     }
-    let json = serde_json::to_string_pretty(doc)
+    let json = serde_json::to_vec(doc)
         .map_err(|e| format!("Serialization failed: {}", e))?;
     std::fs::write(path, json)
         .map_err(|e| format!("Failed to write file: {}", e))?;
@@ -230,6 +230,7 @@ pub fn load_from_file(path: &Path) -> Result<ProjectDocument, String> {
     let doc: ProjectDocument = serde_json::from_str(&json)
         .map_err(|e| format!("Invalid project format: {}", e))?;
 
+    super::names::validate(&doc.project_id)?;
     if doc.schema_version > SCHEMA_VERSION {
         return Err(format!(
             "Project file version {} is newer than supported version {}",
@@ -485,6 +486,8 @@ mod tests {
         let path = dir.join("save_load_test.pxs");
 
         save_to_file(&doc, &path).unwrap();
+        let bytes = std::fs::read(&path).unwrap();
+        assert_eq!(bytes, serde_json::to_vec(&doc).unwrap());
         let loaded = load_from_file(&path).unwrap();
         let cs2 = loaded.to_canvas_state();
 

@@ -1,7 +1,8 @@
 import { renameKey } from '../lib/editorKeys';
 import { useCallback, useState } from 'react';
 import { invoke } from '@tauri-apps/api/core';
-import { useSnapshotStore, useCanvasViewStore } from '@glyphstudio/state';
+import { toast } from '../lib/toast';
+import { useProjectStore, useSnapshotStore, useCanvasViewStore } from '@glyphstudio/state';
 import { useCanvasFrameStore, type CanvasFrameData } from '../lib/canvasFrameStore';
 import { syncLayersFromFrame } from '../lib/syncLayers';
 
@@ -31,26 +32,19 @@ export function SnapshotPanel() {
     async (snapId: string) => {
       const snap = snapshots.find((s) => s.id === snapId);
       if (!snap) return;
-      // Exit compare mode when restoring
-      if (compareSnapshotId) setCompareSnapshot(null);
       try {
         const restored = await invoke<CanvasFrameData>('restore_pixels', {
-          pixelData: snap.data,
+          width: snap.width, height: snap.height, pixelData: snap.data,
         });
         setFrame(restored);
         syncLayersFromFrame(restored);
-      } catch {
-        // If the backend command doesn't exist yet, apply client-side
-        if (frame) {
-          const updated: CanvasFrameData = {
-            ...frame,
-            data: [...snap.data],
-          };
-          setFrame(updated);
-        }
+        useProjectStore.getState().markDirty();
+        if (compareSnapshotId) setCompareSnapshot(null);
+      } catch (err) {
+        toast.error('Snapshot restore failed: ' + String(err));
       }
     },
-    [snapshots, frame, setFrame, compareSnapshotId, setCompareSnapshot],
+    [snapshots, setFrame, compareSnapshotId, setCompareSnapshot],
   );
 
   const handleToggleCompare = useCallback(

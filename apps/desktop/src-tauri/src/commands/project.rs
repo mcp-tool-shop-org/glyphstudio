@@ -102,6 +102,7 @@ pub fn new_project(
 
     *canvas_state.0.lock().unwrap() = Some(canvas);
     *project_meta.0.lock().unwrap() = Some(ProjectMeta {
+        revision: 0,
         project_id: project_id.clone(),
         name: input.name.clone(),
         file_path: None,
@@ -119,44 +120,65 @@ pub fn new_project(
     })
 }
 
-/// Save the current project to disk. If no file_path is provided, uses the existing one.
-/// Returns the saved file path.
+// Prevent overlapping writes to the same project or recovery file. A permit
+// travels with the blocking worker even if the WebView drops its request.
+struct WritePermit(&'static std::sync::atomic::AtomicBool);
+
+impl WritePermit {
+    fn take(flag: &'static std::sync::atomic::AtomicBool) -> Option<Self> {
+        use std::sync::atomic::Ordering;
+        flag.compare_exchange(false, true, Ordering::Acquire, Ordering::Relaxed)
+            .ok().map(|_| Self(flag))
+    }
+}
+
+impl Drop for WritePermit {
+    fn drop(&mut self) {
+        self.0.store(false, std::sync::atomic::Ordering::Release);
+    }
+}
+
+fn project_snapshot(
+    canvas_state: &ManagedCanvasState,
+    project_meta: &ManagedProjectMeta,
+    dirty_only: bool,
+) -> Option<(CanvasState, ProjectMeta)> {
+    let canvas_guard = canvas_state.0.lock().unwrap();
+    let canvas = canvas_guard.as_ref()?;
+    let meta = project_meta.0.lock().unwrap().as_ref()?.clone();
+    if dirty_only && !meta.is_dirty {
+        return None;
+    }
+    Some((canvas.export_snapshot(), meta))
+}
+
+/// Save the current project to disk. Only clear dirty state for the saved revision.
 #[command]
-pub fn save_project(
+pub async fn save_project(
     file_path: Option<String>,
     canvas_state: State<'_, ManagedCanvasState>,
     project_meta: State<'_, ManagedProjectMeta>,
 ) -> Result<String, AppError> {
-    let canvas_guard = canvas_state.0.lock().unwrap();
-    let canvas = canvas_guard.as_ref()
-        .ok_or_else(|| AppError::Internal("No canvas initialized".to_string()))?;
-
-    let mut meta_guard = project_meta.0.lock().unwrap();
-    let meta = meta_guard.as_mut()
-        .ok_or_else(|| AppError::Internal("No project initialized".to_string()))?;
-
-    let save_path = file_path
-        .or_else(|| meta.file_path.clone())
-        .ok_or_else(|| AppError::SaveFailed("No file path specified".to_string()))?;
-
-    let doc = ProjectDocument::from_canvas_state(
-        canvas,
-        &meta.project_id,
-        &meta.name,
-        meta.color_mode,
-        &meta.created_at,
-    );
-
+    static SAVING: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+    let permit = WritePermit::take(&SAVING)
+        .ok_or_else(|| AppError::SaveFailed("Save already in progress".into()))?;
+    let (canvas, mut meta) = project_snapshot(&canvas_state, &project_meta, false)
+        .ok_or_else(|| AppError::Internal("No project initialized".into()))?;
+    let save_path = file_path.or_else(|| meta.file_path.clone())
+        .ok_or_else(|| AppError::SaveFailed("No file path specified".into()))?;
     let path = PathBuf::from(&save_path);
-    project_io::save_to_file(&doc, &path)
-        .map_err(AppError::SaveFailed)?;
-
     meta.file_path = Some(save_path.clone());
-    meta.is_dirty = false;
-
-    // Sync to asset catalog
-    sync_to_catalog(canvas, meta);
-
+    let (saved, _permit) = super::file_task(move || {
+        let doc = ProjectDocument::from_canvas_state(
+            &canvas, &meta.project_id, &meta.name, meta.color_mode, &meta.created_at,
+        );
+        project_io::save_to_file(&doc, &path).map_err(AppError::SaveFailed)?;
+        sync_to_catalog(&canvas, &meta);
+        Ok((meta, permit))
+    }).await?;
+    if let Some(current) = project_meta.0.lock().unwrap().as_mut() {
+        current.finish_save(&saved);
+    }
     Ok(save_path)
 }
 
@@ -187,6 +209,7 @@ pub fn open_project(
 
     // Sync to asset catalog before moving canvas into state
     let open_meta = ProjectMeta {
+        revision: 0,
         project_id: project_id.clone(),
         name: name.clone(),
         file_path: Some(file_path.clone()),
@@ -238,7 +261,7 @@ pub fn mark_dirty(
 ) -> Result<bool, AppError> {
     let mut guard = project_meta.0.lock().unwrap();
     if let Some(meta) = guard.as_mut() {
-        meta.is_dirty = true;
+        meta.mark_dirty();
         Ok(true)
     } else {
         Ok(false)
@@ -261,13 +284,18 @@ pub fn list_recent_projects() -> Result<Vec<RecentProjectItem>, AppError> {
 
 /// Export the composited frame as PNG.
 #[command]
-pub fn export_png(
+pub async fn export_png(
     file_path: String,
     canvas_state: State<'_, ManagedCanvasState>,
 ) -> Result<String, AppError> {
-    let guard = canvas_state.0.lock().unwrap();
-    let canvas = guard.as_ref()
-        .ok_or_else(|| AppError::Internal("No canvas initialized".to_string()))?;
+    let snapshot = super::export_snapshot(&canvas_state)?;
+    super::file_task(move || export_png_worker(&snapshot, file_path)).await
+}
+
+fn export_png_worker(
+    canvas: &crate::engine::canvas_state::CanvasState,
+    file_path: String,
+) -> Result<String, AppError> {
 
     let frame = canvas.composite_frame();
     let path = std::path::Path::new(&file_path);
@@ -295,29 +323,20 @@ pub fn export_png(
 
 /// Write a recovery snapshot of the current state.
 #[command]
-pub fn autosave_recovery(
+pub async fn autosave_recovery(
     canvas_state: State<'_, ManagedCanvasState>,
     project_meta: State<'_, ManagedProjectMeta>,
 ) -> Result<bool, AppError> {
-    let canvas_guard = canvas_state.0.lock().unwrap();
-    let canvas = match canvas_guard.as_ref() {
-        Some(c) => c,
-        None => return Ok(false),
-    };
-
-    let meta_guard = project_meta.0.lock().unwrap();
-    let meta = match meta_guard.as_ref() {
-        Some(m) => m,
-        None => return Ok(false),
-    };
-
-    if !meta.is_dirty {
-        return Ok(false);
-    }
-
-    crate::persistence::autosave::write_recovery(canvas, meta)
-        .map_err(|e| AppError::Internal(format!("Autosave failed: {}", e)))?;
-    Ok(true)
+    static WRITING: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+    let Some(permit) = WritePermit::take(&WRITING) else { return Ok(false) };
+    let Some((canvas, meta)) = project_snapshot(&canvas_state, &project_meta, true)
+        else { return Ok(false) };
+    super::file_task(move || {
+        let _permit = permit;
+        crate::persistence::autosave::write_recovery(&canvas, &meta)
+            .map_err(|e| AppError::Internal(format!("Autosave failed: {}", e)))?;
+        Ok(true)
+    }).await
 }
 
 /// Check for recoverable projects from a previous session.
@@ -334,16 +353,21 @@ pub fn restore_recovery(
     project_meta: State<'_, ManagedProjectMeta>,
     motion_state: State<'_, ManagedMotionState>,
 ) -> Result<ProjectInfo, AppError> {
+    let recovery_path = crate::persistence::autosave::recovery_path(&project_id)
+        .map_err(AppError::InvalidProjectFormat)?;
+    let doc = crate::persistence::project_io::load_from_file(&recovery_path)
+        .map_err(|e| AppError::InvalidProjectFormat(e))?;
+
+    if doc.project_id != project_id {
+        return Err(AppError::InvalidProjectFormat("Mismatched recovery identifier".into()));
+    }
+
     // Clear any active motion session — project topology is changing
     {
         let mut mg = motion_state.0.lock().unwrap();
         mg.session = None;
         mg.last_commit = None;
     }
-
-    let recovery_path = crate::persistence::autosave::recovery_path(&project_id);
-    let doc = crate::persistence::project_io::load_from_file(&recovery_path)
-        .map_err(|e| AppError::InvalidProjectFormat(e))?;
 
     let canvas = doc.to_canvas_state();
     let frame = build_frame(&canvas);
@@ -353,6 +377,7 @@ pub fn restore_recovery(
 
     *canvas_state.0.lock().unwrap() = Some(canvas);
     *project_meta.0.lock().unwrap() = Some(ProjectMeta {
+        revision: 0,
         project_id: pid.clone(),
         name: name.clone(),
         file_path: None, // Recovery doesn't know original file path
@@ -362,7 +387,7 @@ pub fn restore_recovery(
     });
 
     // Clear the recovery file now that it's been restored
-    crate::persistence::autosave::clear_recovery(&project_id);
+    crate::persistence::autosave::clear_recovery(&project_id).map_err(AppError::Internal)?;
 
     Ok(ProjectInfo {
         project_id: pid,
@@ -376,8 +401,7 @@ pub fn restore_recovery(
 /// Discard a recovery file without restoring it.
 #[command]
 pub fn discard_recovery(project_id: String) -> Result<(), AppError> {
-    crate::persistence::recovery::discard_recovery(&project_id);
-    Ok(())
+    crate::persistence::recovery::discard_recovery(&project_id).map_err(AppError::Internal)
 }
 
 /// Helper: encode RGBA data as PNG bytes.
@@ -397,15 +421,22 @@ fn encode_png(data: &[u8], width: u32, height: u32) -> Result<Vec<u8>, String> {
 
 /// Export all frames as numbered PNG files.
 #[command]
-pub fn export_frame_sequence(
+pub async fn export_frame_sequence(
     dir_path: String,
     base_name: String,
     canvas_state: State<'_, ManagedCanvasState>,
 ) -> Result<Vec<String>, AppError> {
-    let guard = canvas_state.0.lock().unwrap();
-    let canvas = guard.as_ref()
-        .ok_or_else(|| AppError::Internal("No canvas initialized".to_string()))?;
+    let snapshot = super::export_snapshot(&canvas_state)?;
+    super::file_task(move || export_frame_sequence_worker(&snapshot, dir_path, base_name)).await
+}
 
+fn export_frame_sequence_worker(
+    canvas: &crate::engine::canvas_state::CanvasState,
+    dir_path: String,
+    base_name: String,
+) -> Result<Vec<String>, AppError> {
+
+    crate::persistence::names::validate(&base_name).map_err(AppError::Internal)?;
     let dir = std::path::Path::new(&dir_path);
     std::fs::create_dir_all(dir)
         .map_err(|e| AppError::Io(e))?;
@@ -416,8 +447,8 @@ pub fn export_frame_sequence(
             .ok_or_else(|| AppError::Internal(format!("Failed to composite frame {}", i)))?;
         let png_data = encode_png(&frame_data, canvas.width, canvas.height)
             .map_err(|e| AppError::Internal(e))?;
-        let filename = format!("{}_{:04}.png", base_name, i + 1);
-        let file_path = dir.join(&filename);
+        let file_path = crate::persistence::names::file(dir, &base_name, &format!("_{:04}.png", i + 1))
+            .map_err(AppError::Internal)?;
         std::fs::write(&file_path, &png_data)
             .map_err(|e| AppError::Io(e))?;
         paths.push(file_path.to_string_lossy().to_string());
@@ -428,14 +459,20 @@ pub fn export_frame_sequence(
 
 /// Export all frames as a sprite strip PNG (horizontal or vertical).
 #[command]
-pub fn export_sprite_strip(
+pub async fn export_sprite_strip(
     file_path: String,
     horizontal: Option<bool>,
     canvas_state: State<'_, ManagedCanvasState>,
 ) -> Result<String, AppError> {
-    let guard = canvas_state.0.lock().unwrap();
-    let canvas = guard.as_ref()
-        .ok_or_else(|| AppError::Internal("No canvas initialized".to_string()))?;
+    let snapshot = super::export_snapshot(&canvas_state)?;
+    super::file_task(move || export_sprite_strip_worker(&snapshot, file_path, horizontal)).await
+}
+
+fn export_sprite_strip_worker(
+    canvas: &crate::engine::canvas_state::CanvasState,
+    file_path: String,
+    horizontal: Option<bool>,
+) -> Result<String, AppError> {
 
     let frame_count = canvas.frames.len();
     let fw = canvas.width as usize;
@@ -488,15 +525,22 @@ pub fn export_sprite_strip(
 /// `fps` defaults to 12 if not provided. Per-frame `duration_ms` overrides
 /// take precedence when set. The GIF loops forever by default.
 #[command]
-pub fn export_animated_gif(
+pub async fn export_animated_gif(
     file_path: String,
     fps: Option<u32>,
     frame_indices: Option<Vec<usize>>,
     canvas_state: State<'_, ManagedCanvasState>,
 ) -> Result<String, AppError> {
-    let guard = canvas_state.0.lock().unwrap();
-    let canvas = guard.as_ref()
-        .ok_or_else(|| AppError::Internal("No canvas initialized".to_string()))?;
+    let snapshot = super::export_snapshot(&canvas_state)?;
+    super::file_task(move || export_animated_gif_worker(&snapshot, file_path, fps, frame_indices)).await
+}
+
+fn export_animated_gif_worker(
+    canvas: &crate::engine::canvas_state::CanvasState,
+    file_path: String,
+    fps: Option<u32>,
+    frame_indices: Option<Vec<usize>>,
+) -> Result<String, AppError> {
 
     let frame_count = canvas.frames.len();
     if frame_count == 0 {
@@ -649,8 +693,53 @@ pub fn set_asset_package_metadata(
 
     // Mark project dirty since metadata changed
     if let Some(pm) = project_meta.0.lock().unwrap().as_mut() {
-        pm.is_dirty = true;
+        pm.mark_dirty();
     }
 
     Ok(meta.clone())
+}
+
+#[cfg(test)]
+mod file_worker_tests {
+    use super::*;
+    use std::sync::Mutex;
+
+    #[test]
+    fn snapshot_releases_both_locks_and_save_preserves_new_edits() {
+        let mut canvas = CanvasState::new(8, 8);
+        canvas.begin_stroke("pencil".into(), [1, 2, 3, 255]).unwrap();
+        canvas.stroke_points(&[(0, 0)]).unwrap();
+        canvas.end_stroke().unwrap();
+        let live = ManagedCanvasState(Mutex::new(Some(canvas)));
+        let meta = ManagedProjectMeta(Mutex::new(Some(ProjectMeta {
+            project_id: "original".into(), name: "test".into(), file_path: None,
+            color_mode: ColorMode::Rgb, created_at: "2026-01-01".into(),
+            revision: 0, is_dirty: false,
+        })));
+        assert!(project_snapshot(&live, &meta, true).is_none());
+        let (snapshot, mut saved) = project_snapshot(&live, &meta, false).unwrap();
+        assert!(snapshot.undo_stack.is_empty());
+        live.0.try_lock().unwrap().as_mut().unwrap().undo().unwrap();
+        assert_eq!(&snapshot.composite_frame()[..4], &[1, 2, 3, 255]);
+        saved.file_path = Some("test.pxs".into());
+        let mut guard = meta.0.try_lock().unwrap();
+        let current = guard.as_mut().unwrap();
+        current.mark_dirty();
+        current.finish_save(&saved);
+        assert!(current.is_dirty);
+        assert_eq!(current.file_path, saved.file_path);
+        current.project_id = "other".into();
+        current.file_path = None;
+        current.finish_save(&saved);
+        assert!(current.file_path.is_none());
+    }
+
+    #[test]
+    fn overlapping_writes_are_excluded_until_drop() {
+        static FLAG: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+        let first = WritePermit::take(&FLAG).unwrap();
+        assert!(WritePermit::take(&FLAG).is_none());
+        drop(first);
+        assert!(WritePermit::take(&FLAG).is_some());
+    }
 }

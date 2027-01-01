@@ -50,7 +50,6 @@ import {
 import { generateSpriteSheetMeta, encodeAnimatedGif } from '@glyphstudio/state';
 import { serializeSpriteFile, deserializeSpriteFile } from '@glyphstudio/state';
 import type { SpriteHistoryOperationKind } from '@glyphstudio/state';
-import { captureSpriteSnapshot } from '@glyphstudio/state';
 import type { SpriteHistoryState } from '@glyphstudio/state';
 import {
   createEmptySpriteHistoryState,
@@ -118,11 +117,15 @@ export function createHeadlessStore() {
 
 // ── History helpers ──
 
-/** Capture a snapshot of current authored state. Returns null if no document. */
+/**
+ * The headless adapter owns these values. Every writer replaces the document
+ * and clones the affected layer before writing pixels. Keep previous versions
+ * alive by reference, including across batch edits, undo and redo.
+ */
 function captureCurrentSnapshot(store: HeadlessStore) {
-  const s = store.getState();
-  if (!s.document) return null;
-  return captureSpriteSnapshot(s.document, s.pixelBuffers, s.activeFrameIndex, s.activeLayerId);
+  const { document, pixelBuffers, activeFrameIndex, activeLayerId } = store.getState();
+  if (!document) return null;
+  return { document, pixelBuffers, activeFrameIndex, activeLayerId };
 }
 
 /**

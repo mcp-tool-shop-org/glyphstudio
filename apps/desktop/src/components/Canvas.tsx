@@ -101,6 +101,7 @@ export function Canvas() {
 
   const liveFrame = useCanvasFrameStore((s) => s.frame);
   const frameVersion = useCanvasFrameStore((s) => s.version);
+  const committedVersion = useCanvasFrameStore((s) => s.committedVersion);
   const setFrame = useCanvasFrameStore((s) => s.setFrame);
 
   // zoom/panX/panY are read imperatively inside the render callback so that
@@ -217,12 +218,12 @@ export function Canvas() {
     invoke<{ width: number; height: number; prevData: number[] | null; nextData: number[] | null }>('get_onion_skin_frames')
       .then((data) => setOnionSkinData(data))
       .catch(() => setOnionSkinData(null));
-  }, [onionSkinEnabled, activeFrameIndex, frameVersion, canvasReady, frameCount, setOnionSkinData]);
+  }, [onionSkinEnabled, activeFrameIndex, committedVersion, canvasReady, frameCount, setOnionSkinData]);
 
-  // Reload slice regions when frame version changes (hook owns loadSliceRegions)
+  // Reload slice regions when the committed frame changes (hook owns loadSliceRegions)
   useEffect(() => {
     if (canvasReady) loadSliceRegions();
-  }, [frameVersion, canvasReady, loadSliceRegions]);
+  }, [committedVersion, canvasReady, loadSliceRegions]);
 
   // Fetch motion trail data when enabled or frame changes
   useEffect(() => {
@@ -233,7 +234,7 @@ export function Canvas() {
     invoke<{ centroids: Array<{ frameIndex: number; cx: number; cy: number; empty: boolean }>; canvasWidth: number; canvasHeight: number }>('compute_motion_trail')
       .then((result) => setMotionTrailData(result.centroids))
       .catch(() => setMotionTrailData(null));
-  }, [showMotionTrail, canvasReady, frameCount, frameVersion, setMotionTrailData]);
+  }, [showMotionTrail, canvasReady, frameCount, committedVersion, setMotionTrailData]);
 
   // Loop seam delta — compare first vs last frame
   const [seamDelta, setSeamDelta] = useState<{ changedPercent: number; changedPixelCount: number; identical: boolean } | null>(null);
@@ -249,7 +250,7 @@ export function Canvas() {
     })
       .then((result) => setSeamDelta({ changedPercent: result.changedPercent, changedPixelCount: result.changedPixelCount, identical: result.identical }))
       .catch(() => setSeamDelta(null));
-  }, [loopSeamMode, canvasReady, frameCount, frameVersion]);
+  }, [loopSeamMode, canvasReady, frameCount, committedVersion]);
 
   // Loop seam overlay — composited data for the "other end" frame
   const [loopSeamData, setLoopSeamData] = useState<{ width: number; height: number; data: number[] } | null>(null);
@@ -270,7 +271,7 @@ export function Canvas() {
         if (arr.length > 0) setLoopSeamData({ width: arr[0].width, height: arr[0].height, data: arr[0].data });
       })
       .catch(() => setLoopSeamData(null));
-  }, [loopSeamMode, canvasReady, frameCount, activeFrameIndex, frameVersion]);
+  }, [loopSeamMode, canvasReady, frameCount, activeFrameIndex, committedVersion]);
 
   // Render
   const render = useCallback(() => {
