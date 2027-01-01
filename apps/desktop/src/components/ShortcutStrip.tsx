@@ -39,6 +39,7 @@ export function ShortcutStrip() {
   return (
     <div className={`shortcut-strip${collapsed ? ' collapsed' : ''}`} data-testid="shortcut-strip">
       <button
+        aria-label={collapsed ? 'Show keyboard shortcuts' : 'Hide keyboard shortcuts'}
         className="shortcut-strip-toggle"
         onClick={() => setCollapsed(!collapsed)}
         title={collapsed ? 'Show shortcuts' : 'Hide shortcuts'}

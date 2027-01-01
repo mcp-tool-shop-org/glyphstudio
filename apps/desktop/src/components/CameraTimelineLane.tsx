@@ -209,24 +209,28 @@ export function CameraTimelineLane() {
           <span className="cam-lane-label">{'\uD83C\uDFA5'} Camera</span>
           <div className="cam-lane-actions">
             <button
+              aria-label="Add keyframe at playhead"
               className="cam-lane-action-btn"
               title="Add key at playhead (K)"
               onClick={handleAddKey}
               disabled={busy}
             >+</button>
             <button
+              aria-label="Delete selected keyframe"
               className="cam-lane-action-btn"
               title="Delete selected key (Del)"
               onClick={handleDeleteSelected}
               disabled={selectedKeyframeTick === null || busy}
             >{'\u2715'}</button>
             <button
+              aria-label="Previous keyframe"
               className="cam-lane-action-btn"
               title="Previous key ([)"
               onClick={handlePrevKey}
               disabled={!hasPrev}
             >{'\u25C0'}</button>
             <button
+              aria-label="Next keyframe"
               className="cam-lane-action-btn"
               title="Next key (])"
               onClick={handleNextKey}
@@ -234,6 +238,7 @@ export function CameraTimelineLane() {
             >{'\u25B6'}</button>
             {selectedKeyframeTick !== null && (
               <button
+                aria-label="Jump to selected keyframe"
                 className="cam-lane-action-btn"
                 title="Jump to selected (J)"
                 onClick={handleJumpToSelected}

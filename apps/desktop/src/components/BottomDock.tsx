@@ -485,8 +485,9 @@ export function BottomDock({ activeMode }: BottomDockProps) {
       {showTimeline && <ExportPreviewPanel />}
       <div className="timeline-panel">
         <div className="timeline-controls">
-          <button className="timeline-btn" title="Previous frame (,)" onClick={handlePrevFrame} disabled={playing}>{'\u23EE'}</button>
+          <button aria-label="Previous frame" className="timeline-btn" title="Previous frame (,)" onClick={handlePrevFrame} disabled={playing}>{'\u23EE'}</button>
           <button aria-pressed={playing}
+            aria-label={playing ? 'Pause timeline' : 'Play timeline'}
             className={`timeline-btn transport-play ${playing ? 'active' : ''}`}
             title={playing ? 'Pause (Space)' : 'Play (Space)'}
             onClick={handlePlayPause}
@@ -494,8 +495,9 @@ export function BottomDock({ activeMode }: BottomDockProps) {
           >
             {playing ? '\u23F8' : '\u25B6'}
           </button>
-          <button className="timeline-btn" title="Next frame (.)" onClick={handleNextFrame} disabled={playing}>{'\u23ED'}</button>
+          <button aria-label="Next frame" className="timeline-btn" title="Next frame (.)" onClick={handleNextFrame} disabled={playing}>{'\u23ED'}</button>
           <button aria-pressed={loopEnabled}
+            aria-label="Loop timeline"
             className={`timeline-btn ${loopEnabled ? 'active' : ''}`}
             title="Toggle loop"
             onClick={toggleLoop}
@@ -503,6 +505,7 @@ export function BottomDock({ activeMode }: BottomDockProps) {
             {'\u21BB'}
           </button>
           <button
+            aria-label={`Cycle playback mode, currently ${playbackMode}`}
             className="timeline-btn"
             title={`Playback: ${playbackMode} (click to cycle)`}
             onClick={cyclePlaybackMode}
@@ -572,10 +575,10 @@ export function BottomDock({ activeMode }: BottomDockProps) {
           })}
           {!playing && (
             <>
-              <button className="timeline-add-frame" title="New frame" onClick={handleCreateFrame}>+</button>
-              <button className="timeline-add-frame" title="Duplicate frame" onClick={handleDuplicateFrame}>{'\u2398'}</button>
+              <button aria-label="Create new frame" className="timeline-add-frame" title="New frame" onClick={handleCreateFrame}>+</button>
+              <button aria-label={`Duplicate frame ${activeFrameIndex + 1}`} className="timeline-add-frame" title="Duplicate frame" onClick={handleDuplicateFrame}>{'\u2398'}</button>
               {frames.length > 1 && (
-                <button className="timeline-add-frame" title="Delete frame" onClick={handleDeleteFrame}>{'\u2715'}</button>
+                <button aria-label={`Delete frame ${activeFrameIndex + 1}`} className="timeline-add-frame" title="Delete frame" onClick={handleDeleteFrame}>{'\u2715'}</button>
               )}
             </>
           )}
@@ -583,11 +586,11 @@ export function BottomDock({ activeMode }: BottomDockProps) {
         <div className="timeline-actions">
           {!playing && frames.length > 1 && (
             <>
-              <button className="timeline-btn" title="Move frame left" onClick={handleMoveFrameLeft} disabled={activeFrameIndex <= 0}>{'\u2190'}</button>
-              <button className="timeline-btn" title="Move frame right" onClick={handleMoveFrameRight} disabled={activeFrameIndex >= frames.length - 1}>{'\u2192'}</button>
+              <button aria-label={`Move frame ${activeFrameIndex + 1} left`} className="timeline-btn" title="Move frame left" onClick={handleMoveFrameLeft} disabled={activeFrameIndex <= 0}>{'\u2190'}</button>
+              <button aria-label={`Move frame ${activeFrameIndex + 1} right`} className="timeline-btn" title="Move frame right" onClick={handleMoveFrameRight} disabled={activeFrameIndex >= frames.length - 1}>{'\u2192'}</button>
               <span className="timeline-sep">|</span>
-              <button className="timeline-btn" title="Insert blank before" onClick={handleInsertBefore}>+B</button>
-              <button className="timeline-btn" title="Insert blank after" onClick={handleInsertAfter}>+A</button>
+              <button aria-label="Insert blank frame before" className="timeline-btn" title="Insert blank before" onClick={handleInsertBefore}>+B</button>
+              <button aria-label="Insert blank frame after" className="timeline-btn" title="Insert blank after" onClick={handleInsertAfter}>+A</button>
             </>
           )}
           {!playing && frames.length > 1 && (

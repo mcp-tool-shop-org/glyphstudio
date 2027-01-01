@@ -349,7 +349,7 @@ describe('ToolRail', () => {
       useToolStore.setState({ activeTool: 'sketch-brush' });
       useBrushSettingsStore.getState().applyPreset('dither');
       render(<ToolRail />);
-      const crossBtn = document.querySelector('[data-testid="dither-pattern-cross"]') as HTMLElement;
+      const crossBtn = screen.getByRole('button', { name: 'Cross dither' });
       await act(async () => { await userEvent.click(crossBtn); });
       expect(useBrushSettingsStore.getState().ditherPattern).toBe('cross');
     });

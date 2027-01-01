@@ -193,13 +193,14 @@ export function LayerPanel() {
         <span className="layer-panel-title">Layers</span>
         <div className="layer-panel-header-actions">
           <button
+            aria-label="Add sketch layer"
             className="layer-panel-add sketch"
             onClick={handleAddSketchLayer}
             title="Add sketch layer (excluded from export)"
           >
             S+
           </button>
-          <button className="layer-panel-add" onClick={handleAddLayer} title="Add layer">
+          <button aria-label="Add normal layer" className="layer-panel-add" onClick={handleAddLayer} title="Add layer">
             +
           </button>
         </div>
@@ -221,6 +222,7 @@ export function LayerPanel() {
             >
               <button type="button" className="row-select" aria-label={'Select ' + layer.name} aria-pressed={isActive} />
               <button
+                aria-label={`${layer.visible ? 'Hide' : 'Show'} layer ${layer.name}`}
                 className={`layer-vis ${layer.visible ? 'on' : 'off'}`}
                 onClick={(e) => {
                   e.stopPropagation();
@@ -231,6 +233,7 @@ export function LayerPanel() {
                 {layer.visible ? '\u25c9' : '\u25cb'}
               </button>
               <button
+                aria-label={`${layer.locked ? 'Unlock' : 'Lock'} layer ${layer.name}`}
                 className={`layer-lock ${layer.locked ? 'on' : 'off'}`}
                 onClick={(e) => {
                   e.stopPropagation();
@@ -266,6 +269,7 @@ export function LayerPanel() {
                     {layer.name}
                   </span>
                   <button
+                    aria-label={`Rename layer ${layer.name}`}
                     className="layer-rename-btn"
                     onClick={(e) => {
                       e.stopPropagation();
@@ -281,6 +285,7 @@ export function LayerPanel() {
               {layers.length > 1 && (
                 <>
                   <button
+                    aria-label={`Move layer ${layer.name} up`}
                     className="layer-reorder-btn"
                     disabled={!canMoveUp}
                     onClick={(e) => {
@@ -294,6 +299,7 @@ export function LayerPanel() {
                     ▲
                   </button>
                   <button
+                    aria-label={`Move layer ${layer.name} down`}
                     className="layer-reorder-btn"
                     disabled={!canMoveDown}
                     onClick={(e) => {
@@ -307,6 +313,7 @@ export function LayerPanel() {
                     ▼
                   </button>
                   <button
+                    aria-label={`Delete layer ${layer.name}`}
                     className="layer-delete"
                     onClick={(e) => {
                       e.stopPropagation();

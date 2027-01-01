@@ -133,6 +133,7 @@ export function ToolRail() {
           data-testid="swatch-primary"
         />
         <button
+          aria-label="Swap primary and secondary colors"
           className="color-swap-btn"
           onClick={swapColors}
           title={swapTitle}
@@ -213,6 +214,7 @@ function DitherControls() {
       <div className="dither-patterns">
         {DITHER_PATTERN_ORDER.map((p) => (
           <button aria-pressed={ditherPattern === p}
+            aria-label={DITHER_PATTERN_NAMES[p]}
             key={p}
             className={`dither-pattern-btn${ditherPattern === p ? ' active' : ''}`}
             onClick={() => setDitherPattern(p)}
@@ -274,6 +276,7 @@ function MirrorToggles({ mirrorMode, onToggleH, onToggleV }: {
   return (
     <div className="mirror-toggles">
       <button aria-pressed={hActive}
+        aria-label="Horizontal mirror"
         className={`mirror-btn${hActive ? ' active' : ''}`}
         onClick={onToggleH}
         title={hActive ? 'Horizontal mirror ON — click to toggle off' : 'Enable horizontal mirror'}
@@ -282,6 +285,7 @@ function MirrorToggles({ mirrorMode, onToggleH, onToggleV }: {
         ⟺H
       </button>
       <button aria-pressed={vActive}
+        aria-label="Vertical mirror"
         className={`mirror-btn${vActive ? ' active' : ''}`}
         onClick={onToggleV}
         title={vActive ? 'Vertical mirror ON — click to toggle off' : 'Enable vertical mirror'}
@@ -292,6 +296,13 @@ function MirrorToggles({ mirrorMode, onToggleH, onToggleV }: {
     </div>
   );
 }
+
+const DITHER_PATTERN_NAMES: Record<DitherPattern, string> = {
+  checker: 'Checker dither',
+  diagonal: 'Diagonal dither',
+  cross: 'Cross dither',
+  'sparse-noise': 'Sparse noise dither',
+};
 
 const DITHER_PATTERN_LABELS: Record<DitherPattern, string> = {
   'checker':      '⊞',

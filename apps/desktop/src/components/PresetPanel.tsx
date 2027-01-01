@@ -405,6 +405,7 @@ export function PresetPanel() {
                     Rename
                   </button>
                   <button
+                    aria-label={`Delete preset ${p.name}`}
                     className="preset-delete-btn"
                     onClick={() => handleDelete(p.id)}
                   >
@@ -420,7 +421,7 @@ export function PresetPanel() {
               <div className="preset-preview-header">
                 <span className="preset-preview-title">Preview: {preview.presetName}</span>
                 <span className="preset-preview-scope">{preview.scopeFrames} frame{preview.scopeFrames !== 1 ? 's' : ''}</span>
-                <button className="preset-preview-close" onClick={() => { setPreview(null); setPreviewPresetId(null); }}>{'\u00D7'}</button>
+                <button aria-label="Close preset preview" className="preset-preview-close" onClick={() => { setPreview(null); setPreviewPresetId(null); }}>{'\u00D7'}</button>
               </div>
               <div className="preset-preview-diffs">
                 {preview.anchorDiffs.map((d, i) => (

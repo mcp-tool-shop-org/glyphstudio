@@ -217,6 +217,7 @@ export function SceneInstancesPanel({ partCatalog = [] }: { partCatalog?: Charac
               </div>
               <div className="scene-instance-row-controls">
                 <button
+                  aria-label={`${inst.visible ? 'Hide' : 'Show'} instance ${inst.name}`}
                   className="scene-instance-ctrl-btn"
                   title={inst.visible ? 'Hide' : 'Show'}
                   onClick={(e) => { e.stopPropagation(); handleVisibility(inst.instanceId, !inst.visible); }}
@@ -224,6 +225,7 @@ export function SceneInstancesPanel({ partCatalog = [] }: { partCatalog?: Charac
                   {inst.visible ? '\u25C9' : '\u25CB'}
                 </button>
                 <button
+                  aria-label={`Bring ${inst.name} forward`}
                   className="scene-instance-ctrl-btn"
                   title="Bring forward"
                   onClick={(e) => { e.stopPropagation(); handleBringForward(inst.instanceId); }}
@@ -231,6 +233,7 @@ export function SceneInstancesPanel({ partCatalog = [] }: { partCatalog?: Charac
                   {'\u25B2'}
                 </button>
                 <button
+                  aria-label={`Send ${inst.name} backward`}
                   className="scene-instance-ctrl-btn"
                   title="Send backward"
                   onClick={(e) => { e.stopPropagation(); handleSendBackward(inst.instanceId); }}
@@ -238,6 +241,7 @@ export function SceneInstancesPanel({ partCatalog = [] }: { partCatalog?: Charac
                   {'\u25BC'}
                 </button>
                 <button
+                  aria-label={`Remove instance ${inst.name}`}
                   className="scene-instance-ctrl-btn scene-instance-remove-btn"
                   title="Remove instance"
                   onClick={(e) => { e.stopPropagation(); handleRemove(inst.instanceId); }}
@@ -546,6 +550,7 @@ function InstanceDetailPane({
                             Replace {slotLabel(s.slot)}
                           </span>
                           <button
+                            aria-label="Close replacement picker"
                             className="scene-override-picker-close"
                             title="Close picker"
                             onClick={() => setOpenPickerSlot(null)}

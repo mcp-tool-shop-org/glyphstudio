@@ -344,7 +344,7 @@ describe('PresetPanel', () => {
     await act(async () => { render(<PresetPanel />); });
     await act(async () => { await userEvent.click(screen.getByText('Presets')); });
     await waitFor(() => { expect(screen.getByText('Walk Cycle')).toBeInTheDocument(); });
-    const deleteBtn = document.querySelector('.preset-delete-btn') as HTMLElement;
+    const deleteBtn = screen.getByRole('button', { name: 'Delete preset Walk Cycle' });
     await act(async () => { await userEvent.click(deleteBtn); });
     expect(mock.fn.mock.calls.map((c: unknown[]) => c[0])).toContain('delete_motion_preset');
   });
@@ -415,6 +415,8 @@ describe('PresetPanel', () => {
       expect(screen.getByText('Low precision')).toBeInTheDocument();
       expect(screen.getByText('Apply Now')).toBeInTheDocument();
     });
+    await userEvent.click(screen.getByRole('button', { name: 'Close preset preview' }));
+    expect(screen.queryByText('Apply Now')).toBeNull();
   });
 
   // ── Calls list_motion_presets on mount ──

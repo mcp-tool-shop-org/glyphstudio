@@ -38,6 +38,7 @@ function Swatch({ color, title, onPrimary, onSecondary, onRemove, onPin, testId 
       />
       {onRemove && (
         <button
+          aria-label={`Unpin ${toRgb(color)}`}
           className="qps-swatch-remove"
           onClick={(e) => { e.stopPropagation(); onRemove(); }}
           title="Unpin"

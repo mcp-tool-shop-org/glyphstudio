@@ -174,6 +174,7 @@ export function SnapshotPanel() {
                   Restore
                 </button>
                 <button
+                  aria-label={`Delete snapshot ${snap.name}`}
                   className="snapshot-delete-btn"
                   onClick={() => handleDelete(snap.id)}
                   title="Delete snapshot"

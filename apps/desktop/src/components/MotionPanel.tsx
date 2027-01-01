@@ -256,13 +256,14 @@ function DetailPreview({ proposal, intent, direction, targetMode, outputFrameCou
         style={{ width: displayW, height: displayH, imageRendering: 'pixelated' }}
       />
       <div className="motion-playback-controls">
-        <button className="motion-step-btn" onClick={handlePrev} title="Previous frame (Left / ,)">{'\u25C0'}</button>
-        <button className="motion-play-btn" onClick={togglePlay} title={isPlaying ? 'Pause (Space)' : 'Play (Space)'}>
+        <button aria-label="Previous motion frame" className="motion-step-btn" onClick={handlePrev} title="Previous frame (Left / ,)">{'\u25C0'}</button>
+        <button aria-label={isPlaying ? 'Pause motion preview' : 'Play motion preview'} className="motion-play-btn" onClick={togglePlay} title={isPlaying ? 'Pause (Space)' : 'Play (Space)'}>
           {isPlaying ? '\u23F8' : '\u25B6'}
         </button>
-        <button className="motion-step-btn" onClick={handleNext} title="Next frame (Right / .)">{'\u25B6'}</button>
+        <button aria-label="Next motion frame" className="motion-step-btn" onClick={handleNext} title="Next frame (Right / .)">{'\u25B6'}</button>
         <span className="motion-detail-frame-label">{frameIdx + 1}/{frameCount}</span>
         <button aria-pressed={looping}
+          aria-label="Loop motion preview"
           className={`motion-loop-btn ${looping ? 'active' : ''}`}
           onClick={() => setLooping((l) => !l)}
           title={looping ? 'Loop: on' : 'Loop: off'}

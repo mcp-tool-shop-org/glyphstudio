@@ -307,6 +307,7 @@ export function VectorReductionPanel() {
               </label>
               {!isBuiltIn && (
                 <button
+                  aria-label={`Remove custom profile ${profile.name}`}
                   className="reduction-remove-btn"
                   onClick={() => removeProfile(profile.id)}
                   title="Remove custom profile"

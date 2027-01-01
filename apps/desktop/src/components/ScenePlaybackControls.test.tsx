@@ -172,9 +172,11 @@ describe('ScenePlaybackControls', () => {
     const rafSpy = vi.spyOn(globalThis, 'requestAnimationFrame').mockReturnValue(0);
     seedStore({ playbackState: PLAYBACK_STATE_WITH_INSTANCES, totalTicks: 48 });
     render(<ScenePlaybackControls />);
-    const playBtn = screen.getByTitle('Play');
+    const playBtn = screen.getByRole('button', { name: 'Play scene' });
     await act(async () => { await userEvent.click(playBtn); });
     expect(useScenePlaybackStore.getState().isPlaying).toBe(true);
+    expect(screen.getByRole('button', { name: 'Pause scene' })).toBe(playBtn);
+    expect(screen.queryByRole('button', { name: 'Play scene' })).toBeNull();
     rafSpy.mockRestore();
   });
 

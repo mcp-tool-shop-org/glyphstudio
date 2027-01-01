@@ -73,6 +73,7 @@ function SlotRow({
         <span className="palette-slot-role">{color.semanticRole}</span>
       )}
       <button aria-pressed={color.locked}
+        aria-label={`${color.locked ? 'Unlock' : 'Lock'} ${color.name || 'color ' + index}`}
         className={`palette-slot-lock-btn${color.locked ? ' active' : ''}`}
         title={color.locked ? 'Unlock' : 'Lock'}
         onClick={(e) => {
@@ -207,6 +208,7 @@ function GroupSection({
         )}
         <span className="palette-group-count">{colors.length}</span>
         <button
+          aria-label={`Delete group ${group.name}`}
           className="palette-group-delete-btn"
           title="Delete group"
           onClick={() => deleteColorGroup(group.id)}

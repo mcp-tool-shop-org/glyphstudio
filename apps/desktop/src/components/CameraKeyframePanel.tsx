@@ -200,19 +200,19 @@ export function CameraKeyframePanel() {
         </button>
         {viewMode === 'keyframes' ? (
           <>
-            <button className="camkf-btn" title="Previous key" onClick={handlePrevKey} disabled={keyframes.length === 0}>
+            <button aria-label="Previous camera keyframe" className="camkf-btn" title="Previous key" onClick={handlePrevKey} disabled={keyframes.length === 0}>
               {'\u23EE'}
             </button>
-            <button className="camkf-btn" title="Next key" onClick={handleNextKey} disabled={keyframes.length === 0}>
+            <button aria-label="Next camera keyframe" className="camkf-btn" title="Next key" onClick={handleNextKey} disabled={keyframes.length === 0}>
               {'\u23ED'}
             </button>
           </>
         ) : (
           <>
-            <button className="camkf-btn" title="Previous shot" onClick={handlePrevShot} disabled={shots.length === 0}>
+            <button aria-label="Previous camera shot" className="camkf-btn" title="Previous shot" onClick={handlePrevShot} disabled={shots.length === 0}>
               {'\u23EE'}
             </button>
-            <button className="camkf-btn" title="Next shot" onClick={handleNextShot} disabled={shots.length === 0}>
+            <button aria-label="Next camera shot" className="camkf-btn" title="Next shot" onClick={handleNextShot} disabled={shots.length === 0}>
               {'\u23ED'}
             </button>
           </>
@@ -348,10 +348,10 @@ function CameraKeyframeRow({
         </span>
       </span>
       <span className="camkf-col-actions">
-        <button className="camkf-row-btn" title="Jump to tick" onClick={(e) => { e.stopPropagation(); onJump(); }}>
+        <button aria-label={`Jump to tick ${keyframe.tick}`} className="camkf-row-btn" title="Jump to tick" onClick={(e) => { e.stopPropagation(); onJump(); }}>
           {'\u25B6'}
         </button>
-        <button className="camkf-row-btn camkf-row-btn-del" title="Delete" onClick={(e) => { e.stopPropagation(); onDelete(); }}>
+        <button aria-label={`Delete keyframe at tick ${keyframe.tick}`} className="camkf-row-btn camkf-row-btn-del" title="Delete" onClick={(e) => { e.stopPropagation(); onDelete(); }}>
           {'\u2715'}
         </button>
       </span>
@@ -394,7 +394,7 @@ function CameraShotList({
               </span>
             </span>
             <span className="camkf-col-actions">
-              <button className="camkf-row-btn" title="Jump to shot start" onClick={() => onJump(shot.startTick)}>
+              <button aria-label={`Jump to start of ${shot.name}`} className="camkf-row-btn" title="Jump to shot start" onClick={() => onJump(shot.startTick)}>
                 {'\u25B6'}
               </button>
             </span>

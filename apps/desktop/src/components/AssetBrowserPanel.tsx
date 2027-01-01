@@ -355,7 +355,7 @@ export function AssetBrowserPanel() {
           >
             {multiSelect ? 'Done' : 'Select'}
           </button>
-          <button className="asset-browser-refresh" title="Refresh catalog" onClick={handleRefresh}>
+          <button aria-label="Refresh asset catalog" className="asset-browser-refresh" title="Refresh catalog" onClick={handleRefresh}>
             {'\u21BB'}
           </button>
         </div>
@@ -671,6 +671,7 @@ function AssetRow({
             Open
           </button>
           <button
+            aria-label={`Remove ${asset.name} from catalog`}
             className="asset-row-btn asset-row-btn-remove"
             onClick={(e) => { e.stopPropagation(); onRemove(asset.id); }}
             title="Remove from catalog (file not deleted)"
@@ -733,7 +734,7 @@ function AssetPreviewPane({
     <div className="asset-preview-pane">
       <div className="asset-preview-header">
         <span className="asset-preview-title">{asset.name}</span>
-        <button className="asset-preview-close" onClick={onClose} title="Close preview">{'\u00D7'}</button>
+        <button aria-label={`Close preview of ${asset.name}`} className="asset-preview-close" onClick={onClose} title="Close preview">{'\u00D7'}</button>
       </div>
 
       <div className="asset-preview-thumb-area">
