@@ -144,7 +144,7 @@ describe('LayerPanel', () => {
         await userEvent.click(screen.getByText('Foreground'));
       });
       await waitFor(() => {
-        expect(mock.fn).toHaveBeenCalledWith('select_layer', { layerId: 'L2' });
+        expect(mock.fn).toHaveBeenCalledWith('select_layer', { metadataOnly: true, layerId: 'L2' });
       });
     });
   });
@@ -211,7 +211,7 @@ describe('LayerPanel', () => {
         await userEvent.click(lockBtns[0]); // First = Foreground
       });
       await waitFor(() => {
-        expect(mock.fn).toHaveBeenCalledWith('set_layer_lock', { layerId: 'L2', locked: true });
+        expect(mock.fn).toHaveBeenCalledWith('set_layer_lock', { metadataOnly: true, layerId: 'L2', locked: true });
       });
     });
   });
@@ -240,7 +240,7 @@ describe('LayerPanel', () => {
         await userEvent.type(input, 'Ground{Enter}');
       });
       await waitFor(() => {
-        expect(mock.fn).toHaveBeenCalledWith('rename_layer', { layerId: 'L1', name: 'Ground' });
+        expect(mock.fn).toHaveBeenCalledWith('rename_layer', { metadataOnly: true, layerId: 'L1', name: 'Ground' });
       });
     });
 

@@ -22,6 +22,11 @@ export function LayerPanel() {
 
   const applyFrame = useCallback(
     (frame: CanvasFrameData) => {
+      if (frame.data?.length === 0) {
+        const previous = useCanvasFrameStore.getState().frame;
+        if (!previous || previous.width !== frame.width || previous.height !== frame.height) return;
+        frame = { ...frame, data: previous.data };
+      }
       setFrame(frame);
       syncLayersFromFrame(frame);
     },
@@ -37,7 +42,7 @@ export function LayerPanel() {
   const handleSelectLayer = useCallback(
     async (layerId: string) => {
       try {
-        const frame = await invoke<CanvasFrameData>('select_layer', { layerId });
+        const frame = await invoke<CanvasFrameData>('select_layer', { metadataOnly: true, layerId });
         applyFrame(frame);
       } catch (err) {
         console.error('select_layer failed:', err);
@@ -65,7 +70,7 @@ export function LayerPanel() {
   const handleToggleLock = useCallback(
     async (layerId: string, currentLocked: boolean) => {
       try {
-        const frame = await invoke<CanvasFrameData>('set_layer_lock', {
+        const frame = await invoke<CanvasFrameData>('set_layer_lock', { metadataOnly: true,
           layerId,
           locked: !currentLocked,
         });
@@ -165,7 +170,7 @@ export function LayerPanel() {
       return;
     }
     try {
-      const frame = await invoke<CanvasFrameData>('rename_layer', {
+      const frame = await invoke<CanvasFrameData>('rename_layer', { metadataOnly: true,
         layerId: renamingId,
         name: renameValue.trim(),
       });

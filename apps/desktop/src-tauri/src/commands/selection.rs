@@ -365,6 +365,21 @@ pub fn move_selection_preview(
     Ok(build_transform_preview(session, canvas))
 }
 
+/// A drag only changes position. The WebView already owns the payload.
+#[command]
+pub fn set_selection_offset(
+    offset_x: i32,
+    offset_y: i32,
+    selection_state: State<'_, ManagedSelectionState>,
+) -> Result<(), AppError> {
+    let mut guard = selection_state.0.lock().unwrap();
+    let session = guard.transform.as_mut()
+        .ok_or_else(|| AppError::Internal("No active transform".to_string()))?;
+    session.offset_x = offset_x;
+    session.offset_y = offset_y;
+    Ok(())
+}
+
 /// Nudge the transform by a relative delta.
 #[command]
 pub fn nudge_selection(
