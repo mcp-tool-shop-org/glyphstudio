@@ -1,6 +1,22 @@
 import { useVectorMasterStore } from '@glyphstudio/state';
 import type { SurvivalHint, PathGeometry } from '@glyphstudio/domain';
-import { pathToggleClosed, pathConvertSegment, pathSetPointType, pathDeletePoint } from '@glyphstudio/domain';
+import { pathToggleClosed, pathConvertSegment, pathSetPointType, pathDeletePoint, pathMovePoint } from '@glyphstudio/domain';
+import { DirectionButtons } from './DirectionButtons';
+
+function PathMovement({ target, onMove }: {
+  target: string;
+  onMove: (dx: number, dy: number) => void;
+}) {
+  return (
+    <details className="path-movement" onKeyDown={event => {
+      // Avoid completing an open path when activating a movement button.
+      if (event.key === 'Enter' || event.key === ' ') event.stopPropagation();
+    }}>
+      <summary aria-label={`Move ${target}`}>Move</summary>
+      <DirectionButtons action={`Move ${target}`} step="one unit" onStep={onMove} />
+    </details>
+  );
+}
 
 function rgbaToHex(c: [number, number, number, number]): string {
   return '#' + [c[0], c[1], c[2]].map((v) => v.toString(16).padStart(2, '0')).join('');
@@ -62,6 +78,7 @@ export function VectorPropertiesPanel() {
       {shape.geometry.kind === 'path' && (() => {
         const geo = shape.geometry as PathGeometry;
         const segCount = geo.closed ? geo.points.length : geo.points.length - 1;
+        const canMove = !shape.locked && !doc.groups.some(group => group.id === shape.groupId && group.locked);
         return (
           <>
             <div className="prop-group">
@@ -104,6 +121,11 @@ export function VectorPropertiesPanel() {
                       >
                         {'\u2715'}
                       </button>
+                    )}
+                    {canMove && (
+                      <PathMovement key={shape.id} target={`point ${i}`}
+                        onMove={(dx, dy) => setShapeGeometry(shape.id, pathMovePoint(geo, i, pt.x + dx, pt.y + dy))}
+                      />
                     )}
                   </div>
                 ))}
