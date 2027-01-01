@@ -1,7 +1,7 @@
 /**
  * Sprite history — operation kinds, snapshots, and entry creation.
  *
- * Follows the scene history contract: deep-clone before/after snapshots,
+ * Follows the scene history contract: immutable before/after snapshots,
  * skip no-ops, bounded stack with redo invalidation on new edits.
  */
 
@@ -67,7 +67,7 @@ export function describeSpriteHistoryOperation(kind: SpriteHistoryOperationKind)
 // ── Snapshot ──
 
 /**
- * A deep-cloned snapshot of the sprite editor's authored state.
+ * An immutable version of the sprite editor's authored state.
  *
  * Includes document structure and all pixel buffers.
  * View state (zoom, pan, grid, tool, onion skin, selection UI) is excluded.
@@ -114,8 +114,7 @@ export interface SpriteHistoryEntry {
  * Create a history entry from before/after snapshots.
  *
  * Returns `null` if the snapshots are identical (no-op guard).
- * Uses JSON serialization for deep equality on document structure,
- * and byte-level comparison for pixel buffers.
+ * Compare only changed document branches and replaced pixel buffers.
  */
 export function createSpriteHistoryEntry(
   kind: SpriteHistoryOperationKind,
@@ -140,16 +139,26 @@ function isSpriteSnapshotEqual(a: SpriteHistorySnapshot, b: SpriteHistorySnapsho
   // Quick structural check
   if (a.activeFrameIndex !== b.activeFrameIndex) return false;
   if (a.activeLayerId !== b.activeLayerId) return false;
-  if (JSON.stringify(a.document) !== JSON.stringify(b.document)) return false;
+  if (a.document !== b.document) {
+    const keys = Object.keys(a.document) as (keyof SpriteDocument)[];
+    if (keys.length !== Object.keys(b.document).length) return false;
+    for (const key of keys) {
+      if (!Object.prototype.hasOwnProperty.call(b.document, key)) return false;
+      const left = a.document[key];
+      const right = b.document[key];
+      if (left !== right && JSON.stringify(left) !== JSON.stringify(right)) return false;
+    }
+  }
 
   // Check pixel buffers
-  const aKeys = Object.keys(a.pixelBuffers).sort();
-  const bKeys = Object.keys(b.pixelBuffers).sort();
-  if (aKeys.length !== bKeys.length) return false;
-  for (let i = 0; i < aKeys.length; i++) {
-    if (aKeys[i] !== bKeys[i]) return false;
-    const aBuf = a.pixelBuffers[aKeys[i]];
-    const bBuf = b.pixelBuffers[bKeys[i]];
+  if (a.pixelBuffers === b.pixelBuffers) return true;
+  const aKeys = Object.keys(a.pixelBuffers);
+  if (aKeys.length !== Object.keys(b.pixelBuffers).length) return false;
+  for (const key of aKeys) {
+    if (!Object.prototype.hasOwnProperty.call(b.pixelBuffers, key)) return false;
+    const aBuf = a.pixelBuffers[key];
+    const bBuf = b.pixelBuffers[key];
+    if (aBuf === bBuf) continue;
     if (aBuf.width !== bBuf.width || aBuf.height !== bBuf.height) return false;
     if (aBuf.data.length !== bBuf.data.length) return false;
     for (let j = 0; j < aBuf.data.length; j++) {
