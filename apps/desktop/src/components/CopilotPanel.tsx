@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { LiveStatus } from './LiveStatus';
 import {
   loadAiSettings,
   getCanvasContext,
@@ -315,7 +316,7 @@ After tool results come back, you may call more tools or give a text summary. Ma
     <div className="copilot-panel" data-testid="copilot-panel">
       {/* Context summary bar */}
       <div className="copilot-context-bar" data-testid="context-summary">
-        {contextSummary || 'Loading...'}
+        {contextSummary || <LiveStatus className="copilot-loading-context">Loading context…</LiveStatus>}
       </div>
 
       {/* Smart suggestions */}

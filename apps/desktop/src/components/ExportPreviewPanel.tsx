@@ -1,4 +1,5 @@
 import { useCallback, useRef, useEffect, useState } from 'react';
+import { LiveStatus } from './LiveStatus';
 import { invoke } from '@tauri-apps/api/core';
 import { save } from '@tauri-apps/plugin-dialog';
 import type {
@@ -677,7 +678,7 @@ export function ExportPreviewPanel() {
               ))}
             </select>
             {selectedClipInvalid && (
-              <span className="export-preview-warning">Selected clip has an invalid range — export blocked</span>
+              <span role="alert" className="export-preview-warning">Selected clip has an invalid range — export blocked</span>
             )}
           </div>
         )}
@@ -712,8 +713,10 @@ export function ExportPreviewPanel() {
 
         <button
           className="export-preview-btn"
-          onClick={handlePreview}
-          disabled={previewState === 'loading' || scopeBlocked}
+          aria-label="Preview"
+          onClick={previewState === 'loading' ? undefined : handlePreview}
+          disabled={scopeBlocked}
+          aria-disabled={previewState === 'loading' || scopeBlocked}
         >
           {previewState === 'loading' ? 'Generating...' : 'Preview'}
         </button>
@@ -724,17 +727,15 @@ export function ExportPreviewPanel() {
         {previewState === 'empty' && (
           <span className="export-preview-empty">Choose scope and layout, then click Preview</span>
         )}
-        {previewState === 'loading' && (
-          <span className="export-preview-loading">Calculating layout...</span>
-        )}
+        <LiveStatus className={previewState === 'stale' ? 'export-preview-stale' : 'export-preview-loading'}>
+          {previewState === 'loading' ? 'Calculating layout...' :
+            previewState === 'stale' && preview && 'Preview outdated — re-preview before export'}
+        </LiveStatus>
         {previewState === 'error' && (
           <span role="alert" className="export-preview-error">{errorMsg}</span>
         )}
         {(previewState === 'ready' || previewState === 'stale') && preview && (
           <>
-            {previewState === 'stale' && (
-              <span className="export-preview-stale">Preview outdated — re-preview before export</span>
-            )}
             <canvas ref={canvasRef} className="export-preview-canvas" />
             <div className="export-preview-meta">
               <span>{preview.outputWidth} x {preview.outputHeight}px</span>
@@ -745,11 +746,11 @@ export function ExportPreviewPanel() {
               )}
             </div>
             {preview.warnings.length > 0 && (
-              <div className="export-preview-warnings">
+              <LiveStatus as="div" className="export-preview-warnings">
                 {preview.warnings.map((w, i) => (
                   <span key={i} className="export-preview-warning">{w}</span>
                 ))}
-              </div>
+              </LiveStatus>
             )}
           </>
         )}
@@ -969,9 +970,9 @@ export function ExportPreviewPanel() {
           </div>
 
           {/* Stale bundle preview hint */}
-          {bundlePreview && bundlePreviewStale && (
-            <span className="export-preview-stale">Settings changed — preview again to package</span>
-          )}
+          <LiveStatus className="export-preview-stale">
+            {bundlePreview && bundlePreviewStale && 'Settings changed — preview again to package'}
+          </LiveStatus>
 
           {/* Last package summary */}
           {bundleResult && (
@@ -1003,11 +1004,11 @@ export function ExportPreviewPanel() {
                 ))}
               </div>
               {bundlePreview.warnings.length > 0 && (
-                <div className="export-preview-warnings">
+                <LiveStatus as="div" className="export-preview-warnings">
                   {bundlePreview.warnings.map((w, i) => (
                     <span key={i} className="export-preview-warning">{w}</span>
                   ))}
-                </div>
+                </LiveStatus>
               )}
             </div>
           )}

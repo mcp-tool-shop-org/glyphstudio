@@ -1,4 +1,5 @@
 import { useCallback, useState } from 'react';
+import { LiveStatus } from './LiveStatus';
 import { invoke } from '@tauri-apps/api/core';
 import { save } from '@tauri-apps/plugin-dialog';
 import { useProjectStore } from '@glyphstudio/state';
@@ -49,7 +50,7 @@ const PRESETS: Preset[] = [
 export function OutputPresetsPanel() {
   const projectName = useProjectStore((s) => s.name);
   const [busy, setBusy] = useState<OutputPreset | null>(null);
-  const [lastResult, setLastResult] = useState<{ preset: OutputPreset; msg: string } | null>(null);
+  const [lastResult, setLastResult] = useState<{ preset: Preset; msg: string; failed: boolean } | null>(null);
 
   const handlePreset = useCallback(async (preset: Preset) => {
     const safeName = projectName ? projectName.replace(/[^a-z0-9_-]/gi, '_') : preset.defaultName;
@@ -71,9 +72,9 @@ export function OutputPresetsPanel() {
       const dims = result.files[0] ? `${result.files[0].width}×${result.files[0].height}` : '';
       const suffix = result.was_suffixed ? ' (renamed to avoid collision)' : '';
       const warn = result.warnings.length > 0 ? ` ⚠ ${result.warnings[0]}` : '';
-      setLastResult({ preset: preset.id, msg: `✓ ${dims}${suffix}${warn}` });
+      setLastResult({ preset, msg: `✓ ${dims}${suffix}${warn}`, failed: false });
     } catch (err) {
-      setLastResult({ preset: preset.id, msg: `Error: ${String(err)}` });
+      setLastResult({ preset, msg: `Error: ${String(err)}`, failed: true });
     } finally {
       setBusy(null);
     }
@@ -91,21 +92,27 @@ export function OutputPresetsPanel() {
           <button
             key={preset.id}
             className={`output-preset-btn${busy === preset.id ? ' busy' : ''}`}
-            onClick={() => handlePreset(preset)}
-            disabled={!!busy}
+            onClick={busy ? undefined : () => handlePreset(preset)}
+            aria-disabled={!!busy}
+            aria-label={`${preset.label} — ${preset.description}`}
             title={preset.description}
             data-testid={`preset-btn-${preset.id}`}
           >
             <span className="preset-label">{busy === preset.id ? 'Exporting…' : preset.label}</span>
             <span className="preset-desc">{preset.description}</span>
-            {lastResult?.preset === preset.id && (
-              <span className={`preset-result${lastResult.msg.startsWith('Error') ? ' error' : ''}`} data-testid={`preset-result-${preset.id}`}>
+            {lastResult?.preset.id === preset.id && (
+              <span aria-hidden="true" className={`preset-result${lastResult.failed ? ' error' : ''}`} data-testid={`preset-result-${preset.id}`}>
                 {lastResult.msg}
               </span>
             )}
           </button>
         ))}
       </div>
+      {/* A button's descendants form its name. Announce the outcome outside it. */}
+      <LiveStatus className="sr-only">
+        {busy ? 'Exporting preset…' : lastResult && !lastResult.failed && `Exported ${lastResult.preset.label} ${lastResult.msg}`}
+      </LiveStatus>
+      {lastResult?.failed && <span role="alert" className="sr-only">{lastResult.preset.label} {lastResult.msg}</span>}
     </div>
   );
 }

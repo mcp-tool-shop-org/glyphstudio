@@ -131,6 +131,28 @@ describe('ExportPreviewPanel', () => {
   });
 
   describe('preview state machine', () => {
+    it('keeps one live region through loading, ready and stale without taking focus', async () => {
+      seedStores();
+      let finish!: (result: unknown) => void;
+      mock.on('preview_sprite_sheet_layout', () => new Promise(resolve => { finish = resolve; }));
+      render(<ExportPreviewPanel />);
+      const button = screen.getByRole('button', { name: 'Preview' });
+      await userEvent.click(button);
+      const status = screen.getByText('Calculating layout...');
+      expect(status).toHaveAttribute('role', 'status');
+      expect(button).toHaveFocus();
+      await act(async () => { finish({
+        outputWidth: 128, outputHeight: 32, frameCount: 4, columns: 4, rows: 1,
+        placements: [], clipGroups: [], warnings: [],
+      }); });
+      expect(status).toBeEmptyDOMElement();
+      const layout = screen.getByLabelText('Sheet layout');
+      await userEvent.selectOptions(layout, 'vertical_strip');
+      expect(screen.getByText(/Preview outdated/)).toBe(status);
+      expect(layout).toHaveFocus();
+      expect(screen.queryByRole('alert')).toBeNull();
+    });
+
     it('transitions from empty to loading to ready on preview', async () => {
       seedStores();
       mock.on('preview_sprite_sheet_layout', () => ({

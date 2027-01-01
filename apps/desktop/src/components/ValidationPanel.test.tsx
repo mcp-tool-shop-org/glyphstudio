@@ -41,10 +41,14 @@ describe('ValidationPanel', () => {
   it('running validation produces a report', async () => {
     seedDoc();
     render(<ValidationPanel />);
+    const summary = screen.getByRole('status');
+    expect(summary).toBeEmptyDOMElement();
     await act(async () => {
       await userEvent.click(screen.getByTestId('validation-run'));
     });
-    expect(screen.getByTestId('validation-summary')).toBeInTheDocument();
+    expect(screen.getByTestId('validation-summary')).toBe(summary);
+    expect(summary).toHaveAttribute('aria-atomic', 'true');
+    expect(screen.getByTestId('validation-run')).toHaveFocus();
   });
 
   it('clean document shows no-issues message', async () => {

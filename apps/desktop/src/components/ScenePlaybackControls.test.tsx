@@ -103,6 +103,46 @@ describe('ScenePlaybackControls', () => {
 
   // ── No instances → disabled ──
 
+  it('announces progress then a single result without moving focus or narrating playback', async () => {
+    seedStore({ playbackState: PLAYBACK_STATE_WITH_INSTANCES, currentTick: 5, totalTicks: 48 });
+    let finish!: (result: unknown) => void;
+    mock.on('export_scene_frame', () => new Promise((resolve) => { finish = resolve; }));
+    render(<ScenePlaybackControls />);
+    const button = screen.getByTitle('Export camera frame at current tick as PNG');
+    const status = screen.getByRole('status');
+    expect(status).toBeEmptyDOMElement();
+    expect(status).toHaveAttribute('aria-atomic', 'true');
+    await userEvent.click(button);
+    expect(button).toHaveFocus();
+    expect(button).toHaveAttribute('aria-disabled', 'true');
+    expect(status).toHaveTextContent('Exporting camera frame');
+    await userEvent.keyboard('{Enter}');
+    expect(mock.fn.mock.calls.filter(([cmd]) => cmd === 'export_scene_frame')).toHaveLength(1);
+    await act(async () => { finish({ width: 32, height: 16, warnings: ['sample'] }); });
+    expect(screen.getByRole('status')).toBe(status);
+    expect(status).toHaveTextContent('Exported 32x16 @ tick 5 (1 warning)');
+    expect(button).toHaveFocus();
+    act(() => { useScenePlaybackStore.setState({ currentTick: 7, elapsedMs: 500 }); });
+    expect(status).toHaveTextContent('Exported 32x16 @ tick 5 (1 warning)');
+    expect(screen.queryByRole('alert')).toBeNull();
+  });
+
+  it('announces a failed export once and clears it on cancellation', async () => {
+    seedStore({ playbackState: PLAYBACK_STATE_WITH_INSTANCES });
+    mock.on('export_scene_frame', () => { throw new Error('disk full'); });
+    render(<ScenePlaybackControls />);
+    const button = screen.getByTitle('Export camera frame at current tick as PNG');
+    await userEvent.click(button);
+    expect(screen.getByRole('alert')).toHaveTextContent('disk full');
+    expect(screen.getByRole('status')).toBeEmptyDOMElement();
+    expect(button).toHaveFocus();
+    const { save } = await import('@tauri-apps/plugin-dialog');
+    vi.mocked(save).mockResolvedValueOnce(null);
+    await userEvent.click(button);
+    expect(screen.queryByRole('alert')).toBeNull();
+    expect(screen.getByRole('status')).toBeEmptyDOMElement();
+  });
+
   it('disables transport when no instances', () => {
     seedStore({ playbackState: EMPTY_PLAYBACK_STATE });
     render(<ScenePlaybackControls />);

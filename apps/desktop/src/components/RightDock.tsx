@@ -1,4 +1,5 @@
 import { navigateChoices } from '../lib/editorKeys';
+import { LiveStatus } from './LiveStatus';
 import React, { Suspense, useEffect, useRef, useState } from 'react';
 import type { WorkspaceMode } from '@glyphstudio/domain';
 
@@ -90,7 +91,7 @@ const TAB_OVERFLOW_THRESHOLD = 6;
 
 const PANEL_FALLBACK = (
   <div className="dock-panel-placeholder">
-    <span className="placeholder-label">Loading…</span>
+    <LiveStatus className="placeholder-label">Loading panel…</LiveStatus>
   </div>
 );
 

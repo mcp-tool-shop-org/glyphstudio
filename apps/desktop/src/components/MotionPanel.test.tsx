@@ -175,6 +175,13 @@ describe('MotionPanel', () => {
     });
   });
 
+  it('announces proposal generation once through the session status', async () => {
+    seedStores({ sessionId: 'sess-1', status: 'generating' });
+    await act(async () => { render(<MotionPanel />); });
+    expect(screen.getByRole('status')).toHaveTextContent('generating proposals');
+    expect(screen.getByText('Generating proposals...')).toHaveAttribute('aria-hidden', 'true');
+  });
+
   describe('session invalidation', () => {
     it('resets store when active frame changes during active session', () => {
       seedStores({ sessionId: 'sess-1', status: 'reviewing' });

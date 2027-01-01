@@ -76,6 +76,18 @@ describe('AssetBrowserPanel', () => {
 
   // ── Empty state ──
 
+  it('announces a pending catalog load and clears it when the list arrives', async () => {
+    seedProject();
+    let finish!: (assets: unknown[]) => void;
+    mock.on('list_assets', () => new Promise(resolve => { finish = resolve; }));
+    render(<AssetBrowserPanel />);
+    const status = await screen.findByText('Loading catalog...');
+    expect(status).toHaveAttribute('role', 'status');
+    await act(async () => { finish([]); });
+    expect(status).toBeEmptyDOMElement();
+    expect(screen.getByText('No assets in catalog')).toBeInTheDocument();
+  });
+
   it('shows loading then empty when no assets', async () => {
     seedProject();
     await act(async () => { render(<AssetBrowserPanel />); });

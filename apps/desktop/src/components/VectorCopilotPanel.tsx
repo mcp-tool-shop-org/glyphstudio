@@ -1,4 +1,5 @@
 import { useState, useMemo, useCallback } from 'react';
+import { LiveStatus } from './LiveStatus';
 import {
   useVectorMasterStore,
   useSizeProfileStore,
@@ -183,8 +184,9 @@ export function VectorCopilotPanel() {
         </button>
         <button aria-pressed={activeAction === 'vision'}
           className={`copilot-action-btn vision-btn ${activeAction === 'vision' ? 'active' : ''}`}
-          onClick={handleVision}
-          disabled={loading}
+          onClick={loading ? undefined : handleVision}
+          aria-label="What Is This?"
+          aria-disabled={loading}
           title="What does this read as? (requires Ollama)"
         >
           {loading ? 'Asking AI...' : 'What Is This?'}
@@ -336,7 +338,7 @@ function VisionResult({
   ollamaStatus: string | null;
 }) {
   if (loading) {
-    return <div className="copilot-loading">Sending to Ollama vision model...</div>;
+    return <LiveStatus as="div" className="copilot-loading">Sending to Ollama vision model...</LiveStatus>;
   }
   if (ollamaStatus) {
     return (

@@ -3505,7 +3505,8 @@
   filter: brightness(1.15);
 }
 
-.export-preview-btn:disabled {
+.export-preview-btn:disabled,
+.export-preview-btn[aria-disabled="true"] {
   opacity: 0.5;
   cursor: not-allowed;
 }
@@ -5743,7 +5744,7 @@
   transition: background 0.1s, color 0.1s;
 }
 
-.scene-transport-btn:hover:not(:disabled) {
+.scene-transport-btn:hover:not(:disabled, [aria-disabled="true"]) {
   background: var(--surface-hover, #2a2a3e);
   color: var(--text-primary, #eee);
 }
@@ -5753,7 +5754,8 @@
   border-color: var(--accent, #4a9eff);
 }
 
-.scene-transport-btn:disabled {
+.scene-transport-btn:disabled,
+.scene-transport-btn[aria-disabled="true"] {
   opacity: 0.35;
   cursor: not-allowed;
 }
@@ -10319,7 +10321,8 @@
   border-color: #b388ff;
 }
 
-.copilot-action-btn:disabled {
+.copilot-action-btn:disabled,
+.copilot-action-btn[aria-disabled="true"] {
   opacity: 0.5;
   cursor: wait;
 }
@@ -11912,12 +11915,13 @@
   transition: background 0.15s, border-color 0.15s;
 }
 
-.output-preset-btn:hover:not(:disabled) {
+.output-preset-btn:hover:not(:disabled, [aria-disabled="true"]) {
   background: var(--bg-hover, #2a2a3e);
   border-color: var(--accent-primary, #7c6fe0);
 }
 
-.output-preset-btn:disabled {
+.output-preset-btn:disabled,
+.output-preset-btn[aria-disabled="true"] {
   opacity: 0.5;
   cursor: not-allowed;
 }

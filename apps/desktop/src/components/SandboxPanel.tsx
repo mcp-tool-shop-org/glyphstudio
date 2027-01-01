@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef } from 'react';
+import { LiveStatus } from './LiveStatus';
 import { invoke } from '@tauri-apps/api/core';
 import { useSandboxStore } from '@glyphstudio/state';
 import { useTimelineStore } from '@glyphstudio/state';
@@ -450,9 +451,9 @@ export function SandboxPanel() {
           <p className="sandbox-diag-empty">Load paths to visualize anchor motion.</p>
         )}
 
-        {pathsStale && anchorPaths.length > 0 && (
-          <p className="sandbox-diag-stale">Session changed — paths may be stale.</p>
-        )}
+        <LiveStatus as="p" className="sandbox-diag-stale">
+          {pathsStale && anchorPaths.length > 0 && 'Session changed — paths may be stale.'}
+        </LiveStatus>
 
         {anchorPaths.length > 0 && (
           <div className="sandbox-anchor-list">
@@ -509,9 +510,9 @@ export function SandboxPanel() {
 
         {metrics && (
           <div className="sandbox-metrics">
-            {isStale && (
-              <p className="sandbox-diag-stale">Session changed — results may be stale.</p>
-            )}
+            <LiveStatus as="p" className="sandbox-diag-stale">
+              {isStale && 'Session changed — results may be stale.'}
+            </LiveStatus>
 
             <div className="sandbox-metrics-grid">
               <div className="sandbox-metric">
@@ -628,8 +629,9 @@ export function SandboxPanel() {
           </div>
         </div>
 
-        {applying && <p className="sandbox-action-loading">Applying timing...</p>}
-        {actionSuccess && <p role="status" className="sandbox-action-success">{actionSuccess}</p>}
+        <LiveStatus as="p" className={applying ? 'sandbox-action-loading' : 'sandbox-action-success'}>
+          {applying ? 'Applying timing...' : actionSuccess}
+        </LiveStatus>
         {actionError && <p role="alert" className="sandbox-error">{actionError}</p>}
       </div>
 

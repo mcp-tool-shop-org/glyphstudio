@@ -162,8 +162,9 @@ export function ValidationPanel() {
       </button>
 
       {/* Summary */}
-      {report && (
-        <div role="status" className="validation-summary" data-testid="validation-summary">
+      <div role="status" aria-atomic="true" className={report ? 'validation-summary' : 'sr-only'}
+        data-testid={report ? 'validation-summary' : undefined}>
+        {report && <>
           {report.summary.errorCount > 0 && (
             <span className="validation-summary-errors">
               {report.summary.errorCount} error{report.summary.errorCount !== 1 ? 's' : ''}
@@ -184,8 +185,8 @@ export function ValidationPanel() {
               No issues found
             </span>
           )}
-        </div>
-      )}
+        </>}
+      </div>
 
       {/* Issue list */}
       {sortedIssues.length > 0 && (

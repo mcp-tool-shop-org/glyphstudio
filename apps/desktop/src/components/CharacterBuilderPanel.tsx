@@ -248,7 +248,7 @@ export function CharacterBuilderPanel({ partCatalog = [], onLibraryChange, onPla
                 <div className="char-library-row-actions">
                   {confirmingLoadId === saved.id ? (
                     <>
-                      <span className="char-library-load-warn" data-testid={`char-library-load-warn-${saved.id}`}>
+                      <span role="alert" className="char-library-load-warn" data-testid={`char-library-load-warn-${saved.id}`}>
                         Discard changes?
                       </span>
                       <button
@@ -450,6 +450,8 @@ export function CharacterBuilderPanel({ partCatalog = [], onLibraryChange, onPla
       {/* ── Validation summary ── */}
       <div
         className={`char-builder-validation${valid ? ' char-validation-valid' : ''}`}
+        role="status"
+        aria-atomic="true"
         data-testid="char-validation-summary"
       >
         {valid ? (

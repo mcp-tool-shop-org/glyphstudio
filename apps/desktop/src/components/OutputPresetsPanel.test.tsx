@@ -103,6 +103,9 @@ describe('OutputPresetsPanel', () => {
     });
     expect(screen.getByTestId('preset-result-static_sprite')).toBeInTheDocument();
     expect(screen.getByTestId('preset-result-static_sprite').textContent).toContain('16×16');
+    expect(screen.getByRole('status')).toHaveTextContent(/Exported Static Sprite.*16×16/);
+    expect(screen.getByTestId('preset-btn-static_sprite')).toHaveFocus();
+    expect(screen.getByTestId('preset-btn-static_sprite')).not.toHaveAccessibleName(/16×16/);
   });
 
   it('cancelling the dialog does not invoke export_preset', async () => {
@@ -128,6 +131,8 @@ describe('OutputPresetsPanel', () => {
     const result = screen.getByTestId('preset-result-static_sprite');
     expect(result.textContent).toContain('Error');
     expect(result.className).toContain('error');
+    expect(screen.getByRole('alert')).toHaveTextContent('disk full');
+    expect(screen.getByRole('status')).toBeEmptyDOMElement();
   });
 
   it('buttons re-enable after export completes', async () => {
