@@ -407,7 +407,7 @@ export function AssetBrowserPanel() {
       {/* Content */}
       <div className="asset-browser-content">
         {loading && <span className="asset-browser-loading">Loading catalog...</span>}
-        {error && <span className="asset-browser-error">{error}</span>}
+        {error && <span role="alert" className="asset-browser-error">{error}</span>}
         {!loading && !error && assets.length === 0 && (
           <div className="asset-browser-empty">
             <span>No assets in catalog</span>
@@ -556,7 +556,7 @@ export function AssetBrowserPanel() {
           {/* Catalog export result */}
           {catalogResult && (
             <div className="asset-catalog-result">
-              <div className="asset-catalog-result-summary">
+              <div role="status" className="asset-catalog-result-summary">
                 Exported {catalogResult.assetCount} asset{catalogResult.assetCount !== 1 ? 's' : ''}
                 {catalogResult.skippedCount > 0 && ` (${catalogResult.skippedCount} skipped)`}
                 {' — '}{formatBytes(catalogResult.totalBytes)}

@@ -75,7 +75,7 @@ export function RecoveryPrompt({ items, onDone }: RecoveryPromptProps) {
       <div className="recovery-dialog">
         <h2>Recover Unsaved Work</h2>
         <p>Found unsaved work from a previous session:</p>
-        {error && <p className="recovery-error">Restore failed: {error}</p>}
+        {error && <p role="alert" className="recovery-error">Restore failed: {error}</p>}
         <ul className="recovery-list">
           {items.map((item) => (
             <li key={item.projectId} className="recovery-item">

@@ -1,4 +1,4 @@
-:root {
+:root[data-theme='dark'] {
   --sl-color-accent-low: #1e1b4b;
   --sl-color-accent: #4a9eff;
   --sl-color-accent-high: #93c5fd;
@@ -8,4 +8,20 @@
   --sl-color-bg-sidebar: #0a0a0c;
   --sl-color-hairline: #27272a;
   --sl-color-hairline-light: #3f3f46;
+}
+
+/* Starlight maps white to the strongest foreground and black to the page surface. */
+:root[data-theme='light'] {
+  --sl-color-accent-low: #dbeafe;
+  --sl-color-accent: #174fa3;
+  --sl-color-accent-high: #17376b;
+  --sl-color-bg: #ffffff;
+  --sl-color-bg-nav: #f8fafc;
+  --sl-color-bg-sidebar: #f8fafc;
+  --sl-color-hairline: #cbd5e1;
+  --sl-color-hairline-light: #e2e8f0;
+  --sl-color-white: #0f172a;
+  --sl-color-black: #ffffff;
+  --sl-color-text: #273549;
+  --sl-color-text-accent: var(--sl-color-accent);
 }
