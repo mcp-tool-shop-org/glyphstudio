@@ -179,10 +179,18 @@ export function SceneProvenancePanel() {
               <div
                 key={entry.sequence}
                 className={rowClass}
+                role="button"
+                tabIndex={0}
+                aria-pressed={isSelected}
+                onKeyDown={(event) => {
+                  if (event.key !== 'Enter' && event.key !== ' ') return;
+                  event.preventDefault();
+                  event.stopPropagation();
+                  handleRowClick(entry.sequence);
+                }}
                 onClick={() => handleRowClick(entry.sequence)}
                 data-sequence={entry.sequence}
               >
-                <button type="button" className="row-select" aria-label={'Select ' + entry.label} aria-pressed={isSelected} />
                 <div className="scene-provenance-row-primary">
                   <span className="scene-provenance-label">{entry.label}</span>
                   <span className="scene-provenance-time">{formatTime(entry.timestamp)}</span>

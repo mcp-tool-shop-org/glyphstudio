@@ -18,12 +18,15 @@ describe('ToolRail', () => {
   afterEach(cleanup);
 
   describe('rendering', () => {
-    it('renders all 22 buttons (15 standard + 2 sketch + 2 mirror + 1 swap + 1 pin + 1 replace)', () => {
+    it('renders the 22 original controls and two keyboard-accessible color swatches', () => {
       seed();
       render(<ToolRail />);
       const buttons = screen.getAllByRole('button');
       // 15 standard + 2 sketch tools + 2 mirror toggles + 1 swap-colors + 1 pin + 1 replace-color
-      expect(buttons).toHaveLength(22);
+      expect(buttons.filter(button => !button.classList.contains('color-swatch'))).toHaveLength(22);
+      expect(buttons).toHaveLength(24);
+      expect(screen.getByRole('button', { name: 'Change primary color' })).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Change secondary color' })).toBeInTheDocument();
     });
 
     it('tools with live+displayed manifest entries show shortcut badge', () => {
