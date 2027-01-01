@@ -10,8 +10,8 @@ pub fn presets_dir() -> PathBuf {
 }
 
 /// File path for a preset by ID.
-fn preset_path(id: &str) -> PathBuf {
-    presets_dir().join(format!("{}.preset.json", id))
+fn preset_path(id: &str) -> Result<PathBuf, String> {
+    super::names::file(&presets_dir(), id, ".preset.json")
 }
 
 /// Save a preset document to disk.
@@ -20,7 +20,7 @@ pub fn save_preset(doc: &MotionPresetDocument) -> Result<(), String> {
     std::fs::create_dir_all(&dir)
         .map_err(|e| format!("Failed to create presets directory: {}", e))?;
 
-    let path = preset_path(&doc.id);
+    let path = preset_path(&doc.id)?;
     let json = serde_json::to_string_pretty(doc)
         .map_err(|e| format!("Failed to serialize preset: {}", e))?;
 
@@ -32,12 +32,16 @@ pub fn save_preset(doc: &MotionPresetDocument) -> Result<(), String> {
 
 /// Load a single preset by ID.
 pub fn load_preset(id: &str) -> Result<MotionPresetDocument, String> {
-    let path = preset_path(id);
+    let path = preset_path(id)?;
     let json = std::fs::read_to_string(&path)
         .map_err(|e| format!("Failed to read preset file: {}", e))?;
 
-    serde_json::from_str(&json)
-        .map_err(|e| format!("Failed to parse preset: {}", e))
+    let doc: MotionPresetDocument = serde_json::from_str(&json)
+        .map_err(|e| format!("Failed to parse preset: {}", e))?;
+    if doc.id != id {
+        return Err("Preset identifier does not match its file".into());
+    }
+    Ok(doc)
 }
 
 /// List all preset documents from the presets directory.
@@ -55,10 +59,12 @@ pub fn list_presets() -> Vec<MotionPresetDocument> {
     let mut presets = Vec::new();
     for entry in entries.flatten() {
         let path = entry.path();
-        if path.extension().and_then(|e| e.to_str()) == Some("json") {
+        if entry.file_type().is_ok_and(|t| t.is_file()) && path.extension().and_then(|e| e.to_str()) == Some("json") {
             if let Ok(json) = std::fs::read_to_string(&path) {
                 if let Ok(doc) = serde_json::from_str::<MotionPresetDocument>(&json) {
-                    presets.push(doc);
+                    if preset_path(&doc.id).ok().as_ref() == Some(&path) {
+                        presets.push(doc);
+                    }
                 }
             }
         }
@@ -71,7 +77,7 @@ pub fn list_presets() -> Vec<MotionPresetDocument> {
 
 /// Delete a preset by ID.
 pub fn delete_preset(id: &str) -> Result<(), String> {
-    let path = preset_path(id);
+    let path = preset_path(id)?;
     if path.exists() {
         std::fs::remove_file(&path)
             .map_err(|e| format!("Failed to delete preset: {}", e))?;
