@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen, cleanup, act } from '@testing-library/react';
 import { Canvas } from '../components/Canvas';
+import userEvent from '@testing-library/user-event';
 import { BottomDock } from './BottomDock';
 import { useCanvasViewStore, useSliceStore } from '@glyphstudio/state';
 import { useToolStore } from '@glyphstudio/state';
@@ -213,6 +214,41 @@ describe('Canvas component', () => {
     mock.on('list_slice_regions', () => []);
   });
   afterEach(cleanup);
+
+  it.each([
+    { zoom: 1, playing: true, isTransforming: false },
+    { zoom: 8, playing: false, isTransforming: true },
+  ])('pans in screen pixels at $zoom× without editing or toggling playback', async ({ zoom, playing, isTransforming }) => {
+    const selectionBounds = { x: 3, y: 5, width: 6, height: 8 };
+    seedStores({ zoom, playing, isTransforming, hasSelection: true, selectionBounds, frameCount: 3, activeFrameIndex: 1 });
+    const view = useCanvasViewStore.getState;
+    view().setPan(0, 0);
+    await act(async () => { render(<Canvas />); });
+    const { frame, committedVersion, version } = useCanvasFrameStore.getState();
+    const user = userEvent.setup();
+    const button = (name: string) => screen.getByRole('button', { name });
+    mock.fn.mockClear();
+    const right = button('Pan sprite viewport right 32 pixels');
+    await user.click(right);
+    expect(right).toHaveFocus();
+    expect(view().panX).toBe(-32);
+    await user.click(button('Pan sprite viewport down 32 pixels'));
+    expect(view().panY).toBe(-32);
+    const fine = button('Use one-pixel steps for sprite viewport');
+    await user.click(fine);
+    expect(fine).toHaveAttribute('aria-pressed', 'true');
+    button('Pan sprite viewport up one pixel').focus();
+    await user.keyboard(' ');
+    button('Pan sprite viewport left one pixel').focus();
+    await user.keyboard('{Enter}');
+    expect(view()).toMatchObject({ panX: -31, panY: -31, zoom });
+    expect(useSelectionStore.getState()).toMatchObject({ hasSelection: true, selectionBounds, isTransforming });
+    expect(useTimelineStore.getState()).toMatchObject({ playing, activeFrameIndex: 1, activeFrameId: 'f1' });
+    expect(useCanvasFrameStore.getState().frame).toBe(frame);
+    expect(useCanvasFrameStore.getState()).toMatchObject({ committedVersion, version });
+    expect(mock.fn).not.toHaveBeenCalled();
+    act(() => { view().setPan(0, 0); });
+  });
 
   describe('status bar rendering', () => {
     it('shows canvas dimensions', () => {

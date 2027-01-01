@@ -271,6 +271,12 @@
   image-rendering: pixelated;
 }
 
+.canvas-container > .pan-controls {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+}
+
 .canvas-status {
   position: absolute;
   bottom: 6px;

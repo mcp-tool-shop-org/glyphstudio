@@ -2,6 +2,7 @@ import { useRef, useEffect, useCallback, useMemo, useState } from 'react';
 import { LiveStatus } from './LiveStatus';
 import { invoke } from '@tauri-apps/api/core';
 import { useCanvasViewStore } from '@glyphstudio/state';
+import { PanControls } from './PanControls';
 import { useToolStore } from '@glyphstudio/state';
 import { useProjectStore } from '@glyphstudio/state';
 import { useSelectionStore } from '@glyphstudio/state';
@@ -1735,6 +1736,9 @@ export function Canvas() {
         onWheel={handleWheel}
         style={{ cursor }}
       />
+      {canvasReady && (
+        <PanControls view="sprite viewport" onPan={(dx, dy) => panBy(-dx, -dy)} />
+      )}
       <div className="canvas-status">
         <span>{canvasSize.width}{'\u00d7'}{canvasSize.height}</span>
         <span>{zoomPercent}</span>
