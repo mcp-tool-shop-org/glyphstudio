@@ -55,6 +55,7 @@ mod tests {
     fn write_test_recovery(project_id: &str, name: &str) {
         let canvas = CanvasState::new(8, 8);
         let meta = ProjectMeta {
+            revision: 0,
             project_id: project_id.into(),
             name: name.into(),
             file_path: None,
