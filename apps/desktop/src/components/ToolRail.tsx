@@ -109,7 +109,7 @@ export function ToolRail() {
     : 'Swap colors';
 
   return (
-    <aside className="tool-rail">
+    <aside className="tool-rail" aria-label="Sprite tools">
       {TOOLS.map((tool) => <ToolButton key={tool.id} id={tool.id} label={tool.label} active={activeTool === tool.id} setTool={setTool} />)}
       <div className="tool-rail-divider" />
       {SKETCH_TOOLS.map((tool) => <ToolButton key={tool.id} id={tool.id} label={tool.label} active={activeTool === tool.id} setTool={setTool} sketch />)}

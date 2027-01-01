@@ -1439,7 +1439,7 @@
   gap: 12px;
 }
 
-.project-home-right h3 {
+.project-home-right h2 {
   font-size: 12px;
   font-weight: 600;
   color: var(--text-secondary);
@@ -1498,7 +1498,7 @@
   width: 100%;
 }
 
-.recovery-dialog h2 {
+.recovery-dialog h1 {
   font-size: 16px;
   font-weight: 600;
   color: var(--text-primary);
@@ -9106,7 +9106,7 @@
   margin-bottom: 12px;
   max-width: 320px;
 }
-.ph-recipes h3 {
+.ph-recipes h2 {
   font-size: 14px;
   color: var(--text-primary);
   margin: 0 0 8px;

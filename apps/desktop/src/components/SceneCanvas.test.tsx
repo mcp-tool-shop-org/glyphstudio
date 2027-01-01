@@ -71,6 +71,7 @@ describe('SceneCanvas', () => {
       render(<SceneCanvas />);
       // Initially sceneInfo is null
       expect(screen.getByText('No scene open')).toBeInTheDocument();
+      expect(screen.getByRole('main')).toHaveAccessibleName('Scene canvas');
     });
 
     it('shows "New Scene" button', () => {
@@ -102,6 +103,7 @@ describe('SceneCanvas', () => {
       render(<SceneCanvas />);
       await waitFor(() => {
         expect(screen.getByText('Test Scene')).toBeInTheDocument();
+        expect(screen.getByRole('main')).toHaveAccessibleName('Scene canvas');
       });
     });
 

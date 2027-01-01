@@ -468,7 +468,7 @@ export function SceneCanvas() {
 
   if (!sceneInfo) {
     return (
-      <div className="scene-canvas-empty">
+      <main id="workspace-main" tabIndex={-1} aria-label="Scene canvas" className="scene-canvas-empty">
         <div className="scene-canvas-empty-msg">
           <span>No scene open</span>
           <button className="scene-create-btn" onClick={async () => {
@@ -487,12 +487,12 @@ export function SceneCanvas() {
           </button>
           {error && <span role="alert" className="scene-error">{error}</span>}
         </div>
-      </div>
+      </main>
     );
   }
 
   return (
-    <div
+    <main id="workspace-main" tabIndex={-1} aria-label="Scene canvas"
       className="scene-canvas-container"
       ref={containerRef}
       onMouseMove={handleMouseMove}
@@ -745,7 +745,7 @@ export function SceneCanvas() {
       </div>
 
       {error && <span role="alert" className="scene-error">{error}</span>}
-    </div>
+    </main>
   );
 }
 

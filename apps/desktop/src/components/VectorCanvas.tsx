@@ -1240,7 +1240,7 @@ export function VectorCanvas({ activeTool, fillColor, strokeColor, strokeWidth, 
   const cursorStyle = activeTool === 'v-select' ? 'default' : 'crosshair';
 
   return (
-    <div ref={containerRef} className="vector-canvas-container">
+    <main id="workspace-main" tabIndex={-1} aria-label="Vector canvas" ref={containerRef} className="vector-canvas-container">
       <canvas
         ref={canvasRef}
         className="vector-canvas"
@@ -1260,6 +1260,6 @@ export function VectorCanvas({ activeTool, fillColor, strokeColor, strokeWidth, 
           {selectedIds.length > 0 && <span>{selectedIds.length} selected</span>}
         </div>
       )}
-    </div>
+    </main>
   );
 }

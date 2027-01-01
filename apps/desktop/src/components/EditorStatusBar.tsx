@@ -16,7 +16,7 @@ export function EditorStatusBar() {
   const canRedo = frame?.canRedo ?? false;
 
   return (
-    <div className="editor-status-bar" data-testid="editor-status-bar">
+    <div role="region" aria-label="Editor status" className="editor-status-bar" data-testid="editor-status-bar">
       <span className="status-item" title="Zoom level" data-testid="status-zoom">
         {zoomLabel}
       </span>

@@ -171,14 +171,20 @@ export function AppShell() {
 
   return (
     <div className="app-shell">
+      <a className="skip-workspace" href="#workspace-main" onClick={event => {
+        event.preventDefault();
+        document.getElementById('workspace-main')?.focus();
+      }}>Skip to workspace</a>
       <ToastStack />
       <ShortcutHelpOverlay isOpen={showHelp} onClose={() => setShowHelp(false)} />
-      <TopBar activeMode={mode} onModeChange={setMode} onShowHelp={() => setShowHelp(true)} onSave={handleSave} />
-      {mode === 'edit' && <VectorSourceBanner />}
-      <TransformBar />
-      <VariantBar />
-      <HintBar />
-      <ShortcutStrip />
+      <header>
+        <TopBar activeMode={mode} onModeChange={setMode} onShowHelp={() => setShowHelp(true)} onSave={handleSave} />
+        {mode === 'edit' && <VectorSourceBanner />}
+        <TransformBar />
+        <VariantBar />
+        <HintBar />
+        <ShortcutStrip />
+      </header>
       <div className="workspace-body">
         {mode === 'vector' ? (
           <VectorWorkspace />

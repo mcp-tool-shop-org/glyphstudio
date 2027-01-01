@@ -314,9 +314,10 @@ export function ProjectHome({ onEnterWorkspace }: ProjectHomeProps) {
   });
 
   return (
-    <div className="project-home" data-testid="project-home">
+    <main className="project-home" aria-label="Project home" data-testid="project-home">
       {activeRun ? (
         <div className="ph-runner-container">
+          <h1 className="sr-only">Project workflow</h1>
           <WorkflowRunner onClose={() => {}} />
         </div>
       ) : (
@@ -334,7 +335,7 @@ export function ProjectHome({ onEnterWorkspace }: ProjectHomeProps) {
 
             {/* Starter recipes */}
             <div className="ph-recipes" data-testid="recipe-section">
-              <h3>Quick Start</h3>
+              <h2>Quick Start</h2>
               <div className="ph-recipe-grid">
                 {STARTER_RECIPES.map((recipe) => (
                   <button
@@ -422,7 +423,7 @@ export function ProjectHome({ onEnterWorkspace }: ProjectHomeProps) {
           </div>
 
           <div className="project-home-right">
-            <h3>Workflows</h3>
+            <h2>Workflows</h2>
             <div className="ph-workflow-list" data-testid="workflow-list">
               {toolWorkflows.map((def) => (
                 <WorkflowCard
@@ -439,6 +440,6 @@ export function ProjectHome({ onEnterWorkspace }: ProjectHomeProps) {
           </div>
         </>
       )}
-    </div>
+    </main>
   );
 }
