@@ -124,19 +124,53 @@ describe('VectorPropertiesPanel — path controls', () => {
     await user.click(left);
     expect(left).toHaveFocus();
     await user.keyboard('{Enter}');
+    expect(left).toHaveFocus();
+    const up = screen.getByRole('button', { name: 'Move point 0 up one unit' });
+    await user.tab();
+    expect(up).toHaveFocus();
+    await user.keyboard(' ');
+    expect(up).toHaveFocus();
+    expect(screen.getByText('-2,-1')).toBeTruthy();
     const after = editor().document!.shapes[0].geometry;
     if (after.kind !== 'path') throw new Error('Expected path');
-    expect(after.points[0]).toEqual({ ...before.points[0], x: -2 });
+    expect(after.points[0]).toEqual({ ...before.points[0], x: -2, y: -1 });
     expect(after.points.slice(1)).toEqual(before.points.slice(1));
     expect(after.segments).toEqual(before.segments);
     expect(editor().selectedShapeIds).toEqual([id]);
   });
 
-  it('does not expose point movement for a locked shape', () => {
-    const id = seedPathShape();
-    useVectorMasterStore.getState().setShapeLocked(id, true);
+  it('moves a smooth interior point independently of both endpoints', async () => {
+    const user = userEvent.setup();
+    seedPathShape();
+    const editor = useVectorMasterStore.getState;
+    const before = editor().document!.shapes[0].geometry;
+    if (before.kind !== 'path') throw new Error('Expected path');
     render(<VectorPropertiesPanel />);
-    expect(screen.queryByLabelText('Move point 0', { selector: 'summary' })).toBeNull();
+    await user.click(screen.getByLabelText('Move point 1', { selector: 'summary' }));
+    await user.click(screen.getByRole('button', { name: 'Move point 1 right one unit' }));
+    await user.click(screen.getByRole('button', { name: 'Move point 1 down one unit' }));
+    expect(editor().document!.shapes[0].geometry).toEqual({
+      ...before,
+      points: [before.points[0], { x: 101, y: 1, pointType: 'smooth' }, before.points[2]],
+    });
+  });
+
+  it.each(['shape', 'group'])('removes movement controls when the %s is locked', async (target) => {
+    const user = userEvent.setup();
+    const id = seedPathShape();
+    const editor = useVectorMasterStore.getState();
+    const groupId = editor.addGroup('Outline');
+    editor.setShapeGroup(id, groupId);
+    render(<VectorPropertiesPanel />);
+    await user.click(screen.getByLabelText('Move point 0', { selector: 'summary' }));
+    expect(screen.getByRole('button', { name: 'Move point 0 left one unit' })).toBeTruthy();
+    act(() => {
+      if (target === 'shape') editor.setShapeLocked(id, true);
+      else editor.setGroupLocked(groupId, true);
+    });
+    expect(screen.queryByLabelText(/^Move point /, { selector: 'summary' })).toBeNull();
+    expect(screen.queryByRole('button', { name: /^Move point / })).toBeNull();
+    expect(useVectorMasterStore.getState().selectedShapeIds).toEqual([id]);
   });
 
   it('can delete a point from path', async () => {
