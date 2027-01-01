@@ -1,6 +1,6 @@
 # glyphstudio: how it works
 
-Mapped at 2027-01-01 from commit 8701167 by Atlas 1.28.0.
+Mapped at 2027-01-01 from commit 5a719ef by Atlas 1.28.0.
 
 ## What this is
 
@@ -8,7 +8,7 @@ Mapped at 2027-01-01 from commit 8701167 by Atlas 1.28.0.
 
 ## What changed since 2027-01-01 (cdc054f)
 
-Nothing structural changed since 2027-01-01; 40 files changed content.
+Nothing structural changed since 2027-01-01; 6 files changed content.
 
 ## What comes in
 

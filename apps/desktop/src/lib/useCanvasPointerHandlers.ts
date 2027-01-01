@@ -7,7 +7,7 @@
  * Returns the three canvas pointer handlers plus shared state/refs that the
  * Canvas render callback and JSX need to read.
  */
-import { useRef, useState, useCallback } from 'react';
+import { useRef, useState, useCallback, useEffect } from 'react';
 import { invoke } from '@tauri-apps/api/core';
 import {
   useToolStore,
@@ -144,13 +144,18 @@ export function useCanvasPointerHandlers({
   // ---------------------------------------------------------------------------
   // loadSliceRegions
   // ---------------------------------------------------------------------------
+  const sliceRequest = useRef(0);
+  useEffect(() => () => { sliceRequest.current++; }, []);
   const loadSliceRegions = useCallback(() => {
+    const request = ++sliceRequest.current;
     invoke<{ id: string; x: number; y: number; width: number; height: number; name: string }[]>('list_slice_regions')
       .then((regions) => {
+        if (request !== sliceRequest.current) return;
         setSliceRegions(regions);
         useSliceStore.getState().setSliceRegions(regions);
       })
       .catch(() => {
+        if (request !== sliceRequest.current) return;
         setSliceRegions([]);
         useSliceStore.getState().setSliceRegions([]);
       });

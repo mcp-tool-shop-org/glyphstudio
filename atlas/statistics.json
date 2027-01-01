@@ -84,7 +84,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "desktop",
-      "qualifyingSourceCommits": 14,
+      "qualifyingSourceCommits": 15,
       "rebaseline": null
     },
     {
@@ -546,8 +546,8 @@
         "path": "apps/desktop/src/components/AnalysisPanel.tsx"
       },
       {
-        "commits": 3,
-        "lines": 23,
+        "commits": 2,
+        "lines": 19,
         "path": "apps/desktop/src/components/AnchorPanel.tsx"
       },
       {
@@ -556,53 +556,53 @@
         "path": "apps/desktop/src/components/AssetBrowserPanel.test.tsx"
       },
       {
-        "commits": 4,
-        "lines": 43,
+        "commits": 3,
+        "lines": 38,
         "path": "apps/desktop/src/components/AssetBrowserPanel.tsx"
       },
       {
-        "commits": 2,
-        "lines": 12,
+        "commits": 1,
+        "lines": 7,
         "path": "apps/desktop/src/components/BottomDock.test.tsx"
       },
       {
         "commits": 3,
-        "lines": 65,
+        "lines": 54,
         "path": "apps/desktop/src/components/BottomDock.tsx"
       },
       {
-        "commits": 3,
-        "lines": 28,
+        "commits": 2,
+        "lines": 14,
         "path": "apps/desktop/src/components/CameraKeyframePanel.tsx"
       },
       {
-        "commits": 2,
-        "lines": 7,
+        "commits": 1,
+        "lines": 2,
         "path": "apps/desktop/src/components/CameraTimelineLane.tsx"
       },
       {
-        "commits": 1,
-        "lines": 4,
+        "commits": 2,
+        "lines": 135,
         "path": "apps/desktop/src/components/Canvas.test.tsx"
       },
       {
-        "commits": 2,
-        "lines": 18,
+        "commits": 3,
+        "lines": 103,
         "path": "apps/desktop/src/components/Canvas.tsx"
       },
       {
-        "commits": 2,
-        "lines": 16,
+        "commits": 1,
+        "lines": 14,
         "path": "apps/desktop/src/components/CharacterBuilderPanel.test.tsx"
       },
       {
-        "commits": 4,
-        "lines": 16,
+        "commits": 3,
+        "lines": 13,
         "path": "apps/desktop/src/components/CharacterBuilderPanel.tsx"
       },
       {
-        "commits": 2,
-        "lines": 12,
+        "commits": 1,
+        "lines": 11,
         "path": "apps/desktop/src/components/ClipPanel.tsx"
       },
       {
@@ -631,28 +631,18 @@
         "path": "apps/desktop/src/components/ExportPreviewPanel.tsx"
       },
       {
-        "commits": 1,
-        "lines": 1,
-        "path": "apps/desktop/src/components/HintBar.tsx"
-      },
-      {
-        "commits": 3,
-        "lines": 20,
+        "commits": 2,
+        "lines": 16,
         "path": "apps/desktop/src/components/LayerPanel.test.tsx"
       },
       {
-        "commits": 3,
-        "lines": 28,
+        "commits": 2,
+        "lines": 19,
         "path": "apps/desktop/src/components/LayerPanel.tsx"
       },
       {
-        "commits": 1,
-        "lines": 23,
-        "path": "apps/desktop/src/components/LibraryPanel.test.tsx"
-      },
-      {
-        "commits": 3,
-        "lines": 19,
+        "commits": 2,
+        "lines": 14,
         "path": "apps/desktop/src/components/LibraryPanel.tsx"
       },
       {
@@ -666,8 +656,8 @@
         "path": "apps/desktop/src/components/MotionPanel.test.tsx"
       },
       {
-        "commits": 4,
-        "lines": 58,
+        "commits": 3,
+        "lines": 51,
         "path": "apps/desktop/src/components/MotionPanel.tsx"
       },
       {
@@ -681,28 +671,23 @@
         "path": "apps/desktop/src/components/OutputPresetsPanel.tsx"
       },
       {
-        "commits": 2,
-        "lines": 14,
+        "commits": 1,
+        "lines": 12,
         "path": "apps/desktop/src/components/PalettePropsPanel.tsx"
       },
       {
-        "commits": 2,
-        "lines": 8,
+        "commits": 1,
+        "lines": 6,
         "path": "apps/desktop/src/components/PaletteSetsPanel.tsx"
       },
       {
-        "commits": 2,
-        "lines": 8,
+        "commits": 1,
+        "lines": 6,
         "path": "apps/desktop/src/components/PartsPanel.tsx"
       },
       {
-        "commits": 1,
-        "lines": 4,
-        "path": "apps/desktop/src/components/PresetPanel.test.tsx"
-      },
-      {
-        "commits": 3,
-        "lines": 27,
+        "commits": 2,
+        "lines": 24,
         "path": "apps/desktop/src/components/PresetPanel.tsx"
       },
       {
@@ -711,14 +696,9 @@
         "path": "apps/desktop/src/components/ProjectHome.test.tsx"
       },
       {
-        "commits": 3,
-        "lines": 16,
+        "commits": 2,
+        "lines": 15,
         "path": "apps/desktop/src/components/ProjectHome.tsx"
-      },
-      {
-        "commits": 1,
-        "lines": 1,
-        "path": "apps/desktop/src/components/QuickPaletteStrip.tsx"
       },
       {
         "commits": 1,
@@ -726,8 +706,8 @@
         "path": "apps/desktop/src/components/RecoveryPrompt.tsx"
       },
       {
-        "commits": 3,
-        "lines": 8,
+        "commits": 2,
+        "lines": 5,
         "path": "apps/desktop/src/components/ReferencePanel.tsx"
       },
       {
@@ -746,13 +726,13 @@
         "path": "apps/desktop/src/components/SandboxPanel.test.tsx"
       },
       {
-        "commits": 3,
-        "lines": 36,
+        "commits": 2,
+        "lines": 30,
         "path": "apps/desktop/src/components/SandboxPanel.tsx"
       },
       {
-        "commits": 2,
-        "lines": 9,
+        "commits": 1,
+        "lines": 4,
         "path": "apps/desktop/src/components/SceneCanvas.tsx"
       },
       {
@@ -761,18 +741,18 @@
         "path": "apps/desktop/src/components/SceneInstancesPanel.test.tsx"
       },
       {
-        "commits": 4,
-        "lines": 38,
+        "commits": 3,
+        "lines": 33,
         "path": "apps/desktop/src/components/SceneInstancesPanel.tsx"
       },
       {
-        "commits": 2,
-        "lines": 44,
+        "commits": 1,
+        "lines": 40,
         "path": "apps/desktop/src/components/ScenePlaybackControls.test.tsx"
       },
       {
-        "commits": 3,
-        "lines": 32,
+        "commits": 2,
+        "lines": 25,
         "path": "apps/desktop/src/components/ScenePlaybackControls.tsx"
       },
       {
@@ -786,23 +766,18 @@
         "path": "apps/desktop/src/components/SceneRestorePreviewPane.tsx"
       },
       {
-        "commits": 1,
-        "lines": 1,
-        "path": "apps/desktop/src/components/ShortcutStrip.tsx"
-      },
-      {
         "commits": 2,
         "lines": 31,
         "path": "apps/desktop/src/components/SliceManagerPanel.test.tsx"
       },
       {
-        "commits": 3,
-        "lines": 53,
+        "commits": 2,
+        "lines": 52,
         "path": "apps/desktop/src/components/SliceManagerPanel.tsx"
       },
       {
-        "commits": 3,
-        "lines": 30,
+        "commits": 2,
+        "lines": 29,
         "path": "apps/desktop/src/components/SnapshotPanel.tsx"
       },
       {
@@ -821,13 +796,13 @@
         "path": "apps/desktop/src/components/ToastStack.tsx"
       },
       {
-        "commits": 3,
-        "lines": 43,
+        "commits": 2,
+        "lines": 41,
         "path": "apps/desktop/src/components/ToolRail.test.tsx"
       },
       {
-        "commits": 3,
-        "lines": 28,
+        "commits": 2,
+        "lines": 17,
         "path": "apps/desktop/src/components/ToolRail.tsx"
       },
       {
@@ -856,8 +831,8 @@
         "path": "apps/desktop/src/components/ValidationPanel.tsx"
       },
       {
-        "commits": 2,
-        "lines": 12,
+        "commits": 1,
+        "lines": 8,
         "path": "apps/desktop/src/components/VariantBar.tsx"
       },
       {
@@ -872,32 +847,22 @@
       },
       {
         "commits": 1,
-        "lines": 6,
-        "path": "apps/desktop/src/components/VectorPropertiesPanel.test.tsx"
-      },
-      {
-        "commits": 2,
-        "lines": 24,
+        "lines": 22,
         "path": "apps/desktop/src/components/VectorPropertiesPanel.tsx"
       },
       {
-        "commits": 2,
-        "lines": 9,
+        "commits": 1,
+        "lines": 8,
         "path": "apps/desktop/src/components/VectorReductionPanel.tsx"
       },
       {
         "commits": 1,
-        "lines": 3,
-        "path": "apps/desktop/src/components/VectorShapesPanel.test.tsx"
-      },
-      {
-        "commits": 2,
-        "lines": 10,
+        "lines": 1,
         "path": "apps/desktop/src/components/VectorShapesPanel.tsx"
       },
       {
-        "commits": 2,
-        "lines": 24,
+        "commits": 1,
+        "lines": 9,
         "path": "apps/desktop/src/components/VectorToolRail.tsx"
       },
       {
@@ -911,8 +876,8 @@
         "path": "apps/desktop/src/components/WorkflowRunner.tsx"
       },
       {
-        "commits": 1,
-        "lines": 19,
+        "commits": 2,
+        "lines": 28,
         "path": "apps/desktop/src/lib/canvasFrameStore.ts"
       },
       {
@@ -946,8 +911,8 @@
         "path": "apps/desktop/src/lib/toast.ts"
       },
       {
-        "commits": 2,
-        "lines": 36,
+        "commits": 3,
+        "lines": 43,
         "path": "apps/desktop/src/lib/useCanvasPointerHandlers.ts"
       },
       {
@@ -1256,9 +1221,9 @@
     "level": "low",
     "reason": "fewer than 25 source files reach 10 revisions in the window"
   },
-  "generatedAt": "2027-01-01T08:42:19.308Z",
+  "generatedAt": "2027-01-01T08:32:38.921Z",
   "generatedFrom": {
-    "commit": "870116712b787d22ddb5d48228fa51a8387e2da6"
+    "commit": "5a719ef5b61547b872ab6f0f93ba050606c456dc"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -1427,16 +1392,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "revision-depth",
-    "headDate": "2027-01-01T03:42:05-05:00",
+    "headDate": "2027-01-01T03:32:12-05:00",
     "inScopeFiles": 886,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 42,
+    "qualifyingCommits": 43,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-07-05T08:42:05.000Z",
+    "since": "2026-07-05T08:32:12.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

@@ -1,7 +1,8 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen, cleanup, act } from '@testing-library/react';
 import { Canvas } from '../components/Canvas';
-import { useCanvasViewStore } from '@glyphstudio/state';
+import { BottomDock } from './BottomDock';
+import { useCanvasViewStore, useSliceStore } from '@glyphstudio/state';
 import { useToolStore } from '@glyphstudio/state';
 import { useProjectStore } from '@glyphstudio/state';
 import { useSelectionStore } from '@glyphstudio/state';
@@ -69,6 +70,134 @@ function seedStores(overrides?: {
 }
 
 // ── Test suite ─────────────────────────────────────────────────
+describe('playback overlay refresh', () => {
+  const mock = getMockInvoke();
+  const calls = (command: string) => mock.fn.mock.calls.filter(([cmd]) => cmd === command);
+  const counts = () => ['compute_motion_trail', 'compare_frames', 'snapshot_frame_range',
+    'get_onion_skin_frames', 'list_slice_regions'].map(cmd => calls(cmd).length);
+
+  beforeEach(() => {
+    mock.reset();
+    seedStores({ frameCount: 3, onionSkinEnabled: true });
+    useTimelineStore.setState({ loopSeamMode: true, playbackMode: 'loop', loop: true, fps: 10 });
+    useCanvasViewStore.setState({ showMotionTrail: true });
+    mock.on('init_canvas', () => useCanvasFrameStore.getState().frame);
+    mock.on('list_slice_regions', () => []);
+    mock.on('get_onion_skin_frames', () => null);
+    mock.on('compare_frames', () => ({ changedPercent: 2, changedPixelCount: 2, identical: false }));
+    mock.on('compute_motion_trail', () => ({ centroids: [] }));
+    mock.on('snapshot_frame_range', () => []);
+  });
+
+  afterEach(() => {
+    cleanup();
+    vi.unstubAllGlobals();
+    useTimelineStore.setState({ loopSeamMode: false, playing: false, onionSkinEnabled: false });
+    useCanvasViewStore.setState({ showMotionTrail: false, motionTrailData: null });
+    useProjectStore.setState({ projectId: null });
+    useSliceStore.getState().setSliceRegions([]);
+    useTimelineStore.getState().setOnionSkinData(null);
+  });
+
+  it('only refreshes frame-specific overlays on cached and uncached playback', async () => {
+    let tick: FrameRequestCallback;
+    vi.stubGlobal('requestAnimationFrame', (cb: FrameRequestCallback) => { tick = cb; return 1; });
+    mock.on('list_clips', () => []);
+    const { frames } = useTimelineStore.getState();
+    const frame = useCanvasFrameStore.getState().frame!;
+    mock.on('get_timeline', () => ({ frames, activeFrameIndex: 0, activeFrameId: 'f0' }));
+    mock.on('playback_frame', args => {
+      const { frameId, cached } = args as { frameId: string; cached: boolean };
+      const header = new TextEncoder().encode(JSON.stringify({
+        frames, activeFrameId: frameId, activeFrameIndex: frames.findIndex(f => f.id === frameId),
+        frame: { ...frame, data: [] },
+      }));
+      const bytes = new Uint8Array(4 + header.length + (cached ? 0 : frame.data.length));
+      new DataView(bytes.buffer).setUint32(0, header.length, true);
+      bytes.set(header, 4);
+      return bytes.buffer;
+    });
+    await act(async () => { render(<><Canvas /><BottomDock activeMode="edit" /></>); });
+    expect(counts()).toEqual([1, 1, 1, 1, 1]);
+    const initial = useCanvasFrameStore.getState().committedVersion;
+    act(() => useTimelineStore.setState({ playing: true }));
+    for (const time of [1, 101, 201, 301, 401, 501]) {
+      await act(async () => { tick(time); });
+    }
+    expect(calls('playback_frame').at(-1)?.[1]).toEqual({ frameId: 'f2', cached: true });
+    expect(useCanvasFrameStore.getState().committedVersion).toBe(initial + 5);
+    expect(counts()).toEqual([1, 1, 4, 6, 6]);
+    expect(calls('snapshot_frame_range').map(([, args]) => args.frameIndices)).toEqual([[2], [0], [2], [0]]);
+    const store = useCanvasFrameStore.getState();
+    store.previewStroke(new ArrayBuffer(8), initial);
+    expect(useCanvasFrameStore.getState().version).toBe(store.version);
+  });
+
+  it('invalidates on edits, undo, redo and a same-length reorder', async () => {
+    await act(async () => { render(<Canvas />); });
+    const { frame, setFrame } = useCanvasFrameStore.getState();
+    mock.on('undo', () => frame);
+    mock.on('redo', () => frame);
+    await act(async () => { setFrame({ ...frame!, canUndo: true }); });
+    expect(counts()).toEqual([2, 2, 2, 2, 2]);
+    for (const code of ['KeyZ', 'KeyY']) {
+      await act(async () => {
+        window.dispatchEvent(new KeyboardEvent('keydown', { code, ctrlKey: true, bubbles: true }));
+      });
+    }
+    expect(calls('undo')).toHaveLength(1);
+    expect(calls('redo')).toHaveLength(1);
+    expect(counts().slice(0, 4)).toEqual([4, 4, 4, 4]);
+    expect(calls('list_slice_regions').length).toBeGreaterThanOrEqual(4);
+    const { frames, setFrames } = useTimelineStore.getState();
+    await act(async () => { setFrames([frames[0], frames[2], frames[1]], 'f0', 0); });
+    expect(counts().slice(0, 4)).toEqual([5, 5, 5, 5]);
+  });
+
+  it('ignores late overlay successes and errors across projects with identical frame IDs', async () => {
+    let finish!: () => void;
+    const pending = new Promise<void>(resolve => { finish = resolve; });
+    mock.on('compute_motion_trail', async () => { await pending; return { centroids: [] }; });
+    mock.on('list_slice_regions', async () => { await pending; throw new Error('old project'); });
+    mock.on('get_onion_skin_frames', async () => { await pending; return null; });
+    mock.on('compare_frames', async () => { await pending; throw new Error('old project'); });
+    await act(async () => { render(<Canvas />); });
+
+    const centroids = [{ frameIndex: 0, cx: 1, cy: 1, empty: false }];
+    const slices = [{ id: 'new', name: 'new', x: 0, y: 0, width: 2, height: 2 }];
+    const onion = { width: 32, height: 32, prevData: null, nextData: null };
+    mock.on('compute_motion_trail', () => ({ centroids }));
+    mock.on('list_slice_regions', () => slices);
+    mock.on('get_onion_skin_frames', () => onion);
+    mock.on('compare_frames', () => ({ changedPercent: 1, changedPixelCount: 1, identical: false }));
+    await act(async () => { useProjectStore.setState({ projectId: 'new' }); });
+    expect(counts()).toEqual([2, 2, 2, 2, 2]);
+    await act(async () => { finish(); });
+    expect(useCanvasViewStore.getState().motionTrailData).toEqual(centroids);
+    expect(useSliceStore.getState().sliceRegions).toEqual(slices);
+    expect(useTimelineStore.getState().onionSkinData).toEqual(onion);
+    expect(screen.getByText('seam 1.0%')).toBeInTheDocument();
+  });
+
+  it('does not revive disabled overlays when their requests finish late', async () => {
+    let finish!: () => void;
+    const pending = new Promise<void>(resolve => { finish = resolve; });
+    mock.on('compute_motion_trail', async () => { await pending; return { centroids: [] }; });
+    mock.on('get_onion_skin_frames', async () => {
+      await pending;
+      return { width: 32, height: 32, prevData: null, nextData: null };
+    });
+    await act(async () => { render(<Canvas />); });
+    act(() => {
+      useCanvasViewStore.setState({ showMotionTrail: false });
+      useTimelineStore.setState({ onionSkinEnabled: false });
+    });
+    await act(async () => { finish(); });
+    expect(useCanvasViewStore.getState().motionTrailData).toBeNull();
+    expect(useTimelineStore.getState().onionSkinData).toBeNull();
+  });
+});
+
 describe('Canvas component', () => {
   const mock = getMockInvoke();
 

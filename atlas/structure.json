@@ -2625,7 +2625,7 @@
               "line": 287
             }
           ],
-          "hash": "20cddbbd6a65d34e0383117d0b270264a171f6b226c96e8a524df1d439b91337",
+          "hash": "47e62ec8fb1f2ed09de1fe399b8245e16abb4d2688a13dfe683f9a1dc644cc3a",
           "importNames": [
             {
               "form": "import",
@@ -2951,10 +2951,10 @@
             {
               "in": "formatRelativeDate",
               "kind": "catch",
-              "line": 843
+              "line": 842
             }
           ],
-          "hash": "c0b1a364fbf57e46373302473499d2919b0a3acde14f341930f87fe898d6c1cb",
+          "hash": "61f201bd3a216c7eaf07c82a1361b679f3abd9cbe6f2cb08568fdd3061a90846",
           "importNames": [
             {
               "form": "import",
@@ -3090,7 +3090,7 @@
           "path": "apps/desktop/src/components/AssetBrowserPanel.tsx"
         },
         {
-          "hash": "dbde62b409eafc4ef1fcfef1141bf9e8ac16af206af6afe4ece6c82c2a6b8a66",
+          "hash": "c4c6d4cd7d0fadefc33cfba6a8ad49037bb45f8f9b997f56f7471440da8a73a2",
           "importNames": [
             {
               "form": "import",
@@ -3235,65 +3235,65 @@
             {
               "in": "BottomDock",
               "kind": "catch",
-              "line": 215
+              "line": 219
             },
             {
               "in": "BottomDock",
               "kind": "catch",
-              "line": 225
+              "line": 229
             },
             {
               "in": "BottomDock",
               "kind": "catch",
-              "line": 236
+              "line": 240
             },
             {
               "in": "BottomDock",
               "kind": "catch",
-              "line": 245
+              "line": 249
             },
             {
               "in": "BottomDock",
               "kind": "catch",
-              "line": 275
+              "line": 279
             },
             {
               "in": "BottomDock",
               "kind": "catch",
-              "line": 286
+              "line": 290
             },
             {
               "in": "BottomDock",
               "kind": "catch",
-              "line": 297
+              "line": 301
             },
             {
               "in": "BottomDock",
               "kind": "catch",
-              "line": 307
+              "line": 311
             },
             {
               "in": "BottomDock",
               "kind": "catch",
-              "line": 336
+              "line": 340
             },
             {
               "in": "BottomDock",
               "kind": "catch",
-              "line": 350
+              "line": 354
             },
             {
               "in": "BottomDock",
               "kind": "catch",
-              "line": 370
+              "line": 374
             },
             {
               "in": "BottomDock",
               "kind": "catch",
-              "line": 391
+              "line": 395
             }
           ],
-          "hash": "a47c41e07cdffe04bc50e491c03b83038f77616d40b8d1fb0abc8a797cba0634",
+          "hash": "d04a2f9948ccd4829f23a4858a46d83f34c74199c287e09e71c772e2894ed867",
           "importNames": [
             {
               "form": "import",
@@ -3784,7 +3784,7 @@
               "line": 156
             }
           ],
-          "hash": "e7bac388b0ff9fbb934936935af33df8630e023ecdb161ccf878901519c96c42",
+          "hash": "fa2420c100878bfc129910721ba7dfb9c19c48c499e6ec77b6441730b473800b",
           "importNames": [
             {
               "form": "import",
@@ -4029,7 +4029,7 @@
               "line": 96
             }
           ],
-          "hash": "4b9996150ac6759dca71501fa5f9513b08b65563884a1590f2b785375f87df3a",
+          "hash": "fde06965e68c61a72dc773732b9f84fd392a88be632279504fe0e1119a94ee7f",
           "importNames": [
             {
               "form": "import",
@@ -4155,7 +4155,7 @@
           "path": "apps/desktop/src/components/CameraTimelineLane.tsx"
         },
         {
-          "hash": "0e398220f58013a2e08a7d87c0329b21ee0712c762dc24685b08989efb8851b6",
+          "hash": "17cfdf2d7b71716037e617537ec5287f240a4b23a50997717f3f8baf4e0c0081",
           "importNames": [
             {
               "form": "import",
@@ -4207,22 +4207,13 @@
             },
             {
               "form": "import",
-              "line": 4,
-              "names": [
-                {
-                  "name": "useCanvasViewStore"
-                }
-              ],
-              "purl": "pkg:npm/%40glyphstudio/state",
-              "specifier": "@glyphstudio/state",
-              "typeOnly": false
-            },
-            {
-              "form": "import",
               "line": 5,
               "names": [
                 {
-                  "name": "useToolStore"
+                  "name": "useCanvasViewStore"
+                },
+                {
+                  "name": "useSliceStore"
                 }
               ],
               "purl": "pkg:npm/%40glyphstudio/state",
@@ -4234,7 +4225,7 @@
               "line": 6,
               "names": [
                 {
-                  "name": "useProjectStore"
+                  "name": "useToolStore"
                 }
               ],
               "purl": "pkg:npm/%40glyphstudio/state",
@@ -4246,7 +4237,7 @@
               "line": 7,
               "names": [
                 {
-                  "name": "useSelectionStore"
+                  "name": "useProjectStore"
                 }
               ],
               "purl": "pkg:npm/%40glyphstudio/state",
@@ -4258,6 +4249,18 @@
               "line": 8,
               "names": [
                 {
+                  "name": "useSelectionStore"
+                }
+              ],
+              "purl": "pkg:npm/%40glyphstudio/state",
+              "specifier": "@glyphstudio/state",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 9,
+              "names": [
+                {
                   "name": "useTimelineStore"
                 }
               ],
@@ -4267,7 +4270,7 @@
             },
             {
               "form": "import",
-              "line": 10,
+              "line": 11,
               "names": [
                 {
                   "name": "useSnapshotStore"
@@ -4279,7 +4282,7 @@
             },
             {
               "form": "import",
-              "line": 12,
+              "line": 13,
               "names": [
                 {
                   "name": "ToolId",
@@ -4292,7 +4295,7 @@
             },
             {
               "form": "import",
-              "line": 13,
+              "line": 14,
               "names": [
                 {
                   "name": "SHORTCUT_MANIFEST"
@@ -4305,12 +4308,14 @@
           ],
           "importOrder": [
             "apps/desktop/src/components/Canvas.tsx",
+            "apps/desktop/src/components/BottomDock.tsx",
             "packages/state/src/index.ts",
             "apps/desktop/src/lib/canvasFrameStore.ts",
             "apps/desktop/src/test/helpers.ts",
             "packages/domain/src/index.ts"
           ],
           "importsFiles": [
+            "apps/desktop/src/components/BottomDock.tsx",
             "apps/desktop/src/components/Canvas.tsx",
             "apps/desktop/src/lib/canvasFrameStore.ts",
             "apps/desktop/src/test/helpers.ts",
@@ -4346,120 +4351,120 @@
             {
               "in": "init",
               "kind": "catch",
-              "line": 206
+              "line": 221
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1066
+              "line": 1075
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1087
+              "line": 1096
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1107
+              "line": 1116
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1140
+              "line": 1149
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1169
+              "line": 1178
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1210
+              "line": 1219
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1240
+              "line": 1249
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1280
+              "line": 1289
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1297
+              "line": 1306
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1311
+              "line": 1320
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1321
+              "line": 1330
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1333
+              "line": 1342
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1345
+              "line": 1354
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1358
+              "line": 1367
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1390
+              "line": 1399
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1426
+              "line": 1435
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1465
+              "line": 1474
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1503
+              "line": 1512
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1516
+              "line": 1525
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1537
+              "line": 1546
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1563
+              "line": 1572
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1576
+              "line": 1585
             }
           ],
-          "hash": "e233be8371b8e7990a3b709aa9de8a12f692c9cd9f39e78c7b84caf354ffe289",
+          "hash": "a383c50f43e0c35c19047f0e7401ba45678e7e8e5d6eb05ddf2740cd4eff3db5",
           "importNames": [
             {
               "form": "import",
@@ -4625,7 +4630,7 @@
             },
             {
               "form": "dynamic",
-              "line": 1530,
+              "line": 1539,
               "names": [
                 {
                   "name": "useRangeSnapshotStore"
@@ -4679,7 +4684,7 @@
           "path": "apps/desktop/src/components/Canvas.tsx"
         },
         {
-          "hash": "fa8c48477072a9c078f0c423c7277fac314e1ffa950509a7d57fd9756aa30353",
+          "hash": "428948c29c9d44f8a2c9a250512184c6bace445542ca3141921a30feed70c75f",
           "importNames": [
             {
               "form": "import",
@@ -4842,7 +4847,7 @@
           "exports": [
             "CharacterBuilderPanel"
           ],
-          "hash": "23f34875c63190effd81d4e9a546d35261019dfe0d167f35c5a85238793a1f11",
+          "hash": "69b35b4abce0d7511b414a5bb6cdf8153aa6296bf6621e7951ce9d2b99f993f7",
           "importNames": [
             {
               "form": "import",
@@ -5169,7 +5174,7 @@
               "line": 185
             }
           ],
-          "hash": "8cb95f2d3bc3616f19d9a5746eb4682ea9c6edf0e24fb1cc4cea4290aaae3c53",
+          "hash": "fecbf1e6d8e25bc8fa33aef9b48d17e14024aa0cc643ad5760b1ed43f521fe70",
           "importNames": [
             {
               "form": "import",
@@ -6201,7 +6206,7 @@
           "exports": [
             "HintBar"
           ],
-          "hash": "4b02044c3934565ece5a2aeb742dd906f31806c70ed74bb165c49f94a5865d2b",
+          "hash": "e98e13606aaadeb65ef92bf0b62e14f1d5059974f1038a48dbd73001358234c1",
           "importNames": [
             {
               "form": "import",
@@ -6280,7 +6285,7 @@
           "path": "apps/desktop/src/components/HintBar.tsx"
         },
         {
-          "hash": "48ec41299e86537883d6f79c32606a8a747a345ff2f3ce51e7189774798f3e86",
+          "hash": "c4f3af84551c73a70217834b5b445e6ef9f0eaf75f6dfdff56fac7fdc977171e",
           "importNames": [
             {
               "form": "import",
@@ -6443,7 +6448,7 @@
               "line": 179
             }
           ],
-          "hash": "fc42891e32f8cb061a6f7a0e215e6be92420761b2570f7b9031079fad6985151",
+          "hash": "110b63181ad7a9fab7f3acd4b3931271bf35ec6ff90da92ee8158274477cf131",
           "importNames": [
             {
               "form": "import",
@@ -6522,7 +6527,7 @@
           "path": "apps/desktop/src/components/LayerPanel.tsx"
         },
         {
-          "hash": "a3973e7268105921b4ff777b397932bea461d9fd58945fec80fcb3acfa60bcf7",
+          "hash": "0a7054cb007c1a1316042bd0cc17b2bc7d382065826169afe8223965eadad7ec",
           "importNames": [
             {
               "form": "import",
@@ -6629,7 +6634,7 @@
           "exports": [
             "LibraryPanel"
           ],
-          "hash": "9dfd1a471d570c2ca871b45be03ccf391edf26e8f4d831e2a5ee721dcbcead81",
+          "hash": "a100b6c576da25c5fd10f62b258ee8e1d26f94b357a4b45007f0053d0f1505d3",
           "importNames": [
             {
               "form": "import",
@@ -7062,55 +7067,55 @@
             {
               "in": "MotionPanel",
               "kind": "catch",
-              "line": 402
+              "line": 401
             },
             {
               "in": "MotionPanel",
               "kind": "catch",
-              "line": 416
+              "line": 415
             },
             {
               "in": "MotionPanel",
               "kind": "catch",
-              "line": 432
+              "line": 431
             },
             {
               "in": "MotionPanel",
               "kind": "catch",
-              "line": 442
+              "line": 441
             },
             {
               "in": "MotionPanel",
               "kind": "catch",
-              "line": 453
+              "line": 452
             },
             {
               "in": "MotionPanel",
               "kind": "catch",
-              "line": 464
+              "line": 463
             },
             {
               "in": "MotionPanel",
               "kind": "catch",
-              "line": 473
+              "line": 472
             },
             {
               "in": "MotionPanel",
               "kind": "catch",
-              "line": 533
+              "line": 532
             },
             {
               "in": "MotionPanel",
               "kind": "catch",
-              "line": 555
+              "line": 554
             },
             {
               "in": "MotionPanel",
               "kind": "catch",
-              "line": 564
+              "line": 563
             }
           ],
-          "hash": "09c4a5c5047d85de1eb8330a04dd7cce0b55014c785ababb2ad1d8c764baf48c",
+          "hash": "d19bf40ee32900e892d2054b2e86b6540f0a7ae3401eda91e0aa020359395271",
           "importNames": [
             {
               "form": "import",
@@ -7739,7 +7744,7 @@
           "exports": [
             "PalettePropsPanel"
           ],
-          "hash": "25109a77364c147a01feddf824885bdbe5c11b6cefea4110a567f2bb09411333",
+          "hash": "aab85af183274b23519fc233fd0c645348a437f746046368d03e02723dbbc69a",
           "importNames": [
             {
               "form": "import",
@@ -7893,7 +7898,7 @@
           "exports": [
             "PaletteSetsPanel"
           ],
-          "hash": "bea5a0f3ded2463029f7af9c17ad473440c62f57b8538650f6b347931bf01f2b",
+          "hash": "d8e34f2115e9a8b9cfe991c22a2aa902edbea84306fadaa9a1a8b21ff1881897",
           "importNames": [
             {
               "form": "import",
@@ -8051,7 +8056,7 @@
           "exports": [
             "PartsPanel"
           ],
-          "hash": "e10ed147c3a9d14af91efb9c185168e0ffc55cef742d7c189709e2752d12b511",
+          "hash": "73b90794df384f64735905e335fe74b23bb32dd64dec9c4ca9a0417e1a3298cb",
           "importNames": [
             {
               "form": "import",
@@ -8166,7 +8171,7 @@
           "path": "apps/desktop/src/components/PartsPanel.tsx"
         },
         {
-          "hash": "73c53cb437b9dc864c0b9cbab26b4c72367d5f4e93a18265a6582a78c9e47971",
+          "hash": "8fcdf1f3c0085eccfa68564fe408c1a0c9a7d7afc272257e0fcb7a0e663355de",
           "importNames": [
             {
               "form": "import",
@@ -8331,7 +8336,7 @@
               "line": 178
             }
           ],
-          "hash": "1be2e47371c388242ffc84967adab082eeea8b98da51ba0a24c55e3a5d4884c4",
+          "hash": "7252f5fa5832f5d52d2bfde050ba5e41750f6f29d4587f237cc18481ff5367f0",
           "importNames": [
             {
               "form": "import",
@@ -8569,10 +8574,10 @@
             {
               "in": "handleOpen",
               "kind": "catch",
-              "line": 198
+              "line": 197
             }
           ],
-          "hash": "a8e1d4dbf5cdb35dafe8f74c604c88a0692a2b97a3570e2d7ce3c6304da08e5c",
+          "hash": "f6407a941033e5725204663b33b8ac535ccc017817f1bc10b71895a4cee5b357",
           "importNames": [
             {
               "form": "import",
@@ -8872,7 +8877,7 @@
           "exports": [
             "QuickPaletteStrip"
           ],
-          "hash": "02f0a2d78759b2930c17e693f47d86aaedea4aee3d64d8fff076762f496815b5",
+          "hash": "cfc27db749b178948a0c0316cf777a7809510cb98491b61f7d7b63086efceaac",
           "importNames": [
             {
               "form": "import",
@@ -9106,7 +9111,7 @@
           "exports": [
             "ReferencePanel"
           ],
-          "hash": "2214815971c714defc25867b1793acb6dbc12ed2665859c3e200277e5468fc58",
+          "hash": "7fc87be787aab280260e265d2c8b3fd96504458ea31922a4867f9ff67e340c11",
           "importNames": [
             {
               "form": "import",
@@ -9591,7 +9596,7 @@
               "line": 345
             }
           ],
-          "hash": "ebf0fb3ab2a633339105a106bc8581407706b8d9c2b22fd52181a09fae656b19",
+          "hash": "d84e85861590f6d1de001e15c61f276dd609c7adfb743cab4f58c3a46f569928",
           "importNames": [
             {
               "form": "import",
@@ -9913,30 +9918,30 @@
             {
               "in": "SceneCanvas",
               "kind": "catch",
-              "line": 596
+              "line": 595
             },
             {
               "in": "SceneCanvas",
               "kind": "catch",
-              "line": 619
+              "line": 617
             },
             {
               "in": "SceneCanvas",
               "kind": "catch",
-              "line": 649
+              "line": 646
             },
             {
               "in": "SceneCanvas",
               "kind": "catch",
-              "line": 675
+              "line": 671
             },
             {
               "in": "SceneAddAssetButton",
               "kind": "catch",
-              "line": 703
+              "line": 698
             }
           ],
-          "hash": "dde7d5b9ea156734b389ab53797bdcccf463176b6b1eeb85266035ec195864bf",
+          "hash": "b0e7924a0794534fe012e4f5bbf3d7cfb498e08fa411ed85718d959fecfbbac4",
           "importNames": [
             {
               "form": "import",
@@ -10359,15 +10364,15 @@
             {
               "in": "SceneInstancesPanel",
               "kind": "catch",
-              "line": 279
+              "line": 275
             },
             {
               "in": "SceneInstancesPanel",
               "kind": "catch",
-              "line": 288
+              "line": 284
             }
           ],
-          "hash": "0da0e91c749867e7429b4afa8761f95d13fda6d129609ad85b8de7b8065da475",
+          "hash": "c556eccbdddd8ac3c1f754a644d236aa179d032c3e6546e2097c48000091ace1",
           "importNames": [
             {
               "form": "import",
@@ -10539,7 +10544,7 @@
           "path": "apps/desktop/src/components/SceneInstancesPanel.tsx"
         },
         {
-          "hash": "a7e467a3a7bfa64c6d18ae481689c54dc64a56901369ddffea0f408fbfdebb55",
+          "hash": "43aa0930c0d362a07412793978f6e2c78e68559813ec2a4bee58298b8055922b",
           "importNames": [
             {
               "form": "import",
@@ -10695,7 +10700,7 @@
               "line": 178
             }
           ],
-          "hash": "f2209b73dcdcaa51fd3c5ede48a5890b60b326aa564adc54e7cd534aff9cbe23",
+          "hash": "6886c4aad0e27a140a5f223b36fa069c72cac5e289f420451766e7b99a75832c",
           "importNames": [
             {
               "form": "import",
@@ -11319,7 +11324,7 @@
           "exports": [
             "ShortcutStrip"
           ],
-          "hash": "d579c00e8ff4a2e913d62397786a0284e22144e028928b9f4a0cc7cf4a58a119",
+          "hash": "c18f2bb690ce382547c353cbd618d5c667e387f93ddac29dd1fdb75e59548f40",
           "importNames": [
             {
               "form": "import",
@@ -11622,7 +11627,7 @@
               "line": 93
             }
           ],
-          "hash": "8cb33392c04f3ea747c6c3de2e389fff8a4a6301d1c33ebcd5e409145d526f59",
+          "hash": "30dc935cba3248fc9638b721b25232ac655e43db1d07d93c5ea09f80d0388469",
           "importNames": [
             {
               "form": "import",
@@ -11744,7 +11749,7 @@
               "line": 43
             }
           ],
-          "hash": "ceb688ad33d170cb6cea79221edb9136e6b4adf40ddd1950c5f7b9ec892144a6",
+          "hash": "4b7ef7f8df244ca49282d70e8c9d7fcb4a657d1a7e2216700f58c60788949311",
           "importNames": [
             {
               "form": "import",
@@ -12112,7 +12117,7 @@
           "path": "apps/desktop/src/components/ToastStack.tsx"
         },
         {
-          "hash": "c1c75b135ab7a81dbd78a3666570b12bdb6a5e452d286e69cd468c678c2b9555",
+          "hash": "f75a85a18b25c99ce334798d21cfb4fbfa9502ed2bb297c0aff5f0d9d30225ec",
           "importNames": [
             {
               "form": "import",
@@ -12265,7 +12270,7 @@
               "line": 92
             }
           ],
-          "hash": "e65c0e51fe73a3849c292abb75a5413ebbc8749326796b668fe985c8eb2302f2",
+          "hash": "4129cb4fb8a40e5f3f52741e5a2c22656ece86cde4ad0cc9220e6b9202ee52c0",
           "importNames": [
             {
               "form": "import",
@@ -13065,7 +13070,7 @@
           "exports": [
             "VariantBar"
           ],
-          "hash": "11baa4618f5511790c34e19015533e35da37a814b48814b3ebb39824e4a07e41",
+          "hash": "1615d94d6c8d12c9fb7d252cf44d041f7c4aaf0f816a50ee0d19042c47e26e09",
           "importNames": [
             {
               "form": "import",
@@ -14064,7 +14069,7 @@
           "path": "apps/desktop/src/components/VectorLivePreview.tsx"
         },
         {
-          "hash": "cd49ab13e02a2b58f910bc37c9038c8dd50a368a65f8c17b717fd3f7e9cb0fed",
+          "hash": "810154b523896b0ef3b97047329e8c672aff486e6139f9623344614dc36d3456",
           "importNames": [
             {
               "form": "import",
@@ -14210,7 +14215,7 @@
           "exports": [
             "VectorPropertiesPanel"
           ],
-          "hash": "811b0d6053165af70dcab15930e901539b71294b59e8270ed6524326138db99d",
+          "hash": "c3fcceaee258de460dc1f837ef0c3d985dcde0c09489069b68d23325bf3a0335",
           "importNames": [
             {
               "form": "import",
@@ -14419,7 +14424,7 @@
           "exports": [
             "VectorReductionPanel"
           ],
-          "hash": "d5f4cb1eeca7aea927586f799eaf79f46f2599ef223cd0f867eb8d5f28458ff5",
+          "hash": "87fc1875b7f762de2571277dc8e06e3f462316eee9f4111eabbd57ea803551bc",
           "importNames": [
             {
               "form": "import",
@@ -14519,7 +14524,7 @@
           "path": "apps/desktop/src/components/VectorReductionPanel.tsx"
         },
         {
-          "hash": "618b92777d926b01e7ba58d08f716f405f5bd6e8b377e1683406e125f285f70f",
+          "hash": "01e2752ca64c540f505a6efaf8f88511df5bb4d28d539ab968e4cb0720999d8c",
           "importNames": [
             {
               "form": "import",
@@ -14629,7 +14634,7 @@
           "exports": [
             "VectorShapesPanel"
           ],
-          "hash": "b293a8a529d28badc73b08c7eed1ae03c2dc8a4c840d034afe017f5b5636bad7",
+          "hash": "17353ac595ef17d6313777821aeb6cd532dc09273f0755124d2c5ffaf3f2c6cf",
           "importNames": [
             {
               "form": "import",
@@ -14930,7 +14935,7 @@
           "exports": [
             "VectorToolRail"
           ],
-          "hash": "c476079e7211efc8f4edba907c5f65634046683391e1b2b4365e72d541e65d28",
+          "hash": "b5a1bd9b4437e1fd7e08ca1d31ce41c8512a89fce826d33ad3f26a416c2edac6",
           "importNames": [
             {
               "form": "import",
@@ -15698,15 +15703,15 @@
             {
               "in": "previewStroke",
               "kind": "throw",
-              "line": 39
+              "line": 48
             },
             {
               "in": "previewStroke",
               "kind": "throw",
-              "line": 44
+              "line": 53
             }
           ],
-          "hash": "86ef5df0997b6fefcd85e320471f3127aaf285946b5feff8ec123a20645e18be",
+          "hash": "83e94f6a94d9a174cb6aa59c6abc09493032d381a4e51d04fb4566c7e0315d19",
           "importNames": [
             {
               "form": "import",
@@ -16903,55 +16908,55 @@
             {
               "in": "useCanvasPointerHandlers",
               "kind": "catch",
-              "line": 167
+              "line": 172
             },
             {
               "in": "useCanvasPointerHandlers",
               "kind": "catch",
-              "line": 233
+              "line": 238
             },
             {
               "in": "useCanvasPointerHandlers",
               "kind": "catch",
-              "line": 258
+              "line": 263
             },
             {
               "in": "useCanvasPointerHandlers",
               "kind": "catch",
-              "line": 275
+              "line": 280
             },
             {
               "in": "useCanvasPointerHandlers",
               "kind": "catch",
-              "line": 293
+              "line": 298
             },
             {
               "in": "useCanvasPointerHandlers",
               "kind": "catch",
-              "line": 325
+              "line": 330
             },
             {
               "in": "useCanvasPointerHandlers",
               "kind": "catch",
-              "line": 361
+              "line": 366
             },
             {
               "in": "useCanvasPointerHandlers",
               "kind": "catch",
-              "line": 415
+              "line": 420
             },
             {
               "in": "useCanvasPointerHandlers",
               "kind": "catch",
-              "line": 661
+              "line": 666
             },
             {
               "in": "useCanvasPointerHandlers",
               "kind": "catch",
-              "line": 703
+              "line": 708
             }
           ],
-          "hash": "85b0785951d3c09a46b26854886ebe2d814845be1d4f735ece4f721ec3ab7ae6",
+          "hash": "f2bcea177f53b5512afa4bb62de9f22c42855502af186317d3a2e0d80f925428",
           "importNames": [
             {
               "form": "import",
@@ -16965,6 +16970,9 @@
                 },
                 {
                   "name": "useCallback"
+                },
+                {
+                  "name": "useEffect"
                 }
               ],
               "purl": "pkg:npm/react",
@@ -35775,7 +35783,7 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "870116712b787d22ddb5d48228fa51a8387e2da6",
+    "commit": "5a719ef5b61547b872ab6f0f93ba050606c456dc",
     "tracked": 881
   },
   "landings": [

@@ -93,7 +93,7 @@
     "fileCounts": {
       "added": 0,
       "assigned": 0,
-      "changed": 40,
+      "changed": 6,
       "moved": 0,
       "parts": 1,
       "removed": 0,
@@ -102,7 +102,7 @@
     "items": [
       {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2027-01-01; 40 files changed content.",
+        "sentence": "Nothing structural changed since 2027-01-01; 6 files changed content.",
         "subjects": []
       }
     ],
@@ -117,7 +117,7 @@
     "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "870116712b787d22ddb5d48228fa51a8387e2da6",
+  "commit": "5a719ef5b61547b872ab6f0f93ba050606c456dc",
   "defaultBranch": "main",
   "derived": "16 parts, mostly TypeScript (438 files), Rust (52), JavaScript (23), CSS (4), Astro (1), HTML (1) and shell (1). Work enters through 10 doors; the busiest is CI, which reaches 6 parts. It deploys a site to GitHub Pages. People run glyphstudio-mcp. fuzz_pixel_ops, fuzz_project_io and fuzz_scene_io are commands built from fuzz (nothing ships them). glyphstudio is a desktop app built from apps/desktop/src-tauri (nothing ships it).",
   "doors": [
@@ -878,7 +878,7 @@
       ]
     }
   ],
-  "generatedAt": "2027-01-01T08:42:19.308Z",
+  "generatedAt": "2027-01-01T08:32:38.921Z",
   "limits": [
     "23 imports could not be resolved: `fuzz/fuzz_targets/fuzz_pixel_ops.rs` imports `glyphstudio_lib::engine::canvas_state::CanvasState`; `fuzz/fuzz_targets/fuzz_pixel_ops.rs` imports `glyphstudio_lib::engine::pixel_buffer::Color`; `fuzz/fuzz_targets/fuzz_pixel_ops.rs` imports `glyphstudio_lib::engine::pixel_buffer::PixelBuffer`; and 20 more.",
     "60 writes and 12 reads use paths built at run time and are not named here.",
