@@ -95,7 +95,7 @@ export function VectorWorkspace() {
       />
       <VectorLivePreview />
       {/* Collapse overlay controls */}
-      <div className="collapse-overlay-controls">
+      <div role="region" aria-label="Reduction overlay" className="collapse-overlay-controls">
         <label className="collapse-overlay-toggle">
           <input
             type="checkbox"

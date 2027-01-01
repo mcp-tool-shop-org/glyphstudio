@@ -1,5 +1,19 @@
 @import './layout.css';
 
+.skip-workspace {
+  position: fixed;
+  top: 4px;
+  left: 4px;
+  z-index: 100;
+  padding: 8px;
+  background: var(--bg-panel);
+  color: var(--text-primary);
+  transform: translateY(calc(-100% - 8px));
+}
+
+.skip-workspace:focus { transform: none; }
+#workspace-main:focus-visible { outline-offset: -3px; }
+
 .sr-only {
   position: absolute;
   width: 1px;

@@ -71,9 +71,9 @@ export function RecoveryPrompt({ items, onDone }: RecoveryPromptProps) {
   };
 
   return (
-    <div className="recovery-prompt">
+    <main className="recovery-prompt" aria-labelledby="recovery-title">
       <div className="recovery-dialog">
-        <h2>Recover Unsaved Work</h2>
+        <h1 id="recovery-title">Recover Unsaved Work</h1>
         <p>Found unsaved work from a previous session:</p>
         {error && <p role="alert" className="recovery-error">Restore failed: {error}</p>}
         <ul className="recovery-list">
@@ -105,6 +105,6 @@ export function RecoveryPrompt({ items, onDone }: RecoveryPromptProps) {
           </button>
         </div>
       </div>
-    </div>
+    </main>
   );
 }

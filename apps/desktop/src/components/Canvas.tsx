@@ -1713,7 +1713,7 @@ export function Canvas() {
               : 'default';
 
   return (
-    <main className="canvas-container" ref={containerRef}>
+    <main id="workspace-main" tabIndex={-1} aria-label="Sprite canvas" className="canvas-container" ref={containerRef}>
       {!canvasReady && (
         <div className="canvas-init-overlay">
           <LiveStatus className="canvas-init-label">Loading canvas…</LiveStatus>

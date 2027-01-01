@@ -56,7 +56,7 @@ export function VectorToolRail({
   }, [onToolChange]);
 
   return (
-    <aside className="tool-rail vector-tool-rail" onKeyDown={handleKeyDown} tabIndex={0}>
+    <aside aria-label="Vector tools" className="tool-rail vector-tool-rail" onKeyDown={handleKeyDown} tabIndex={0}>
       <div className="tool-rail-section">
         {VECTOR_TOOLS.map((tool) => (
           <button aria-pressed={activeTool === tool.id} data-choice onKeyDown={navigateChoices}

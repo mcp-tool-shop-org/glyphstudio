@@ -32,7 +32,8 @@ export function TopBar({ activeMode, onModeChange, onShowHelp, onSave }: TopBarP
     : name;
 
   return (
-    <header className="topbar">
+    <div className="topbar">
+      <h1 className="sr-only">{MODES.find(mode => mode.id === activeMode)?.label} workspace</h1>
       <div className="topbar-project">
         <span className="topbar-title">GlyphStudio</span>
         <span className="topbar-separator">{'\u2014'}</span>
@@ -45,7 +46,7 @@ export function TopBar({ activeMode, onModeChange, onShowHelp, onSave }: TopBarP
         </span>
         {saveStatus === 'error' && <span role="alert" className="topbar-badge badge-error">Save Error</span>}
       </div>
-      <nav className="topbar-modes">
+      <nav className="topbar-modes" aria-label="Workspace modes">
         {MODES.map((m) => (
           <button aria-pressed={activeMode === m.id} data-choice onKeyDown={navigateChoices}
             key={m.id}
@@ -79,6 +80,6 @@ export function TopBar({ activeMode, onModeChange, onShowHelp, onSave }: TopBarP
           </button>
         )}
       </div>
-    </header>
+    </div>
   );
 }

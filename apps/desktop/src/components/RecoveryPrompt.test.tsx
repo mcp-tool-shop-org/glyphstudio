@@ -49,7 +49,8 @@ describe('RecoveryPrompt', () => {
   describe('rendering', () => {
     it('shows dialog title', () => {
       render(<RecoveryPrompt items={ITEMS} onDone={vi.fn()} />);
-      expect(screen.getByText('Recover Unsaved Work')).toBeInTheDocument();
+      expect(screen.getByRole('main')).toHaveAccessibleName('Recover Unsaved Work');
+      expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Recover Unsaved Work');
     });
 
     it('shows description text', () => {

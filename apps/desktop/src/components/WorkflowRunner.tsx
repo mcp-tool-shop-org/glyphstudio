@@ -49,7 +49,7 @@ export function WorkflowRunner({ onClose }: { onClose: () => void }) {
   return (
     <div className="wf-runner" data-testid="workflow-runner">
       <div className="wf-runner-header">
-        <h3 className="wf-runner-title">{def.name}</h3>
+        <h2 className="wf-runner-title">{def.name}</h2>
         <span className={`wf-runner-status wf-status-${activeRun.status}`}>
           {activeRun.status}
         </span>

@@ -149,7 +149,7 @@ export function RightDock({ activeMode }: RightDockProps) {
   const activeIsOverflow = activeTab >= TAB_OVERFLOW_THRESHOLD;
 
   return (
-    <aside className="right-dock">
+    <aside className="right-dock" aria-label="Inspector">
       <div className="dock-tabs">
         {visibleTabs.map((tab, i) => (
           <button aria-pressed={activeTab === i} data-choice onKeyDown={navigateChoices}

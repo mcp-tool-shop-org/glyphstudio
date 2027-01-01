@@ -111,7 +111,7 @@ export function VectorLivePreview() {
   if (!doc || previewProfiles.length === 0) return null;
 
   return (
-    <div className={`vector-live-preview ${collapsed ? 'collapsed' : ''}`}>
+    <div role="region" aria-label="Vector preview" className={`vector-live-preview ${collapsed ? 'collapsed' : ''}`}>
       <button
         className="live-preview-toggle"
         onClick={() => setCollapsed(!collapsed)}

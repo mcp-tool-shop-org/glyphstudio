@@ -91,9 +91,9 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 0,
+      "added": 1,
       "assigned": 0,
-      "changed": 2,
+      "changed": 19,
       "moved": 0,
       "parts": 1,
       "removed": 0,
@@ -101,25 +101,32 @@
     },
     "items": [
       {
+        "kind": "door",
+        "sentence": "CI runs 1 more file than before.",
+        "subjects": [
+          ".github/workflows/ci.yml"
+        ]
+      },
+      {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2027-01-01; 2 files changed content.",
+        "sentence": "1 file added and 19 changed content, across 1 part.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "8547b9947008601a20681cadf3330e77a5f75041",
-      "generatedAt": "2027-01-01T10:36:09.837Z"
+      "commit": "45f0d64481a7a4500f96177ca02541d742ff3fa8",
+      "generatedAt": "2027-01-01T10:43:53.285Z"
     },
-    "unchanged": true
+    "unchanged": false
   },
   "changesTogether": [],
   "changesTogetherNote": [
     "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "45f0d64481a7a4500f96177ca02541d742ff3fa8",
+  "commit": "48c5d84e26f3c850066d6ab83b1b962fb69b7f47",
   "defaultBranch": "main",
-  "derived": "16 parts, mostly TypeScript (444 files), Rust (52), JavaScript (23), CSS (4), Astro (1), HTML (1) and shell (1). Work enters through 10 doors; the busiest is CI, which reaches 6 parts. It deploys a site to GitHub Pages. People run glyphstudio-mcp. fuzz_pixel_ops, fuzz_project_io and fuzz_scene_io are commands built from fuzz (nothing ships them). glyphstudio is a desktop app built from apps/desktop/src-tauri (nothing ships it).",
+  "derived": "16 parts, mostly TypeScript (445 files), Rust (52), JavaScript (23), CSS (4), Astro (1), HTML (1) and shell (1). Work enters through 10 doors; the busiest is CI, which reaches 6 parts. It deploys a site to GitHub Pages. People run glyphstudio-mcp. fuzz_pixel_ops, fuzz_project_io and fuzz_scene_io are commands built from fuzz (nothing ships them). glyphstudio is a desktop app built from apps/desktop/src-tauri (nothing ships it).",
   "doors": [
     {
       "checks": [
@@ -147,7 +154,7 @@
         {
           "boundary": "desktop",
           "depth": 0,
-          "files": 211
+          "files": 212
         },
         {
           "boundary": "domain",
@@ -194,6 +201,7 @@
         "apps/desktop/src-tauri/src/persistence/scene_io.rs",
         "apps/desktop/src-tauri/src/time.rs",
         "apps/desktop/src-tauri/tests/",
+        "apps/desktop/src/app/AppShell.landmarks.test.tsx",
         "apps/desktop/src/app/AppShell.shortcuts.test.tsx",
         "apps/desktop/src/components/AISettingsPanel.test.tsx",
         "apps/desktop/src/components/AnchorPanel.test.tsx",
@@ -365,11 +373,10 @@
         "packages/state/src/spriteExport.test.ts",
         "packages/state/src/spriteHistoryEngine.test.ts",
         "packages/state/src/spriteImportExport.test.ts",
-        "packages/state/src/spritePersistence.test.ts",
-        "packages/state/src/spriteRaster.removeCorners.test.ts"
+        "packages/state/src/spritePersistence.test.ts"
       ],
-      "runsCount": 218,
-      "runsMore": 216,
+      "runsCount": 219,
+      "runsMore": 217,
       "sends": [
         "uploads coverage to Codecov"
       ],
@@ -878,13 +885,13 @@
       ]
     }
   ],
-  "generatedAt": "2027-01-01T10:43:53.285Z",
+  "generatedAt": "2027-01-01T10:50:55.710Z",
   "limits": [
     "23 imports could not be resolved: `fuzz/fuzz_targets/fuzz_pixel_ops.rs` imports `glyphstudio_lib::engine::canvas_state::CanvasState`; `fuzz/fuzz_targets/fuzz_pixel_ops.rs` imports `glyphstudio_lib::engine::pixel_buffer::Color`; `fuzz/fuzz_targets/fuzz_pixel_ops.rs` imports `glyphstudio_lib::engine::pixel_buffer::PixelBuffer`; and 20 more.",
     "60 writes and 12 reads use paths built at run time and are not named here.",
     "12 writes and 33 reads go to a path their caller passes, not to this repository.",
     "1 command is built at run time and not followed.",
-    "CI runs or checks 222 files and directories; the map records 200 of them, some from every directory, and walks its reach from all 222.",
+    "CI runs or checks 223 files and directories; the map records 200 of them, some from every directory, and walks its reach from all 223.",
     "Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window."
   ],
   "mainDoor": ".github/workflows/ci.yml",
@@ -964,16 +971,16 @@
   "startReason": "This path follows glyphstudio-mcp (a command people run) from its entry, since CI runs only tests, scripts that import no code here and checks.",
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 219,
+  "testFiles": 220,
   "testedBy": {
     "api-contract": 5,
-    "desktop": 89,
-    "domain": 143,
+    "desktop": 90,
+    "domain": 144,
     "fuzz": 0,
     "mcp-sprite-server": 27,
     "scripts": 0,
     "showcase": 0,
-    "state": 148
+    "state": 149
   },
   "testedCodeParts": 8,
   "unnamedWrites": 60,

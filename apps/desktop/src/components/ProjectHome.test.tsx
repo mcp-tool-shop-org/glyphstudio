@@ -8,11 +8,7 @@ vi.mock('../workflows/executor', () => ({
   executeWorkflow: vi.fn(),
 }));
 
-// Mock WorkflowRunner to avoid store coupling issues in tests
-vi.mock('../components/WorkflowRunner', () => ({
-  WorkflowRunner: ({ onClose }: { onClose: () => void }) => <div data-testid="workflow-runner">WorkflowRunner</div>,
-}));
-
+import { ALL_WORKFLOWS } from '../workflows/definitions';
 import { ProjectHome } from '../components/ProjectHome';
 
 describe('ProjectHome', () => {
@@ -24,7 +20,10 @@ describe('ProjectHome', () => {
   describe('rendering', () => {
     it('shows GlyphStudio title', () => {
       render(<ProjectHome onEnterWorkspace={vi.fn()} />);
-      expect(screen.getByText('GlyphStudio')).toBeInTheDocument();
+      expect(screen.getByRole('main')).toHaveAccessibleName('Project home');
+      expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('GlyphStudio');
+      expect(screen.getByRole('heading', { level: 2, name: 'Quick Start' })).toBeTruthy();
+      expect(screen.getByRole('heading', { level: 2, name: 'Workflows' })).toBeTruthy();
     });
 
     it('shows tagline', () => {
@@ -137,11 +136,9 @@ describe('ProjectHome', () => {
 
     it('shows workflow runner when a run is active', () => {
       useWorkflowStore.setState({
-        workflows: [
-          { id: 'test', name: 'Test', description: 'Test workflow', category: 'analyze', steps: [{ id: 's1', label: 'Step 1', description: 'Do thing' }] },
-        ],
+        workflows: ALL_WORKFLOWS,
         activeRun: {
-          workflowId: 'test',
+          workflowId: ALL_WORKFLOWS[0].id,
           status: 'running',
           currentStepIndex: 0,
           stepResults: [],
@@ -150,6 +147,9 @@ describe('ProjectHome', () => {
       });
       render(<ProjectHome onEnterWorkspace={vi.fn()} />);
       expect(screen.getByTestId('workflow-runner')).toBeInTheDocument();
+      expect(screen.getByRole('main')).toHaveAccessibleName('Project home');
+      expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Project workflow');
+      expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent(ALL_WORKFLOWS[0].name);
     });
   });
 });
