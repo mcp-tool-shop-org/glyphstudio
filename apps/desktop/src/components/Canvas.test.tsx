@@ -215,25 +215,38 @@ describe('Canvas component', () => {
   });
   afterEach(cleanup);
 
-  it('pans the viewport at screen resolution without changing selection, frame or playback', async () => {
-    seedStores({ zoom: 8, hasSelection: true, frameCount: 3 });
+  it.each([
+    { zoom: 1, playing: true, isTransforming: false },
+    { zoom: 8, playing: false, isTransforming: true },
+  ])('pans in screen pixels at $zoom× without editing or toggling playback', async ({ zoom, playing, isTransforming }) => {
+    const selectionBounds = { x: 3, y: 5, width: 6, height: 8 };
+    seedStores({ zoom, playing, isTransforming, hasSelection: true, selectionBounds, frameCount: 3, activeFrameIndex: 1 });
     const view = useCanvasViewStore.getState;
     view().setPan(0, 0);
     await act(async () => { render(<Canvas />); });
-    const version = useCanvasFrameStore.getState().committedVersion;
+    const { frame, committedVersion, version } = useCanvasFrameStore.getState();
     const user = userEvent.setup();
-    const pan = screen.getByRole('button', { name: 'Pan sprite viewport right 32 pixels' });
-    await user.click(pan);
-    expect(pan).toHaveFocus();
+    const button = (name: string) => screen.getByRole('button', { name });
+    mock.fn.mockClear();
+    const right = button('Pan sprite viewport right 32 pixels');
+    await user.click(right);
+    expect(right).toHaveFocus();
     expect(view().panX).toBe(-32);
-    await user.click(screen.getByRole('button', { name: 'Use one-pixel steps for sprite viewport' }));
-    screen.getByRole('button', { name: 'Pan sprite viewport up one pixel' }).focus();
+    await user.click(button('Pan sprite viewport down 32 pixels'));
+    expect(view().panY).toBe(-32);
+    const fine = button('Use one-pixel steps for sprite viewport');
+    await user.click(fine);
+    expect(fine).toHaveAttribute('aria-pressed', 'true');
+    button('Pan sprite viewport up one pixel').focus();
     await user.keyboard(' ');
-    expect(view().panY).toBe(1);
-    expect(view().zoom).toBe(8);
-    expect(useSelectionStore.getState().hasSelection).toBe(true);
-    expect(useTimelineStore.getState().playing).toBe(false);
-    expect(useCanvasFrameStore.getState().committedVersion).toBe(version);
+    button('Pan sprite viewport left one pixel').focus();
+    await user.keyboard('{Enter}');
+    expect(view()).toMatchObject({ panX: -31, panY: -31, zoom });
+    expect(useSelectionStore.getState()).toMatchObject({ hasSelection: true, selectionBounds, isTransforming });
+    expect(useTimelineStore.getState()).toMatchObject({ playing, activeFrameIndex: 1, activeFrameId: 'f1' });
+    expect(useCanvasFrameStore.getState().frame).toBe(frame);
+    expect(useCanvasFrameStore.getState()).toMatchObject({ committedVersion, version });
+    expect(mock.fn).not.toHaveBeenCalled();
     act(() => { view().setPan(0, 0); });
   });
 
