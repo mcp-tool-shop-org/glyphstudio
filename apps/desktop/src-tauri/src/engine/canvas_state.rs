@@ -3,6 +3,7 @@ use std::sync::Mutex;
 use super::pixel_buffer::{Color, PixelBuffer};
 
 /// A single layer in the canvas state.
+#[derive(Clone)]
 pub struct Layer {
     pub id: String,
     pub name: String,
@@ -41,6 +42,12 @@ impl StrokeRecord {
 #[derive(Clone)]
 pub enum UndoAction {
     Stroke(StrokeRecord),
+    RestoreLayer {
+        id: String,
+        parked: Option<Layer>,
+        visibility: Vec<(String, bool)>,
+        active: Option<String>,
+    },
     SliceCreate(super::slice::SliceRegion),
     SliceDelete(super::slice::SliceRegion),
     /// Whole-buffer snapshot for batch transforms (flip/rotate).
@@ -249,6 +256,51 @@ impl CanvasState {
     }
 
     // --- Layer management ---
+
+    /// Snapshots contain a flattened image. Keep the original layers intact underneath.
+    pub fn restore_pixels(&mut self, width: u32, height: u32, pixels: Vec<u8>) -> Result<(), String> {
+        let expected = (width as usize).checked_mul(height as usize).and_then(|n| n.checked_mul(4));
+        if width != self.width || height != self.height || expected != Some(pixels.len()) {
+            return Err("Snapshot dimensions or RGBA length do not match the canvas".into());
+        }
+        if self.active_stroke.is_some() {
+            return Err("Finish the active stroke before restoring a snapshot".into());
+        }
+        let active = self.active_layer_id.clone();
+        let visibility = self.layers.iter_mut().map(|layer| {
+            let visible = layer.visible;
+            layer.visible = false;
+            (layer.id.clone(), visible)
+        }).collect();
+        let id = uuid::Uuid::new_v4().to_string();
+        self.layers.push(Layer {
+            id: id.clone(), name: "Restored snapshot".into(), visible: true,
+            opacity: 1.0, locked: false, buffer: PixelBuffer::from_bytes(width, height, pixels),
+        });
+        self.active_layer_id = Some(id.clone());
+        self.undo_stack.push(UndoAction::RestoreLayer { id, parked: None, visibility, active });
+        self.redo_stack.clear();
+        Ok(())
+    }
+
+    fn swap_restore(&mut self, mut action: UndoAction) -> Result<UndoAction, String> {
+        if let UndoAction::RestoreLayer { id, parked, visibility, active } = &mut action {
+            if let Some(layer) = parked.take() {
+                self.layers.push(layer);
+            } else {
+                let index = self.layers.iter().position(|layer| &layer.id == id)
+                    .ok_or_else(|| "Restored layer was removed".to_string())?;
+                *parked = Some(self.layers.remove(index));
+            }
+            for (key, visible) in visibility {
+                if let Some(layer) = self.layers.iter_mut().find(|layer| &layer.id == key) {
+                    std::mem::swap(visible, &mut layer.visible);
+                }
+            }
+            std::mem::swap(active, &mut self.active_layer_id);
+        }
+        Ok(action)
+    }
 
     pub fn create_layer(&mut self, name: Option<String>) -> String {
         self.layer_counter += 1;
@@ -469,6 +521,7 @@ impl CanvasState {
         };
 
         let redo_action = match action {
+            UndoAction::RestoreLayer { .. } => self.swap_restore(action)?,
             UndoAction::Stroke(ref record) => {
                 let layer = self.layers.iter_mut().find(|l| l.id == record.layer_id)
                     .ok_or_else(|| "Layer from undo record not found".to_string())?;
@@ -512,6 +565,7 @@ impl CanvasState {
         };
 
         let undo_action = match action {
+            UndoAction::RestoreLayer { .. } => self.swap_restore(action)?,
             UndoAction::Stroke(ref record) => {
                 let layer = self.layers.iter_mut().find(|l| l.id == record.layer_id)
                     .ok_or_else(|| "Layer from redo record not found".to_string())?;
@@ -1438,6 +1492,24 @@ mod tests {
     }
 
     // --- PixelBuffer ---
+
+    #[test]
+    fn snapshot_restore_survives_undo_redo() {
+        let mut canvas = CanvasState::new(2, 1);
+        let before = canvas.composite_frame();
+        let original = canvas.active_layer_id.clone();
+        let pixels = vec![30, 60, 90, 255, 0, 0, 0, 0];
+        assert!(canvas.restore_pixels(1, 2, pixels.clone()).is_err());
+        assert!(canvas.restore_pixels(2, 1, vec![1]).is_err());
+        assert!(canvas.undo_stack.is_empty());
+        canvas.restore_pixels(2, 1, pixels.clone()).unwrap();
+        assert_eq!(canvas.composite_frame(), pixels);
+        canvas.undo().unwrap();
+        assert_eq!(canvas.composite_frame(), before);
+        assert_eq!(canvas.active_layer_id, original);
+        canvas.redo().unwrap();
+        assert_eq!(canvas.composite_frame(), pixels);
+    }
 
     #[test]
     fn pixel_buffer_new_is_transparent() {

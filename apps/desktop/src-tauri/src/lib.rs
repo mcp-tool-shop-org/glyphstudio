@@ -43,6 +43,7 @@ pub fn run() {
             project::set_asset_package_metadata,
             canvas::init_canvas,
             canvas::get_canvas_state,
+            canvas::restore_pixels,
             canvas::write_pixel,
             canvas::read_pixel,
             canvas::begin_stroke,
