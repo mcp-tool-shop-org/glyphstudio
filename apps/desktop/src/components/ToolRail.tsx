@@ -119,6 +119,7 @@ export function ToolRail() {
       <div className="tool-rail-spacer" />
       <div className="tool-colors">
         <button type="button" aria-label="Change secondary color"
+          aria-haspopup="dialog" aria-expanded={pickerTarget === 'secondary'}
           className="color-swatch secondary"
           style={{ backgroundColor: secondaryHex }}
           onClick={() => setPickerTarget('secondary')}
@@ -126,6 +127,7 @@ export function ToolRail() {
           data-testid="swatch-secondary"
         />
         <button type="button" aria-label="Change primary color"
+          aria-haspopup="dialog" aria-expanded={pickerTarget === 'primary'}
           className="color-swatch primary"
           style={{ backgroundColor: primaryHex }}
           onClick={() => setPickerTarget('primary')}

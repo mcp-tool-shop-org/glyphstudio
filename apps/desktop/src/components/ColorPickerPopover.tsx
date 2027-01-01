@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 import type { RgbaColor } from '@glyphstudio/state';
 
 interface ColorPickerPopoverProps {
@@ -36,6 +36,19 @@ function parseHex(hex: string): { r: number; g: number; b: number } | null {
 
 export function ColorPickerPopover({ color, onChange, onClose }: ColorPickerPopoverProps) {
   const ref = useRef<HTMLDivElement>(null);
+  const hex = useRef<HTMLInputElement>(null);
+  const opener = useRef<HTMLElement | null>(null);
+  const dismissing = useRef(false);
+  const value = toHex(color);
+  useLayoutEffect(() => {
+    if (!ref.current?.contains(document.activeElement)) {
+      opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    }
+    hex.current?.focus();
+  }, []);
+  useLayoutEffect(() => {
+    if (hex.current) hex.current.value = value;
+  }, [value]);
 
   // Close on outside click
   useEffect(() => {
@@ -46,15 +59,6 @@ export function ColorPickerPopover({ color, onChange, onClose }: ColorPickerPopo
     }
     document.addEventListener('mousedown', handleMouseDown);
     return () => document.removeEventListener('mousedown', handleMouseDown);
-  }, [onClose]);
-
-  // Close on Escape
-  useEffect(() => {
-    function handleKeyDown(e: KeyboardEvent) {
-      if (e.key === 'Escape') onClose();
-    }
-    document.addEventListener('keydown', handleKeyDown);
-    return () => document.removeEventListener('keydown', handleKeyDown);
   }, [onClose]);
 
   const setChannel = (channel: 'r' | 'g' | 'b', value: number) => {
@@ -69,15 +73,29 @@ export function ColorPickerPopover({ color, onChange, onClose }: ColorPickerPopo
   const previewStyle = { backgroundColor: `rgb(${color.r},${color.g},${color.b})` };
 
   return (
-    <div className="color-picker-popover" ref={ref} data-testid="color-picker-popover">
+    <div className="color-picker-popover" ref={ref} data-testid="color-picker-popover"
+      role="dialog" aria-label="Color picker"
+      onBlur={event => {
+        if (!dismissing.current && event.relatedTarget instanceof Node &&
+            !event.currentTarget.contains(event.relatedTarget)) onClose();
+      }}
+      onKeyDown={event => {
+        event.stopPropagation();
+        if (event.key === 'Escape') {
+          event.preventDefault();
+          dismissing.current = true;
+          onClose();
+          opener.current?.focus();
+        }
+      }}>
       <div className="cpp-preview" style={previewStyle} />
       <div className="cpp-row">
         <label className="cpp-label">Hex</label>
         <input aria-label="Hex color"
           className="cpp-hex-input"
-          defaultValue={toHex(color)}
-          key={toHex(color)}
-          onBlur={(e) => handleHexChange(e.target.value)}
+          ref={hex}
+          defaultValue={value}
+          onBlur={(e) => { if (!dismissing.current) handleHexChange(e.target.value); }}
           onKeyDown={(e) => { if (e.key === 'Enter') handleHexChange((e.target as HTMLInputElement).value); }}
           maxLength={6}
           data-testid="cpp-hex"

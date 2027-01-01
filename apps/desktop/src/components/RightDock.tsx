@@ -122,10 +122,14 @@ export function RightDock({ activeMode }: RightDockProps) {
   // Overflow dropdown state
   const [overflowOpen, setOverflowOpen] = useState(false);
   const overflowRef = useRef<HTMLDivElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const menu = useRef<HTMLDivElement>(null);
 
   // Close overflow when clicking outside
   useEffect(() => {
     if (!overflowOpen) return;
+    const current = menu.current?.querySelector<HTMLButtonElement>('[aria-pressed="true"]');
+    (current ?? menu.current?.querySelector('button'))?.focus();
     const handleOutside = (e: MouseEvent) => {
       if (overflowRef.current && !overflowRef.current.contains(e.target as Node)) {
         setOverflowOpen(false);
@@ -157,25 +161,43 @@ export function RightDock({ activeMode }: RightDockProps) {
           </button>
         ))}
         {overflowTabs.length > 0 && (
-          <div className="dock-overflow" ref={overflowRef}>
+          <div className="dock-overflow" ref={overflowRef}
+            onBlur={event => {
+              if (event.relatedTarget instanceof Node && !event.currentTarget.contains(event.relatedTarget)) {
+                setOverflowOpen(false);
+              }
+            }}
+            onKeyDown={event => {
+              if (!overflowOpen) return;
+              event.stopPropagation();
+              if (event.key === 'Escape') {
+                event.preventDefault();
+                setOverflowOpen(false);
+                trigger.current?.focus();
+              }
+            }}>
             <button
+              ref={trigger}
               className={`dock-tab dock-overflow-trigger ${activeIsOverflow ? 'active' : ''}`}
               onClick={() => setOverflowOpen((o) => !o)}
               data-testid="dock-overflow-btn"
-              aria-haspopup="true"
               aria-expanded={overflowOpen}
             >
               {activeIsOverflow ? tabs[activeTab] : 'More'} ▾
             </button>
             {overflowOpen && (
-              <div className="dock-overflow-menu" data-testid="dock-overflow-menu">
+              <div className="dock-overflow-menu" data-testid="dock-overflow-menu"
+                ref={menu} role="group" aria-label="More panels">
                 {overflowTabs.map((tab, i) => {
                   const globalIndex = TAB_OVERFLOW_THRESHOLD + i;
                   return (
                     <button aria-pressed={activeTab === globalIndex} data-choice onKeyDown={navigateChoices}
                       key={tab}
                       className={`dock-overflow-item ${activeTab === globalIndex ? 'active' : ''}`}
-                      onClick={() => handleTabClick(activeMode, globalIndex)}
+                      onClick={() => {
+                        handleTabClick(activeMode, globalIndex);
+                        trigger.current?.focus();
+                      }}
                     >
                       {tab}
                     </button>

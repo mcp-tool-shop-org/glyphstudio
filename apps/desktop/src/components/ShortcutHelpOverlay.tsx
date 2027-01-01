@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 
 interface ShortcutHelpOverlayProps {
   isOpen: boolean;
@@ -53,20 +53,50 @@ const SHORTCUT_SECTIONS: Array<{ heading: string; rows: Array<[string, string]> 
 ];
 
 export function ShortcutHelpOverlay({ isOpen, onClose }: ShortcutHelpOverlayProps) {
-  useEffect(() => {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const close = useRef<HTMLButtonElement>(null);
+  useLayoutEffect(() => {
     if (!isOpen) return;
-    const handleKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+    const surface = dialog.current!;
+    const opener = document.activeElement;
+    surface.showModal();
+    close.current?.focus();
+    return () => {
+      surface.close();
+      if (opener instanceof HTMLElement && opener.isConnected) opener.focus();
     };
-    window.addEventListener('keydown', handleKey);
-    return () => window.removeEventListener('keydown', handleKey);
-  }, [isOpen, onClose]);
+  }, [isOpen]);
 
   if (!isOpen) return null;
 
   return (
-    <div
+    <dialog
+      ref={dialog}
+      aria-modal="true"
+      aria-label="Keyboard shortcuts"
+      onCancel={event => { event.preventDefault(); onClose(); }}
+      onKeyDown={event => {
+        event.stopPropagation();
+        if (event.key === 'Escape' || (event.key === '?' && !event.ctrlKey && !event.metaKey)) {
+          event.preventDefault();
+          onClose();
+        } else if (event.key === 'Tab') {
+          const controls = event.currentTarget.querySelectorAll<HTMLElement>(
+            'button:not([disabled]), input:not([disabled],[type="hidden"]), a[href], select:not([disabled]), textarea:not([disabled])',
+          );
+          const first = controls[0];
+          const last = controls[controls.length - 1];
+          if (event.target === (event.shiftKey ? first : last) || event.target === event.currentTarget) {
+            event.preventDefault();
+            (event.shiftKey ? last : first)?.focus();
+          }
+        }
+      }}
       className="shortcut-overlay-backdrop"
+      onMouseDown={event => {
+        // Keep the active control focused until dismissal restores the opener.
+        if (event.target === event.currentTarget) event.preventDefault();
+      }}
       onClick={onClose}
       data-testid="shortcut-overlay-backdrop"
     >
@@ -74,13 +104,11 @@ export function ShortcutHelpOverlay({ isOpen, onClose }: ShortcutHelpOverlayProp
         className="shortcut-overlay"
         onClick={(e) => e.stopPropagation()}
         data-testid="shortcut-overlay"
-        role="dialog"
-        aria-modal="true"
-        aria-label="Keyboard shortcuts"
       >
         <div className="shortcut-overlay-header">
           <h2>Keyboard Shortcuts</h2>
           <button
+            ref={close}
             className="shortcut-overlay-close"
             onClick={onClose}
             data-testid="shortcut-overlay-close"
@@ -107,6 +135,6 @@ export function ShortcutHelpOverlay({ isOpen, onClose }: ShortcutHelpOverlayProp
           ))}
         </div>
       </div>
-    </div>
+    </dialog>
   );
 }

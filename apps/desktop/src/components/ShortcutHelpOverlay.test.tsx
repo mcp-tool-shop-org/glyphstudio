@@ -2,10 +2,46 @@ import { describe, it, expect, vi, afterEach } from 'vitest';
 import { render, screen, cleanup, act } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { ShortcutHelpOverlay } from './ShortcutHelpOverlay';
+import { useState } from 'react';
 
 afterEach(cleanup);
 
 describe('ShortcutHelpOverlay', () => {
+  it.each(['Escape', 'close button', 'backdrop'])('contains keyboard focus and restores it after %s', async method => {
+    function Host() {
+      const [open, setOpen] = useState(false);
+      return <>
+        <button onClick={() => setOpen(true)}>Help</button>
+        <ShortcutHelpOverlay isOpen={open} onClose={() => setOpen(false)} />
+        <button>Editor</button>
+      </>;
+    }
+    const user = userEvent.setup();
+    render(<Host />);
+    const opener = screen.getByRole('button', { name: 'Help' });
+    await user.click(opener);
+    expect(screen.getByRole('dialog', { name: 'Keyboard shortcuts' })).toBeTruthy();
+    const close = screen.getByRole('button', { name: 'Close shortcuts' });
+    expect(close).toHaveFocus();
+    await user.tab();
+    expect(close).toHaveFocus();
+    await user.tab({ shift: true });
+    expect(close).toHaveFocus();
+    const editorKey = vi.fn();
+    window.addEventListener('keydown', editorKey);
+    try {
+      await user.keyboard('b');
+      if (method === 'Escape') await user.keyboard('{Escape}');
+      else if (method === 'close button') await user.click(close);
+      else await user.click(screen.getByTestId('shortcut-overlay-backdrop'));
+      expect(editorKey).not.toHaveBeenCalled();
+    } finally {
+      window.removeEventListener('keydown', editorKey);
+    }
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(opener).toHaveFocus();
+  });
+
   describe('visibility', () => {
     it('renders nothing when isOpen=false', () => {
       render(<ShortcutHelpOverlay isOpen={false} onClose={vi.fn()} />);
