@@ -1,3 +1,4 @@
+import { ignoreEditorKey } from '../lib/shortcutSettings';
 import { navigateChoices } from '../lib/editorKeys';
 import { useState, useCallback } from 'react';
 import type { VectorToolId } from './VectorCanvas';
@@ -49,6 +50,7 @@ export function VectorToolRail({
 
   // Keyboard shortcuts
   const handleKeyDown = useCallback((e: React.KeyboardEvent) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || ignoreEditorKey(e.nativeEvent)) return;
     const tool = VECTOR_TOOLS.find((t) => t.key.toLowerCase() === e.key.toLowerCase());
     if (tool) onToolChange(tool.id);
   }, [onToolChange]);

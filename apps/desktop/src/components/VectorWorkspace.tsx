@@ -1,3 +1,4 @@
+import { ignoreEditorKey } from '../lib/shortcutSettings';
 import { useState, useEffect, useMemo } from 'react';
 import { VectorCanvas, type VectorToolId } from './VectorCanvas';
 import { VectorToolRail } from './VectorToolRail';
@@ -59,7 +60,7 @@ export function VectorWorkspace() {
   // Keyboard shortcuts for tools
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
-      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement || e.target instanceof HTMLSelectElement) return;
+      if (e.ctrlKey || e.metaKey || e.altKey || ignoreEditorKey(e)) return;
       switch (e.key.toLowerCase()) {
         case 'v': setActiveTool('v-select'); break;
         case 'r': setActiveTool('v-rect'); break;

@@ -1,3 +1,4 @@
+import { ignoreEditorKey } from '../lib/shortcutSettings';
 import { useRef, useEffect, useCallback, useMemo, useState } from 'react';
 import { LiveStatus } from './LiveStatus';
 import { invoke } from '@tauri-apps/api/core';
@@ -989,15 +990,7 @@ export function Canvas() {
   // Keyboard shortcuts
   useEffect(() => {
     const handleKeyDown = async (e: KeyboardEvent) => {
-      // Focus guard: don't hijack typing in inputs/textareas/contenteditable.
-      // Allow Ctrl/Cmd combos (Ctrl+S, Ctrl+Z, etc.) to pass through.
-      const target = e.target as HTMLElement;
-      if (
-        (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable) &&
-        !e.ctrlKey && !e.metaKey
-      ) {
-        return;
-      }
+      if (ignoreEditorKey(e)) return;
 
       // Tool activation from manifest (single keys and Shift+key)
       // Skip during active transform — H/V/R are transform ops, not tool switches
