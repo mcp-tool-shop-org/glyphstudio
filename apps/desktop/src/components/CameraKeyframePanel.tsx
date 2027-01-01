@@ -1,3 +1,4 @@
+import { navigateChoices } from '../lib/editorKeys';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { invoke } from '@tauri-apps/api/core';
 import type { SceneCameraKeyframe, CameraInterpolationMode, SceneCameraShot } from '@glyphstudio/domain';
@@ -179,13 +180,13 @@ export function CameraKeyframePanel() {
 
       {/* View toggle */}
       <div className="camkf-view-toggle">
-        <button
+        <button aria-pressed={viewMode === 'keyframes'} data-choice onKeyDown={navigateChoices}
           className={`camkf-view-btn ${viewMode === 'keyframes' ? 'active' : ''}`}
           onClick={() => setViewMode('keyframes')}
         >
           Keyframes
         </button>
-        <button
+        <button aria-pressed={viewMode === 'shots'} data-choice onKeyDown={navigateChoices}
           className={`camkf-view-btn ${viewMode === 'shots' ? 'active' : ''}`}
           onClick={() => setViewMode('shots')}
         >
@@ -335,6 +336,7 @@ function CameraKeyframeRow({
 
   return (
     <div className={rowClass} onClick={onSelect}>
+      <button type="button" className="row-select" aria-label={'Select ' + 'keyframe at tick ' + keyframe.tick} aria-pressed={isSelected} />
       <span className="camkf-col-tick camkf-mono">{keyframe.tick}</span>
       <span className="camkf-col-name camkf-name-cell">{keyframe.name ?? '\u2014'}</span>
       <span className="camkf-col-xy camkf-mono">{keyframe.x.toFixed(1)}</span>
@@ -513,14 +515,14 @@ function CameraKeyframeEditor({
         <div className="camkf-field">
           <span className="camkf-field-label">Interp</span>
           <div className="camkf-interp-toggle">
-            <button
+            <button aria-pressed={draftInterp === 'linear'}
               className={`camkf-interp-opt ${draftInterp === 'linear' ? 'active' : ''}`}
               onClick={() => setDraftInterp('linear')}
               title="Linear — blends toward next key"
             >
               Linear
             </button>
-            <button
+            <button aria-pressed={draftInterp === 'hold'}
               className={`camkf-interp-opt ${draftInterp === 'hold' ? 'active' : ''}`}
               onClick={() => setDraftInterp('hold')}
               title="Hold — keeps this value until next key"

@@ -1,3 +1,4 @@
+import { navigateChoices } from '../lib/editorKeys';
 /**
  * AnalysisPanel — bounds, color histogram, and frame comparison.
  *
@@ -118,19 +119,19 @@ export function AnalysisPanel() {
   return (
     <div className="analysis-panel">
       <div className="analysis-tabs">
-        <button
+        <button aria-pressed={mode === 'bounds'} data-choice onKeyDown={navigateChoices}
           className={`analysis-tab ${mode === 'bounds' ? 'active' : ''}`}
           onClick={() => setMode('bounds')}
         >
           Bounds
         </button>
-        <button
+        <button aria-pressed={mode === 'colors'} data-choice onKeyDown={navigateChoices}
           className={`analysis-tab ${mode === 'colors' ? 'active' : ''}`}
           onClick={() => setMode('colors')}
         >
           Colors
         </button>
-        <button
+        <button aria-pressed={mode === 'compare'} data-choice onKeyDown={navigateChoices}
           className={`analysis-tab ${mode === 'compare' ? 'active' : ''}`}
           onClick={() => setMode('compare')}
         >

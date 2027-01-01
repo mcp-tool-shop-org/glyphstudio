@@ -180,6 +180,7 @@ export function SliceManagerPanel() {
               onMouseLeave={() => setHoveredSliceId(null)}
               data-testid={`slice-item-${s.id}`}
             >
+              <button type="button" className="row-select" aria-label={'Select ' + s.name} aria-pressed={selectedSliceId === s.id} />
               <span className="slice-item-name" title={s.name}>{s.name}</span>
               <span className="slice-item-dims">{s.width}×{s.height}</span>
               <span className="slice-item-pos">({s.x},{s.y})</span>

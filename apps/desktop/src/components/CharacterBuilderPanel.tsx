@@ -1,3 +1,4 @@
+import { renameKey } from '../lib/editorKeys';
 import { useCallback, useState } from 'react';
 import {
   CHARACTER_SLOT_IDS,
@@ -232,6 +233,7 @@ export function CharacterBuilderPanel({ partCatalog = [], onLibraryChange, onPla
                 data-selected={isSelected ? 'true' : 'false'}
                 data-active={isActive ? 'true' : 'false'}
               >
+                <button type="button" className="row-select" aria-label={'Select ' + saved.name} aria-pressed={isSelected} />
                 <div className="char-library-row-info">
                   <span className="char-library-row-name" data-testid={`char-library-name-${saved.id}`}>
                     {saved.name}
@@ -352,7 +354,7 @@ export function CharacterBuilderPanel({ partCatalog = [], onLibraryChange, onPla
       <div className="char-builder-header">
         <div className="char-builder-identity">
           {isRenaming ? (
-            <input
+            <input aria-label="Character name"
               className="char-builder-rename-input"
               value={renameValue}
               onChange={(e) => setRenameValue(e.target.value)}
@@ -362,7 +364,7 @@ export function CharacterBuilderPanel({ partCatalog = [], onLibraryChange, onPla
               data-testid="char-rename-input"
             />
           ) : (
-            <span
+            <span role="button" tabIndex={0} aria-label={'Rename ' + build.name} onKeyDown={renameKey}
               className="char-builder-name"
               onDoubleClick={handleStartRename}
               title="Double-click to rename"
@@ -500,6 +502,7 @@ export function CharacterBuilderPanel({ partCatalog = [], onLibraryChange, onPla
               data-slot={slotId}
               data-status={status}
             >
+              <button type="button" className="row-select" aria-label={'Select ' + CHARACTER_SLOT_LABELS[slotId]} aria-pressed={isSelected} />
               <span className="char-slot-label">
                 {CHARACTER_SLOT_LABELS[slotId]}
                 {isRequired && <span className="char-slot-required" title="Required"> *</span>}

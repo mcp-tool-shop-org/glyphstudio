@@ -27,6 +27,7 @@ function ReferenceImageRow({ image }: { image: ReferenceImage }) {
       className={`ref-image-row ${isActive ? 'active' : ''}`}
       onClick={() => setActiveImage(image.id)}
     >
+      <button type="button" className="row-select" aria-label={'Select ' + image.name} aria-pressed={isActive} />
       <div className="ref-image-preview">
         {imgError ? (
           <span className="ref-image-fallback">?</span>
@@ -155,7 +156,7 @@ export function ReferencePanel() {
         </div>
       </div>
 
-      <input
+      <input aria-label="Import reference image"
         ref={fileInputRef}
         type="file"
         accept="image/png,image/jpeg,image/gif,image/bmp,image/webp"

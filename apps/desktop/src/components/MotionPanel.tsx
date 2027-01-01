@@ -1,3 +1,4 @@
+import { navigateChoices } from '../lib/editorKeys';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { invoke } from '@tauri-apps/api/core';
 import type { MotionIntent, MotionDirection, MotionFrameCount, MotionTargetMode, MotionSessionStatus, MotionTemplateId, MotionTemplateInfo, SecondaryMotionTemplateId, SecondaryTemplateInfo, SecondaryReadinessInfo, MotionPanelMode } from '@glyphstudio/domain';
@@ -261,14 +262,14 @@ function DetailPreview({ proposal, intent, direction, targetMode, outputFrameCou
         </button>
         <button className="motion-step-btn" onClick={handleNext} title="Next frame (Right / .)">{'\u25B6'}</button>
         <span className="motion-detail-frame-label">{frameIdx + 1}/{frameCount}</span>
-        <button
+        <button aria-pressed={looping}
           className={`motion-loop-btn ${looping ? 'active' : ''}`}
           onClick={() => setLooping((l) => !l)}
           title={looping ? 'Loop: on' : 'Loop: off'}
         >
           {'\u21BB'}
         </button>
-        <select
+        <select aria-label="Preview frames per second"
           className="motion-fps-select"
           value={previewFps}
           onChange={(e) => setPreviewFps(Number(e.target.value))}
@@ -582,13 +583,13 @@ export function MotionPanel() {
         <div className="motion-config">
           {/* Top-level mode split: Locomotion vs Secondary */}
           <div className="motion-mode-toggle">
-            <button
+            <button aria-pressed={panelMode === 'locomotion'} data-choice onKeyDown={navigateChoices}
               className={`motion-mode-btn ${panelMode === 'locomotion' ? 'active' : ''}`}
               onClick={() => setPanelMode('locomotion')}
             >
               Locomotion
             </button>
-            <button
+            <button aria-pressed={panelMode === 'secondary'} data-choice onKeyDown={navigateChoices}
               className={`motion-mode-btn ${panelMode === 'secondary' ? 'active' : ''}`}
               onClick={() => setPanelMode('secondary')}
             >
@@ -601,7 +602,7 @@ export function MotionPanel() {
               {/* --- Secondary Motion Config --- */}
               <div className="motion-field">
                 <label className="motion-label">Template</label>
-                <select
+                <select aria-label="Secondary motion"
                   className="motion-template-select"
                   value={selectedSecondaryId}
                   onChange={(e) => setSelectedSecondaryId(e.target.value as SecondaryMotionTemplateId)}
@@ -622,14 +623,14 @@ export function MotionPanel() {
               <div className="motion-field">
                 <label className="motion-label">Direction</label>
                 <div className="motion-btn-group">
-                  <button
+                  <button aria-pressed={direction === null} data-choice onKeyDown={navigateChoices}
                     className={`motion-option ${direction === null ? 'active' : ''}`}
                     onClick={() => setDirection(null)}
                   >
                     None
                   </button>
                   {DIRECTIONS.map((d) => (
-                    <button
+                    <button aria-pressed={direction === d.id} data-choice onKeyDown={navigateChoices}
                       key={d.id}
                       className={`motion-option ${direction === d.id ? 'active' : ''}`}
                       onClick={() => setDirection(d.id)}
@@ -643,7 +644,7 @@ export function MotionPanel() {
               <div className="motion-field">
                 <label className="motion-label">Strength</label>
                 <div className="motion-strength-row">
-                  <input
+                  <input aria-label="Secondary strength"
                     type="range"
                     min={0.1}
                     max={2.0}
@@ -660,7 +661,7 @@ export function MotionPanel() {
                 <label className="motion-label">Frames</label>
                 <div className="motion-btn-group">
                   {[2, 4, 6].map((c) => (
-                    <button
+                    <button aria-pressed={secondaryFrameCount === c} data-choice onKeyDown={navigateChoices}
                       key={c}
                       className={`motion-option ${secondaryFrameCount === c ? 'active' : ''}`}
                       onClick={() => setSecondaryFrameCount(c)}
@@ -674,7 +675,7 @@ export function MotionPanel() {
               <div className="motion-field">
                 <label className="motion-label">Phase offset</label>
                 <div className="motion-strength-row">
-                  <input
+                  <input aria-label="Secondary phase offset"
                     type="range"
                     min={0}
                     max={6.28}
@@ -745,13 +746,13 @@ export function MotionPanel() {
             <>
               {/* --- Locomotion Config --- */}
               <div className="motion-mode-toggle motion-sub-toggle">
-                <button
+                <button aria-pressed={!useTemplate} data-choice onKeyDown={navigateChoices}
                   className={`motion-mode-btn ${!useTemplate ? 'active' : ''}`}
                   onClick={() => setUseTemplate(false)}
                 >
                   Manual
                 </button>
-                <button
+                <button aria-pressed={useTemplate} data-choice onKeyDown={navigateChoices}
                   className={`motion-mode-btn ${useTemplate ? 'active' : ''}`}
                   onClick={() => setUseTemplate(true)}
                 >
@@ -763,7 +764,7 @@ export function MotionPanel() {
                 <>
                   <div className="motion-field">
                     <label className="motion-label">Template</label>
-                    <select
+                    <select aria-label="Motion template"
                       className="motion-template-select"
                       value={selectedTemplateId}
                       onChange={(e) => setSelectedTemplateId(e.target.value as MotionTemplateId)}
@@ -801,7 +802,7 @@ export function MotionPanel() {
                   <label className="motion-label">Intent</label>
                   <div className="motion-btn-group">
                     {INTENTS.map((i) => (
-                      <button
+                      <button aria-pressed={intent === i.id} data-choice onKeyDown={navigateChoices}
                         key={i.id}
                         className={`motion-option ${intent === i.id ? 'active' : ''}`}
                         onClick={() => setIntent(i.id)}
@@ -816,14 +817,14 @@ export function MotionPanel() {
               <div className="motion-field">
                 <label className="motion-label">Direction</label>
                 <div className="motion-btn-group">
-                  <button
+                  <button aria-pressed={direction === null} data-choice onKeyDown={navigateChoices}
                     className={`motion-option ${direction === null ? 'active' : ''}`}
                     onClick={() => setDirection(null)}
                   >
                     None
                   </button>
                   {DIRECTIONS.map((d) => (
-                    <button
+                    <button aria-pressed={direction === d.id} data-choice onKeyDown={navigateChoices}
                       key={d.id}
                       className={`motion-option ${direction === d.id ? 'active' : ''}`}
                       onClick={() => setDirection(d.id)}
@@ -838,7 +839,7 @@ export function MotionPanel() {
                 <label className="motion-label">Frames</label>
                 <div className="motion-btn-group">
                   {FRAME_COUNTS.map((c) => (
-                    <button
+                    <button aria-pressed={outputFrameCount === c} data-choice onKeyDown={navigateChoices}
                       key={c}
                       className={`motion-option ${outputFrameCount === c ? 'active' : ''}`}
                       onClick={() => setOutputFrameCount(c)}

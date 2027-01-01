@@ -1,3 +1,4 @@
+import { navigateChoices } from '../lib/editorKeys';
 import { useCallback, useEffect, useState } from 'react';
 import { invoke } from '@tauri-apps/api/core';
 import type { MotionPresetSummary, PresetApplyResult, PresetCompatibility, BatchApplyResult, PresetApplyOverrides, PresetPreviewResult } from '@glyphstudio/domain';
@@ -197,6 +198,7 @@ export function PresetPanel() {
   return (
     <div className="preset-panel">
       <div className="preset-header" onClick={() => setExpanded(!expanded)}>
+        <button type="button" className="row-select" aria-label="Presets" aria-expanded={expanded} />
         <span className="preset-title">Presets</span>
         <span className="preset-count">{presets.length}</span>
         <span className="preset-toggle">{expanded ? '\u25BC' : '\u25B6'}</span>
@@ -207,19 +209,19 @@ export function PresetPanel() {
           {/* Batch scope selector */}
           {frames.length > 1 && (
             <div className="preset-scope-bar">
-              <button
+              <button aria-pressed={applyScope === 'current'} data-choice onKeyDown={navigateChoices}
                 className={`preset-scope-btn ${applyScope === 'current' ? 'active' : ''}`}
                 onClick={() => setApplyScope('current')}
               >
                 Current
               </button>
-              <button
+              <button aria-pressed={applyScope === 'span'} data-choice onKeyDown={navigateChoices}
                 className={`preset-scope-btn ${applyScope === 'span' ? 'active' : ''}`}
                 onClick={() => setApplyScope('span')}
               >
                 Span
               </button>
-              <button
+              <button aria-pressed={applyScope === 'all'} data-choice onKeyDown={navigateChoices}
                 className={`preset-scope-btn ${applyScope === 'all' ? 'active' : ''}`}
                 onClick={() => setApplyScope('all')}
               >
@@ -258,7 +260,7 @@ export function PresetPanel() {
 
           {/* Override controls */}
           <div className="preset-overrides-toggle">
-            <button
+            <button aria-expanded={showOverrides}
               className={`preset-scope-btn ${showOverrides ? 'active' : ''}`}
               onClick={() => setShowOverrides(!showOverrides)}
             >
@@ -277,7 +279,7 @@ export function PresetPanel() {
             <div className="preset-overrides-body">
               <div className="preset-override-row">
                 <label className="preset-override-label">Strength</label>
-                <input
+                <input aria-label="Strength override"
                   type="range"
                   min={0.1}
                   max={2.0}
@@ -292,7 +294,7 @@ export function PresetPanel() {
               </div>
               <div className="preset-override-row">
                 <label className="preset-override-label">Direction</label>
-                <select
+                <select aria-label="Direction override"
                   className="preset-override-select"
                   value={ovDirection ?? ''}
                   onChange={(e) => setOvDirection(e.target.value || null)}
@@ -306,7 +308,7 @@ export function PresetPanel() {
               </div>
               <div className="preset-override-row">
                 <label className="preset-override-label">Phase</label>
-                <input
+                <input aria-label="Phase offset"
                   type="range"
                   min={0}
                   max={6.28}
@@ -325,7 +327,7 @@ export function PresetPanel() {
           {/* Filter/search */}
           {presets.length > 0 && (
             <div className="preset-filter-bar">
-              <select
+              <select aria-label="Filter presets by kind"
                 className="preset-kind-filter"
                 value={kindFilter}
                 onChange={(e) => setKindFilter(e.target.value as any)}
@@ -334,7 +336,7 @@ export function PresetPanel() {
                 <option value="locomotion">Locomotion</option>
                 <option value="secondary_motion">Secondary</option>
               </select>
-              <input
+              <input aria-label="Search presets"
                 type="text"
                 className="preset-search-input"
                 placeholder="Search..."

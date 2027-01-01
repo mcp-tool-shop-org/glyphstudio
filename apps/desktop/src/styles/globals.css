@@ -85,6 +85,22 @@ body,
 }
 
 /* A dark inner edge separates the ring from light buttons and canvas artwork. */
+/* Row selection is a separate button so nested inputs and actions retain
+   their own semantics. Its native click bubbles to the existing row handler. */
+button.row-select {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+  clip-path: inset(50%);
+}
+
+:has(> button.row-select:focus-visible) {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+}
+
 :focus-visible {
   outline: 2px solid var(--focus-ring);
   outline-offset: 2px;

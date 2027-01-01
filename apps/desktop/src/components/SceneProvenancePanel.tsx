@@ -182,6 +182,7 @@ export function SceneProvenancePanel() {
                 onClick={() => handleRowClick(entry.sequence)}
                 data-sequence={entry.sequence}
               >
+                <button type="button" className="row-select" aria-label={'Select ' + entry.label} aria-pressed={isSelected} />
                 <div className="scene-provenance-row-primary">
                   <span className="scene-provenance-label">{entry.label}</span>
                   <span className="scene-provenance-time">{formatTime(entry.timestamp)}</span>

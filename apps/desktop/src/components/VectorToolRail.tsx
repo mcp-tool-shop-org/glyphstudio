@@ -1,3 +1,4 @@
+import { navigateChoices } from '../lib/editorKeys';
 import { useState, useCallback } from 'react';
 import type { VectorToolId } from './VectorCanvas';
 import type { Rgba } from '@glyphstudio/domain';
@@ -56,7 +57,7 @@ export function VectorToolRail({
     <aside className="tool-rail vector-tool-rail" onKeyDown={handleKeyDown} tabIndex={0}>
       <div className="tool-rail-section">
         {VECTOR_TOOLS.map((tool) => (
-          <button
+          <button aria-pressed={activeTool === tool.id} data-choice onKeyDown={navigateChoices}
             key={tool.id}
             className={`tool-btn ${activeTool === tool.id ? 'active' : ''} vector-tool`}
             title={tool.title}
@@ -83,7 +84,7 @@ export function VectorToolRail({
           Fill
         </label>
         {fillEnabled && fillColor && (
-          <input
+          <input aria-label="Fill color"
             type="color"
             className="vector-color-input"
             value={rgbaToHex(fillColor)}
@@ -108,14 +109,14 @@ export function VectorToolRail({
         </label>
         {strokeEnabled && strokeColor && (
           <>
-            <input
+            <input aria-label="Stroke color"
               type="color"
               className="vector-color-input"
               value={rgbaToHex(strokeColor)}
               onChange={(e) => onStrokeChange(hexToRgba(e.target.value, strokeColor[3]))}
               title="Stroke color"
             />
-            <input
+            <input aria-label="Stroke width"
               type="range"
               className="vector-stroke-slider"
               min={1}

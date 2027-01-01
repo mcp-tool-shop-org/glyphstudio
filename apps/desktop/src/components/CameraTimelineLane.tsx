@@ -334,6 +334,7 @@ function CamShotBar({
       onBlur={() => setFocused(false)}
       tabIndex={-1}
     >
+      <button type="button" className="row-select" aria-label={'Select ' + shot.name} aria-pressed={isSelected} />
       <span className="cam-lane-shot-badge">{interpBadge}</span>
       <span className="cam-lane-shot-label">{shot.name}</span>
       {isLast && endLabel && (
@@ -392,6 +393,7 @@ function CamMarker({
       onBlur={() => setFocused(false)}
       tabIndex={-1}
     >
+      <button type="button" className="row-select" aria-label={'Select ' + label} aria-pressed={isSelected} />
       {showCard && (
         <div className="cam-hover-card" role="tooltip" data-testid={`marker-card-${marker.tick}`}>
           <div className="cam-hover-card-title">{label}</div>

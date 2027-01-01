@@ -1,3 +1,4 @@
+import { renameKey } from '../lib/editorKeys';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useSpriteEditorStore } from '@glyphstudio/state';
 import {
@@ -109,10 +110,11 @@ function PartRow({
       onClick={onSelect}
       data-testid={`parts-item-${part.id}`}
     >
+      <button type="button" className="row-select" aria-label={'Select ' + part.name} aria-pressed={isActive} />
       <PartThumbnail part={part} />
       <div className="parts-item-info">
         {editing ? (
-          <input
+          <input aria-label="Part name"
             className="parts-item-name-input"
             value={draft}
             autoFocus
@@ -126,7 +128,7 @@ function PartRow({
             data-testid={`parts-name-input-${part.id}`}
           />
         ) : (
-          <span
+          <span role="button" tabIndex={0} aria-label={'Rename ' + part.name} onKeyDown={renameKey}
             className="parts-item-name"
             onDoubleClick={(e) => { e.stopPropagation(); startRename(); }}
             data-testid={`parts-name-${part.id}`}

@@ -1,3 +1,4 @@
+import { navigateChoices } from '../lib/editorKeys';
 import { useState, useEffect, useCallback } from 'react';
 import { invoke } from '@tauri-apps/api/core';
 import { open } from '@tauri-apps/plugin-dialog';
@@ -70,7 +71,7 @@ function CreateForm({ onRun }: { onRun: (wfId: string, inputs: WorkflowInputs) =
       </div>
       <div className="ph-size-presets" data-testid="size-presets">
         {SIZE_PRESETS.map((p) => (
-          <button
+          <button aria-pressed={width === p.w && height === p.h}
             key={p.label}
             className={`ph-preset-btn${width === p.w && height === p.h ? ' active' : ''}`}
             onClick={() => { setWidth(p.w); setHeight(p.h); }}
@@ -82,8 +83,8 @@ function CreateForm({ onRun }: { onRun: (wfId: string, inputs: WorkflowInputs) =
         ))}
       </div>
       <div className="ph-mode-toggle" data-testid="create-mode-toggle">
-        <button className={mode === 'static' ? 'active' : ''} onClick={() => setMode('static')}>Static</button>
-        <button className={mode === 'animation' ? 'active' : ''} onClick={() => setMode('animation')}>Animation</button>
+        <button aria-pressed={mode === 'static'} className={mode === 'static' ? 'active' : ''} onClick={() => setMode('static')}>Static</button>
+        <button aria-pressed={mode === 'animation'} className={mode === 'animation' ? 'active' : ''} onClick={() => setMode('animation')}>Animation</button>
       </div>
       {mode === 'animation' && (
         <div className="ph-field-row">
@@ -350,7 +351,7 @@ export function ProjectHome({ onEnterWorkspace }: ProjectHomeProps) {
 
             {/* Start mode tabs */}
             <div className="ph-start-tabs" data-testid="start-tabs">
-              <button
+              <button aria-pressed={startMode === 'blank'} data-choice onKeyDown={navigateChoices}
                 className={`ph-start-tab${startMode === 'blank' ? ' active' : ''}`}
                 onClick={() => setStartMode('blank')}
                 data-testid="start-tab-blank"
@@ -358,7 +359,7 @@ export function ProjectHome({ onEnterWorkspace }: ProjectHomeProps) {
                 Blank
               </button>
               {hasTemplates && (
-                <button
+                <button aria-pressed={startMode === 'template'} data-choice onKeyDown={navigateChoices}
                   className={`ph-start-tab${startMode === 'template' ? ' active' : ''}`}
                   onClick={() => setStartMode('template')}
                   data-testid="start-tab-template"
@@ -367,7 +368,7 @@ export function ProjectHome({ onEnterWorkspace }: ProjectHomeProps) {
                 </button>
               )}
               {hasPacks && (
-                <button
+                <button aria-pressed={startMode === 'pack'} data-choice onKeyDown={navigateChoices}
                   className={`ph-start-tab${startMode === 'pack' ? ' active' : ''}`}
                   onClick={() => setStartMode('pack')}
                   data-testid="start-tab-pack"

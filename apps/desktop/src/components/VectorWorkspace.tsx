@@ -104,7 +104,7 @@ export function VectorWorkspace() {
           <span>Risk Overlay</span>
         </label>
         {overlayEnabled && activeProfiles.length > 0 && (
-          <select
+          <select aria-label="Overlay profile"
             className="collapse-overlay-profile-select"
             value={overlayProfileId}
             onChange={(e) => setOverlayProfileId(e.target.value)}

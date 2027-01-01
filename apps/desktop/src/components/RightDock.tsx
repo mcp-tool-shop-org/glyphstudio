@@ -1,3 +1,4 @@
+import { navigateChoices } from '../lib/editorKeys';
 import React, { Suspense, useEffect, useRef, useState } from 'react';
 import type { WorkspaceMode } from '@glyphstudio/domain';
 
@@ -146,7 +147,7 @@ export function RightDock({ activeMode }: RightDockProps) {
     <aside className="right-dock">
       <div className="dock-tabs">
         {visibleTabs.map((tab, i) => (
-          <button
+          <button aria-pressed={activeTab === i} data-choice onKeyDown={navigateChoices}
             key={tab}
             className={`dock-tab ${activeTab === i ? 'active' : ''}`}
             onClick={() => handleTabClick(activeMode, i)}
@@ -170,7 +171,7 @@ export function RightDock({ activeMode }: RightDockProps) {
                 {overflowTabs.map((tab, i) => {
                   const globalIndex = TAB_OVERFLOW_THRESHOLD + i;
                   return (
-                    <button
+                    <button aria-pressed={activeTab === globalIndex} data-choice onKeyDown={navigateChoices}
                       key={tab}
                       className={`dock-overflow-item ${activeTab === globalIndex ? 'active' : ''}`}
                       onClick={() => handleTabClick(activeMode, globalIndex)}

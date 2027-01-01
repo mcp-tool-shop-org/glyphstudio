@@ -301,7 +301,7 @@ export function AnchorPanel() {
     <div className="anchor-panel">
       <div className="anchor-panel-header">
         <span className="anchor-panel-title">Anchors</span>
-        <button
+        <button aria-pressed={overlayVisible}
           className={`anchor-overlay-toggle ${overlayVisible ? 'active' : ''}`}
           onClick={toggleOverlay}
           title={overlayVisible ? 'Hide anchor overlay' : 'Show anchor overlay'}
@@ -311,7 +311,7 @@ export function AnchorPanel() {
       </div>
 
       <div className="anchor-create-row">
-        <select
+        <select aria-label="Anchor kind"
           className="anchor-kind-select"
           value={newKind}
           onChange={(e) => setNewKind(e.target.value as AnchorKind)}
@@ -334,12 +334,13 @@ export function AnchorPanel() {
             className={`anchor-item ${selectedAnchorId === a.id ? 'selected' : ''}`}
             onClick={() => selectAnchor(selectedAnchorId === a.id ? null : a.id)}
           >
+            <button type="button" className="row-select" aria-label={'Select ' + a.name} aria-pressed={selectedAnchorId === a.id} />
             <span
               className="anchor-kind-dot"
               style={{ background: ANCHOR_KIND_COLORS[a.kind] }}
               title={ANCHOR_KIND_LABELS[a.kind]}
             />
-            <input
+            <input aria-label="Anchor name"
               className="anchor-name-input"
               value={a.name}
               onChange={(e) => handleRename(a.id, e.target.value)}
@@ -397,7 +398,7 @@ export function AnchorPanel() {
         <div className="anchor-hierarchy-area">
           <div className="anchor-hierarchy-row">
             <label className="anchor-hierarchy-label">Parent:</label>
-            <select
+            <select aria-label="Parent anchor"
               className="anchor-parent-select"
               value={selectedAnchor.parentName ?? ''}
               onChange={(e) => handleSetParent(selectedAnchor.id, e.target.value || null)}
@@ -410,7 +411,7 @@ export function AnchorPanel() {
           </div>
           <div className="anchor-hierarchy-row">
             <label className="anchor-hierarchy-label">Falloff:</label>
-            <input
+            <input aria-label="Falloff weight"
               type="range"
               min={0.1}
               max={3.0}
@@ -428,7 +429,7 @@ export function AnchorPanel() {
         <div className="anchor-propagate-area">
           <div className="anchor-propagate-header">
             <span className="anchor-propagate-label">Propagate</span>
-            <select
+            <select aria-label="Propagation conflict policy"
               className="anchor-conflict-select"
               value={conflictPolicy}
               onChange={(e) => setConflictPolicy(e.target.value as AnchorConflictPolicy)}
