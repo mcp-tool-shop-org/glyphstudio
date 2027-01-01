@@ -1,7 +1,7 @@
 /**
  * TransformBar — context-sensitive toolbar for selection transforms.
  *
- * Appears when `isTransforming` is true. Provides flip/rotate buttons
+ * Appears when `isTransforming` is true. Provides nudge, flip and rotate buttons
  * and commit/cancel actions. All transforms call existing Tauri
  * commands — no duplicate logic.
  */
@@ -25,6 +25,13 @@ interface TransformResult {
   frame: CanvasFrameData;
 }
 
+const NUDGES = [
+  { direction: 'left', symbol: '←', dx: -1, dy: 0 },
+  { direction: 'up', symbol: '↑', dx: 0, dy: -1 },
+  { direction: 'down', symbol: '↓', dx: 0, dy: 1 },
+  { direction: 'right', symbol: '→', dx: 1, dy: 0 },
+] as const;
+
 export function TransformBar() {
   const isTransforming = useSelectionStore((s) => s.isTransforming);
   const transformPreview = useSelectionStore((s) => s.transformPreview);
@@ -35,10 +42,18 @@ export function TransformBar() {
   const markDirty = useProjectStore((s) => s.markDirty);
   const [error, setError] = useState('');
 
-  const applyTransform = useCallback(async (command: string) => {
+  const [applying, setApplying] = useState(false);
+  const applyTransform = useCallback(async (command: string, delta?: { dx: number; dy: number }) => {
+    if (applying) return;
+    const preview = useSelectionStore.getState().transformPreview;
+    setApplying(true);
     setError('');
     try {
-      const result = await invoke<TransformResult>(command);
+      const result = delta
+        ? await invoke<TransformResult>(command, delta)
+        : await invoke<TransformResult>(command);
+      // A drag, keyboard action or cancellation may have replaced this preview.
+      if (useSelectionStore.getState().transformPreview !== preview) return;
       setTransform({
         sourceX: result.sourceX,
         sourceY: result.sourceY,
@@ -48,11 +63,14 @@ export function TransformBar() {
         offsetY: result.offsetY,
         payloadData: result.payloadData,
       });
-      setLastTransformCommand(command);
+      // Repeat-last-transform only supports commands without arguments.
+      if (!delta) setLastTransformCommand(command);
     } catch (err) {
-      setError(String(err));
+      if (useSelectionStore.getState().transformPreview === preview) setError(String(err));
+    } finally {
+      setApplying(false);
     }
-  }, [setTransform, setLastTransformCommand]);
+  }, [applying, setTransform, setLastTransformCommand]);
 
   const handleCommit = useCallback(async () => {
     setError('');
@@ -98,9 +116,29 @@ export function TransformBar() {
           </span>
         </div>
       )}
+      <div className="transform-bar-actions" role="group" aria-label="Move selection">
+        {NUDGES.map(({ direction, symbol, dx, dy }) => (
+          <button
+            key={direction}
+            type="button"
+            className="transform-bar-btn transform-bar-nudge"
+            aria-label={`Move selection ${direction} one pixel`}
+            aria-disabled={applying}
+            title={`Move ${direction} 1 px`}
+            onKeyDown={(event) => {
+              // Keep native button activation out of Canvas's global shortcuts.
+              if (event.key === 'Enter' || event.key === ' ') event.stopPropagation();
+            }}
+            onClick={() => applyTransform('nudge_selection', { dx, dy })}
+          >
+            {symbol}
+          </button>
+        ))}
+      </div>
       <div className="transform-bar-actions">
         <button
           className="transform-bar-btn"
+          aria-disabled={applying}
           onClick={() => applyTransform('flip_selection_horizontal')}
           title="Flip horizontal (H)"
         >
@@ -108,6 +146,7 @@ export function TransformBar() {
         </button>
         <button
           className="transform-bar-btn"
+          aria-disabled={applying}
           onClick={() => applyTransform('flip_selection_vertical')}
           title="Flip vertical (V)"
         >
@@ -116,6 +155,7 @@ export function TransformBar() {
         <span className="transform-bar-sep" />
         <button
           className="transform-bar-btn"
+          aria-disabled={applying}
           onClick={() => applyTransform('rotate_selection_90_cw')}
           title="Rotate 90\u00b0 CW (R)"
         >
@@ -123,6 +163,7 @@ export function TransformBar() {
         </button>
         <button
           className="transform-bar-btn"
+          aria-disabled={applying}
           onClick={() => applyTransform('rotate_selection_90_ccw')}
           title="Rotate 90\u00b0 CCW (Shift+R)"
         >

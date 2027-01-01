@@ -1,7 +1,9 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { renderHook, act } from '@testing-library/react';
 import { useCanvasPointerHandlers } from './useCanvasPointerHandlers';
-import { useSelectionStore } from '@glyphstudio/state';
+import { useCanvasViewStore, useSelectionStore, useToolStore } from '@glyphstudio/state';
+import { invoke } from '@tauri-apps/api/core';
+import { useCanvasFrameStore } from './canvasFrameStore';
 
 // Tauri invoke is mocked globally in setup
 vi.mock('@tauri-apps/api/core', () => ({
@@ -30,6 +32,50 @@ describe('useCanvasPointerHandlers', () => {
       selectionMode: 'replace',
       isFloating: false,
     });
+  });
+
+  it.each([true, false])('only drags while held when release before native reply is %s', async (quickTap) => {
+    const canvasRef = makeCanvasRef();
+    const renderRef = makeRenderRef();
+    const frame = {
+      width: 16, height: 16, data: [], layers: [], activeLayerId: null,
+      canUndo: false, canRedo: false, undoDepth: 0, redoDepth: 0,
+    };
+    useCanvasFrameStore.setState({ frame });
+    useCanvasViewStore.setState({ zoom: 1, panX: 0, panY: 0 });
+    useToolStore.setState({ activeTool: 'move' });
+    useSelectionStore.getState().setSelection({ x: 6, y: 6, width: 4, height: 4 });
+    const { result } = renderHook(() => useCanvasPointerHandlers({ canvasRef, renderRef }));
+    const event = (clientX: number) => ({
+      button: 0, pointerId: 7, clientX, clientY: 100,
+    } as React.PointerEvent);
+    const mocked = vi.mocked(invoke);
+    mocked.mockClear();
+    let finish!: () => void;
+    const pending = new Promise<void>(resolve => { finish = resolve; });
+    mocked.mockImplementationOnce(async () => {
+      await pending;
+      return { sourceX: 6, sourceY: 6, payloadWidth: 4, payloadHeight: 4,
+        offsetX: 0, offsetY: 0, payloadData: [], frame };
+    });
+
+    await act(async () => {
+      const start = result.current.handlePointerDown(event(100));
+      expect(canvasRef.current.setPointerCapture).toHaveBeenCalledWith(7);
+      if (quickTap) await result.current.handlePointerUp();
+      finish();
+      await start;
+    });
+    expect(useSelectionStore.getState().isTransforming).toBe(true);
+    act(() => { result.current.handlePointerMove(event(103)); });
+    if (quickTap) {
+      expect(mocked).not.toHaveBeenCalledWith('set_selection_offset', expect.anything());
+      expect(useSelectionStore.getState().transformPreview?.offsetX).toBe(0);
+    } else {
+      expect(mocked).toHaveBeenCalledWith('set_selection_offset', { offsetX: 3, offsetY: 0 });
+      expect(useSelectionStore.getState().transformPreview?.offsetX).toBe(3);
+      await act(async () => { await result.current.handlePointerUp(); });
+    }
   });
 
   it('mounts and returns expected shape', () => {

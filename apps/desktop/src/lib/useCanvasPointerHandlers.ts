@@ -228,14 +228,19 @@ export function useCanvasPointerHandlers({
           const sel = selState.selectionBounds;
           if (sel && pixel.x >= sel.x && pixel.x < sel.x + sel.width && pixel.y >= sel.y && pixel.y < sel.y + sel.height) {
             try {
+              // Capture while the pointer is down. A quick tap can end before IPC returns.
+              canvas.setPointerCapture(e.pointerId);
+              isTransformDraggingRef.current = true;
+              transformDragStartRef.current = { x: pixel.x, y: pixel.y, offsetX: 0, offsetY: 0 };
               const result = await invoke<{ sourceX: number; sourceY: number; payloadWidth: number; payloadHeight: number; offsetX: number; offsetY: number; payloadData: number[]; frame: CanvasFrameData }>('begin_selection_transform');
               setFrame(result.frame);
               syncLayersFromFrame(result.frame);
               setTransform({ sourceX: result.sourceX, sourceY: result.sourceY, payloadWidth: result.payloadWidth, payloadHeight: result.payloadHeight, offsetX: result.offsetX, offsetY: result.offsetY, payloadData: result.payloadData });
-              isTransformDraggingRef.current = true;
-              transformDragStartRef.current = { x: pixel.x, y: pixel.y, offsetX: 0, offsetY: 0 };
-              canvas.setPointerCapture(e.pointerId);
-            } catch (err) { console.error('begin_selection_transform failed:', err); }
+            } catch (err) {
+              isTransformDraggingRef.current = false;
+              transformDragStartRef.current = null;
+              console.error('begin_selection_transform failed:', err);
+            }
             return;
           }
         }
