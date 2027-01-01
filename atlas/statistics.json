@@ -84,7 +84,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "desktop",
-      "qualifyingSourceCommits": 3,
+      "qualifyingSourceCommits": 14,
       "rebaseline": null
     },
     {
@@ -185,7 +185,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "mcp-sprite-server",
-      "qualifyingSourceCommits": 4,
+      "qualifyingSourceCommits": 5,
       "rebaseline": null
     },
     {
@@ -249,7 +249,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "site",
-      "qualifyingSourceCommits": 1,
+      "qualifyingSourceCommits": 2,
       "rebaseline": null
     },
     {
@@ -268,7 +268,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "state",
-      "qualifyingSourceCommits": 0,
+      "qualifyingSourceCommits": 2,
       "rebaseline": null
     }
   ],
@@ -281,14 +281,24 @@
         "path": ".github/dependabot.yml"
       },
       {
-        "commits": 17,
-        "lines": 353,
+        "commits": 1,
+        "lines": 86,
+        "path": ".github/scripts/build-submission.sh"
+      },
+      {
+        "commits": 19,
+        "lines": 386,
         "path": ".github/workflows/ci.yml"
       },
       {
-        "commits": 1,
-        "lines": 4,
+        "commits": 2,
+        "lines": 107,
         "path": ".github/workflows/dogfood.yml"
+      },
+      {
+        "commits": 1,
+        "lines": 26,
+        "path": ".github/workflows/handbook.yml"
       },
       {
         "commits": 1,
@@ -307,7 +317,7 @@
       },
       {
         "commits": 4,
-        "lines": 48,
+        "lines": 51,
         "path": "CHANGELOG.md"
       },
       {
@@ -392,22 +402,52 @@
       },
       {
         "commits": 1,
+        "lines": 26,
+        "path": "apps/desktop/src-tauri/src/commands/anchor.rs"
+      },
+      {
+        "commits": 1,
         "lines": 2,
         "path": "apps/desktop/src-tauri/src/commands/asset.rs"
       },
       {
-        "commits": 1,
-        "lines": 2,
+        "commits": 2,
+        "lines": 38,
         "path": "apps/desktop/src-tauri/src/commands/bundle.rs"
       },
       {
+        "commits": 3,
+        "lines": 52,
+        "path": "apps/desktop/src-tauri/src/commands/canvas.rs"
+      },
+      {
         "commits": 1,
-        "lines": 2,
+        "lines": 16,
+        "path": "apps/desktop/src-tauri/src/commands/clip.rs"
+      },
+      {
+        "commits": 2,
+        "lines": 112,
         "path": "apps/desktop/src-tauri/src/commands/export.rs"
       },
       {
         "commits": 1,
+        "lines": 16,
+        "path": "apps/desktop/src-tauri/src/commands/mod.rs"
+      },
+      {
+        "commits": 1,
         "lines": 6,
+        "path": "apps/desktop/src-tauri/src/commands/motion.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 6,
+        "path": "apps/desktop/src-tauri/src/commands/preset.rs"
+      },
+      {
+        "commits": 3,
+        "lines": 251,
         "path": "apps/desktop/src-tauri/src/commands/project.rs"
       },
       {
@@ -417,18 +457,63 @@
       },
       {
         "commits": 1,
+        "lines": 15,
+        "path": "apps/desktop/src-tauri/src/commands/selection.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 6,
+        "path": "apps/desktop/src-tauri/src/commands/slice.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 61,
+        "path": "apps/desktop/src-tauri/src/commands/timeline.rs"
+      },
+      {
+        "commits": 3,
+        "lines": 199,
+        "path": "apps/desktop/src-tauri/src/engine/canvas_state.rs"
+      },
+      {
+        "commits": 1,
         "lines": 2,
         "path": "apps/desktop/src-tauri/src/engine/scene.rs"
       },
       {
-        "commits": 1,
-        "lines": 1,
+        "commits": 4,
+        "lines": 5,
         "path": "apps/desktop/src-tauri/src/lib.rs"
       },
       {
+        "commits": 2,
+        "lines": 34,
+        "path": "apps/desktop/src-tauri/src/persistence/autosave.rs"
+      },
+      {
         "commits": 1,
-        "lines": 2,
+        "lines": 1,
+        "path": "apps/desktop/src-tauri/src/persistence/mod.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 59,
+        "path": "apps/desktop/src-tauri/src/persistence/names.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 24,
+        "path": "apps/desktop/src-tauri/src/persistence/preset_io.rs"
+      },
+      {
+        "commits": 3,
+        "lines": 7,
         "path": "apps/desktop/src-tauri/src/persistence/project_io.rs"
+      },
+      {
+        "commits": 2,
+        "lines": 14,
+        "path": "apps/desktop/src-tauri/src/persistence/recovery.rs"
       },
       {
         "commits": 1,
@@ -436,8 +521,8 @@
         "path": "apps/desktop/src-tauri/src/time.rs"
       },
       {
-        "commits": 4,
-        "lines": 8,
+        "commits": 5,
+        "lines": 23,
         "path": "apps/desktop/src-tauri/tauri.conf.json"
       },
       {
@@ -447,8 +532,53 @@
       },
       {
         "commits": 1,
+        "lines": 13,
+        "path": "apps/desktop/src/app/AppShell.tsx"
+      },
+      {
+        "commits": 1,
+        "lines": 8,
+        "path": "apps/desktop/src/components/AISettingsPanel.tsx"
+      },
+      {
+        "commits": 2,
+        "lines": 9,
+        "path": "apps/desktop/src/components/AnalysisPanel.tsx"
+      },
+      {
+        "commits": 2,
+        "lines": 19,
+        "path": "apps/desktop/src/components/AnchorPanel.tsx"
+      },
+      {
+        "commits": 1,
+        "lines": 12,
+        "path": "apps/desktop/src/components/AssetBrowserPanel.test.tsx"
+      },
+      {
+        "commits": 3,
+        "lines": 38,
+        "path": "apps/desktop/src/components/AssetBrowserPanel.tsx"
+      },
+      {
+        "commits": 1,
         "lines": 7,
         "path": "apps/desktop/src/components/BottomDock.test.tsx"
+      },
+      {
+        "commits": 2,
+        "lines": 44,
+        "path": "apps/desktop/src/components/BottomDock.tsx"
+      },
+      {
+        "commits": 2,
+        "lines": 14,
+        "path": "apps/desktop/src/components/CameraKeyframePanel.tsx"
+      },
+      {
+        "commits": 1,
+        "lines": 2,
+        "path": "apps/desktop/src/components/CameraTimelineLane.tsx"
       },
       {
         "commits": 1,
@@ -456,24 +586,109 @@
         "path": "apps/desktop/src/components/Canvas.test.tsx"
       },
       {
+        "commits": 2,
+        "lines": 18,
+        "path": "apps/desktop/src/components/Canvas.tsx"
+      },
+      {
         "commits": 1,
-        "lines": 7,
-        "path": "apps/desktop/src/components/ExportPreviewPanel.test.tsx"
+        "lines": 14,
+        "path": "apps/desktop/src/components/CharacterBuilderPanel.test.tsx"
+      },
+      {
+        "commits": 3,
+        "lines": 13,
+        "path": "apps/desktop/src/components/CharacterBuilderPanel.tsx"
+      },
+      {
+        "commits": 1,
+        "lines": 11,
+        "path": "apps/desktop/src/components/ClipPanel.tsx"
       },
       {
         "commits": 1,
         "lines": 4,
+        "path": "apps/desktop/src/components/ColorPickerPopover.tsx"
+      },
+      {
+        "commits": 1,
+        "lines": 6,
+        "path": "apps/desktop/src/components/ComfyUIGeneratePanel.tsx"
+      },
+      {
+        "commits": 3,
+        "lines": 9,
+        "path": "apps/desktop/src/components/CopilotPanel.tsx"
+      },
+      {
+        "commits": 2,
+        "lines": 29,
+        "path": "apps/desktop/src/components/ExportPreviewPanel.test.tsx"
+      },
+      {
+        "commits": 3,
+        "lines": 57,
+        "path": "apps/desktop/src/components/ExportPreviewPanel.tsx"
+      },
+      {
+        "commits": 2,
+        "lines": 16,
+        "path": "apps/desktop/src/components/LayerPanel.test.tsx"
+      },
+      {
+        "commits": 2,
+        "lines": 19,
+        "path": "apps/desktop/src/components/LayerPanel.tsx"
+      },
+      {
+        "commits": 2,
+        "lines": 14,
         "path": "apps/desktop/src/components/LibraryPanel.tsx"
       },
       {
         "commits": 1,
-        "lines": 23,
-        "path": "apps/desktop/src/components/OutputPresetsPanel.test.tsx"
+        "lines": 19,
+        "path": "apps/desktop/src/components/LiveStatus.tsx"
       },
       {
         "commits": 1,
-        "lines": 2,
+        "lines": 7,
+        "path": "apps/desktop/src/components/MotionPanel.test.tsx"
+      },
+      {
+        "commits": 3,
+        "lines": 51,
+        "path": "apps/desktop/src/components/MotionPanel.tsx"
+      },
+      {
+        "commits": 2,
+        "lines": 28,
+        "path": "apps/desktop/src/components/OutputPresetsPanel.test.tsx"
+      },
+      {
+        "commits": 2,
+        "lines": 23,
         "path": "apps/desktop/src/components/OutputPresetsPanel.tsx"
+      },
+      {
+        "commits": 1,
+        "lines": 12,
+        "path": "apps/desktop/src/components/PalettePropsPanel.tsx"
+      },
+      {
+        "commits": 1,
+        "lines": 6,
+        "path": "apps/desktop/src/components/PaletteSetsPanel.tsx"
+      },
+      {
+        "commits": 1,
+        "lines": 6,
+        "path": "apps/desktop/src/components/PartsPanel.tsx"
+      },
+      {
+        "commits": 2,
+        "lines": 24,
+        "path": "apps/desktop/src/components/PresetPanel.tsx"
       },
       {
         "commits": 1,
@@ -481,9 +696,19 @@
         "path": "apps/desktop/src/components/ProjectHome.test.tsx"
       },
       {
+        "commits": 2,
+        "lines": 15,
+        "path": "apps/desktop/src/components/ProjectHome.tsx"
+      },
+      {
         "commits": 1,
         "lines": 2,
-        "path": "apps/desktop/src/components/ProjectHome.tsx"
+        "path": "apps/desktop/src/components/RecoveryPrompt.tsx"
+      },
+      {
+        "commits": 2,
+        "lines": 5,
+        "path": "apps/desktop/src/components/ReferencePanel.tsx"
       },
       {
         "commits": 1,
@@ -491,14 +716,224 @@
         "path": "apps/desktop/src/components/RightDock.test.tsx"
       },
       {
-        "commits": 1,
-        "lines": 18,
-        "path": "apps/desktop/src/components/SliceManagerPanel.test.tsx"
+        "commits": 2,
+        "lines": 8,
+        "path": "apps/desktop/src/components/RightDock.tsx"
       },
       {
         "commits": 1,
         "lines": 2,
+        "path": "apps/desktop/src/components/SandboxPanel.test.tsx"
+      },
+      {
+        "commits": 2,
+        "lines": 30,
+        "path": "apps/desktop/src/components/SandboxPanel.tsx"
+      },
+      {
+        "commits": 1,
+        "lines": 4,
+        "path": "apps/desktop/src/components/SceneCanvas.tsx"
+      },
+      {
+        "commits": 1,
+        "lines": 2,
+        "path": "apps/desktop/src/components/SceneInstancesPanel.test.tsx"
+      },
+      {
+        "commits": 3,
+        "lines": 33,
+        "path": "apps/desktop/src/components/SceneInstancesPanel.tsx"
+      },
+      {
+        "commits": 1,
+        "lines": 40,
+        "path": "apps/desktop/src/components/ScenePlaybackControls.test.tsx"
+      },
+      {
+        "commits": 2,
+        "lines": 25,
+        "path": "apps/desktop/src/components/ScenePlaybackControls.tsx"
+      },
+      {
+        "commits": 2,
+        "lines": 11,
+        "path": "apps/desktop/src/components/SceneProvenancePanel.tsx"
+      },
+      {
+        "commits": 1,
+        "lines": 2,
+        "path": "apps/desktop/src/components/SceneRestorePreviewPane.tsx"
+      },
+      {
+        "commits": 2,
+        "lines": 31,
+        "path": "apps/desktop/src/components/SliceManagerPanel.test.tsx"
+      },
+      {
+        "commits": 2,
+        "lines": 52,
+        "path": "apps/desktop/src/components/SliceManagerPanel.tsx"
+      },
+      {
+        "commits": 2,
+        "lines": 29,
+        "path": "apps/desktop/src/components/SnapshotPanel.tsx"
+      },
+      {
+        "commits": 2,
+        "lines": 13,
+        "path": "apps/desktop/src/components/TemplateBrowserPanel.tsx"
+      },
+      {
+        "commits": 1,
+        "lines": 37,
+        "path": "apps/desktop/src/components/ToastStack.test.tsx"
+      },
+      {
+        "commits": 1,
+        "lines": 52,
+        "path": "apps/desktop/src/components/ToastStack.tsx"
+      },
+      {
+        "commits": 2,
+        "lines": 37,
+        "path": "apps/desktop/src/components/ToolRail.test.tsx"
+      },
+      {
+        "commits": 2,
+        "lines": 17,
+        "path": "apps/desktop/src/components/ToolRail.tsx"
+      },
+      {
+        "commits": 2,
+        "lines": 15,
         "path": "apps/desktop/src/components/TopBar.test.tsx"
+      },
+      {
+        "commits": 2,
+        "lines": 11,
+        "path": "apps/desktop/src/components/TopBar.tsx"
+      },
+      {
+        "commits": 1,
+        "lines": 2,
+        "path": "apps/desktop/src/components/TransformBar.tsx"
+      },
+      {
+        "commits": 1,
+        "lines": 6,
+        "path": "apps/desktop/src/components/ValidationPanel.test.tsx"
+      },
+      {
+        "commits": 3,
+        "lines": 14,
+        "path": "apps/desktop/src/components/ValidationPanel.tsx"
+      },
+      {
+        "commits": 1,
+        "lines": 8,
+        "path": "apps/desktop/src/components/VariantBar.tsx"
+      },
+      {
+        "commits": 2,
+        "lines": 23,
+        "path": "apps/desktop/src/components/VectorAICreationPanel.tsx"
+      },
+      {
+        "commits": 3,
+        "lines": 30,
+        "path": "apps/desktop/src/components/VectorCopilotPanel.tsx"
+      },
+      {
+        "commits": 1,
+        "lines": 22,
+        "path": "apps/desktop/src/components/VectorPropertiesPanel.tsx"
+      },
+      {
+        "commits": 1,
+        "lines": 8,
+        "path": "apps/desktop/src/components/VectorReductionPanel.tsx"
+      },
+      {
+        "commits": 1,
+        "lines": 1,
+        "path": "apps/desktop/src/components/VectorShapesPanel.tsx"
+      },
+      {
+        "commits": 1,
+        "lines": 9,
+        "path": "apps/desktop/src/components/VectorToolRail.tsx"
+      },
+      {
+        "commits": 1,
+        "lines": 2,
+        "path": "apps/desktop/src/components/VectorWorkspace.tsx"
+      },
+      {
+        "commits": 1,
+        "lines": 2,
+        "path": "apps/desktop/src/components/WorkflowRunner.tsx"
+      },
+      {
+        "commits": 1,
+        "lines": 19,
+        "path": "apps/desktop/src/lib/canvasFrameStore.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 35,
+        "path": "apps/desktop/src/lib/editorKeys.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 36,
+        "path": "apps/desktop/src/lib/playbackFrame.test.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 47,
+        "path": "apps/desktop/src/lib/playbackFrame.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 39,
+        "path": "apps/desktop/src/lib/strokeQueue.test.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 27,
+        "path": "apps/desktop/src/lib/strokeQueue.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 27,
+        "path": "apps/desktop/src/lib/toast.ts"
+      },
+      {
+        "commits": 2,
+        "lines": 36,
+        "path": "apps/desktop/src/lib/useCanvasPointerHandlers.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 23,
+        "path": "apps/desktop/src/lib/webviewPolicy.test.ts"
+      },
+      {
+        "commits": 2,
+        "lines": 133,
+        "path": "apps/desktop/src/styles/contrast.test.mjs"
+      },
+      {
+        "commits": 3,
+        "lines": 54,
+        "path": "apps/desktop/src/styles/globals.css"
+      },
+      {
+        "commits": 3,
+        "lines": 217,
+        "path": "apps/desktop/src/styles/layout.css"
       },
       {
         "commits": 1,
@@ -507,7 +942,7 @@
       },
       {
         "commits": 14,
-        "lines": 670,
+        "lines": 667,
         "path": "atlas/README.md"
       },
       {
@@ -517,17 +952,17 @@
       },
       {
         "commits": 14,
-        "lines": 3022,
+        "lines": 3033,
         "path": "atlas/page.json"
       },
       {
         "commits": 14,
-        "lines": 10383,
+        "lines": 10493,
         "path": "atlas/statistics.json"
       },
       {
         "commits": 14,
-        "lines": 66137,
+        "lines": 66141,
         "path": "atlas/structure.json"
       },
       {
@@ -556,8 +991,8 @@
         "path": "fuzz/fuzz_targets/fuzz_scene_io.rs"
       },
       {
-        "commits": 6,
-        "lines": 28,
+        "commits": 7,
+        "lines": 33,
         "path": "package.json"
       },
       {
@@ -589,6 +1024,16 @@
         "commits": 1,
         "lines": 1,
         "path": "packages/mcp-sprite-server/src/__fixtures__/base-tools-list-v1.0.1.json"
+      },
+      {
+        "commits": 1,
+        "lines": 25,
+        "path": "packages/mcp-sprite-server/src/adapters/storeAdapter.history.test.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 13,
+        "path": "packages/mcp-sprite-server/src/adapters/storeAdapter.ts"
       },
       {
         "commits": 1,
@@ -721,8 +1166,23 @@
         "path": "packages/state/package.json"
       },
       {
-        "commits": 7,
-        "lines": 8965,
+        "commits": 1,
+        "lines": 165,
+        "path": "packages/state/src/spriteEditorStore.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 33,
+        "path": "packages/state/src/spriteHistory.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 72,
+        "path": "packages/state/src/spriteVariantIsolation.test.ts"
+      },
+      {
+        "commits": 8,
+        "lines": 9012,
         "path": "pnpm-lock.yaml"
       },
       {
@@ -731,29 +1191,39 @@
         "path": "site/astro.config.mjs"
       },
       {
-        "commits": 5,
-        "lines": 7944,
+        "commits": 1,
+        "lines": 48,
+        "path": "site/check-contrast.mjs"
+      },
+      {
+        "commits": 7,
+        "lines": 8086,
         "path": "site/package-lock.json"
       },
       {
-        "commits": 2,
-        "lines": 8,
+        "commits": 4,
+        "lines": 17,
         "path": "site/package.json"
       },
       {
         "commits": 1,
         "lines": 10,
         "path": "site/src/content/docs/handbook/beginners.md"
+      },
+      {
+        "commits": 1,
+        "lines": 18,
+        "path": "site/src/styles/starlight-custom.css"
       }
     ]
   },
   "confidence": {
     "level": "low",
-    "reason": "fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions"
+    "reason": "fewer than 25 source files reach 10 revisions in the window"
   },
-  "generatedAt": "2026-12-13T21:39:55.228Z",
+  "generatedAt": "2027-01-01T08:17:21.601Z",
   "generatedFrom": {
-    "commit": "044a0aad0d371db3736a694923393308e2eb502b"
+    "commit": "cdc054f5bf0a46e17c1eee4b1a0268cbace89c0d"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -766,10 +1236,17 @@
   "pairs": [
     {
       "a": "apps/desktop/package.json",
-      "b": "package.json",
+      "b": "apps/desktop/src-tauri/tauri.conf.json",
       "either": 6,
+      "shared": 4,
+      "strength": 0.666667
+    },
+    {
+      "a": "apps/desktop/package.json",
+      "b": "package.json",
+      "either": 7,
       "shared": 5,
-      "strength": 0.833333
+      "strength": 0.714286
     },
     {
       "a": "apps/desktop/package.json",
@@ -787,6 +1264,34 @@
     },
     {
       "a": "apps/desktop/package.json",
+      "b": "packages/state/package.json",
+      "either": 6,
+      "shared": 4,
+      "strength": 0.666667
+    },
+    {
+      "a": "apps/desktop/src-tauri/tauri.conf.json",
+      "b": "package.json",
+      "either": 8,
+      "shared": 4,
+      "strength": 0.5
+    },
+    {
+      "a": "apps/desktop/src-tauri/tauri.conf.json",
+      "b": "packages/domain/package.json",
+      "either": 6,
+      "shared": 4,
+      "strength": 0.666667
+    },
+    {
+      "a": "apps/desktop/src-tauri/tauri.conf.json",
+      "b": "packages/mcp-sprite-server/package.json",
+      "either": 6,
+      "shared": 4,
+      "strength": 0.666667
+    },
+    {
+      "a": "apps/desktop/src-tauri/tauri.conf.json",
       "b": "packages/state/package.json",
       "either": 6,
       "shared": 4,
@@ -837,23 +1342,23 @@
     {
       "a": "package.json",
       "b": "packages/domain/package.json",
-      "either": 7,
+      "either": 8,
       "shared": 4,
-      "strength": 0.571429
+      "strength": 0.5
     },
     {
       "a": "package.json",
       "b": "packages/mcp-sprite-server/package.json",
-      "either": 7,
+      "either": 8,
       "shared": 4,
-      "strength": 0.571429
+      "strength": 0.5
     },
     {
       "a": "package.json",
       "b": "packages/state/package.json",
-      "either": 7,
+      "either": 8,
       "shared": 4,
-      "strength": 0.571429
+      "strength": 0.5
     },
     {
       "a": "packages/domain/package.json",
@@ -886,17 +1391,17 @@
     "fallenShared": 3,
     "floor": "fallen",
     "floorHeld": false,
-    "floorTrigger": "both",
-    "headDate": "2026-12-13T16:35:49-05:00",
-    "inScopeFiles": 873,
+    "floorTrigger": "revision-depth",
+    "headDate": "2027-01-01T03:17:09-05:00",
+    "inScopeFiles": 886,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 26,
+    "qualifyingCommits": 42,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-06-16T21:35:49.000Z",
+    "since": "2026-07-05T08:17:09.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

@@ -1,30 +1,37 @@
 # glyphstudio: how it works
 
-Mapped at 2026-12-13 from commit 044a0aa by Atlas 1.28.0.
+Mapped at 2027-01-01 from commit cdc054f by Atlas 1.28.0.
 
 ## What this is
 
-16 parts, mostly TypeScript (430 files), Rust (51), JavaScript (21), CSS (4), Astro (1) and HTML (1). Work enters through 9 doors; the busiest is CI, which reaches 5 parts. It deploys a site to GitHub Pages. People run glyphstudio-mcp. fuzz_pixel_ops, fuzz_project_io and fuzz_scene_io are commands built from fuzz (nothing ships them). glyphstudio is a desktop app built from apps/desktop/src-tauri (nothing ships it).
+16 parts, mostly TypeScript (438 files), Rust (52), JavaScript (23), CSS (4), Astro (1), HTML (1) and shell (1). Work enters through 10 doors; the busiest is CI, which reaches 6 parts. It deploys a site to GitHub Pages. People run glyphstudio-mcp. fuzz_pixel_ops, fuzz_project_io and fuzz_scene_io are commands built from fuzz (nothing ships them). glyphstudio is a desktop app built from apps/desktop/src-tauri (nothing ships it).
 
-## What changed since 2026-12-13 (5448c4d)
+## What changed since 2026-12-13 (044a0aa)
 
-Nothing structural changed since 2026-12-13; 3 files changed content.
+- CI now also runs files in .github/scripts/ and apps/desktop/src/styles/.
+- CI runs 9 more files than before.
+- Dogfood now also runs .github/scripts/build-submission.sh.
+- And 1 more change to a door.
+- apps/desktop/src/styles/globals.css is now read by apps/desktop/src/styles/contrast.test.mjs.
+- apps/desktop/src/styles/layout.css is now read by apps/desktop/src/styles/contrast.test.mjs.
+- 13 files added and 100 changed content, across 6 parts.
 
 ## What comes in
 
-1. **CI.** On a pull request to main; on a push to main touching 11 paths; or by hand. Runs apps/desktop/src-tauri/build.rs, apps/desktop/src-tauri/src/commands/export.rs, apps/desktop/src-tauri/src/engine/anchor.rs and 204 more; checks apps/desktop/src/, packages/domain/src/, packages/mcp-sprite-server/src/ and 173 more.
-2. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
-3. **Dogfood.** By hand. Runs no file this map can see.
-4. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`29 8 * * 6`), Saturday at 08:29 UTC; or by hand. Runs no file this map can see.
-5. **glyphstudio-mcp** (a command people run). Runs packages/mcp-sprite-server/src/cli.ts.
-6. **fuzz_pixel_ops** (a command built from fuzz, which nothing ships). Runs fuzz/fuzz_targets/fuzz_pixel_ops.rs.
-7. **fuzz_project_io** (a command built from fuzz, which nothing ships). Runs fuzz/fuzz_targets/fuzz_project_io.rs.
-8. **fuzz_scene_io** (a command built from fuzz, which nothing ships). Runs fuzz/fuzz_targets/fuzz_scene_io.rs.
-9. **glyphstudio** (a desktop app built from apps/desktop/src-tauri, which nothing ships). Runs apps/desktop/src-tauri/src/main.rs.
+1. **CI.** On a pull request to main; on a push to main touching 11 paths; or by hand. Runs .github/scripts/build-submission.sh, apps/desktop/src/styles/contrast.test.mjs, apps/desktop/src-tauri/build.rs and 213 more; checks apps/desktop/src/, packages/domain/src/, packages/mcp-sprite-server/src/ and 174 more.
+2. **Handbook.** On a pull request touching 2 paths; on a push to main touching 2 paths. Runs site/check-contrast.mjs, site/astro.config.mjs and site/src/.
+3. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
+4. **Dogfood.** By hand. Runs .github/scripts/build-submission.sh.
+5. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`29 8 * * 6`), Saturday at 08:29 UTC; or by hand. Runs no file this map can see.
+6. **glyphstudio-mcp** (a command people run). Runs packages/mcp-sprite-server/src/cli.ts.
+7. **fuzz_pixel_ops** (a command built from fuzz, which nothing ships). Runs fuzz/fuzz_targets/fuzz_pixel_ops.rs.
+8. **fuzz_project_io** (a command built from fuzz, which nothing ships). Runs fuzz/fuzz_targets/fuzz_project_io.rs.
+9. **fuzz_scene_io** (a command built from fuzz, which nothing ships). Runs fuzz/fuzz_targets/fuzz_scene_io.rs.
+10. **glyphstudio** (a desktop app built from apps/desktop/src-tauri, which nothing ships). Runs apps/desktop/src-tauri/src/main.rs.
 
 ## What happens through CI
 
-1. The workflow runs 82 files in desktop, 5 files in domain, 27 files in mcp-sprite-server, and 83 files in state; it checks apps/desktop/src/ in desktop, packages/domain/src/ in domain, packages/mcp-sprite-server/src/ in mcp-sprite-server and packages/state/src/ in state.
+1. The workflow runs .github/scripts/build-submission.sh in .github, 89 files in desktop, 5 files in domain, 27 files in mcp-sprite-server, and 75 files in state; it checks apps/desktop/src/ in desktop, packages/domain/src/ in domain, packages/mcp-sprite-server/src/ in mcp-sprite-server and packages/state/src/ in state.
 2. That reaches api-contract (4 files).
 3. It writes to apps/desktop/src-tauri/gen/schemas/ and packages/mcp-sprite-server/fixtures/golden/.
 4. It uploads coverage to Codecov.
@@ -36,9 +43,11 @@ Nothing structural changed since 2026-12-13; 3 files changed content.
 
 ## The other doors
 
+**Handbook** runs site/check-contrast.mjs, site/astro.config.mjs and site/src/.
+
 **Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, and deploys the site.
 
-**Dogfood** runs no file this map can see and sends a dispatch to dogfood-lab/testing-os.
+**Dogfood** runs .github/scripts/build-submission.sh and sends a dispatch to dogfood-lab/testing-os.
 
 **OpenSSF Scorecard** runs no file this map can see and uploads a SARIF report to code scanning.
 
@@ -58,6 +67,7 @@ Nothing structural changed since 2026-12-13; 3 files changed content.
 - **api-contract** is imported by 2 parts (desktop, state) and sits on the path of 2 doors.
 - **state** is imported by 2 parts (desktop, mcp-sprite-server) and sits on the path of 2 doors.
 - **fuzz** is imported by no other part and sits on the path of 3 doors.
+- **.github** is imported by no other part and sits on the path of 2 doors.
 - **desktop** is imported by no other part and sits on the path of 2 doors.
 - **mcp-sprite-server** is imported by no other part and sits on the path of 2 doors.
 - **packages/mcp-sprite-server/fixtures/golden/** holds files written by mcp-sprite-server and read by mcp-sprite-server, and by 1 test; a hand edit reaches every reader.
@@ -66,7 +76,7 @@ Nothing structural changed since 2026-12-13; 3 files changed content.
 
 No two source files changed together often enough to name.
 
-Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits.
+Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do.
 
 ## What no test touches
 
@@ -126,7 +136,7 @@ No two parts export a helper that looks alike.
 
 ## Hand-authored
 
-People write .github/, audit/, examples/, the repository root and site/. The data in assets/ and dogfood/ is written by no code this map names; 59 writes with paths built at run time may land here.
+People write .github/, audit/, examples/, the repository root and site/. The data in assets/ and dogfood/ is written by no code this map names; 60 writes with paths built at run time may land here.
 
 ## Where to start
 
@@ -139,9 +149,10 @@ Beside the path, packages/mcp-sprite-server/src/cli.ts also calls packages/mcp-s
 ## What this map cannot see
 
 - 23 imports could not be resolved: `fuzz/fuzz_targets/fuzz_pixel_ops.rs` imports `glyphstudio_lib::engine::canvas_state::CanvasState`; `fuzz/fuzz_targets/fuzz_pixel_ops.rs` imports `glyphstudio_lib::engine::pixel_buffer::Color`; `fuzz/fuzz_targets/fuzz_pixel_ops.rs` imports `glyphstudio_lib::engine::pixel_buffer::PixelBuffer`; and 20 more.
-- 59 writes and 10 reads use paths built at run time and are not named here.
-- 13 writes and 31 reads go to a path their caller passes, not to this repository.
-- CI runs or checks 210 files and directories; the map records 200 of them, some from every directory, and walks its reach from all 210.
-- Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions.
+- 60 writes and 12 reads use paths built at run time and are not named here.
+- 12 writes and 33 reads go to a path their caller passes, not to this repository.
+- 1 command is built at run time and not followed.
+- CI runs or checks 219 files and directories; the map records 200 of them, some from every directory, and walks its reach from all 219.
+- Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window.
 
 Regenerate with `npx --yes @dogfood-lab/atlas map`.
