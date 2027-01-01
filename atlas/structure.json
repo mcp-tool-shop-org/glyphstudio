@@ -5722,6 +5722,13 @@
           "path": "apps/desktop/src/components/CopilotPanel.tsx"
         },
         {
+          "exports": [
+            "DirectionButtons"
+          ],
+          "hash": "aff44c4be560bb275881e1fd370dd736a26ffee47025bfae2539f46a8bc8eef7",
+          "path": "apps/desktop/src/components/DirectionButtons.tsx"
+        },
+        {
           "hash": "e43d8a1188175f7882a40a6b764d6c20255d713ce079d19bc54377dbe3a2f3fc",
           "importNames": [
             {
@@ -9748,7 +9755,7 @@
           "path": "apps/desktop/src/components/SandboxPanel.tsx"
         },
         {
-          "hash": "d0ff9635816cb30bd8b55aadb36861741d44f286a21b3058d0ad8bdb719a3474",
+          "hash": "ddbd369dee0ad6f57ad4a95f10a55b47a00a696e33014122e472fd4163eac03e",
           "importNames": [
             {
               "form": "import",
@@ -9795,6 +9802,9 @@
                 },
                 {
                   "name": "waitFor"
+                },
+                {
+                  "name": "fireEvent"
                 }
               ],
               "purl": "pkg:npm/%40testing-library/react",
@@ -9822,6 +9832,9 @@
                 },
                 {
                   "name": "useProjectStore"
+                },
+                {
+                  "name": "useSceneEditorStore"
                 }
               ],
               "purl": "pkg:npm/%40glyphstudio/state",
@@ -9868,27 +9881,27 @@
             {
               "in": "SceneCanvas",
               "kind": "catch",
-              "line": 117
+              "line": 119
             },
             {
               "in": "SceneCanvas",
               "kind": "catch",
-              "line": 120
+              "line": 122
             },
             {
               "in": "SceneCanvas",
               "kind": "catch",
-              "line": 210
+              "line": 212
             },
             {
               "in": "SceneCanvas",
               "kind": "catch",
-              "line": 272
+              "line": 236
             },
             {
               "in": "SceneCanvas",
               "kind": "catch",
-              "line": 301
+              "line": 296
             },
             {
               "in": "SceneCanvas",
@@ -9903,45 +9916,45 @@
             {
               "in": "handler",
               "kind": "catch",
-              "line": 405
+              "line": 410
             },
             {
               "in": "handler",
               "kind": "catch",
-              "line": 422
+              "line": 427
             },
             {
               "in": "SceneCanvas",
               "kind": "catch",
-              "line": 448
+              "line": 453
             },
             {
               "in": "SceneCanvas",
               "kind": "catch",
-              "line": 596
+              "line": 614
             },
             {
               "in": "SceneCanvas",
               "kind": "catch",
-              "line": 619
+              "line": 637
             },
             {
               "in": "SceneCanvas",
               "kind": "catch",
-              "line": 649
+              "line": 667
             },
             {
               "in": "SceneCanvas",
               "kind": "catch",
-              "line": 675
+              "line": 693
             },
             {
               "in": "SceneAddAssetButton",
               "kind": "catch",
-              "line": 703
+              "line": 721
             }
           ],
-          "hash": "dde7d5b9ea156734b389ab53797bdcccf463176b6b1eeb85266035ec195864bf",
+          "hash": "196bec173d48cb4a7fae4008fbe031e6150d4af0671fe09bfb1b7e7a95457a9e",
           "importNames": [
             {
               "form": "import",
@@ -9978,7 +9991,7 @@
             },
             {
               "form": "import",
-              "line": 3,
+              "line": 4,
               "names": [
                 {
                   "name": "SceneAssetInstance",
@@ -10015,7 +10028,7 @@
             },
             {
               "form": "import",
-              "line": 7,
+              "line": 8,
               "names": [
                 {
                   "name": "useScenePlaybackStore"
@@ -10033,7 +10046,7 @@
             },
             {
               "form": "import",
-              "line": 8,
+              "line": 9,
               "names": [
                 {
                   "name": "SceneProvenanceEntry",
@@ -10050,6 +10063,7 @@
             }
           ],
           "importsFiles": [
+            "apps/desktop/src/components/DirectionButtons.tsx",
             "packages/domain/src/index.ts",
             "packages/state/src/index.ts"
           ],
@@ -17231,7 +17245,7 @@
           "path": "apps/desktop/src/styles/globals.css"
         },
         {
-          "hash": "6a4d7daca951452f041f452a56face24e95339dbf62271de89e1cce323820548",
+          "hash": "b0b05336cfbc04292a401e3e1d7b2bfd4759f9eb8ab5f14ec9d205f751561422",
           "path": "apps/desktop/src/styles/layout.css"
         },
         {
@@ -33531,7 +33545,7 @@
         {
           "boundary": "desktop",
           "depth": 0,
-          "files": 205
+          "files": 206
         },
         {
           "boundary": "domain",
@@ -35828,8 +35842,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "78a5b75d787db1e75e832e661abe2e4bf3e0f9a7",
-    "tracked": 881
+    "commit": "e10cc86c4d68a3b20ce0f9a040f5608898d040bd",
+    "tracked": 882
   },
   "landings": [
     {

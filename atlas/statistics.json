@@ -84,7 +84,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "desktop",
-      "qualifyingSourceCommits": 16,
+      "qualifyingSourceCommits": 17,
       "rebaseline": null
     },
     {
@@ -621,6 +621,11 @@
         "path": "apps/desktop/src/components/CopilotPanel.tsx"
       },
       {
+        "commits": 1,
+        "lines": 29,
+        "path": "apps/desktop/src/components/DirectionButtons.tsx"
+      },
+      {
         "commits": 2,
         "lines": 29,
         "path": "apps/desktop/src/components/ExportPreviewPanel.test.tsx"
@@ -751,8 +756,13 @@
         "path": "apps/desktop/src/components/SandboxPanel.tsx"
       },
       {
-        "commits": 2,
-        "lines": 9,
+        "commits": 1,
+        "lines": 121,
+        "path": "apps/desktop/src/components/SceneCanvas.test.tsx"
+      },
+      {
+        "commits": 3,
+        "lines": 123,
         "path": "apps/desktop/src/components/SceneCanvas.tsx"
       },
       {
@@ -976,8 +986,8 @@
         "path": "apps/desktop/src/styles/globals.css"
       },
       {
-        "commits": 3,
-        "lines": 231,
+        "commits": 4,
+        "lines": 258,
         "path": "apps/desktop/src/styles/layout.css"
       },
       {
@@ -986,8 +996,8 @@
         "path": "apps/desktop/vitest.config.ts"
       },
       {
-        "commits": 17,
-        "lines": 738,
+        "commits": 18,
+        "lines": 744,
         "path": "atlas/README.md"
       },
       {
@@ -996,18 +1006,18 @@
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 17,
-        "lines": 3281,
+        "commits": 18,
+        "lines": 3293,
         "path": "atlas/page.json"
       },
       {
-        "commits": 17,
-        "lines": 11407,
+        "commits": 18,
+        "lines": 11467,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 17,
-        "lines": 68186,
+        "commits": 18,
+        "lines": 68271,
         "path": "atlas/structure.json"
       },
       {
@@ -1266,9 +1276,9 @@
     "level": "low",
     "reason": "fewer than 25 source files reach 10 revisions in the window"
   },
-  "generatedAt": "2027-01-01T09:02:34.285Z",
+  "generatedAt": "2027-01-01T09:23:52.321Z",
   "generatedFrom": {
-    "commit": "78a5b75d787db1e75e832e661abe2e4bf3e0f9a7"
+    "commit": "e10cc86c4d68a3b20ce0f9a040f5608898d040bd"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -1345,43 +1355,43 @@
     {
       "a": "atlas/README.md",
       "b": "atlas/page.json",
-      "either": 13,
-      "shared": 13,
+      "either": 14,
+      "shared": 14,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/statistics.json",
-      "either": 13,
-      "shared": 13,
+      "either": 14,
+      "shared": 14,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/structure.json",
-      "either": 13,
-      "shared": 13,
+      "either": 14,
+      "shared": 14,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/statistics.json",
-      "either": 13,
-      "shared": 13,
+      "either": 14,
+      "shared": 14,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/structure.json",
-      "either": 13,
-      "shared": 13,
+      "either": 14,
+      "shared": 14,
       "strength": 1
     },
     {
       "a": "atlas/statistics.json",
       "b": "atlas/structure.json",
-      "either": 13,
-      "shared": 13,
+      "either": 14,
+      "shared": 14,
       "strength": 1
     },
     {
@@ -1437,16 +1447,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "revision-depth",
-    "headDate": "2027-01-01T03:59:58-05:00",
-    "inScopeFiles": 886,
+    "headDate": "2027-01-01T04:23:39-05:00",
+    "inScopeFiles": 887,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 44,
+    "qualifyingCommits": 45,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-07-05T08:59:58.000Z",
+    "since": "2026-07-05T09:23:39.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",
