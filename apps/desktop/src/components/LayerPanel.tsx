@@ -1,3 +1,4 @@
+import { renameKey } from '../lib/editorKeys';
 import { useCallback, useMemo, useState } from 'react';
 import { invoke } from '@tauri-apps/api/core';
 import { useLayerStore, useProjectStore } from '@glyphstudio/state';
@@ -218,6 +219,7 @@ export function LayerPanel() {
               className={`layer-item ${isActive ? 'active' : ''} ${isSketch ? 'sketch' : ''}`}
               onClick={() => handleSelectLayer(layer.id)}
             >
+              <button type="button" className="row-select" aria-label={'Select ' + layer.name} aria-pressed={isActive} />
               <button
                 className={`layer-vis ${layer.visible ? 'on' : 'off'}`}
                 onClick={(e) => {
@@ -239,7 +241,7 @@ export function LayerPanel() {
                 {layer.locked ? '\u{1f512}' : '\u{1f513}'}
               </button>
               {renamingId === layer.id ? (
-                <input
+                <input aria-label="Layer name"
                   className="layer-rename-input"
                   value={renameValue}
                   onChange={(e) => setRenameValue(e.target.value)}
@@ -253,7 +255,7 @@ export function LayerPanel() {
                 />
               ) : (
                 <>
-                  <span
+                  <span role="button" tabIndex={0} aria-label={'Rename ' + layer.name} onKeyDown={renameKey}
                     className="layer-name"
                     onDoubleClick={(e) => {
                       e.stopPropagation();
@@ -319,7 +321,7 @@ export function LayerPanel() {
               {isActive && (
                 <div className="layer-active-controls" onClick={(e) => e.stopPropagation()}>
                   <div className="layer-opacity">
-                    <input
+                    <input aria-label={'Opacity of ' + layer.name}
                       type="range"
                       className="layer-opacity-slider"
                       min={0}

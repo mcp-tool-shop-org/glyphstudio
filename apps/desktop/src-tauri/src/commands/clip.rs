@@ -111,7 +111,7 @@ pub fn create_clip(
 
     if let Ok(mut meta) = project_meta.0.lock() {
         if let Some(m) = meta.as_mut() {
-            m.is_dirty = true;
+            m.mark_dirty();
         }
     }
 
@@ -188,7 +188,7 @@ pub fn update_clip(
 
     if let Ok(mut meta) = project_meta.0.lock() {
         if let Some(m) = meta.as_mut() {
-            m.is_dirty = true;
+            m.mark_dirty();
         }
     }
 
@@ -217,7 +217,7 @@ pub fn delete_clip(
 
     if let Ok(mut meta) = project_meta.0.lock() {
         if let Some(m) = meta.as_mut() {
-            m.is_dirty = true;
+            m.mark_dirty();
         }
     }
 
@@ -291,7 +291,7 @@ pub fn set_clip_pivot(
 
     if let Ok(mut meta) = project_meta.0.lock() {
         if let Some(m) = meta.as_mut() {
-            m.is_dirty = true;
+            m.mark_dirty();
         }
     }
 
@@ -322,7 +322,7 @@ pub fn clear_clip_pivot(
 
     if let Ok(mut meta) = project_meta.0.lock() {
         if let Some(m) = meta.as_mut() {
-            m.is_dirty = true;
+            m.mark_dirty();
         }
     }
 
@@ -355,7 +355,7 @@ pub fn set_clip_tags(
 
     if let Ok(mut meta) = project_meta.0.lock() {
         if let Some(m) = meta.as_mut() {
-            m.is_dirty = true;
+            m.mark_dirty();
         }
     }
 
@@ -401,7 +401,7 @@ pub fn add_clip_tag(
 
     if let Ok(mut meta) = project_meta.0.lock() {
         if let Some(m) = meta.as_mut() {
-            m.is_dirty = true;
+            m.mark_dirty();
         }
     }
 
@@ -434,7 +434,7 @@ pub fn remove_clip_tag(
 
     if let Ok(mut meta) = project_meta.0.lock() {
         if let Some(m) = meta.as_mut() {
-            m.is_dirty = true;
+            m.mark_dirty();
         }
     }
 

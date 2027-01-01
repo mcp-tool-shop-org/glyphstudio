@@ -1,7 +1,7 @@
 use serde::{Deserialize, Serialize};
 use tauri::{command, State};
 
-use crate::engine::canvas_state::{CanvasState, ManagedCanvasState};
+use crate::engine::canvas_state::{CanvasState, ManagedCanvasState, ManagedProjectMeta};
 use crate::engine::pixel_buffer::Color;
 use crate::errors::AppError;
 
@@ -92,6 +92,27 @@ pub fn get_canvas_state(
     let canvas = guard.as_ref()
         .ok_or_else(|| AppError::Internal("No canvas initialized".to_string()))?;
     Ok(build_frame(canvas))
+}
+
+#[command]
+pub fn restore_pixels(
+    width: u32,
+    height: u32,
+    pixel_data: Vec<u8>,
+    state: State<'_, ManagedCanvasState>,
+    project_meta: State<'_, ManagedProjectMeta>,
+) -> Result<CanvasFrame, AppError> {
+    let restored = {
+        let mut guard = state.0.lock().unwrap();
+        let canvas = guard.as_mut()
+            .ok_or_else(|| AppError::Internal("No canvas initialized".into()))?;
+        canvas.restore_pixels(width, height, pixel_data).map_err(AppError::Internal)?;
+        build_frame(canvas)
+    };
+    if let Some(meta) = project_meta.0.lock().unwrap().as_mut() {
+        meta.is_dirty = true;
+    }
+    Ok(restored)
 }
 
 // --- Pixel read (for color picker) ---
@@ -191,6 +212,20 @@ pub fn stroke_points(
         .map_err(AppError::Internal)?;
 
     Ok(build_frame(canvas))
+}
+
+/// Binary preview for the interactive brush. Automation retains stroke_points.
+#[command]
+pub fn stroke_delta(
+    input: StrokePointsInput,
+    state: State<'_, ManagedCanvasState>,
+) -> Result<tauri::ipc::Response, AppError> {
+    let mut guard = state.0.lock().unwrap();
+    let canvas = guard.as_mut()
+        .ok_or_else(|| AppError::Internal("No canvas initialized".to_string()))?;
+    let points: Vec<_> = input.points.into_iter().map(|p| (p[0], p[1])).collect();
+    let bytes = canvas.stroke_delta(&points).map_err(AppError::Internal)?;
+    Ok(tauri::ipc::Response::new(bytes))
 }
 
 #[command]

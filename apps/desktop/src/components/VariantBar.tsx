@@ -1,3 +1,4 @@
+import { renameKey } from '../lib/editorKeys';
 import { useCallback, useState } from 'react';
 import { useSpriteEditorStore } from '@glyphstudio/state';
 import type { DocumentVariant } from '@glyphstudio/domain';
@@ -43,8 +44,9 @@ function VariantTab({
       onClick={onClick}
       data-testid={testId}
     >
+      <button type="button" className="row-select" aria-label={'Select ' + label} aria-pressed={isActive} />
       {editing ? (
-        <input
+        <input aria-label="Variant name"
           className="variant-tab-input"
           value={draft}
           autoFocus
@@ -58,7 +60,7 @@ function VariantTab({
           data-testid={`${testId}-input`}
         />
       ) : (
-        <span
+        <span role="button" tabIndex={0} aria-label={'Rename ' + label} onKeyDown={renameKey}
           className="variant-tab-label"
           onDoubleClick={(e) => { e.stopPropagation(); startRename(); }}
         >
@@ -68,7 +70,7 @@ function VariantTab({
       {(onDuplicate || onDelete || onCompare) && (
         <div className="variant-tab-actions" onClick={(e) => e.stopPropagation()}>
           {onCompare && (
-            <button
+            <button aria-pressed={isComparing}
               className={`variant-tab-btn compare${isComparing ? ' active' : ''}`}
               title={isComparing ? 'Stop comparing' : 'Compare'}
               onClick={onCompare}

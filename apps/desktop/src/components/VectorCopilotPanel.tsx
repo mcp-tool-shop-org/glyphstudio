@@ -153,35 +153,35 @@ export function VectorCopilotPanel() {
   return (
     <div className="vector-copilot-panel">
       <div className="copilot-actions">
-        <button
+        <button aria-pressed={activeAction === 'top-changes'}
           className={`copilot-action-btn ${activeAction === 'top-changes' ? 'active' : ''}`}
           onClick={handleTopChanges}
           title="What 3 changes matter most?"
         >
           Top 3 Changes
         </button>
-        <button
+        <button aria-pressed={activeAction === 'collapse'}
           className={`copilot-action-btn ${activeAction === 'collapse' ? 'active' : ''}`}
           onClick={handleCollapse}
           title="What will die at current target sizes?"
         >
           Collapse Check
         </button>
-        <button
+        <button aria-pressed={activeAction === 'profile-strength'}
           className={`copilot-action-btn ${activeAction === 'profile-strength' ? 'active' : ''}`}
           onClick={handleProfileStrength}
           title="Which size profile reads strongest?"
         >
           Size Ranking
         </button>
-        <button
+        <button aria-pressed={activeAction === 'exaggeration'}
           className={`copilot-action-btn ${activeAction === 'exaggeration' ? 'active' : ''}`}
           onClick={handleExaggeration}
           title="What should be exaggerated before reduction?"
         >
           Exaggeration
         </button>
-        <button
+        <button aria-pressed={activeAction === 'vision'}
           className={`copilot-action-btn vision-btn ${activeAction === 'vision' ? 'active' : ''}`}
           onClick={handleVision}
           disabled={loading}

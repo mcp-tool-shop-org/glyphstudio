@@ -61,6 +61,16 @@ describe('LayerPanel', () => {
   });
   afterEach(cleanup);
 
+  it('exposes separate selection and keyboard rename controls', async () => {
+    seedLayers();
+    render(<LayerPanel />);
+    expect(screen.getByRole('button', { name: 'Select Background', pressed: true })).toBeInTheDocument();
+    const rename = screen.getByRole('button', { name: 'Rename Background' });
+    rename.focus();
+    await userEvent.setup().keyboard('{Enter}');
+    expect(screen.getByRole('textbox', { name: 'Layer name' })).toHaveValue('Background');
+  });
+
   describe('rendering', () => {
     it('shows panel title', () => {
       seedLayers();

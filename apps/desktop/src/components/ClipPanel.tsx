@@ -205,6 +205,7 @@ export function ClipPanel() {
             className={`clip-item ${selectedClipId === clip.id ? 'selected' : ''} validity-${clip.validity}`}
             onClick={() => setSelectedClipId(clip.id === selectedClipId ? null : clip.id)}
           >
+            <button type="button" className="row-select" aria-label={'Select ' + clip.name} aria-pressed={selectedClipId === clip.id} />
             <div className="clip-item-header">
               <ValidityBadge validity={clip.validity} />
               <span className="clip-name">{clip.name}</span>
@@ -230,7 +231,7 @@ export function ClipPanel() {
                     <button className="clip-action-btn" onClick={() => setEditingId(clip.id)}>
                       Edit Range
                     </button>
-                    <button
+                    <button aria-pressed={clip.loopClip}
                       className={`clip-action-btn ${clip.loopClip ? 'active' : ''}`}
                       onClick={() => handleToggleLoop(clip.id, clip.loopClip)}
                     >
@@ -301,19 +302,19 @@ function ClipPivotEditor({
         <span className="clip-pivot-label">Pivot: {pivotLabel}</span>
       </div>
       <div className="clip-pivot-buttons">
-        <button
+        <button aria-pressed={currentMode === 'center'}
           className={`clip-action-btn ${currentMode === 'center' ? 'active' : ''}`}
           onClick={(e) => { e.stopPropagation(); onSetPivot(clip.id, 'center'); setShowCustom(false); }}
         >
           Center
         </button>
-        <button
+        <button aria-pressed={currentMode === 'bottom_center'}
           className={`clip-action-btn ${currentMode === 'bottom_center' ? 'active' : ''}`}
           onClick={(e) => { e.stopPropagation(); onSetPivot(clip.id, 'bottom_center'); setShowCustom(false); }}
         >
           Bottom
         </button>
-        <button
+        <button aria-pressed={currentMode === 'custom'}
           className={`clip-action-btn ${currentMode === 'custom' ? 'active' : ''}`}
           onClick={(e) => { e.stopPropagation(); setShowCustom(!showCustom); }}
         >
@@ -414,7 +415,7 @@ function ClipTagEditor({
         <span className="clip-tag-empty">No tags</span>
       )}
       <div className="clip-tag-input-row">
-        <input
+        <input aria-label="Add clip tag"
           type="text"
           className="clip-tag-input"
           placeholder="Add tag..."

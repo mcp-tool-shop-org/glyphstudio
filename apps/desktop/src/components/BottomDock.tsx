@@ -482,7 +482,7 @@ export function BottomDock({ activeMode }: BottomDockProps) {
       <div className="timeline-panel">
         <div className="timeline-controls">
           <button className="timeline-btn" title="Previous frame (,)" onClick={handlePrevFrame} disabled={playing}>{'\u23EE'}</button>
-          <button
+          <button aria-pressed={playing}
             className={`timeline-btn transport-play ${playing ? 'active' : ''}`}
             title={playing ? 'Pause (Space)' : 'Play (Space)'}
             onClick={handlePlayPause}
@@ -491,7 +491,7 @@ export function BottomDock({ activeMode }: BottomDockProps) {
             {playing ? '\u23F8' : '\u25B6'}
           </button>
           <button className="timeline-btn" title="Next frame (.)" onClick={handleNextFrame} disabled={playing}>{'\u23ED'}</button>
-          <button
+          <button aria-pressed={loopEnabled}
             className={`timeline-btn ${loopEnabled ? 'active' : ''}`}
             title="Toggle loop"
             onClick={toggleLoop}
@@ -506,7 +506,7 @@ export function BottomDock({ activeMode }: BottomDockProps) {
             {playbackMode === 'loop' ? '\u27F3' : playbackMode === 'ping-pong' ? '\u21C4' : '\u29BF'}
           </button>
           <span className="timeline-fps-group">
-            <input
+            <input aria-label="Frames per second"
               type="number"
               className="timeline-fps-input"
               value={fps}
@@ -523,7 +523,7 @@ export function BottomDock({ activeMode }: BottomDockProps) {
             const isActive = f.id === activeFrameId;
             const isSelected = selectedFrameIndices.includes(f.index);
             return (
-            <button
+            <button aria-pressed={isActive}
               key={f.id}
               className={`timeline-frame${isActive ? ' active' : ''}${isSelected ? ' selected' : ''}`}
               title={`${f.name}${f.durationMs ? ` · hold ×${Math.round(f.durationMs / (1000 / fps))} (${f.durationMs}ms)` : ''} · Shift+click range · Ctrl+click toggle`}
@@ -540,7 +540,7 @@ export function BottomDock({ activeMode }: BottomDockProps) {
               onDoubleClick={() => startRename(f.id, f.name)}
             >
               {renamingFrameId === f.id ? (
-                <input
+                <input aria-label="Frame name"
                   ref={renameInputRef}
                   className="frame-rename-input"
                   value={renameValue}
@@ -596,7 +596,7 @@ export function BottomDock({ activeMode }: BottomDockProps) {
           )}
         </div>
         <div className="timeline-onion">
-          <button
+          <button aria-pressed={onionSkinEnabled}
             className={`timeline-btn ${onionSkinEnabled ? 'active' : ''}`}
             title="Toggle onion skin (O)"
             onClick={toggleOnionSkin}
@@ -610,7 +610,7 @@ export function BottomDock({ activeMode }: BottomDockProps) {
                 prev
               </label>
               {onionSkinShowPrev && (
-                <input
+                <input aria-label="Previous frame opacity"
                   type="range"
                   className="onion-opacity-slider"
                   min={0}
@@ -625,7 +625,7 @@ export function BottomDock({ activeMode }: BottomDockProps) {
                 next
               </label>
               {onionSkinShowNext && (
-                <input
+                <input aria-label="Next frame opacity"
                   type="range"
                   className="onion-opacity-slider"
                   min={0}
@@ -639,14 +639,14 @@ export function BottomDock({ activeMode }: BottomDockProps) {
           )}
         </div>
         <div className="timeline-view-toggles">
-          <button
+          <button aria-pressed={showSilhouette}
             className={`timeline-btn ${showSilhouette ? 'active' : ''}`}
             title="Toggle silhouette view — flatten to single-color outline"
             onClick={() => toggleSilhouette('showSilhouette')}
           >
             Sil
           </button>
-          <button
+          <button aria-pressed={showMotionTrail}
             className={`timeline-btn ${showMotionTrail ? 'active' : ''}`}
             title="Toggle motion trail — show centroid path across frames (M)"
             onClick={() => toggleMotionTrail('showMotionTrail')}

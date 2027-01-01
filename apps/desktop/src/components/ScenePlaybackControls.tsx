@@ -203,7 +203,7 @@ export function ScenePlaybackControls() {
         >
           {'\u23EE'}
         </button>
-        <button
+        <button aria-pressed={isPlaying}
           className={`scene-transport-btn scene-transport-play ${isPlaying ? 'active' : ''}`}
           title={isPlaying ? 'Pause' : 'Play'}
           onClick={handlePlayPause}
@@ -219,7 +219,7 @@ export function ScenePlaybackControls() {
         >
           {'\u23ED'}
         </button>
-        <button
+        <button aria-pressed={looping}
           className={`scene-transport-btn ${looping ? 'active' : ''}`}
           title="Toggle loop"
           onClick={handleLoopToggle}
@@ -229,7 +229,7 @@ export function ScenePlaybackControls() {
       </div>
 
       <div className="scene-fps-group">
-        <input
+        <input aria-label="Scene frames per second"
           type="number"
           className="scene-fps-input"
           value={fps}
@@ -251,7 +251,7 @@ export function ScenePlaybackControls() {
         >
           {'\u23EE'}
         </button>
-        <input
+        <input aria-label="Scene playback position"
           type="range"
           className="scene-scrubber"
           min={0}

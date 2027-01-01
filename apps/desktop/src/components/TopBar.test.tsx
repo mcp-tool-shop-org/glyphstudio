@@ -2,6 +2,7 @@ import { describe, it, expect, vi, afterEach } from 'vitest';
 import { render, screen, cleanup, act } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { TopBar } from '../components/TopBar';
+import { fireEvent } from '@testing-library/react';
 import { useProjectStore } from '@glyphstudio/state';
 
 function seed(overrides: Partial<ReturnType<typeof useProjectStore.getState>> = {}) {
@@ -19,6 +20,18 @@ function seed(overrides: Partial<ReturnType<typeof useProjectStore.getState>> = 
 
 describe('TopBar', () => {
   afterEach(cleanup);
+
+  it('announces the active mode and navigates the mode group with arrows', () => {
+    seed();
+    const change = vi.fn();
+    render(<TopBar activeMode="edit" onModeChange={change} />);
+    const edit = screen.getByRole('button', { name: 'Edit', pressed: true });
+    fireEvent.keyDown(edit, { key: 'ArrowRight' });
+    expect(change).toHaveBeenCalledWith('animate');
+    expect(screen.getByRole('button', { name: 'Animate' })).toHaveFocus();
+    fireEvent.keyDown(edit, { key: 'ArrowLeft' });
+    expect(change).toHaveBeenCalledWith('vector');
+  });
 
   describe('rendering', () => {
     it('shows GlyphStudio title', () => {

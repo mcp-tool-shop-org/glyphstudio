@@ -1,3 +1,4 @@
+import { navigateChoices } from '../lib/editorKeys';
 import { useState, useCallback } from 'react';
 import { invoke } from '@tauri-apps/api/core';
 import type { ToolId } from '@glyphstudio/domain';
@@ -117,14 +118,14 @@ export function ToolRail() {
       <MirrorToggles mirrorMode={mirrorMode} onToggleH={toggleMirrorH} onToggleV={toggleMirrorV} />
       <div className="tool-rail-spacer" />
       <div className="tool-colors">
-        <div
+        <button type="button" aria-label="Change secondary color"
           className="color-swatch secondary"
           style={{ backgroundColor: secondaryHex }}
           onClick={() => setPickerTarget('secondary')}
           title="Secondary color — click to change"
           data-testid="swatch-secondary"
         />
-        <div
+        <button type="button" aria-label="Change primary color"
           className="color-swatch primary"
           style={{ backgroundColor: primaryHex }}
           onClick={() => setPickerTarget('primary')}
@@ -189,7 +190,7 @@ function ToolButton({ id, label, active, setTool, sketch }: {
   const shortcutLabel = TOOL_SHORTCUT_LABEL.get(id);
   const title = shortcutLabel ? `${label} (${shortcutLabel})` : label;
   return (
-    <button
+    <button aria-pressed={active} data-choice onKeyDown={navigateChoices}
       className={`tool-btn${sketch ? ' sketch-tool' : ''} ${active ? 'active' : ''}`}
       onClick={() => setTool(id)}
       title={title}
@@ -211,7 +212,7 @@ function DitherControls() {
     <div className="dither-controls" data-testid="dither-controls">
       <div className="dither-patterns">
         {DITHER_PATTERN_ORDER.map((p) => (
-          <button
+          <button aria-pressed={ditherPattern === p}
             key={p}
             className={`dither-pattern-btn${ditherPattern === p ? ' active' : ''}`}
             onClick={() => setDitherPattern(p)}
@@ -272,7 +273,7 @@ function MirrorToggles({ mirrorMode, onToggleH, onToggleV }: {
   const vActive = mirrorMode === 'v' || mirrorMode === 'both';
   return (
     <div className="mirror-toggles">
-      <button
+      <button aria-pressed={hActive}
         className={`mirror-btn${hActive ? ' active' : ''}`}
         onClick={onToggleH}
         title={hActive ? 'Horizontal mirror ON — click to toggle off' : 'Enable horizontal mirror'}
@@ -280,7 +281,7 @@ function MirrorToggles({ mirrorMode, onToggleH, onToggleV }: {
       >
         ⟺H
       </button>
-      <button
+      <button aria-pressed={vActive}
         className={`mirror-btn${vActive ? ' active' : ''}`}
         onClick={onToggleV}
         title={vActive ? 'Vertical mirror ON — click to toggle off' : 'Enable vertical mirror'}
@@ -327,7 +328,7 @@ function SketchSettings() {
       {isBrush && (
         <div className="brush-presets" data-testid="brush-presets">
           {BRUSH_PRESETS.map((preset) => (
-            <button
+            <button aria-pressed={activePresetId === preset.id}
               key={preset.id}
               className={`brush-preset-btn${activePresetId === preset.id ? ' active' : ''}`}
               onClick={() => applyPreset(preset.id)}

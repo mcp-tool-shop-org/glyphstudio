@@ -622,7 +622,7 @@ export function ExportPreviewPanel() {
       <div className="export-preview-controls">
         <div className="export-preview-row">
           <label className="export-label">Scope</label>
-          <select
+          <select aria-label="Export scope"
             className="export-select"
             value={scopeChoice}
             onChange={(e) => setScopeChoice(e.target.value as ScopeChoice)}
@@ -665,7 +665,7 @@ export function ExportPreviewPanel() {
 
         {scopeChoice === 'current_clip' && clips.length > 0 && (
           <div className="export-preview-row">
-            <select
+            <select aria-label="Clip to export"
               className="export-select"
               value={selectedClipId ?? ''}
               onChange={(e) => setSelectedClipId(e.target.value)}
@@ -699,7 +699,7 @@ export function ExportPreviewPanel() {
 
         <div className="export-preview-row">
           <label className="export-label">Layout</label>
-          <select
+          <select aria-label="Sheet layout"
             className="export-select"
             value={layoutChoice}
             onChange={(e) => setLayoutChoice(e.target.value as LayoutChoice)}
@@ -769,7 +769,7 @@ export function ExportPreviewPanel() {
           {emitManifest && (
             <div className="export-preview-row">
               <label className="export-label">Format</label>
-              <select
+              <select aria-label="Manifest format"
                 className="export-select"
                 value={manifestFormat}
                 onChange={(e) => setManifestFormat(e.target.value as ManifestFormat)}
@@ -880,7 +880,7 @@ export function ExportPreviewPanel() {
           <div className="export-pkg-meta">
             <div className="export-preview-row">
               <label className="export-label">Package</label>
-              <input
+              <input aria-label="Package name"
                 type="text"
                 className="export-input"
                 placeholder={projectName || 'package name'}
@@ -890,7 +890,7 @@ export function ExportPreviewPanel() {
             </div>
             <div className="export-preview-row">
               <label className="export-label">Version</label>
-              <input
+              <input aria-label="Package version"
                 type="text"
                 className="export-input export-input-short"
                 placeholder="0.1.0"
@@ -900,7 +900,7 @@ export function ExportPreviewPanel() {
             </div>
             <div className="export-preview-row">
               <label className="export-label">Author</label>
-              <input
+              <input aria-label="Package author"
                 type="text"
                 className="export-input"
                 placeholder="optional"
@@ -910,7 +910,7 @@ export function ExportPreviewPanel() {
             </div>
             <div className="export-preview-row">
               <label className="export-label">Desc</label>
-              <input
+              <input aria-label="Package description"
                 type="text"
                 className="export-input"
                 placeholder="optional"
@@ -923,7 +923,7 @@ export function ExportPreviewPanel() {
           <div className="export-bundle-controls">
             <div className="export-preview-row">
               <label className="export-label">Format</label>
-              <select
+              <select aria-label="Bundle format"
                 className="export-select"
                 value={bundleFormat}
                 onChange={(e) => setBundleFormat(e.target.value as ExportBundleFormat)}

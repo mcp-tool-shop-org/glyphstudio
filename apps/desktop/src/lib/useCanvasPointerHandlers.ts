@@ -22,6 +22,7 @@ import {
 import { isSketchTool } from '@glyphstudio/domain';
 import type { AnchorKind } from '@glyphstudio/domain';
 import { useCanvasFrameStore, type CanvasFrameData } from './canvasFrameStore';
+import { strokeQueue } from './strokeQueue';
 import { syncLayersFromFrame } from './syncLayers';
 import { useProjectStore } from '@glyphstudio/state';
 import {
@@ -158,6 +159,15 @@ export function useCanvasPointerHandlers({
   // ---------------------------------------------------------------------------
   // sendStrokePoints
   // ---------------------------------------------------------------------------
+  const [queue] = useState(() => strokeQueue(async points => {
+    const { committedVersion, previewStroke } = useCanvasFrameStore.getState();
+    try {
+      const delta = await invoke<ArrayBuffer>('stroke_delta', { input: { points } });
+      previewStroke(delta, committedVersion);
+    } catch (err) {
+      console.error('stroke_delta failed:', err);
+    }
+  }));
   const sendStrokePoints = useCallback(
     async (points: [number, number][]) => {
       if (points.length === 0) return;
@@ -178,14 +188,9 @@ export function useCanvasPointerHandlers({
         ? applyMirrorPoints(filtered, frame.width, frame.height, mirrorMode)
         : filtered;
 
-      try {
-        const f = await invoke<CanvasFrameData>('stroke_points', { input: { points: mirrored } });
-        setFrame(f);
-      } catch (err) {
-        console.error('stroke_points failed:', err);
-      }
+      await queue.enqueue(mirrored);
     },
-    [setFrame],
+    [queue],
   );
 
   // ---------------------------------------------------------------------------
@@ -689,6 +694,7 @@ export function useCanvasPointerHandlers({
       lastPixelRef.current = null;
       useBrushSettingsStore.getState().setRoughModeActive(false);
       try {
+        await queue.flush();
         const f = await invoke<CanvasFrameData>('end_stroke');
         setFrame(f);
         syncLayersFromFrame(f);
@@ -697,7 +703,7 @@ export function useCanvasPointerHandlers({
       } catch (err) { console.error('end_stroke failed:', err); }
     }
     isPanningRef.current = false;
-  }, [setFrame, markDirty, setSelection, clearSelection, setDragSelection, loadSliceRegions, sendStrokePoints, sliceRegions, dragSelection]);
+  }, [queue, setFrame, markDirty, setSelection, clearSelection, setDragSelection, loadSliceRegions, sendStrokePoints, sliceRegions, dragSelection]);
 
   return {
     handlePointerDown,

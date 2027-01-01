@@ -201,6 +201,7 @@ export function SceneInstancesPanel({ partCatalog = [] }: { partCatalog?: Charac
               className={`scene-instance-row ${isSelected ? 'scene-instance-row-selected' : ''} ${!inst.visible ? 'scene-instance-row-hidden' : ''}`}
               onClick={() => setSelectedId(inst.instanceId)}
             >
+              <button type="button" className="row-select" aria-label={'Select ' + inst.name} aria-pressed={isSelected} />
               <div className="scene-instance-row-info">
                 <span className="scene-instance-row-name">
                   {inst.name}
@@ -620,7 +621,7 @@ function InstanceDetailPane({
       <div className="scene-instance-detail-row">
         <span className="scene-instance-detail-label">Clip</span>
         {clipsLoaded && sourceClips.length > 0 ? (
-          <select
+          <select aria-label="Instance clip"
             className={`scene-clip-picker ${clipStatusClass}`}
             value={instance.clipId ?? ''}
             onChange={handleClipSelect}
@@ -650,7 +651,7 @@ function InstanceDetailPane({
 
       <div className="scene-instance-detail-row">
         <span className="scene-instance-detail-label">Opacity</span>
-        <input
+        <input aria-label="Instance opacity"
           type="range"
           min="0"
           max="100"
@@ -663,7 +664,7 @@ function InstanceDetailPane({
 
       <div className="scene-instance-detail-row">
         <span className="scene-instance-detail-label">Depth</span>
-        <input
+        <input aria-label="Instance parallax"
           type="range"
           min="10"
           max="300"
@@ -675,15 +676,15 @@ function InstanceDetailPane({
       </div>
       <div className="scene-instance-detail-row scene-parallax-presets">
         <span className="scene-instance-detail-label" />
-        <button
+        <button aria-pressed={(instance.parallax ?? 1.0) === 0.5}
           className={`scene-parallax-preset ${(instance.parallax ?? 1.0) === 0.5 ? 'active' : ''}`}
           onClick={() => onParallaxChange(instance.instanceId, 0.5)}
         >BG</button>
-        <button
+        <button aria-pressed={(instance.parallax ?? 1.0) === 1.0}
           className={`scene-parallax-preset ${(instance.parallax ?? 1.0) === 1.0 ? 'active' : ''}`}
           onClick={() => onParallaxChange(instance.instanceId, 1.0)}
         >MG</button>
-        <button
+        <button aria-pressed={(instance.parallax ?? 1.0) === 1.5}
           className={`scene-parallax-preset ${(instance.parallax ?? 1.0) === 1.5 ? 'active' : ''}`}
           onClick={() => onParallaxChange(instance.instanceId, 1.5)}
         >FG</button>

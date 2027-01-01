@@ -1,6 +1,8 @@
+import { renameKey } from '../lib/editorKeys';
 import { useCallback, useState } from 'react';
 import { invoke } from '@tauri-apps/api/core';
-import { useSnapshotStore, useCanvasViewStore } from '@glyphstudio/state';
+import { toast } from '../lib/toast';
+import { useProjectStore, useSnapshotStore, useCanvasViewStore } from '@glyphstudio/state';
 import { useCanvasFrameStore, type CanvasFrameData } from '../lib/canvasFrameStore';
 import { syncLayersFromFrame } from '../lib/syncLayers';
 
@@ -30,26 +32,19 @@ export function SnapshotPanel() {
     async (snapId: string) => {
       const snap = snapshots.find((s) => s.id === snapId);
       if (!snap) return;
-      // Exit compare mode when restoring
-      if (compareSnapshotId) setCompareSnapshot(null);
       try {
         const restored = await invoke<CanvasFrameData>('restore_pixels', {
-          pixelData: snap.data,
+          width: snap.width, height: snap.height, pixelData: snap.data,
         });
         setFrame(restored);
         syncLayersFromFrame(restored);
-      } catch {
-        // If the backend command doesn't exist yet, apply client-side
-        if (frame) {
-          const updated: CanvasFrameData = {
-            ...frame,
-            data: [...snap.data],
-          };
-          setFrame(updated);
-        }
+        useProjectStore.getState().markDirty();
+        if (compareSnapshotId) setCompareSnapshot(null);
+      } catch (err) {
+        toast.error('Snapshot restore failed: ' + String(err));
       }
     },
-    [snapshots, frame, setFrame, compareSnapshotId, setCompareSnapshot],
+    [snapshots, setFrame, compareSnapshotId, setCompareSnapshot],
   );
 
   const handleToggleCompare = useCallback(
@@ -139,7 +134,7 @@ export function SnapshotPanel() {
             <div key={snap.id} className={`snapshot-item ${isComparing ? 'comparing' : ''}`}>
               <div className="snapshot-item-info">
                 {renamingId === snap.id ? (
-                  <input
+                  <input aria-label="Snapshot name"
                     className="snapshot-rename-input"
                     value={renameValue}
                     onChange={(e) => setRenameValue(e.target.value)}
@@ -151,7 +146,7 @@ export function SnapshotPanel() {
                     autoFocus
                   />
                 ) : (
-                  <span
+                  <span role="button" tabIndex={0} aria-label={'Rename ' + snap.name} onKeyDown={renameKey}
                     className="snapshot-name"
                     onDoubleClick={() => handleStartRename(snap.id, snap.name)}
                     title="Double-click to rename"
@@ -164,7 +159,7 @@ export function SnapshotPanel() {
                 </span>
               </div>
               <div className="snapshot-item-actions">
-                <button
+                <button aria-pressed={isComparing}
                   className={`snapshot-compare-btn ${isComparing ? 'active' : ''}`}
                   onClick={() => handleToggleCompare(snap.id)}
                   title={isComparing ? 'Exit compare' : 'Compare with current canvas'}
