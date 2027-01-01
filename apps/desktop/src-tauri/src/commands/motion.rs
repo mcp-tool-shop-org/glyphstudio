@@ -417,7 +417,7 @@ pub fn commit_motion_proposal(
     // Mark project dirty
     if let Ok(mut meta_guard) = project_meta.0.lock() {
         if let Some(meta) = meta_guard.as_mut() {
-            meta.is_dirty = true;
+            meta.mark_dirty();
         }
     }
 
@@ -471,7 +471,7 @@ pub fn undo_motion_commit(
     // Mark project dirty
     if let Ok(mut meta_guard) = project_meta.0.lock() {
         if let Some(meta) = meta_guard.as_mut() {
-            meta.is_dirty = true;
+            meta.mark_dirty();
         }
     }
 
@@ -530,7 +530,7 @@ pub fn redo_motion_commit(
     // Mark project dirty
     if let Ok(mut meta_guard) = project_meta.0.lock() {
         if let Some(meta) = meta_guard.as_mut() {
-            meta.is_dirty = true;
+            meta.mark_dirty();
         }
     }
 

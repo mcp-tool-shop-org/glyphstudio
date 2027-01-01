@@ -336,7 +336,7 @@ pub fn preview_asset_bundle(
 
 /// Export an asset bundle as a folder or zip.
 #[command]
-pub fn export_asset_bundle(
+pub async fn export_asset_bundle(
     output_path: String,
     bundle_name: String,
     format: ExportBundleFormat,
@@ -347,10 +347,21 @@ pub fn export_asset_bundle(
     contents: Option<ExportBundleContents>,
     canvas_state: State<'_, ManagedCanvasState>,
 ) -> Result<ExportBundleResult, AppError> {
-    let guard = canvas_state.0.lock().unwrap();
-    let canvas = guard
-        .as_ref()
-        .ok_or_else(|| AppError::Internal("No canvas initialized".to_string()))?;
+    let snapshot = super::export_snapshot(&canvas_state)?;
+    super::file_task(move || export_asset_bundle_worker(&snapshot, output_path, bundle_name, format, export_action, clip_id, layout, manifest_format, contents)).await
+}
+
+fn export_asset_bundle_worker(
+    canvas: &crate::engine::canvas_state::CanvasState,
+    output_path: String,
+    bundle_name: String,
+    format: ExportBundleFormat,
+    export_action: BundleExportAction,
+    clip_id: Option<String>,
+    layout: ExportLayout,
+    manifest_format: Option<ManifestFormat>,
+    contents: Option<ExportBundleContents>,
+) -> Result<ExportBundleResult, AppError> {
 
     let contents = contents.unwrap_or_default();
     let safe_name = sanitize_name(&bundle_name);
@@ -873,7 +884,20 @@ pub fn preview_catalog_bundle(
 
 /// Export a catalog bundle — package multiple assets into one folder or zip.
 #[command]
-pub fn export_catalog_bundle(
+pub async fn export_catalog_bundle(
+    asset_ids: Vec<String>,
+    output_path: String,
+    bundle_name: String,
+    format: ExportBundleFormat,
+    include_manifest: Option<bool>,
+    include_preview: Option<bool>,
+    layout: ExportLayout,
+    manifest_format: Option<ManifestFormat>,
+) -> Result<CatalogBundleExportResult, AppError> {
+    super::file_task(move || export_catalog_bundle_worker(asset_ids, output_path, bundle_name, format, include_manifest, include_preview, layout, manifest_format)).await
+}
+
+fn export_catalog_bundle_worker(
     asset_ids: Vec<String>,
     output_path: String,
     bundle_name: String,

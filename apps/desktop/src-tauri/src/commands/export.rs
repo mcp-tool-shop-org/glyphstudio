@@ -682,16 +682,21 @@ fn blit_frames_to_sheet(
 
 /// Export a single clip as a numbered PNG sequence.
 #[command]
-pub fn export_clip_sequence(
+pub async fn export_clip_sequence(
     clip_id: String,
     dir_path: String,
     canvas_state: State<'_, ManagedCanvasState>,
     _project_meta: State<'_, ManagedProjectMeta>,
 ) -> Result<ExportResult, AppError> {
-    let guard = canvas_state.0.lock().unwrap();
-    let canvas = guard
-        .as_ref()
-        .ok_or_else(|| AppError::Internal("No canvas initialized".to_string()))?;
+    let snapshot = super::export_snapshot(&canvas_state)?;
+    super::file_task(move || export_clip_sequence_worker(&snapshot, clip_id, dir_path)).await
+}
+
+fn export_clip_sequence_worker(
+    canvas: &crate::engine::canvas_state::CanvasState,
+    clip_id: String,
+    dir_path: String,
+) -> Result<ExportResult, AppError> {
 
     let clip = canvas
         .clips
@@ -750,7 +755,7 @@ pub fn export_clip_sequence(
 
 /// Export a single clip as a sprite sheet (strip or grid).
 #[command]
-pub fn export_clip_sheet(
+pub async fn export_clip_sheet(
     clip_id: String,
     file_path: String,
     layout: ExportLayout,
@@ -759,10 +764,18 @@ pub fn export_clip_sheet(
     canvas_state: State<'_, ManagedCanvasState>,
     _project_meta: State<'_, ManagedProjectMeta>,
 ) -> Result<ExportResult, AppError> {
-    let guard = canvas_state.0.lock().unwrap();
-    let canvas = guard
-        .as_ref()
-        .ok_or_else(|| AppError::Internal("No canvas initialized".to_string()))?;
+    let snapshot = super::export_snapshot(&canvas_state)?;
+    super::file_task(move || export_clip_sheet_worker(&snapshot, clip_id, file_path, layout, emit_manifest, manifest_format)).await
+}
+
+fn export_clip_sheet_worker(
+    canvas: &crate::engine::canvas_state::CanvasState,
+    clip_id: String,
+    file_path: String,
+    layout: ExportLayout,
+    emit_manifest: Option<bool>,
+    manifest_format: Option<ManifestFormat>,
+) -> Result<ExportResult, AppError> {
 
     let clip = canvas
         .clips
@@ -868,7 +881,7 @@ pub fn export_clip_sheet(
 /// Export all clips into a single combined sprite sheet.
 /// Clip order matches project clip order (same as preview).
 #[command]
-pub fn export_all_clips_sheet(
+pub async fn export_all_clips_sheet(
     file_path: String,
     layout: ExportLayout,
     emit_manifest: Option<bool>,
@@ -876,10 +889,17 @@ pub fn export_all_clips_sheet(
     canvas_state: State<'_, ManagedCanvasState>,
     _project_meta: State<'_, ManagedProjectMeta>,
 ) -> Result<ExportResult, AppError> {
-    let guard = canvas_state.0.lock().unwrap();
-    let canvas = guard
-        .as_ref()
-        .ok_or_else(|| AppError::Internal("No canvas initialized".to_string()))?;
+    let snapshot = super::export_snapshot(&canvas_state)?;
+    super::file_task(move || export_all_clips_sheet_worker(&snapshot, file_path, layout, emit_manifest, manifest_format)).await
+}
+
+fn export_all_clips_sheet_worker(
+    canvas: &crate::engine::canvas_state::CanvasState,
+    file_path: String,
+    layout: ExportLayout,
+    emit_manifest: Option<bool>,
+    manifest_format: Option<ManifestFormat>,
+) -> Result<ExportResult, AppError> {
 
     if canvas.clips.is_empty() {
         return Err(AppError::Internal("No clips defined".to_string()));
@@ -1022,17 +1042,23 @@ pub fn export_all_clips_sheet(
 
 /// Export a single clip as a sequence with optional manifest.
 #[command]
-pub fn export_clip_sequence_with_manifest(
+pub async fn export_clip_sequence_with_manifest(
     clip_id: String,
     dir_path: String,
     manifest_format: Option<ManifestFormat>,
     canvas_state: State<'_, ManagedCanvasState>,
     _project_meta: State<'_, ManagedProjectMeta>,
 ) -> Result<ExportResult, AppError> {
-    let guard = canvas_state.0.lock().unwrap();
-    let canvas = guard
-        .as_ref()
-        .ok_or_else(|| AppError::Internal("No canvas initialized".to_string()))?;
+    let snapshot = super::export_snapshot(&canvas_state)?;
+    super::file_task(move || export_clip_sequence_with_manifest_worker(&snapshot, clip_id, dir_path, manifest_format)).await
+}
+
+fn export_clip_sequence_with_manifest_worker(
+    canvas: &crate::engine::canvas_state::CanvasState,
+    clip_id: String,
+    dir_path: String,
+    manifest_format: Option<ManifestFormat>,
+) -> Result<ExportResult, AppError> {
 
     let clip = canvas
         .clips
@@ -1128,14 +1154,18 @@ pub fn export_clip_sequence_with_manifest(
 /// Export the current frame as a single PNG file.
 /// Intended for single-frame static sprites that have no clips defined.
 #[command]
-pub fn export_current_frame_png(
+pub async fn export_current_frame_png(
     file_path: String,
     canvas_state: State<'_, ManagedCanvasState>,
 ) -> Result<ExportResult, AppError> {
-    let guard = canvas_state.0.lock().unwrap();
-    let canvas = guard
-        .as_ref()
-        .ok_or_else(|| AppError::Internal("No canvas initialized".to_string()))?;
+    let snapshot = super::export_snapshot(&canvas_state)?;
+    super::file_task(move || export_current_frame_png_worker(&snapshot, file_path)).await
+}
+
+fn export_current_frame_png_worker(
+    canvas: &crate::engine::canvas_state::CanvasState,
+    file_path: String,
+) -> Result<ExportResult, AppError> {
 
     let fw = canvas.width;
     let fh = canvas.height;
@@ -1224,15 +1254,20 @@ fn content_bounds(data: &[u8], width: usize, height: usize) -> Option<(usize, us
 /// - `sprite_sheet`     → all frames grid sheet PNG
 /// - `portrait_crop`    → current frame cropped to content bounds
 #[command]
-pub fn export_preset(
+pub async fn export_preset(
     preset: OutputPreset,
     file_path: String,
     canvas_state: State<'_, ManagedCanvasState>,
 ) -> Result<ExportResult, AppError> {
-    let guard = canvas_state.0.lock().unwrap();
-    let canvas = guard
-        .as_ref()
-        .ok_or_else(|| AppError::Internal("No canvas initialized".to_string()))?;
+    let snapshot = super::export_snapshot(&canvas_state)?;
+    super::file_task(move || export_preset_worker(&snapshot, preset, file_path)).await
+}
+
+fn export_preset_worker(
+    canvas: &crate::engine::canvas_state::CanvasState,
+    preset: OutputPreset,
+    file_path: String,
+) -> Result<ExportResult, AppError> {
 
     let fw = canvas.width;
     let fh = canvas.height;
@@ -1309,16 +1344,21 @@ pub fn export_preset(
 /// Each slice region is cropped from the composited active frame and saved as
 /// `<dir_path>/<slice_name>.png`.  Returns one `ExportedFileInfo` per slice.
 #[command]
-pub fn export_slice_regions(
+pub async fn export_slice_regions(
     // IDs of slices to export. Empty = export all slices on the active frame.
     slice_ids: Vec<String>,
     dir_path: String,
     canvas_state: State<'_, ManagedCanvasState>,
 ) -> Result<ExportResult, AppError> {
-    let guard = canvas_state.0.lock().unwrap();
-    let canvas = guard
-        .as_ref()
-        .ok_or_else(|| AppError::Internal("No canvas initialized".to_string()))?;
+    let snapshot = super::export_snapshot(&canvas_state)?;
+    super::file_task(move || export_slice_regions_worker(&snapshot, slice_ids, dir_path)).await
+}
+
+fn export_slice_regions_worker(
+    canvas: &crate::engine::canvas_state::CanvasState,
+    slice_ids: Vec<String>,
+    dir_path: String,
+) -> Result<ExportResult, AppError> {
 
     let idx = canvas.active_frame_index;
     let frame = canvas

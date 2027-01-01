@@ -68,7 +68,13 @@ export function AppShell() {
   // Save handler
   const handleSave = useCallback(async () => {
     const state = useProjectStore.getState();
-    if (!state.isDirty && state.filePath) return;
+    if (state.saveStatus === 'saving' || (!state.isDirty && state.filePath)) return;
+    const finishSave = (path: string) => {
+      const current = useProjectStore.getState();
+      if (current.projectId !== state.projectId) return;
+      if (current.saveStatus === 'saving') markSaved(path);
+      else current.setFilePath(path); // markDirty returned to idle while the write ran
+    };
 
     if (!state.filePath) {
       setSaveStatus('saving');
@@ -79,8 +85,9 @@ export function AppShell() {
           filters: [{ name: 'GlyphStudio Project', extensions: ['pxs'] }],
         });
         if (!chosen) { setSaveStatus('idle'); return; }
+        if (useProjectStore.getState().projectId !== state.projectId) return;
         const savedPath = await invoke<string>('save_project', { filePath: chosen });
-        markSaved(savedPath);
+        finishSave(savedPath);
       } catch (err) {
         console.error('Save As failed:', err);
         setSaveStatus('error');
@@ -92,7 +99,7 @@ export function AppShell() {
     setSaveStatus('saving');
     try {
       const savedPath = await invoke<string>('save_project', { filePath: state.filePath });
-      markSaved(savedPath);
+      finishSave(savedPath);
     } catch (err) {
       console.error('Save failed:', err);
       setSaveStatus('error');

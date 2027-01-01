@@ -91,6 +91,7 @@ mod tests {
     fn write_recovery_creates_readable_file() {
         let canvas = CanvasState::new(16, 16);
         let meta = ProjectMeta {
+            revision: 0,
             project_id: "test-autosave-roundtrip".into(),
             name: "Test Project".into(),
             file_path: None,

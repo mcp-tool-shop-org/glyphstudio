@@ -72,7 +72,7 @@ pub fn create_slice_region(
     // Mark project dirty
     if let Ok(mut meta) = project_meta.0.lock() {
         if let Some(m) = meta.as_mut() {
-            m.is_dirty = true;
+            m.mark_dirty();
         }
     }
 
@@ -107,7 +107,7 @@ pub fn delete_slice_region(
     // Mark project dirty
     if let Ok(mut meta) = project_meta.0.lock() {
         if let Some(m) = meta.as_mut() {
-            m.is_dirty = true;
+            m.mark_dirty();
         }
     }
 
@@ -153,7 +153,7 @@ pub fn clear_slice_regions(
 
     if let Ok(mut meta) = project_meta.0.lock() {
         if let Some(m) = meta.as_mut() {
-            m.is_dirty = true;
+            m.mark_dirty();
         }
     }
 

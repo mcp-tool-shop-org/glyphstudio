@@ -142,6 +142,37 @@ pub struct CanvasState {
 }
 
 impl CanvasState {
+    /// Copy authored pixels and frame metadata only. Undo stacks can be much
+    /// larger than the artwork and are never encoded in an export.
+    pub fn export_snapshot(&self) -> Self {
+        Self {
+            width: self.width,
+            height: self.height,
+            layers: self.layers.clone(),
+            active_layer_id: self.active_layer_id.clone(),
+            undo_stack: Vec::new(),
+            redo_stack: Vec::new(),
+            active_stroke: None,
+            layer_counter: self.layer_counter,
+            frames: self.frames.iter().map(|f| AnimationFrame {
+                id: f.id.clone(),
+                name: f.name.clone(),
+                layers: f.layers.clone(),
+                active_layer_id: f.active_layer_id.clone(),
+                undo_stack: Vec::new(),
+                redo_stack: Vec::new(),
+                layer_counter: f.layer_counter,
+                duration_ms: f.duration_ms,
+                anchors: f.anchors.clone(),
+                slice_regions: f.slice_regions.clone(),
+            }).collect(),
+            active_frame_index: self.active_frame_index,
+            frame_counter: self.frame_counter,
+            clips: self.clips.clone(),
+            package_metadata: self.package_metadata.clone(),
+        }
+    }
+
     pub fn new(width: u32, height: u32) -> Self {
         let default_layer = Layer {
             id: uuid::Uuid::new_v4().to_string(),
@@ -1488,13 +1519,31 @@ impl CanvasState {
 pub struct ManagedCanvasState(pub Mutex<Option<CanvasState>>);
 
 /// Tracks project metadata alongside the canvas (file path, dirty state, etc.).
+#[derive(Clone)]
 pub struct ProjectMeta {
+    pub revision: u64,
     pub project_id: String,
     pub name: String,
     pub file_path: Option<String>,
     pub color_mode: crate::types::domain::ColorMode,
     pub created_at: String,
     pub is_dirty: bool,
+}
+
+impl ProjectMeta {
+    pub fn mark_dirty(&mut self) {
+        self.revision = self.revision.wrapping_add(1);
+        self.is_dirty = true;
+    }
+
+    pub fn finish_save(&mut self, snapshot: &Self) {
+        if self.project_id == snapshot.project_id {
+            self.file_path = snapshot.file_path.clone();
+            if self.revision == snapshot.revision {
+                self.is_dirty = false;
+            }
+        }
+    }
 }
 
 /// App-wide managed project metadata.
