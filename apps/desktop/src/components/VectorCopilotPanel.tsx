@@ -269,7 +269,7 @@ function TopChangesResult({ data }: { data: TopChangesResponse }) {
 function CollapseResult({ data }: { data: CollapseResponse }) {
   return (
     <div className="copilot-collapse">
-      <div className="copilot-summary">{data.summary}</div>
+      <div role="status" className="copilot-summary">{data.summary}</div>
       {data.alwaysDead.length > 0 && (
         <div className="collapse-group">
           <span className="collapse-label dead">Always collapse:</span>
@@ -298,7 +298,7 @@ function CollapseResult({ data }: { data: CollapseResponse }) {
 function ProfileStrengthResult({ data }: { data: ProfileComparisonResponse }) {
   return (
     <div className="copilot-profiles">
-      <div className="copilot-summary">{data.summary}</div>
+      <div role="status" className="copilot-summary">{data.summary}</div>
       {data.ranked.map((p) => (
         <div key={p.profileId} className="profile-rank-row">
           <span className="profile-rank-score">{p.score}</span>
@@ -314,7 +314,7 @@ function ProfileStrengthResult({ data }: { data: ProfileComparisonResponse }) {
 function ExaggerationResult({ data }: { data: ExaggerationResponse }) {
   return (
     <div className="copilot-exaggeration">
-      <div className="copilot-summary">{data.summary}</div>
+      <div role="status" className="copilot-summary">{data.summary}</div>
       {data.recommendations.map((r, i) => (
         <div key={i} className="exaggeration-row">
           <span className="exaggeration-shape">{r.shapeName}</span>
@@ -340,7 +340,7 @@ function VisionResult({
   }
   if (ollamaStatus) {
     return (
-      <div className="copilot-ollama-error">
+      <div role="alert" className="copilot-ollama-error">
         <div className="copilot-error-title">Ollama unavailable</div>
         <div className="copilot-error-detail">{ollamaStatus}</div>
         <div className="copilot-error-hint">
@@ -352,14 +352,14 @@ function VisionResult({
   if (!data) return null;
   if (!data.ok) {
     return (
-      <div className="copilot-ollama-error">
+      <div role="alert" className="copilot-ollama-error">
         <div className="copilot-error-title">Vision failed</div>
         <div className="copilot-error-detail">{data.error}</div>
       </div>
     );
   }
   return (
-    <div className="copilot-vision-result">
+    <div role="status" className="copilot-vision-result">
       <div className="vision-description">{data.description}</div>
       <div className="vision-meta">
         {data.model} &middot; {(data.responseTimeMs / 1000).toFixed(1)}s

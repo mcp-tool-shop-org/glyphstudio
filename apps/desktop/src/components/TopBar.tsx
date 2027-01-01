@@ -38,9 +38,11 @@ export function TopBar({ activeMode, onModeChange, onShowHelp, onSave }: TopBarP
         <span className="topbar-filename">
           {displayName}{isDirty ? ' \u2022' : ''}
         </span>
-        {saveStatus === 'saving' && <span className="topbar-badge">Saving...</span>}
-        {saveStatus === 'saved' && <span className="topbar-badge badge-ok">Saved</span>}
-        {saveStatus === 'error' && <span className="topbar-badge badge-error">Save Error</span>}
+        <span role="status" aria-atomic="true">
+          {saveStatus === 'saving' && <span className="topbar-badge">Saving...</span>}
+          {saveStatus === 'saved' && <span className="topbar-badge badge-ok">Saved</span>}
+        </span>
+        {saveStatus === 'error' && <span role="alert" className="topbar-badge badge-error">Save Error</span>}
       </div>
       <nav className="topbar-modes">
         {MODES.map((m) => (

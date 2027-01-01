@@ -105,7 +105,7 @@ export function AISettingsPanel() {
         <div className="ai-settings-header">
           <span className={statusDot(ollamaState)} />
           <strong>Ollama</strong>
-          <span className="ai-settings-status">{statusLabel(ollamaState, ollamaVersion)}</span>
+          <span role="status" className="ai-settings-status">{statusLabel(ollamaState, ollamaVersion)}</span>
         </div>
 
         <label className="ai-settings-label">
@@ -119,7 +119,7 @@ export function AISettingsPanel() {
           />
         </label>
 
-        {ollamaError && <div className="ai-settings-error">{ollamaError}</div>}
+        {ollamaError && <div role="alert" className="ai-settings-error">{ollamaError}</div>}
 
         <button className="ai-settings-btn" onClick={checkOllama} disabled={ollamaState === 'checking'}>
           {ollamaState === 'checking' ? 'Checking...' : 'Test Connection'}
@@ -170,7 +170,7 @@ export function AISettingsPanel() {
         <div className="ai-settings-header">
           <span className={statusDot(comfyuiState)} />
           <strong>ComfyUI</strong>
-          <span className="ai-settings-status">{statusLabel(comfyuiState, comfyuiVersion)}</span>
+          <span role="status" className="ai-settings-status">{statusLabel(comfyuiState, comfyuiVersion)}</span>
         </div>
 
         <label className="ai-settings-label">
@@ -184,7 +184,7 @@ export function AISettingsPanel() {
           />
         </label>
 
-        {comfyuiError && <div className="ai-settings-error">{comfyuiError}</div>}
+        {comfyuiError && <div role="alert" className="ai-settings-error">{comfyuiError}</div>}
 
         <button className="ai-settings-btn" onClick={checkComfyui} disabled={comfyuiState === 'checking'}>
           {comfyuiState === 'checking' ? 'Checking...' : 'Test Connection'}

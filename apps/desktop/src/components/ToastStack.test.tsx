@@ -1,5 +1,5 @@
 import { describe, it, expect, afterEach, vi } from 'vitest';
-import { render, screen, cleanup, act, waitFor } from '@testing-library/react';
+import { render, screen, cleanup, act, waitFor, fireEvent, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { ToastStack } from './ToastStack';
 import { toast, dismiss, subscribe } from '../lib/toast';
@@ -17,10 +17,41 @@ afterEach(() => {
 });
 
 describe('ToastStack', () => {
-  it('renders nothing when no toasts', () => {
+  it('keeps empty live regions mounted and routes only failures to alerts', () => {
     clearAllToasts();
     render(<ToastStack />);
-    expect(screen.queryByTestId('toast-stack')).toBeNull();
+    const status = screen.getByRole('status');
+    const alert = screen.getByRole('alert');
+    expect(status).toBeEmptyDOMElement();
+    expect(alert).toBeEmptyDOMElement();
+    act(() => { toast.success('Saved'); toast.error('Export failed'); });
+    expect(within(status).getByText('Saved')).toBeInTheDocument();
+    expect(within(alert).getByText('Export failed')).toBeInTheDocument();
+    expect(alert).not.toHaveTextContent('Saved');
+  });
+
+  it('pauses dismissal while hovered or focused and restores a full reading interval', () => {
+    vi.useFakeTimers();
+    try {
+      render(<ToastStack />);
+      act(() => toast.info('Reading'));
+      const item = screen.getByTestId('toast-info');
+      fireEvent.mouseEnter(item);
+      act(() => { vi.advanceTimersByTime(5000); });
+      expect(item).toBeInTheDocument();
+      const button = screen.getByTestId('toast-dismiss');
+      act(() => button.focus());
+      fireEvent.mouseLeave(item);
+      act(() => { vi.advanceTimersByTime(5000); });
+      expect(button).toHaveFocus();
+      act(() => button.blur());
+      act(() => { vi.advanceTimersByTime(3999); });
+      expect(item).toBeInTheDocument();
+      act(() => { vi.advanceTimersByTime(2); });
+      expect(item).not.toBeInTheDocument();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('shows an error toast', async () => {

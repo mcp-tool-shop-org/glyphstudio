@@ -210,8 +210,8 @@ export function ComfyUIGeneratePanel() {
       </button>
 
       {/* Status */}
-      {statusText && <div className="ai-log">{statusText}</div>}
-      {error && <div className="ai-settings-error">{error}</div>}
+      {statusText && <div role="log" className="ai-log">{statusText}</div>}
+      {error && <div role="alert" className="ai-settings-error">{error}</div>}
 
       {/* Result preview */}
       {resultImage && (
@@ -234,7 +234,7 @@ export function ComfyUIGeneratePanel() {
             </button>
           </div>
           {importedLayer && (
-            <div className="ai-log">Created layer: {importedLayer}</div>
+            <div role="log" className="ai-log">Created layer: {importedLayer}</div>
           )}
         </div>
       )}

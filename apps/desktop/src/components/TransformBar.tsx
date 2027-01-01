@@ -145,7 +145,7 @@ export function TransformBar() {
           Cancel
         </button>
       </div>
-      {error && <span className="transform-bar-error">{error}</span>}
+      {error && <span role="alert" className="transform-bar-error">{error}</span>}
     </div>
   );
 }

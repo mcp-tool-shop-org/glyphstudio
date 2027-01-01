@@ -162,7 +162,7 @@ export function ValidationPanel() {
 
       {/* Summary */}
       {report && (
-        <div className="validation-summary" data-testid="validation-summary">
+        <div role="status" className="validation-summary" data-testid="validation-summary">
           {report.summary.errorCount > 0 && (
             <span className="validation-summary-errors">
               {report.summary.errorCount} error{report.summary.errorCount !== 1 ? 's' : ''}
