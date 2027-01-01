@@ -147,7 +147,6 @@
 
 .tool-shortcut {
   font-size: 9px;
-  opacity: 0.5;
   flex-shrink: 0;
 }
 
@@ -1724,9 +1723,9 @@
 }
 
 .motion-commit-btn {
-  background: var(--accent);
+  background: var(--accent-primary);
   border: none;
-  color: #fff;
+  color: var(--on-accent);
   padding: 4px 12px;
   border-radius: 4px;
   font-size: 11px;
@@ -1803,8 +1802,8 @@
 }
 
 .motion-mode-btn.active {
-  background: var(--accent-primary, #6272a4);
-  color: var(--text-primary);
+  background: var(--accent-primary);
+  color: var(--on-accent);
 }
 
 .motion-template-select {
@@ -2072,9 +2071,9 @@
 }
 
 .motion-play-btn {
-  background: var(--accent);
+  background: var(--accent-primary);
   border: none;
-  color: #fff;
+  color: var(--on-accent);
   font-size: 11px;
   padding: 2px 8px;
   border-radius: 3px;
@@ -2192,9 +2191,9 @@
 }
 
 .anchor-add-btn {
-  background: var(--accent);
+  background: var(--accent-primary);
   border: none;
-  color: #fff;
+  color: var(--on-accent);
   font-size: 13px;
   width: 22px;
   height: 22px;
@@ -2312,9 +2311,9 @@
 }
 
 .anchor-bind-btn {
-  background: var(--accent);
+  background: var(--accent-primary);
   border: none;
-  color: #fff;
+  color: var(--on-accent);
   font-size: 10px;
   padding: 2px 8px;
   border-radius: 3px;
@@ -2501,8 +2500,8 @@
 }
 
 .sandbox-open-btn {
-  background: var(--accent-primary, #6272a4);
-  color: #fff;
+  background: var(--accent-primary);
+  color: var(--on-accent);
   border: none;
   border-radius: 4px;
   padding: 4px 10px;
@@ -2631,8 +2630,8 @@
 }
 
 .sandbox-analyze-btn {
-  background: var(--accent-primary, #6272a4);
-  color: #fff;
+  background: var(--accent-primary);
+  color: var(--on-accent);
   border: none;
   border-radius: 3px;
   padding: 2px 8px;
@@ -2879,8 +2878,8 @@
 }
 
 .sandbox-action-btn {
-  background: var(--accent-primary, #6272a4);
-  color: #fff;
+  background: var(--accent-primary);
+  color: var(--on-accent);
   border: none;
   border-radius: 3px;
   padding: 3px 10px;
@@ -2944,8 +2943,8 @@
   font-size: 9px;
   padding: 1px 4px;
   border-radius: 3px;
-  background: var(--accent-primary, #6272a4);
-  color: #fff;
+  background: var(--accent-primary);
+  color: var(--on-accent);
 }
 .preset-item-meta { font-size: 10px; color: var(--text-muted, #888); }
 .preset-item-desc { font-size: 10px; color: var(--text-secondary, #bbb); font-style: italic; }
@@ -3670,8 +3669,8 @@
 
 .export-again-btn {
   margin-top: 4px;
-  background: var(--accent-primary, #4a9eff);
-  color: var(--bg-primary, #1a1a2e);
+  background: var(--accent-primary);
+  color: var(--on-accent);
   font-weight: 600;
 }
 
@@ -3738,7 +3737,8 @@
 }
 
 .export-bundle-btn {
-  background: var(--accent-secondary, #3a7cc4) !important;
+  background: var(--accent-primary);
+  color: var(--on-accent);
 }
 
 .export-bundle-preview {
@@ -4132,8 +4132,8 @@
 .asset-row-current-badge {
   font-size: 8px;
   padding: 0 4px;
-  background: var(--accent-primary, #4a9eff);
-  color: var(--bg-primary, #1a1a2e);
+  background: var(--accent-primary);
+  color: var(--on-accent);
   border-radius: 2px;
   font-weight: 700;
 }
@@ -4400,9 +4400,9 @@
 }
 
 .asset-browser-multi-btn.active {
-  background: var(--accent, #4a9eff);
-  color: #fff;
-  border-color: var(--accent, #4a9eff);
+  background: var(--accent-primary);
+  color: var(--on-accent);
+  border-color: var(--accent-primary);
 }
 
 .asset-row-checkbox {
@@ -4543,13 +4543,14 @@
 }
 
 .asset-catalog-package-btn-export {
-  background: var(--accent, #4a9eff);
-  color: #fff;
-  border-color: var(--accent, #4a9eff);
+  background: var(--accent-primary);
+  color: var(--on-accent);
+  border-color: var(--accent-primary);
 }
 
 .asset-catalog-package-btn-export:hover:not(:disabled) {
-  opacity: 0.9;
+  background: var(--accent-hover);
+  color: var(--on-accent);
 }
 
 /* Catalog preview */
@@ -4660,10 +4661,10 @@
 
 .scene-create-btn {
   padding: 4px 12px;
-  border: 1px solid var(--accent, #4a9eff);
+  border: 1px solid var(--accent-primary);
   border-radius: 4px;
-  background: var(--accent, #4a9eff);
-  color: #fff;
+  background: var(--accent-primary);
+  color: var(--on-accent);
   cursor: pointer;
   font-size: 11px;
 }
@@ -4827,8 +4828,8 @@
 }
 
 .scene-add-asset-btn:hover {
-  background: var(--accent, #4a9eff);
-  color: #fff;
+  background: var(--accent-primary);
+  color: var(--on-accent);
 }
 
 .scene-add-asset-list {
@@ -4866,8 +4867,8 @@
 }
 
 .scene-add-asset-item:hover {
-  background: var(--accent, #4a9eff);
-  color: #fff;
+  background: var(--accent-primary);
+  color: var(--on-accent);
 }
 
 /* Scene Instances Panel */
@@ -5062,9 +5063,9 @@
 }
 
 .scene-parallax-preset.active {
-  background: var(--accent, #4a9eff);
-  color: #fff;
-  border-color: var(--accent, #4a9eff);
+  background: var(--accent-primary);
+  color: var(--on-accent);
+  border-color: var(--accent-primary);
 }
 
 .scene-parallax-hint {
@@ -5158,8 +5159,8 @@
   padding: 0 4px;
   margin-left: 4px;
   border-radius: 3px;
-  background: var(--accent, #4a9eff);
-  color: #fff;
+  background: var(--accent-primary);
+  color: var(--on-accent);
   vertical-align: middle;
   line-height: 14px;
 }
@@ -5199,8 +5200,8 @@
 }
 
 .scene-instance-reapply-btn:hover:not(:disabled) {
-  background: var(--accent, #4a9eff);
-  color: #fff;
+  background: var(--accent-primary);
+  color: var(--on-accent);
 }
 
 .scene-instance-reapply-btn:disabled {
@@ -5511,9 +5512,9 @@
   white-space: nowrap;
 }
 .scene-override-picker-apply-btn:hover:not(:disabled) {
-  background: var(--accent-primary, #4a9eff);
-  color: var(--text-primary, #eee);
-  border-color: var(--accent-primary, #4a9eff);
+  background: var(--accent-primary);
+  color: var(--on-accent);
+  border-color: var(--accent-primary);
 }
 .scene-override-picker-apply-btn:disabled {
   opacity: 0.4;
@@ -6839,13 +6840,14 @@
 }
 
 .camkf-btn-primary {
-  background: var(--accent, #3578e5);
-  border-color: var(--accent, #3578e5);
-  color: #fff;
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: var(--on-accent);
 }
 
 .camkf-btn-primary:hover:not(:disabled) {
-  background: var(--accent-hover, #4488f0);
+  background: var(--accent-hover);
+  color: var(--on-accent);
 }
 
 .camkf-btn-danger {
@@ -7574,8 +7576,8 @@
   align-self: flex-start;
 }
 .palette-detail-remove-btn:hover {
-  background: var(--accent-error, #e84545);
-  color: #fff;
+  background: var(--accent-error);
+  color: var(--on-accent);
 }
 .palette-detail-locked-hint {
   font-size: 10px;
@@ -8716,10 +8718,10 @@
 .validation-run-btn {
   padding: 4px 10px;
   font-size: 11px;
-  background: var(--accent-primary, #3b82f6);
+  background: var(--accent-primary);
   border: none;
   border-radius: 3px;
-  color: #fff;
+  color: var(--on-accent);
   cursor: pointer;
   align-self: flex-start;
 }
@@ -8787,8 +8789,8 @@
   flex-shrink: 0;
 }
 .validation-severity-error {
-  background: var(--accent-error, #e84545);
-  color: #fff;
+  background: var(--accent-error);
+  color: var(--on-accent);
 }
 .validation-severity-warning {
   background: var(--accent-warning, #f59e0b);
@@ -9247,9 +9249,9 @@
   font-weight: 600;
   text-transform: uppercase;
 }
-.wf-status-running { background: var(--accent-primary, #3b82f6); color: #fff; }
-.wf-status-completed { background: var(--accent-success, #22c55e); color: #fff; }
-.wf-status-failed { background: var(--accent-error, #e84545); color: #fff; }
+.wf-status-running { background: var(--accent-primary); color: var(--on-accent); }
+.wf-status-completed { background: var(--accent-success); color: var(--on-accent); }
+.wf-status-failed { background: var(--accent-error); color: var(--on-accent); }
 .wf-status-cancelled { background: var(--bg-panel-raised); color: var(--text-muted); }
 .wf-runner-desc {
   margin: 0;
@@ -9331,10 +9333,10 @@
 .wf-close-btn {
   padding: 4px 14px;
   font-size: 12px;
-  background: var(--accent-primary, #3b82f6);
+  background: var(--accent-primary);
   border: none;
   border-radius: 4px;
-  color: #fff;
+  color: var(--on-accent);
   cursor: pointer;
 }
 
@@ -11114,8 +11116,8 @@
 
 .ai-settings-btn {
   padding: 6px 12px;
-  background: var(--accent-primary, #7c6fe0);
-  color: #fff;
+  background: var(--accent-primary);
+  color: var(--on-accent);
   border: none;
   border-radius: 4px;
   font-size: 12px;
@@ -11553,10 +11555,10 @@
 
 .template-instantiate-btn {
   padding: 6px 12px;
-  background: var(--accent-primary, #7c6fe0);
+  background: var(--accent-primary);
   border: none;
   border-radius: 4px;
-  color: white;
+  color: var(--on-accent);
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
@@ -11604,8 +11606,8 @@
 }
 
 .template-mode-btn.active {
-  background: var(--accent-primary, #7c6fe0);
-  color: white;
+  background: var(--accent-primary);
+  color: var(--on-accent);
 }
 
 .template-mode-btn:hover:not(.active) {

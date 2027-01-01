@@ -5,11 +5,25 @@ import { it } from 'node:test';
 const globals = readFileSync(new URL('./globals.css', import.meta.url), 'utf8');
 const layout = readFileSync(new URL('./layout.css', import.meta.url), 'utf8');
 
-function lightness(token) {
-  const hex = globals.match(new RegExp('--' + token + ': #([0-9a-f]{6});', 'i'))?.[1];
-  if (!hex) throw new Error('Missing color ' + token);
-  const [r, g, b] = [0, 2, 4].map(i => {
-    const c = parseInt(hex.slice(i, i + 2), 16) / 255;
+const tokens = new Map([...globals.matchAll(/--([\w-]+):\s*(#[\da-f]{6});/gi)].map(([, name, hex]) => [name, hex]));
+
+function rgb(value) {
+  const ref = value?.match(/^var\(--([\w-]+)(?:,\s*(.+))?\)$/);
+  if (ref) return rgb(tokens.get(ref[1]) ?? ref[2]);
+  if (tokens.has(value)) return rgb(tokens.get(value));
+  if (value === 'white') return [255, 255, 255];
+  assert.match(value ?? '', /^#(?:[a-f\d]{3}|[a-f\d]{6})$/i, 'Missing or unsupported color ' + value);
+  const hex = value.length === 4 ? value.slice(1).replace(/./g, '$&$&') : value.slice(1);
+  return [0, 2, 4].map(i => parseInt(hex.slice(i, i + 2), 16));
+}
+
+function blend(fg, bg, opacity) {
+  return fg.map((channel, i) => channel * opacity + bg[i] * (1 - opacity));
+}
+
+function lightness(color) {
+  const [r, g, b] = (Array.isArray(color) ? color : rgb(color)).map(channel => {
+    const c = channel / 255;
     return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
   });
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
@@ -32,13 +46,67 @@ for (const bg of ['bg-canvas', 'bg-panel', 'bg-panel-raised', 'bg-surface', 'bg-
   });
 }
 
-it('uses dark text on filled accent controls and preserves keyboard focus', () => {
-  for (const bg of ['accent-primary', 'accent-hover']) {
-    assert.ok(contrast('on-accent', bg) >= 4.5);
+// Include compact one-line rules and var() declarations with fallback values.
+const rules = new Map();
+for (const [, selectors, body] of layout.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+  const declarations = Object.fromEntries([...body.matchAll(/([\w-]+)\s*:\s*([^;]+)/g)]
+    .map(([, name, value]) => [name, value.replace(/\s*!important$/, '').trim()]));
+  for (const selector of selectors.split(/,\s*(?=\.)/)) {
+    const name = selector.trim();
+    rules.set(name, { ...rules.get(name), ...declarations });
   }
-  for (const block of layout.split('}').filter(s => s.includes('background: var(--accent-primary);'))) {
-    assert.ok(block.includes('color: var(--on-accent)'));
+}
+
+it('checks all filled accent labels, including fallback and semantic colors', t => {
+  const failures = [];
+  const checked = new Set();
+  let minimum = Infinity;
+  for (const [selector, rule] of rules) {
+    const fill = rule['background-color'] ?? rule.background;
+    if (!/^var\(--accent(?:-(?:primary|secondary|hover|success|warning|error))?\s*[,)]/.test(fill)) continue;
+    if (selector === '.cam-lane-marker::after') continue; // decorative tick, no text
+    checked.add(selector);
+    const text = rule.color ?? rules.get(selector.split(':hover')[0])?.color;
+    try {
+      const bg = rgb(fill);
+      const fg = blend(rgb(text), bg, Number(rule.opacity ?? 1));
+      const ratio = contrast(fg, bg);
+      minimum = Math.min(minimum, ratio);
+      if (!(ratio >= 4.5)) failures.push(selector + ' ' + ratio.toFixed(2));
+    } catch {
+      failures.push(selector + ' unresolved ' + text + ' on ' + fill);
+    }
   }
+  for (const selector of ['.motion-commit-btn', '.sandbox-open-btn', '.export-bundle-btn',
+    '.scene-create-btn', '.wf-status-completed', '.validation-severity-error', '.template-mode-btn.active']) {
+    assert.ok(checked.has(selector), 'Missing filled control ' + selector);
+  }
+  t.diagnostic(checked.size + ' filled labels, minimum ' + minimum.toFixed(2) + ':1');
+  assert.deepEqual(failures, []);
+});
+
+it('checks sketch shortcut pixels after opacity and hover background compositing', t => {
+  const rail = rgb(rules.get('.tool-rail').background);
+  const shortcut = rules.get('.tool-shortcut');
+  const sketch = rules.get('.tool-btn.sketch-tool');
+  const hover = rules.get('.tool-btn.sketch-tool:hover:not(.active)');
+  const active = rules.get('.tool-btn.sketch-tool.active');
+  const failures = [];
+  for (const [state, rule] of [['rest', {}], ['hover', hover], ['active', active]]) {
+    const fill = rule.background ?? sketch.background;
+    const rgba = fill?.match(/^rgba\(([^)]+)\)$/)?.[1].split(',').map(Number);
+    const bg = rgba ? blend(rgba.slice(0, 3), rail, rgba[3]) : fill ? rgb(fill) : rail;
+    const fg = rgb(shortcut.color ?? rule.color ?? sketch.color);
+    const glyph = blend(fg, bg, Number(shortcut.opacity ?? 1));
+    const opacity = Number(rule.opacity ?? sketch.opacity ?? rules.get('.tool-btn').opacity ?? 1);
+    const ratio = contrast(blend(glyph, rail, opacity), blend(bg, rail, opacity));
+    t.diagnostic(state + ' ' + ratio.toFixed(2) + ':1');
+    if (!(ratio >= 4.5)) failures.push(state);
+  }
+  assert.deepEqual(failures, []);
+});
+
+it('preserves keyboard focus', () => {
   assert.doesNotMatch(layout, /outline:\s*none/);
   assert.ok(globals.includes(':focus-visible'));
   assert.ok(globals.includes('outline-color: Highlight'));
