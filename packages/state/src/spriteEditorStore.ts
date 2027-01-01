@@ -33,6 +33,30 @@ import { generateSpriteSheetMeta, encodeAnimatedGif } from './spriteExport';
 import { serializeSpriteFile, deserializeSpriteFile } from './spritePersistence';
 import type { SpriteSheetMeta } from '@glyphstudio/domain';
 
+function activeFrames(doc: SpriteDocument): SpriteFrame[] {
+  if (!doc.activeVariantId) return doc.frames;
+  return doc.variants?.find(v => v.id === doc.activeVariantId)?.frames ?? [];
+}
+
+function replaceActiveFrames(doc: SpriteDocument, frames: SpriteFrame[]): SpriteDocument {
+  const updatedAt = new Date().toISOString();
+  if (!doc.activeVariantId) return { ...doc, frames, updatedAt };
+  const variants = (doc.variants ?? []).map(v =>
+    v.id === doc.activeVariantId ? { ...v, frames, updatedAt } : v,
+  );
+  return { ...doc, variants, updatedAt };
+}
+
+function previewTarget(doc: SpriteDocument | null, index: number) {
+  const layer = doc && activeFrames(doc)[index]?.layers[0];
+  return { ...resetSequence, activeFrameIndex: index, previewFrameIndex: index, activeLayerId: layer?.id ?? null };
+}
+
+const resetSequence = {
+  isPlaying: false, previewFrameIndex: 0, activeFrameIndex: 0,
+  selectionRect: null, selectionBuffer: null,
+};
+
 // ── Store state ──
 
 export interface SpriteEditorStoreState {
@@ -398,7 +422,8 @@ export const useSpriteEditorStore = create<SpriteEditorStoreState>((set, get) =>
     if ('error' in result) return result.error;
 
     const { document: doc, pixelBuffers } = result;
-    const firstFrame = doc.frames[0];
+    if (!activeFrames(doc).length) return 'Missing active frame sequence';
+    const firstFrame = activeFrames(doc)[0];
     const firstLayer = firstFrame?.layers[0];
 
     set({
@@ -433,13 +458,13 @@ export const useSpriteEditorStore = create<SpriteEditorStoreState>((set, get) =>
     const layer = frame.layers[0];
     const buffer = createBlankPixelBuffer(doc.width, doc.height);
     const updatedFrames = [
-      ...doc.frames.slice(0, insertAt),
+      ...activeFrames(doc).slice(0, insertAt),
       frame,
-      ...doc.frames.slice(insertAt),
+      ...activeFrames(doc).slice(insertAt),
     ].map((f, i) => ({ ...f, index: i }));
 
     set({
-      document: { ...doc, frames: updatedFrames, updatedAt: new Date().toISOString() },
+      document: replaceActiveFrames(doc, updatedFrames),
       pixelBuffers: { ...pixelBuffers, [layer.id]: buffer },
       activeFrameIndex: insertAt,
       activeLayerId: layer.id,
@@ -450,7 +475,7 @@ export const useSpriteEditorStore = create<SpriteEditorStoreState>((set, get) =>
   duplicateFrame: () => {
     const { document: doc, pixelBuffers, activeFrameIndex } = get();
     if (!doc) return;
-    const sourceFrame = doc.frames[activeFrameIndex];
+    const sourceFrame = activeFrames(doc)[activeFrameIndex];
     if (!sourceFrame) return;
 
     const insertAt = activeFrameIndex + 1;
@@ -466,13 +491,13 @@ export const useSpriteEditorStore = create<SpriteEditorStoreState>((set, get) =>
     }
 
     const updatedFrames = [
-      ...doc.frames.slice(0, insertAt),
+      ...activeFrames(doc).slice(0, insertAt),
       newFrame,
-      ...doc.frames.slice(insertAt),
+      ...activeFrames(doc).slice(insertAt),
     ].map((f, i) => ({ ...f, index: i }));
 
     set({
-      document: { ...doc, frames: updatedFrames, updatedAt: new Date().toISOString() },
+      document: replaceActiveFrames(doc, updatedFrames),
       pixelBuffers: newBuffers,
       activeFrameIndex: insertAt,
       activeLayerId: newLayers[0]?.id ?? null,
@@ -483,16 +508,16 @@ export const useSpriteEditorStore = create<SpriteEditorStoreState>((set, get) =>
   removeFrame: (frameId) => {
     const { document: doc, pixelBuffers, activeFrameIndex } = get();
     if (!doc) return;
-    if (doc.frames.length <= 1) return; // must keep at least one frame
+    if (activeFrames(doc).length <= 1) return; // must keep at least one frame
 
-    const frameIndex = doc.frames.findIndex((f) => f.id === frameId);
+    const frameIndex = activeFrames(doc).findIndex((f) => f.id === frameId);
     if (frameIndex === -1) return;
 
     // Collect all layer IDs from the frame being removed
-    const removedFrame = doc.frames[frameIndex];
+    const removedFrame = activeFrames(doc)[frameIndex];
     const removedLayerIds = new Set(removedFrame.layers.map((l) => l.id));
 
-    const updatedFrames = doc.frames
+    const updatedFrames = activeFrames(doc)
       .filter((f) => f.id !== frameId)
       .map((f, i) => ({ ...f, index: i }));
 
@@ -507,7 +532,7 @@ export const useSpriteEditorStore = create<SpriteEditorStoreState>((set, get) =>
     const newActiveLayerId = newActiveFrame?.layers[0]?.id ?? null;
 
     set({
-      document: { ...doc, frames: updatedFrames, updatedAt: new Date().toISOString() },
+      document: replaceActiveFrames(doc, updatedFrames),
       pixelBuffers: remainingBuffers,
       activeFrameIndex: newActiveIndex,
       activeLayerId: newActiveLayerId,
@@ -518,8 +543,8 @@ export const useSpriteEditorStore = create<SpriteEditorStoreState>((set, get) =>
   setActiveFrame: (index) => {
     const { document: doc } = get();
     if (!doc) return;
-    if (index < 0 || index >= doc.frames.length) return;
-    const targetFrame = doc.frames[index];
+    if (index < 0 || index >= activeFrames(doc).length) return;
+    const targetFrame = activeFrames(doc)[index];
     set({ activeFrameIndex: index, activeLayerId: targetFrame?.layers[0]?.id ?? null, selectionRect: null, selectionBuffer: null });
   },
 
@@ -528,11 +553,11 @@ export const useSpriteEditorStore = create<SpriteEditorStoreState>((set, get) =>
     if (!doc) return;
     if (durationMs <= 0) return;
 
-    const updatedFrames = doc.frames.map((f) =>
+    const updatedFrames = activeFrames(doc).map((f) =>
       f.id === frameId ? { ...f, durationMs } : f,
     );
     set({
-      document: { ...doc, frames: updatedFrames, updatedAt: new Date().toISOString() },
+      document: replaceActiveFrames(doc, updatedFrames),
       dirty: true,
     });
   },
@@ -540,11 +565,11 @@ export const useSpriteEditorStore = create<SpriteEditorStoreState>((set, get) =>
   moveFrame: (fromIndex, toIndex) => {
     const { document: doc, activeFrameIndex } = get();
     if (!doc) return;
-    if (fromIndex < 0 || fromIndex >= doc.frames.length) return;
-    if (toIndex < 0 || toIndex >= doc.frames.length) return;
+    if (fromIndex < 0 || fromIndex >= activeFrames(doc).length) return;
+    if (toIndex < 0 || toIndex >= activeFrames(doc).length) return;
     if (fromIndex === toIndex) return;
 
-    const frames = [...doc.frames];
+    const frames = [...activeFrames(doc)];
     const [moved] = frames.splice(fromIndex, 1);
     frames.splice(toIndex, 0, moved);
     const updatedFrames = frames.map((f, i) => ({ ...f, index: i }));
@@ -560,7 +585,7 @@ export const useSpriteEditorStore = create<SpriteEditorStoreState>((set, get) =>
     }
 
     set({
-      document: { ...doc, frames: updatedFrames, updatedAt: new Date().toISOString() },
+      document: replaceActiveFrames(doc, updatedFrames),
       activeFrameIndex: newActiveIndex,
       dirty: true,
     });
@@ -570,16 +595,16 @@ export const useSpriteEditorStore = create<SpriteEditorStoreState>((set, get) =>
   addLayer: () => {
     const { document: doc, pixelBuffers, activeFrameIndex } = get();
     if (!doc) return;
-    const frame = doc.frames[activeFrameIndex];
+    const frame = activeFrames(doc)[activeFrameIndex];
     if (!frame) return;
 
     const newLayer = createSpriteLayer(frame.layers.length);
     const updatedLayers = [...frame.layers, newLayer];
     const updatedFrame = { ...frame, layers: updatedLayers };
-    const updatedFrames = doc.frames.map((f) => f.id === frame.id ? updatedFrame : f);
+    const updatedFrames = activeFrames(doc).map((f) => f.id === frame.id ? updatedFrame : f);
 
     set({
-      document: { ...doc, frames: updatedFrames, updatedAt: new Date().toISOString() },
+      document: replaceActiveFrames(doc, updatedFrames),
       pixelBuffers: { ...pixelBuffers, [newLayer.id]: createBlankPixelBuffer(doc.width, doc.height) },
       activeLayerId: newLayer.id,
       dirty: true,
@@ -589,7 +614,7 @@ export const useSpriteEditorStore = create<SpriteEditorStoreState>((set, get) =>
   removeLayer: (layerId) => {
     const { document: doc, pixelBuffers, activeFrameIndex, activeLayerId } = get();
     if (!doc) return;
-    const frame = doc.frames[activeFrameIndex];
+    const frame = activeFrames(doc)[activeFrameIndex];
     if (!frame || frame.layers.length <= 1) return;
 
     const layerIndex = frame.layers.findIndex((l) => l.id === layerId);
@@ -599,7 +624,7 @@ export const useSpriteEditorStore = create<SpriteEditorStoreState>((set, get) =>
       .filter((l) => l.id !== layerId)
       .map((l, i) => ({ ...l, index: i }));
     const updatedFrame = { ...frame, layers: updatedLayers };
-    const updatedFrames = doc.frames.map((f) => f.id === frame.id ? updatedFrame : f);
+    const updatedFrames = activeFrames(doc).map((f) => f.id === frame.id ? updatedFrame : f);
 
     // Remove layer buffer
     const remainingBuffers: Record<string, SpritePixelBuffer> = {};
@@ -613,7 +638,7 @@ export const useSpriteEditorStore = create<SpriteEditorStoreState>((set, get) =>
       : activeLayerId;
 
     set({
-      document: { ...doc, frames: updatedFrames, updatedAt: new Date().toISOString() },
+      document: replaceActiveFrames(doc, updatedFrames),
       pixelBuffers: remainingBuffers,
       activeLayerId: newActiveLayerId,
       dirty: true,
@@ -623,7 +648,7 @@ export const useSpriteEditorStore = create<SpriteEditorStoreState>((set, get) =>
   setActiveLayer: (layerId) => {
     const { document: doc, activeFrameIndex } = get();
     if (!doc) return;
-    const frame = doc.frames[activeFrameIndex];
+    const frame = activeFrames(doc)[activeFrameIndex];
     if (!frame) return;
     if (!frame.layers.some((l) => l.id === layerId)) return;
     set({ activeLayerId: layerId });
@@ -632,17 +657,17 @@ export const useSpriteEditorStore = create<SpriteEditorStoreState>((set, get) =>
   toggleLayerVisibility: (layerId) => {
     const { document: doc, activeFrameIndex } = get();
     if (!doc) return;
-    const frame = doc.frames[activeFrameIndex];
+    const frame = activeFrames(doc)[activeFrameIndex];
     if (!frame) return;
 
     const updatedLayers = frame.layers.map((l) =>
       l.id === layerId ? { ...l, visible: !l.visible } : l,
     );
     const updatedFrame = { ...frame, layers: updatedLayers };
-    const updatedFrames = doc.frames.map((f) => f.id === frame.id ? updatedFrame : f);
+    const updatedFrames = activeFrames(doc).map((f) => f.id === frame.id ? updatedFrame : f);
 
     set({
-      document: { ...doc, frames: updatedFrames, updatedAt: new Date().toISOString() },
+      document: replaceActiveFrames(doc, updatedFrames),
       dirty: true,
     });
   },
@@ -650,17 +675,17 @@ export const useSpriteEditorStore = create<SpriteEditorStoreState>((set, get) =>
   renameLayer: (layerId, name) => {
     const { document: doc, activeFrameIndex } = get();
     if (!doc || !name.trim()) return;
-    const frame = doc.frames[activeFrameIndex];
+    const frame = activeFrames(doc)[activeFrameIndex];
     if (!frame) return;
 
     const updatedLayers = frame.layers.map((l) =>
       l.id === layerId ? { ...l, name: name.trim() } : l,
     );
     const updatedFrame = { ...frame, layers: updatedLayers };
-    const updatedFrames = doc.frames.map((f) => f.id === frame.id ? updatedFrame : f);
+    const updatedFrames = activeFrames(doc).map((f) => f.id === frame.id ? updatedFrame : f);
 
     set({
-      document: { ...doc, frames: updatedFrames, updatedAt: new Date().toISOString() },
+      document: replaceActiveFrames(doc, updatedFrames),
       dirty: true,
     });
   },
@@ -668,7 +693,7 @@ export const useSpriteEditorStore = create<SpriteEditorStoreState>((set, get) =>
   moveLayer: (fromIndex, toIndex) => {
     const { document: doc, activeFrameIndex } = get();
     if (!doc) return;
-    const frame = doc.frames[activeFrameIndex];
+    const frame = activeFrames(doc)[activeFrameIndex];
     if (!frame) return;
     if (fromIndex < 0 || fromIndex >= frame.layers.length) return;
     if (toIndex < 0 || toIndex >= frame.layers.length) return;
@@ -679,10 +704,10 @@ export const useSpriteEditorStore = create<SpriteEditorStoreState>((set, get) =>
     layers.splice(toIndex, 0, moved);
     const updatedLayers = layers.map((l, i) => ({ ...l, index: i }));
     const updatedFrame = { ...frame, layers: updatedLayers };
-    const updatedFrames = doc.frames.map((f) => f.id === frame.id ? updatedFrame : f);
+    const updatedFrames = activeFrames(doc).map((f) => f.id === frame.id ? updatedFrame : f);
 
     set({
-      document: { ...doc, frames: updatedFrames, updatedAt: new Date().toISOString() },
+      document: replaceActiveFrames(doc, updatedFrames),
       dirty: true,
     });
   },
@@ -879,7 +904,7 @@ export const useSpriteEditorStore = create<SpriteEditorStoreState>((set, get) =>
       return;
     }
 
-    const newBuffers = remapFrameBuffers(doc.frames, pixelBuffers, colorMap, activeFrameIndex, activeFrameIndex);
+    const newBuffers = remapFrameBuffers(activeFrames(doc), pixelBuffers, colorMap, activeFrameIndex, activeFrameIndex);
     set({
       pixelBuffers: newBuffers,
       document: { ...doc, updatedAt: new Date().toISOString() },
@@ -900,7 +925,7 @@ export const useSpriteEditorStore = create<SpriteEditorStoreState>((set, get) =>
       return;
     }
 
-    const newBuffers = remapFrameBuffers(doc.frames, pixelBuffers, colorMap, startFrame, endFrame);
+    const newBuffers = remapFrameBuffers(activeFrames(doc), pixelBuffers, colorMap, startFrame, endFrame);
     set({
       pixelBuffers: newBuffers,
       document: { ...doc, updatedAt: new Date().toISOString() },
@@ -921,7 +946,7 @@ export const useSpriteEditorStore = create<SpriteEditorStoreState>((set, get) =>
       return;
     }
 
-    const newBuffers = remapFrameBuffers(doc.frames, pixelBuffers, colorMap, 0, doc.frames.length - 1);
+    const newBuffers = remapFrameBuffers(activeFrames(doc), pixelBuffers, colorMap, 0, activeFrames(doc).length - 1);
     set({
       pixelBuffers: newBuffers,
       document: { ...doc, updatedAt: new Date().toISOString() },
@@ -962,13 +987,8 @@ export const useSpriteEditorStore = create<SpriteEditorStoreState>((set, get) =>
 
   // -- Variants --
   getActiveFrames: () => {
-    const { document: doc } = get();
-    if (!doc) return [];
-    if (doc.activeVariantId) {
-      const variant = (doc.variants ?? []).find((v) => v.id === doc.activeVariantId);
-      if (variant) return variant.frames;
-    }
-    return doc.frames;
+    const doc = get().document;
+    return doc ? activeFrames(doc) : [];
   },
 
   createVariant: (name) => {
@@ -1081,7 +1101,7 @@ export const useSpriteEditorStore = create<SpriteEditorStoreState>((set, get) =>
       document: { ...doc, variants, activeVariantId, updatedAt: new Date().toISOString() },
       pixelBuffers: newBuffers,
       dirty: true,
-      ...(switchingBack ? { activeFrameIndex: 0, activeLayerId: baseFirstLayer } : {}),
+      ...(switchingBack ? { ...resetSequence, activeLayerId: baseFirstLayer } : {}),
     });
   },
 
@@ -1094,7 +1114,7 @@ export const useSpriteEditorStore = create<SpriteEditorStoreState>((set, get) =>
       const firstLayer = doc.frames[0]?.layers[0]?.id ?? null;
       set({
         document: { ...doc, activeVariantId: null },
-        activeFrameIndex: 0,
+        ...resetSequence,
         activeLayerId: firstLayer,
       });
       return;
@@ -1106,7 +1126,7 @@ export const useSpriteEditorStore = create<SpriteEditorStoreState>((set, get) =>
     const firstLayer = variant.frames[0]?.layers[0]?.id ?? null;
     set({
       document: { ...doc, activeVariantId: id },
-      activeFrameIndex: 0,
+      ...resetSequence,
       activeLayerId: firstLayer,
     });
   },
@@ -1240,7 +1260,10 @@ export const useSpriteEditorStore = create<SpriteEditorStoreState>((set, get) =>
 
     // Build new frames and pixel buffers from sliced data (one layer per frame)
     const newFrames: SpriteFrame[] = result.frames.map((_, i) => createSpriteFrame(i));
-    const newBuffers: Record<string, SpritePixelBuffer> = {};
+    const newBuffers = { ...get().pixelBuffers };
+    for (const frame of activeFrames(doc)) {
+      for (const layer of frame.layers) delete newBuffers[layer.id];
+    }
     for (let i = 0; i < newFrames.length; i++) {
       const layer = newFrames[i].layers[0];
       newBuffers[layer.id] = result.frames[i];
@@ -1248,11 +1271,9 @@ export const useSpriteEditorStore = create<SpriteEditorStoreState>((set, get) =>
 
     const firstLayer = newFrames[0]?.layers[0];
     set({
-      document: {
-        ...doc,
-        frames: newFrames,
-        updatedAt: new Date().toISOString(),
-      },
+      document: replaceActiveFrames(doc, newFrames),
+      isPlaying: false,
+      previewFrameIndex: 0,
       pixelBuffers: newBuffers,
       activeFrameIndex: 0,
       activeLayerId: firstLayer?.id ?? null,
@@ -1267,7 +1288,7 @@ export const useSpriteEditorStore = create<SpriteEditorStoreState>((set, get) =>
     const { document: doc, pixelBuffers } = get();
     if (!doc) return 'No document open';
 
-    const frameBuffers = doc.frames.map((f) =>
+    const frameBuffers = activeFrames(doc).map((f) =>
       flattenLayers(f.layers, pixelBuffers, doc.width, doc.height),
     );
     const result = assembleSpriteSheet(frameBuffers);
@@ -1278,7 +1299,7 @@ export const useSpriteEditorStore = create<SpriteEditorStoreState>((set, get) =>
   exportCurrentFrame: () => {
     const { document: doc, pixelBuffers, activeFrameIndex } = get();
     if (!doc) return null;
-    const frame = doc.frames[activeFrameIndex];
+    const frame = activeFrames(doc)[activeFrameIndex];
     if (!frame) return null;
     return flattenLayers(frame.layers, pixelBuffers, doc.width, doc.height);
   },
@@ -1287,13 +1308,13 @@ export const useSpriteEditorStore = create<SpriteEditorStoreState>((set, get) =>
     const { document: doc, pixelBuffers } = get();
     if (!doc) return 'No document open';
 
-    const frameBuffers = doc.frames.map((f) =>
+    const frameBuffers = activeFrames(doc).map((f) =>
       flattenLayers(f.layers, pixelBuffers, doc.width, doc.height),
     );
     const sheet = assembleSpriteSheet(frameBuffers);
     if (isImportExportError(sheet)) return sheet.error;
 
-    const meta = generateSpriteSheetMeta(doc);
+    const meta = generateSpriteSheetMeta({ ...doc, frames: activeFrames(doc) });
     if (isImportExportError(meta)) return meta.error;
 
     return { sheet, meta };
@@ -1303,10 +1324,10 @@ export const useSpriteEditorStore = create<SpriteEditorStoreState>((set, get) =>
     const { document: doc, pixelBuffers } = get();
     if (!doc) return 'No document open';
 
-    const frameBuffers = doc.frames.map((f) =>
+    const frameBuffers = activeFrames(doc).map((f) =>
       flattenLayers(f.layers, pixelBuffers, doc.width, doc.height),
     );
-    const durations = doc.frames.map((f) => f.durationMs);
+    const durations = activeFrames(doc).map((f) => f.durationMs);
 
     const result = encodeAnimatedGif(frameBuffers, durations, loop);
     if (isImportExportError(result)) return (result as { error: string }).error;
@@ -1316,14 +1337,14 @@ export const useSpriteEditorStore = create<SpriteEditorStoreState>((set, get) =>
   // -- Preview --
   play: () => {
     const { document: doc } = get();
-    if (!doc || doc.frames.length < 2) return;
+    if (!doc || activeFrames(doc).length < 2) return;
     set({ isPlaying: true, previewFrameIndex: get().activeFrameIndex });
   },
 
   stop: () => {
     const { isPlaying, previewFrameIndex } = get();
     if (!isPlaying) return;
-    set({ isPlaying: false, activeFrameIndex: previewFrameIndex });
+    set(previewTarget(get().document, previewFrameIndex));
   },
 
   togglePlay: () => {
@@ -1341,13 +1362,13 @@ export const useSpriteEditorStore = create<SpriteEditorStoreState>((set, get) =>
     const { document: doc, previewFrameIndex, isLooping } = get();
     if (!doc) return false;
     const next = previewFrameIndex + 1;
-    if (next >= doc.frames.length) {
+    if (next >= activeFrames(doc).length) {
       if (isLooping) {
         set({ previewFrameIndex: 0 });
         return true;
       }
       // Not looping — stop playback at last frame
-      set({ isPlaying: false, activeFrameIndex: previewFrameIndex });
+      set(previewTarget(get().document, previewFrameIndex));
       return false;
     }
     set({ previewFrameIndex: next });
@@ -1358,8 +1379,8 @@ export const useSpriteEditorStore = create<SpriteEditorStoreState>((set, get) =>
     const { document: doc, activeFrameIndex, isPlaying } = get();
     if (!doc || isPlaying) return;
     const next = activeFrameIndex + 1;
-    if (next < doc.frames.length) {
-      set({ activeFrameIndex: next, previewFrameIndex: next });
+    if (next < activeFrames(doc).length) {
+      set(previewTarget(doc, next));
     }
   },
 
@@ -1368,19 +1389,19 @@ export const useSpriteEditorStore = create<SpriteEditorStoreState>((set, get) =>
     if (!doc || isPlaying) return;
     if (activeFrameIndex > 0) {
       const prev = activeFrameIndex - 1;
-      set({ activeFrameIndex: prev, previewFrameIndex: prev });
+      set(previewTarget(doc, prev));
     }
   },
 
   resetPreview: () => {
-    set({ previewFrameIndex: 0, activeFrameIndex: 0, isPlaying: false });
+    set(previewTarget(get().document, 0));
   },
 
   scrubPreview: (index) => {
     const { document: doc, isPlaying } = get();
     if (!doc || isPlaying) return;
-    if (index < 0 || index >= doc.frames.length) return;
-    set({ activeFrameIndex: index, previewFrameIndex: index });
+    if (index < 0 || index >= activeFrames(doc).length) return;
+    set(previewTarget(doc, index));
   },
 
   // -- Viewport --
