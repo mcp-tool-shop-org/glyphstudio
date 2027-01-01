@@ -130,6 +130,9 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Check desktop contrast against the source stylesheets
+        run: node --test apps/desktop/src/styles/contrast.test.mjs
+
       - name: Typecheck desktop
         run: pnpm --filter @glyphstudio/desktop typecheck
 

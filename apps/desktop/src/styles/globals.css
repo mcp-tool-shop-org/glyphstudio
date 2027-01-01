@@ -19,19 +19,21 @@
 
   /* Text */
   --text-primary: #e8e8ec;
-  --text-secondary: #a0a0a8;
-  --text-muted: #68686e;
+  --text-secondary: #c5c7d3;
+  --text-muted: #afb1be;
 
   /* Borders */
-  --border-subtle: #2e2e34;
-  --border-panel: #3a3a40;
+  --border-subtle: #80838d;
+  --border-panel: #9598a1;
 
   /* Accents */
-  --accent-primary: #4a9eff;
-  --accent-hover: #5aafff;
+  --accent-primary: #6db6ff;
+  --accent-hover: #8bc7ff;
+  --on-accent: #111114;
+  --focus-ring: #ffdf70;
   --accent-success: #3ac97a;
   --accent-warning: #e8a744;
-  --accent-error: #e85454;
+  --accent-error: #ff8787;
 
   /* Sizing */
   --rail-width: 76px;
@@ -80,4 +82,17 @@ body,
 
 ::-webkit-scrollbar-thumb:hover {
   background: var(--text-muted);
+}
+
+/* A dark inner edge separates the ring from light buttons and canvas artwork. */
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--bg-canvas);
+}
+
+@media (forced-colors: active) {
+  :focus-visible {
+    outline-color: Highlight;
+  }
 }
