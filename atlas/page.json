@@ -91,78 +91,33 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 13,
+      "added": 0,
       "assigned": 0,
-      "changed": 100,
+      "changed": 40,
       "moved": 0,
-      "parts": 6,
+      "parts": 1,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "door",
-        "sentence": "CI now also runs files in .github/scripts/ and apps/desktop/src/styles/.",
-        "subjects": [
-          ".github/workflows/ci.yml",
-          ".github/scripts/",
-          "apps/desktop/src/styles/"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "CI runs 9 more files than before.",
-        "subjects": [
-          ".github/workflows/ci.yml"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "Dogfood now also runs .github/scripts/build-submission.sh.",
-        "subjects": [
-          ".github/workflows/dogfood.yml",
-          ".github/scripts/build-submission.sh"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "And 1 more change to a door.",
-        "subjects": []
-      },
-      {
-        "kind": "landing",
-        "sentence": "apps/desktop/src/styles/globals.css is now read by apps/desktop/src/styles/contrast.test.mjs.",
-        "subjects": [
-          "apps/desktop/src/styles/globals.css",
-          "apps/desktop/src/styles/contrast.test.mjs"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "apps/desktop/src/styles/layout.css is now read by apps/desktop/src/styles/contrast.test.mjs.",
-        "subjects": [
-          "apps/desktop/src/styles/layout.css",
-          "apps/desktop/src/styles/contrast.test.mjs"
-        ]
-      },
-      {
         "kind": "counts",
-        "sentence": "13 files added and 100 changed content, across 6 parts.",
+        "sentence": "Nothing structural changed since 2027-01-01; 40 files changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "044a0aad0d371db3736a694923393308e2eb502b",
-      "generatedAt": "2026-12-13T21:39:55.228Z"
+      "commit": "cdc054f5bf0a46e17c1eee4b1a0268cbace89c0d",
+      "generatedAt": "2027-01-01T08:17:21.601Z"
     },
-    "unchanged": false
+    "unchanged": true
   },
   "changesTogether": [],
   "changesTogetherNote": [
     "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "cdc054f5bf0a46e17c1eee4b1a0268cbace89c0d",
+  "commit": "870116712b787d22ddb5d48228fa51a8387e2da6",
   "defaultBranch": "main",
   "derived": "16 parts, mostly TypeScript (438 files), Rust (52), JavaScript (23), CSS (4), Astro (1), HTML (1) and shell (1). Work enters through 10 doors; the busiest is CI, which reaches 6 parts. It deploys a site to GitHub Pages. People run glyphstudio-mcp. fuzz_pixel_ops, fuzz_project_io and fuzz_scene_io are commands built from fuzz (nothing ships them). glyphstudio is a desktop app built from apps/desktop/src-tauri (nothing ships it).",
   "doors": [
@@ -923,7 +878,7 @@
       ]
     }
   ],
-  "generatedAt": "2027-01-01T08:17:21.601Z",
+  "generatedAt": "2027-01-01T08:42:19.308Z",
   "limits": [
     "23 imports could not be resolved: `fuzz/fuzz_targets/fuzz_pixel_ops.rs` imports `glyphstudio_lib::engine::canvas_state::CanvasState`; `fuzz/fuzz_targets/fuzz_pixel_ops.rs` imports `glyphstudio_lib::engine::pixel_buffer::Color`; `fuzz/fuzz_targets/fuzz_pixel_ops.rs` imports `glyphstudio_lib::engine::pixel_buffer::PixelBuffer`; and 20 more.",
     "60 writes and 12 reads use paths built at run time and are not named here.",
