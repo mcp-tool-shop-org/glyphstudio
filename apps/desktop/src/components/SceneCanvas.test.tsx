@@ -1,8 +1,8 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { render, screen, cleanup, act, waitFor } from '@testing-library/react';
+import { render, screen, cleanup, act, waitFor, fireEvent } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { SceneCanvas } from '../components/SceneCanvas';
-import { useScenePlaybackStore, useProjectStore } from '@glyphstudio/state';
+import { useScenePlaybackStore, useProjectStore, useSceneEditorStore } from '@glyphstudio/state';
 import { getMockInvoke } from '../test/helpers';
 
 const MOCK_SCENE_INFO = {
@@ -133,6 +133,123 @@ describe('SceneCanvas', () => {
       await waitFor(() => {
         expect(screen.getByText('1 instance')).toBeInTheDocument();
       });
+    });
+  });
+
+  describe('instance movement', () => {
+    const editor = useSceneEditorStore.getState;
+    const button = (name: string) => screen.getByRole('button', { name });
+    const selectHero = async () => {
+      await act(async () => { render(<SceneCanvas />); });
+      const hero = button('Select instance Hero');
+      await userEvent.click(hero);
+      expect(hero).toHaveAttribute('aria-pressed', 'true');
+      return hero;
+    };
+
+    beforeEach(() => {
+      editor().resetHistory();
+      useProjectStore.setState({ isDirty: false });
+      mock.on('get_scene_info', () => ({ ...MOCK_SCENE_INFO, cameraZoom: 2 }));
+      mock.on('get_scene_instances', () => MOCK_INSTANCES);
+      mock.on('get_source_asset_frames', () => ({ frames: [], width: 1, height: 1, frameCount: 0 }));
+      mock.on('move_scene_instance', args => ({ ...MOCK_INSTANCES[0], ...(args as object) }));
+    });
+
+    it('moves only the selected instance one scene pixel, retains focus and supports undo and redo', async () => {
+      const hero = await selectHero();
+      const right = button('Move Hero right one pixel');
+      await userEvent.click(right);
+      expect(mock.fn).toHaveBeenCalledWith('move_scene_instance', { instanceId: 'inst-1', x: 51, y: 100 });
+      expect(editor().instances[0].x).toBe(51);
+      expect(editor().instances[1]).toEqual(MOCK_INSTANCES[1]);
+      expect(editor().provenance).toHaveLength(1);
+      expect(useProjectStore.getState().isDirty).toBe(true);
+      expect(right).toHaveFocus();
+      expect(hero).toHaveAttribute('aria-pressed', 'true');
+      await userEvent.click(button('Undo scene change'));
+      expect(editor().instances[0].x).toBe(50);
+      expect(mock.fn).toHaveBeenCalledWith('restore_scene_instances', { instances: MOCK_INSTANCES });
+      await act(async () => { fireEvent.keyDown(window, { key: 'y', ctrlKey: true }); });
+      expect(editor().instances[0].x).toBe(51);
+      expect(hero).toHaveAttribute('aria-pressed', 'true');
+    });
+
+    it('supports keyboard selection and activation, and clears selection on background tap', async () => {
+      await act(async () => { render(<SceneCanvas />); });
+      button('Select instance Hero').focus();
+      await userEvent.keyboard('{Enter}');
+      const up = button('Move Hero up one pixel');
+      up.focus();
+      await userEvent.keyboard(' ');
+      expect(editor().instances[0].y).toBe(99);
+      expect(up).toHaveFocus();
+      fireEvent.click(document.querySelector('.scene-stage')!);
+      expect(screen.queryByRole('button', { name: 'Move Hero up one pixel' })).toBeNull();
+    });
+
+    it('discards a cancelled drag and records a completed zoom-adjusted drag once', async () => {
+      const hero = await selectHero();
+      const drag = () => {
+        fireEvent.mouseDown(hero, { clientX: 10, clientY: 10 });
+        fireEvent.mouseMove(hero, { clientX: 16, clientY: 8 });
+      };
+      drag();
+      fireEvent.keyDown(window, { key: 'Escape' });
+      fireEvent.mouseUp(hero);
+      expect(editor().instances[0].x).toBe(50);
+      expect(editor().canUndo).toBe(false);
+      expect(mock.fn.mock.calls.some(([cmd]) => cmd === 'move_scene_instance')).toBe(false);
+      drag();
+      await act(async () => { fireEvent.mouseUp(hero); });
+      expect(editor().instances[0]).toMatchObject({ x: 53, y: 99 });
+      expect(editor().provenance).toHaveLength(1);
+      await act(async () => { fireEvent.keyDown(window, { key: 'z', ctrlKey: true }); });
+      expect(editor().instances[0]).toMatchObject({ x: 50, y: 100 });
+      await userEvent.click(button('Redo scene change'));
+      expect(editor().instances[0].x).toBe(53);
+    });
+
+    it('abandons the preview on pointer cancellation without changing selection', async () => {
+      const hero = await selectHero();
+      fireEvent.mouseDown(hero, { clientX: 10, clientY: 10 });
+      fireEvent.mouseMove(hero, { clientX: 16, clientY: 8 });
+      expect(hero.style.left).toBe('53px');
+      fireEvent.pointerCancel(hero);
+      fireEvent.mouseUp(hero);
+      expect(hero.style.left).toBe('50px');
+      expect(hero).toHaveAttribute('aria-pressed', 'true');
+      expect(editor().canUndo).toBe(false);
+      expect(mock.fn.mock.calls.some(([cmd]) => cmd === 'move_scene_instance')).toBe(false);
+    });
+
+    it('ignores a duplicate tap and a late reply after the target disappears', async () => {
+      let finish!: () => void;
+      const pending = new Promise<void>(resolve => { finish = resolve; });
+      mock.on('move_scene_instance', async () => {
+        await pending;
+        return { ...MOCK_INSTANCES[0], y: 101 };
+      });
+      await selectHero();
+      const down = button('Move Hero down one pixel');
+      fireEvent.click(down);
+      fireEvent.click(down);
+      expect(mock.fn.mock.calls.filter(([cmd]) => cmd === 'move_scene_instance')).toHaveLength(1);
+      act(() => { editor().loadInstances([]); });
+      await act(async () => { finish(); });
+      expect(editor().instances).toEqual([]);
+      expect(editor().canUndo).toBe(false);
+      expect(useProjectStore.getState().isDirty).toBe(false);
+    });
+
+    it('does not dirty the scene or record history when persistence fails', async () => {
+      mock.on('move_scene_instance', () => { throw new Error('Move failed'); });
+      await selectHero();
+      await userEvent.click(button('Move Hero left one pixel'));
+      expect(screen.getByRole('alert')).toHaveTextContent('Move failed');
+      expect(editor().instances).toEqual(MOCK_INSTANCES);
+      expect(editor().canUndo).toBe(false);
+      expect(useProjectStore.getState().isDirty).toBe(false);
     });
   });
 

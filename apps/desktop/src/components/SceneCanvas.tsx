@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { invoke } from '@tauri-apps/api/core';
+import { DirectionButtons } from './DirectionButtons';
 import type {
   SceneAssetInstance, SceneCamera, SceneCameraKeyframe, SceneInfo, SourceAssetFrames,
   PersistedSceneProvenanceEntry, PersistedSceneProvenanceDrilldownSource,
@@ -53,6 +54,7 @@ export function SceneCanvas() {
   const [error, setError] = useState('');
   const [dragging, setDragging] = useState<{
     instanceId: string; startX: number; startY: number; origX: number; origY: number;
+    x: number; y: number;
   } | null>(null);
   const [panning, setPanning] = useState<{
     startX: number; startY: number; origCamX: number; origCamY: number;
@@ -212,8 +214,35 @@ export function SceneCanvas() {
     }
   }, [applyEdit]);
 
+  const [moving, setMoving] = useState(false);
+  const selected = instances.find(i => i.instanceId === selectedId && i.visible);
+
+  // Keep drag previews local so the store retains the true undo position.
+  const moveInstance = useCallback(async (instanceId: string, x: number, y: number) => {
+    const before = useSceneEditorStore.getState().instances.find(i => i.instanceId === instanceId);
+    if (moving || !before || (before.x === x && before.y === y)) return;
+    const projectId = useProjectStore.getState().projectId;
+    setMoving(true);
+    setError('');
+    try {
+      const moved = await invoke<SceneAssetInstance>('move_scene_instance', { instanceId, x, y });
+      const current = useSceneEditorStore.getState().instances;
+      if (useProjectStore.getState().projectId !== projectId || !containerRef.current ||
+          !current.some(i => i.instanceId === instanceId && i.x === before.x && i.y === before.y)) return;
+      applyEdit('move-instance', current.map(i => i.instanceId === instanceId
+        ? { ...i, x: moved.x, y: moved.y } : i), { instanceId });
+      useProjectStore.getState().markDirty();
+      invoke('mark_dirty').catch(() => {});
+    } catch (err) {
+      if (useProjectStore.getState().projectId === projectId) setError(String(err));
+    } finally {
+      setMoving(false);
+    }
+  }, [applyEdit, moving]);
+
   // Drag handlers — allowed during playback
   const handleMouseDown = useCallback((e: React.MouseEvent, instanceId: string) => {
+    if (e.button !== 0 || moving) return;
     e.stopPropagation();
     const inst = instances.find((i) => i.instanceId === instanceId);
     if (!inst) return;
@@ -224,8 +253,9 @@ export function SceneCanvas() {
       startY: e.clientY,
       origX: inst.x,
       origY: inst.y,
+      x: inst.x, y: inst.y,
     });
-  }, [instances]);
+  }, [instances, moving]);
 
   const handleMouseMove = useCallback((e: React.MouseEvent) => {
     // Camera panning (middle-click drag)
@@ -243,14 +273,8 @@ export function SceneCanvas() {
     const dy = (e.clientY - dragging.startY) / zoom;
     const newX = Math.round(dragging.origX + dx);
     const newY = Math.round(dragging.origY + dy);
-    loadInstances(
-      instances.map((inst) =>
-        inst.instanceId === dragging.instanceId
-          ? { ...inst, x: newX, y: newY }
-          : inst,
-      ),
-    );
-  }, [dragging, panning, setCameraPosition, instances, loadInstances]);
+    setDragging({ ...dragging, x: newX, y: newY });
+  }, [dragging, panning, setCameraPosition]);
 
   const handleMouseUp = useCallback(async () => {
     if (panning) {
@@ -277,33 +301,9 @@ export function SceneCanvas() {
       return;
     }
     if (!dragging) return;
-    const inst = instances.find((i) => i.instanceId === dragging.instanceId);
-    if (inst && (inst.x !== dragging.origX || inst.y !== dragging.origY)) {
-      try {
-        await invoke('move_scene_instance', {
-          instanceId: dragging.instanceId,
-          x: inst.x,
-          y: inst.y,
-        });
-        useProjectStore.getState().markDirty();
-        invoke('mark_dirty').catch(() => {});
-        // Record history: build before snapshot with original position
-        const beforeInstances = instances.map((i) =>
-          i.instanceId === dragging.instanceId
-            ? { ...i, x: dragging.origX, y: dragging.origY }
-            : i,
-        );
-        // Temporarily load before snapshot so applyEdit captures it
-        loadInstances(beforeInstances);
-        // Now record the edit with the current (moved) instances as after
-        const refreshed = await invoke<SceneAssetInstance[]>('get_scene_instances');
-        applyEdit('move-instance', refreshed, { instanceId: dragging.instanceId });
-      } catch (err) {
-        setError(String(err));
-      }
-    }
     setDragging(null);
-  }, [dragging, panning, instances, loadInstances, applyEdit]);
+    await moveInstance(dragging.instanceId, dragging.x, dragging.y);
+  }, [dragging, panning, instances, moveInstance, applyEdit]);
 
   const handleCanvasClick = useCallback(() => {
     if (!dragging && !panning) setSelectedId(null);
@@ -387,6 +387,11 @@ export function SceneCanvas() {
         target.isContentEditable
       ) return;
 
+      if (e.key === 'Escape' && dragging) {
+        setDragging(null);
+        return;
+      }
+      if (moving || dragging) return;
       const mod = e.ctrlKey || e.metaKey;
       if (!mod) return;
       if (e.key === 'z' && !e.shiftKey) {
@@ -427,7 +432,7 @@ export function SceneCanvas() {
     };
     window.addEventListener('keydown', handler);
     return () => window.removeEventListener('keydown', handler);
-  }, [sceneUndo, sceneRedo]);
+  }, [sceneUndo, sceneRedo, moving, dragging]);
 
   // Sort instances by z-order for rendering
   const sortedInstances = [...instances].sort((a, b) => a.zOrder - b.zOrder);
@@ -464,7 +469,7 @@ export function SceneCanvas() {
       onMouseMove={handleMouseMove}
       onMouseUp={handleMouseUp}
       onMouseLeave={handleMouseUp}
-      onClick={handleCanvasClick}
+      onPointerCancel={() => setDragging(null)}
     >
       <div className="scene-canvas-header">
         <span className="scene-canvas-name">
@@ -476,6 +481,7 @@ export function SceneCanvas() {
 
       <div
         className="scene-viewport"
+        onClick={handleCanvasClick}
         onMouseDown={handleViewportMouseDown}
         onWheel={handleWheel}
       >
@@ -536,22 +542,29 @@ export function SceneCanvas() {
             const parallaxOffsetY = cameraY * (1 - pFactor);
 
             return (
-              <div
+              <button
+                type="button"
                 key={inst.instanceId}
                 className={instanceClass}
+                aria-label={`Select instance ${inst.name}`}
+                aria-pressed={isSelected}
+                onClick={(event) => {
+                  event.stopPropagation();
+                  setSelectedId(inst.instanceId);
+                }}
                 style={{
-                  left: inst.x + parallaxOffsetX,
-                  top: inst.y + parallaxOffsetY,
+                  left: (dragging?.instanceId === inst.instanceId ? dragging.x : inst.x) + parallaxOffsetX,
+                  top: (dragging?.instanceId === inst.instanceId ? dragging.y : inst.y) + parallaxOffsetY,
                   opacity: inst.opacity,
                   zIndex: inst.zOrder + 10,
                 }}
                 onMouseDown={(e) => handleMouseDown(e, inst.instanceId)}
               >
                 {showMissingPlaceholder ? (
-                  <div className="scene-instance-placeholder scene-instance-placeholder-missing">
+                  <span className="scene-instance-placeholder scene-instance-placeholder-missing">
                     <span>{'\u26A0'}</span>
                     <span className="scene-instance-placeholder-label">{inst.name.slice(0, 6)}</span>
-                  </div>
+                  </span>
                 ) : frameUrl ? (
                   <img
                     className="scene-instance-img"
@@ -561,12 +574,12 @@ export function SceneCanvas() {
                     style={{ imageRendering: 'pixelated' }}
                   />
                 ) : (
-                  <div className="scene-instance-placeholder">
+                  <span className="scene-instance-placeholder">
                     <span>{inst.name.slice(0, 3).toUpperCase()}</span>
-                  </div>
+                  </span>
                 )}
-                {isSelected && <div className="scene-instance-outline" />}
-              </div>
+                {isSelected && <span className="scene-instance-outline" />}
+              </button>
             );
           })}
         </div>
@@ -575,12 +588,17 @@ export function SceneCanvas() {
       {/* Toolbar: add asset + undo/redo + camera controls */}
       <div className="scene-canvas-toolbar">
         <SceneAddAssetButton onAdd={handleAddAsset} />
+        {selected && (
+          <DirectionButtons action={`Move ${selected.name}`} busy={moving || !!dragging}
+            onStep={(dx, dy) => moveInstance(selected.instanceId, selected.x + dx, selected.y + dy)}
+          />
+        )}
         <div className="scene-history-controls">
           <button
             aria-label="Undo scene change"
             className="scene-history-btn"
             title="Undo (Ctrl+Z)"
-            disabled={!sceneCanUndo}
+            disabled={moving || !!dragging || !sceneCanUndo}
             onClick={async () => {
               const result = sceneUndo();
               if (result) {
@@ -603,7 +621,7 @@ export function SceneCanvas() {
             aria-label="Redo scene change"
             className="scene-history-btn"
             title="Redo (Ctrl+Shift+Z)"
-            disabled={!sceneCanRedo}
+            disabled={moving || !!dragging || !sceneCanRedo}
             onClick={async () => {
               const result = sceneRedo();
               if (result) {
