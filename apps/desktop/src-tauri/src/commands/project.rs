@@ -334,16 +334,21 @@ pub fn restore_recovery(
     project_meta: State<'_, ManagedProjectMeta>,
     motion_state: State<'_, ManagedMotionState>,
 ) -> Result<ProjectInfo, AppError> {
+    let recovery_path = crate::persistence::autosave::recovery_path(&project_id)
+        .map_err(AppError::InvalidProjectFormat)?;
+    let doc = crate::persistence::project_io::load_from_file(&recovery_path)
+        .map_err(|e| AppError::InvalidProjectFormat(e))?;
+
+    if doc.project_id != project_id {
+        return Err(AppError::InvalidProjectFormat("Mismatched recovery identifier".into()));
+    }
+
     // Clear any active motion session — project topology is changing
     {
         let mut mg = motion_state.0.lock().unwrap();
         mg.session = None;
         mg.last_commit = None;
     }
-
-    let recovery_path = crate::persistence::autosave::recovery_path(&project_id);
-    let doc = crate::persistence::project_io::load_from_file(&recovery_path)
-        .map_err(|e| AppError::InvalidProjectFormat(e))?;
 
     let canvas = doc.to_canvas_state();
     let frame = build_frame(&canvas);
@@ -362,7 +367,7 @@ pub fn restore_recovery(
     });
 
     // Clear the recovery file now that it's been restored
-    crate::persistence::autosave::clear_recovery(&project_id);
+    crate::persistence::autosave::clear_recovery(&project_id).map_err(AppError::Internal)?;
 
     Ok(ProjectInfo {
         project_id: pid,
@@ -376,8 +381,7 @@ pub fn restore_recovery(
 /// Discard a recovery file without restoring it.
 #[command]
 pub fn discard_recovery(project_id: String) -> Result<(), AppError> {
-    crate::persistence::recovery::discard_recovery(&project_id);
-    Ok(())
+    crate::persistence::recovery::discard_recovery(&project_id).map_err(AppError::Internal)
 }
 
 /// Helper: encode RGBA data as PNG bytes.
@@ -406,6 +410,7 @@ pub fn export_frame_sequence(
     let canvas = guard.as_ref()
         .ok_or_else(|| AppError::Internal("No canvas initialized".to_string()))?;
 
+    crate::persistence::names::validate(&base_name).map_err(AppError::Internal)?;
     let dir = std::path::Path::new(&dir_path);
     std::fs::create_dir_all(dir)
         .map_err(|e| AppError::Io(e))?;
@@ -416,8 +421,8 @@ pub fn export_frame_sequence(
             .ok_or_else(|| AppError::Internal(format!("Failed to composite frame {}", i)))?;
         let png_data = encode_png(&frame_data, canvas.width, canvas.height)
             .map_err(|e| AppError::Internal(e))?;
-        let filename = format!("{}_{:04}.png", base_name, i + 1);
-        let file_path = dir.join(&filename);
+        let file_path = crate::persistence::names::file(dir, &base_name, &format!("_{:04}.png", i + 1))
+            .map_err(AppError::Internal)?;
         std::fs::write(&file_path, &png_data)
             .map_err(|e| AppError::Io(e))?;
         paths.push(file_path.to_string_lossy().to_string());
