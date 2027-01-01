@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { LiveStatus } from './LiveStatus';
 import { invoke } from '@tauri-apps/api/core';
 import { save } from '@tauri-apps/plugin-dialog';
 import type { ScenePlaybackState, SceneInfo, SceneExportResult, SceneTimelineSummary } from '@glyphstudio/domain';
@@ -28,6 +29,7 @@ export function ScenePlaybackControls() {
   const rafRef = useRef<number | null>(null);
   const [exporting, setExporting] = useState(false);
   const [exportMsg, setExportMsg] = useState('');
+  const [exportError, setExportError] = useState('');
 
   // --- Load playback state + timeline summary from backend on mount ---
   const refreshPlaybackState = useCallback(async () => {
@@ -153,6 +155,7 @@ export function ScenePlaybackControls() {
 
   const handleExportFrame = useCallback(async () => {
     setExportMsg('');
+    setExportError('');
     try {
       const filePath = await save({
         title: 'Export Camera Frame',
@@ -171,9 +174,9 @@ export function ScenePlaybackControls() {
       const warnText = result.warnings.length > 0
         ? ` (${result.warnings.length} warning${result.warnings.length !== 1 ? 's' : ''})`
         : '';
-      setExportMsg(`${result.width}x${result.height} @ tick ${tick}${warnText}`);
+      setExportMsg(`Exported ${result.width}x${result.height} @ tick ${tick}${warnText}`);
     } catch (err) {
-      setExportMsg(`Export failed: ${String(err)}`);
+      setExportError(`Export failed: ${String(err)}`);
     } finally {
       setExporting(false);
     }
@@ -285,12 +288,16 @@ export function ScenePlaybackControls() {
         <button
           className="scene-transport-btn scene-export-btn"
           title="Export camera frame at current tick as PNG"
-          onClick={handleExportFrame}
-          disabled={exporting || !hasInstances}
+          onClick={exporting ? undefined : handleExportFrame}
+          disabled={!hasInstances}
+          aria-disabled={exporting || !hasInstances}
         >
           {'\u2B07'} Export Frame
         </button>
-        {exportMsg && <span className="scene-export-msg">{exportMsg}</span>}
+        <LiveStatus className="scene-export-msg">
+          {exporting ? 'Exporting camera frame…' : exportMsg}
+        </LiveStatus>
+        {exportError && <span role="alert" className="scene-export-msg">{exportError}</span>}
       </div>
     </div>
   );

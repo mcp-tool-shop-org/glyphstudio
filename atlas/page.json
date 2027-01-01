@@ -57,6 +57,14 @@
       "importedBy": [],
       "importedByTests": [],
       "kind": "part",
+      "name": ".github",
+      "partLabel": ".github"
+    },
+    {
+      "doors": 2,
+      "importedBy": [],
+      "importedByTests": [],
+      "kind": "part",
       "name": "desktop",
       "partLabel": "desktop"
     },
@@ -83,35 +91,80 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 0,
+      "added": 13,
       "assigned": 0,
-      "changed": 3,
+      "changed": 100,
       "moved": 0,
-      "parts": 2,
+      "parts": 6,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
+        "kind": "door",
+        "sentence": "CI now also runs files in .github/scripts/ and apps/desktop/src/styles/.",
+        "subjects": [
+          ".github/workflows/ci.yml",
+          ".github/scripts/",
+          "apps/desktop/src/styles/"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "CI runs 9 more files than before.",
+        "subjects": [
+          ".github/workflows/ci.yml"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "Dogfood now also runs .github/scripts/build-submission.sh.",
+        "subjects": [
+          ".github/workflows/dogfood.yml",
+          ".github/scripts/build-submission.sh"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "And 1 more change to a door.",
+        "subjects": []
+      },
+      {
+        "kind": "landing",
+        "sentence": "apps/desktop/src/styles/globals.css is now read by apps/desktop/src/styles/contrast.test.mjs.",
+        "subjects": [
+          "apps/desktop/src/styles/globals.css",
+          "apps/desktop/src/styles/contrast.test.mjs"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "apps/desktop/src/styles/layout.css is now read by apps/desktop/src/styles/contrast.test.mjs.",
+        "subjects": [
+          "apps/desktop/src/styles/layout.css",
+          "apps/desktop/src/styles/contrast.test.mjs"
+        ]
+      },
+      {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-12-13; 3 files changed content.",
+        "sentence": "13 files added and 100 changed content, across 6 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "5448c4d6b64cff567298126b67b7e9c901f6273c",
-      "generatedAt": "2026-12-13T21:34:06.513Z"
+      "commit": "044a0aad0d371db3736a694923393308e2eb502b",
+      "generatedAt": "2026-12-13T21:39:55.228Z"
     },
-    "unchanged": true
+    "unchanged": false
   },
   "changesTogether": [],
   "changesTogetherNote": [
-    "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
+    "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "044a0aad0d371db3736a694923393308e2eb502b",
+  "commit": "cdc054f5bf0a46e17c1eee4b1a0268cbace89c0d",
   "defaultBranch": "main",
-  "derived": "16 parts, mostly TypeScript (430 files), Rust (51), JavaScript (21), CSS (4), Astro (1) and HTML (1). Work enters through 9 doors; the busiest is CI, which reaches 5 parts. It deploys a site to GitHub Pages. People run glyphstudio-mcp. fuzz_pixel_ops, fuzz_project_io and fuzz_scene_io are commands built from fuzz (nothing ships them). glyphstudio is a desktop app built from apps/desktop/src-tauri (nothing ships it).",
+  "derived": "16 parts, mostly TypeScript (438 files), Rust (52), JavaScript (23), CSS (4), Astro (1), HTML (1) and shell (1). Work enters through 10 doors; the busiest is CI, which reaches 6 parts. It deploys a site to GitHub Pages. People run glyphstudio-mcp. fuzz_pixel_ops, fuzz_project_io and fuzz_scene_io are commands built from fuzz (nothing ships them). glyphstudio is a desktop app built from apps/desktop/src-tauri (nothing ships it).",
   "doors": [
     {
       "checks": [
@@ -121,7 +174,7 @@
         "packages/state/src/"
       ],
       "checksCount": 4,
-      "checksMore": 173,
+      "checksMore": 174,
       "file": ".github/workflows/ci.yml",
       "id": ".github/workflows/ci.yml",
       "landings": [
@@ -132,9 +185,14 @@
       "pushes": false,
       "reach": [
         {
+          "boundary": ".github",
+          "depth": 0,
+          "files": 1
+        },
+        {
           "boundary": "desktop",
           "depth": 0,
-          "files": 175
+          "files": 205
         },
         {
           "boundary": "domain",
@@ -149,7 +207,7 @@
         {
           "boundary": "state",
           "depth": 0,
-          "files": 173
+          "files": 174
         },
         {
           "boundary": "api-contract",
@@ -158,8 +216,12 @@
         }
       ],
       "runs": [
+        ".github/scripts/build-submission.sh",
+        "apps/desktop/src/styles/contrast.test.mjs",
         "apps/desktop/src-tauri/build.rs",
         "apps/desktop/src-tauri/src/commands/export.rs",
+        "apps/desktop/src-tauri/src/commands/project.rs",
+        "apps/desktop/src-tauri/src/commands/timeline.rs",
         "apps/desktop/src-tauri/src/engine/anchor.rs",
         "apps/desktop/src-tauri/src/engine/asset_catalog.rs",
         "apps/desktop/src-tauri/src/engine/canvas_state.rs",
@@ -171,6 +233,7 @@
         "apps/desktop/src-tauri/src/engine/secondary_motion.rs",
         "apps/desktop/src-tauri/src/engine/selection.rs",
         "apps/desktop/src-tauri/src/persistence/autosave.rs",
+        "apps/desktop/src-tauri/src/persistence/names.rs",
         "apps/desktop/src-tauri/src/persistence/project_io.rs",
         "apps/desktop/src-tauri/src/persistence/recovery.rs",
         "apps/desktop/src-tauri/src/persistence/scene_io.rs",
@@ -235,9 +298,12 @@
         "apps/desktop/src/lib/canvasRenderHelpers.test.ts",
         "apps/desktop/src/lib/comfyuiWorkflows.test.ts",
         "apps/desktop/src/lib/partLibraryStorage.test.ts",
+        "apps/desktop/src/lib/playbackFrame.test.ts",
         "apps/desktop/src/lib/spriteTemplateLibrary.test.ts",
         "apps/desktop/src/lib/spriteTemplateRenderer.test.ts",
+        "apps/desktop/src/lib/strokeQueue.test.ts",
         "apps/desktop/src/lib/useCanvasPointerHandlers.test.ts",
+        "apps/desktop/src/lib/webviewPolicy.test.ts",
         "apps/desktop/src/test/smoke.test.ts",
         "apps/desktop/src/workflows/definitions.test.ts",
         "packages/domain/src/ciGates.test.ts",
@@ -345,18 +411,10 @@
         "packages/state/src/spriteRaster.removeCorners.test.ts",
         "packages/state/src/spriteRaster.test.ts",
         "packages/state/src/spriteTransform.test.ts",
-        "packages/state/src/spriteValidation.test.ts",
-        "packages/state/src/starterRecipes.test.ts",
-        "packages/state/src/structuredValueSummary.test.ts",
-        "packages/state/src/syncLayers.test.ts",
-        "packages/state/src/templateLibrary.test.ts",
-        "packages/state/src/timelineStore.test.ts",
-        "packages/state/src/toolStore.test.ts",
-        "packages/state/src/translationComparison.test.ts",
-        "packages/state/src/translationStore.test.ts"
+        "packages/state/src/spriteValidation.test.ts"
       ],
-      "runsCount": 206,
-      "runsMore": 204,
+      "runsCount": 215,
+      "runsMore": 213,
       "sends": [
         "uploads coverage to Codecov"
       ],
@@ -365,6 +423,36 @@
         "on a pull request to main",
         "on a push to main touching 11 paths",
         "or by hand"
+      ]
+    },
+    {
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": ".github/workflows/handbook.yml",
+      "id": ".github/workflows/handbook.yml",
+      "landings": [],
+      "name": "Handbook",
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "site",
+          "depth": 0,
+          "files": 6
+        }
+      ],
+      "runs": [
+        "site/check-contrast.mjs",
+        "site/astro.config.mjs",
+        "site/src/"
+      ],
+      "runsCount": 3,
+      "runsMore": 0,
+      "sends": [],
+      "stages": [],
+      "triggers": [
+        "on a pull request touching 2 paths",
+        "on a push to main touching 2 paths"
       ]
     },
     {
@@ -407,9 +495,17 @@
       "landings": [],
       "name": "Dogfood",
       "pushes": false,
-      "reach": [],
-      "runs": [],
-      "runsCount": 0,
+      "reach": [
+        {
+          "boundary": ".github",
+          "depth": 0,
+          "files": 1
+        }
+      ],
+      "runs": [
+        ".github/scripts/build-submission.sh"
+      ],
+      "runsCount": 1,
       "runsMore": 0,
       "sends": [
         "sends a dispatch to dogfood-lab/testing-os"
@@ -583,7 +679,7 @@
         {
           "boundary": "desktop",
           "depth": 0,
-          "files": 46
+          "files": 47
         }
       ],
       "runs": [
@@ -827,13 +923,14 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-13T21:39:55.228Z",
+  "generatedAt": "2027-01-01T08:17:21.601Z",
   "limits": [
     "23 imports could not be resolved: `fuzz/fuzz_targets/fuzz_pixel_ops.rs` imports `glyphstudio_lib::engine::canvas_state::CanvasState`; `fuzz/fuzz_targets/fuzz_pixel_ops.rs` imports `glyphstudio_lib::engine::pixel_buffer::Color`; `fuzz/fuzz_targets/fuzz_pixel_ops.rs` imports `glyphstudio_lib::engine::pixel_buffer::PixelBuffer`; and 20 more.",
-    "59 writes and 10 reads use paths built at run time and are not named here.",
-    "13 writes and 31 reads go to a path their caller passes, not to this repository.",
-    "CI runs or checks 210 files and directories; the map records 200 of them, some from every directory, and walks its reach from all 210.",
-    "Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions."
+    "60 writes and 12 reads use paths built at run time and are not named here.",
+    "12 writes and 33 reads go to a path their caller passes, not to this repository.",
+    "1 command is built at run time and not followed.",
+    "CI runs or checks 219 files and directories; the map records 200 of them, some from every directory, and walks its reach from all 219.",
+    "Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window."
   ],
   "mainDoor": ".github/workflows/ci.yml",
   "partLabels": {
@@ -912,19 +1009,19 @@
   "startReason": "This path follows glyphstudio-mcp (a command people run) from its entry, since CI runs only tests, scripts that import no code here and checks.",
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 208,
+  "testFiles": 216,
   "testedBy": {
     "api-contract": 5,
-    "desktop": 80,
-    "domain": 140,
+    "desktop": 86,
+    "domain": 141,
     "fuzz": 0,
     "mcp-sprite-server": 27,
     "scripts": 0,
     "showcase": 0,
-    "state": 145
+    "state": 146
   },
   "testedCodeParts": 8,
-  "unnamedWrites": 59,
+  "unnamedWrites": 60,
   "unread": [
     {
       "place": "apps/desktop/src-tauri/gen/schemas/",

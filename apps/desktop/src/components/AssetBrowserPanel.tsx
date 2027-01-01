@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { LiveStatus } from './LiveStatus';
 import { invoke, convertFileSrc } from '@tauri-apps/api/core';
 import { save } from '@tauri-apps/plugin-dialog';
 import type {
@@ -406,7 +407,7 @@ export function AssetBrowserPanel() {
 
       {/* Content */}
       <div className="asset-browser-content">
-        {loading && <span className="asset-browser-loading">Loading catalog...</span>}
+        <LiveStatus className="asset-browser-loading">{loading && 'Loading catalog...'}</LiveStatus>
         {error && <span role="alert" className="asset-browser-error">{error}</span>}
         {!loading && !error && assets.length === 0 && (
           <div className="asset-browser-empty">
@@ -456,7 +457,7 @@ export function AssetBrowserPanel() {
             <div className="asset-multi-bar-right">
               {hasMissing && (
                 <>
-                  <span className="asset-multi-bar-warn" title={missingSelectedNames.join(', ')}>
+                  <span role="status" aria-atomic="true" className="asset-multi-bar-warn" title={missingSelectedNames.join(', ')}>
                     {'\u26A0'} {missingSelectedNames.length} missing
                   </span>
                   <button
@@ -524,9 +525,9 @@ export function AssetBrowserPanel() {
           </div>
 
           {/* Stale preview hint */}
-          {catalogPreview && catalogPreviewStale && (
-            <div className="asset-catalog-stale-hint">Settings changed — preview again to package</div>
-          )}
+          <LiveStatus as="div" className="asset-catalog-stale-hint">
+            {catalogPreview && catalogPreviewStale && 'Settings changed — preview again to package'}
+          </LiveStatus>
 
           {/* Catalog preview */}
           {catalogPreview && (
@@ -546,9 +547,9 @@ export function AssetBrowserPanel() {
                 </div>
               ))}
               {catalogPreview.warnings.length > 0 && (
-                <div className="asset-catalog-preview-global-warn">
+                <LiveStatus as="div" className="asset-catalog-preview-global-warn">
                   {catalogPreview.warnings.map((w, i) => <div key={i}>{w}</div>)}
-                </div>
+                </LiveStatus>
               )}
             </div>
           )}
@@ -565,9 +566,9 @@ export function AssetBrowserPanel() {
                 {catalogResult.outputPath}
               </div>
               {catalogResult.warnings.length > 0 && (
-                <div className="asset-catalog-preview-global-warn">
+                <LiveStatus as="div" className="asset-catalog-preview-global-warn">
                   {catalogResult.warnings.map((w, i) => <div key={i}>{w}</div>)}
-                </div>
+                </LiveStatus>
               )}
             </div>
           )}

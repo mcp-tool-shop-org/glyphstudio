@@ -370,6 +370,20 @@ describe('selected slot detail', () => {
 // ── Validation summary ──
 
 describe('validation summary', () => {
+  it('updates one atomic summary while detailed issues remain quiet', () => {
+    useCharacterStore.getState().createCharacterBuild();
+    render(<CharacterBuilderPanel />);
+    const summary = screen.getByTestId('char-validation-summary');
+    expect(summary).toHaveAttribute('role', 'status');
+    expect(summary).toHaveAttribute('aria-atomic', 'true');
+    expect(summary).toHaveTextContent('4 errors');
+    expect(screen.getByTestId('char-issue-errors').closest('[role="status"], [role="alert"]')).toBeNull();
+    act(() => { useCharacterStore.getState().loadCharacterBuild(VALID_BUILD); });
+    expect(screen.getByTestId('char-validation-summary')).toBe(summary);
+    expect(summary).toHaveTextContent('Valid build');
+    expect(summary).not.toHaveTextContent('4 errors');
+  });
+
   it('shows error count when required slots missing', () => {
     useCharacterStore.getState().createCharacterBuild();
     render(<CharacterBuilderPanel />);

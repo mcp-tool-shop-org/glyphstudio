@@ -1,4 +1,5 @@
 import { useRef, useEffect, useCallback, useMemo, useState } from 'react';
+import { LiveStatus } from './LiveStatus';
 import { invoke } from '@tauri-apps/api/core';
 import { useCanvasViewStore } from '@glyphstudio/state';
 import { useToolStore } from '@glyphstudio/state';
@@ -1711,8 +1712,8 @@ export function Canvas() {
   return (
     <main className="canvas-container" ref={containerRef}>
       {!canvasReady && (
-        <div className="canvas-init-overlay" aria-label="Initializing canvas…">
-          <span className="canvas-init-label">Loading…</span>
+        <div className="canvas-init-overlay">
+          <LiveStatus className="canvas-init-label">Loading canvas…</LiveStatus>
         </div>
       )}
       <canvas

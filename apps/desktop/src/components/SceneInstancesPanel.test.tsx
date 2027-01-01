@@ -602,7 +602,7 @@ describe('SceneInstancesPanel', () => {
     await act(async () => { render(<SceneInstancesPanel />); });
     await waitFor(() => { expect(screen.getByText('Knight')).toBeInTheDocument(); });
     await act(async () => { await userEvent.click(screen.getByText('Knight')); });
-    expect(screen.getByText('Out of date')).toBeInTheDocument();
+    expect(screen.getByText('Out of date')).toHaveAttribute('role', 'status');
   });
 
   it('does not show stale hint when snapshot matches source', async () => {

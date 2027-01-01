@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { LiveStatus } from './LiveStatus';
 import { invoke } from '@tauri-apps/api/core';
 import type { SceneAssetInstance, ScenePlaybackState, SourceClipInfo, CharacterPartPreset, CharacterSlotId } from '@glyphstudio/domain';
 import {
@@ -403,9 +404,9 @@ function InstanceDetailPane({
             <div className="scene-instance-detail-row">
               <span className="scene-instance-detail-label">Snapshot</span>
               <span className="scene-instance-detail-value">{snapshot}</span>
-              {stale && isLinked && (
-                <span className="scene-instance-stale-hint">Out of date</span>
-              )}
+              <LiveStatus className="scene-instance-stale-hint">
+                {stale && isLinked && 'Out of date'}
+              </LiveStatus>
             </div>
             <div className="scene-instance-detail-row">
               <span className="scene-instance-detail-label">Source</span>
@@ -635,17 +636,18 @@ function InstanceDetailPane({
           </select>
         ) : clipsLoaded ? (
           <span className={`scene-instance-clip-value ${clipStatusClass}`}>
-            no clips available{statusLabel}
+            no clips available
           </span>
-        ) : (
-          <span className="scene-instance-clip-value clip-none">loading...</span>
-        )}
+        ) : null}
+        <LiveStatus className="scene-instance-clip-value clip-none">
+          {!clipsLoaded && 'Loading clips…'}
+        </LiveStatus>
       </div>
 
       {clipStatus !== 'no_clip' && clipStatus !== 'resolved' && (
         <div className="scene-instance-detail-row">
           <span className="scene-instance-detail-label" />
-          <span className="scene-instance-clip-warning">{statusLabel.trim()}</span>
+          <LiveStatus className="scene-instance-clip-warning">{statusLabel.trim()}</LiveStatus>
         </div>
       )}
 

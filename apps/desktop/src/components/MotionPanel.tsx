@@ -912,7 +912,9 @@ export function MotionPanel() {
           <span className="motion-session-label">
             Motion: {INTENTS.find((i) => i.id === intent)?.label ?? intent}
           </span>
-          <span role="status" className="motion-status">{status}</span>
+          <span role="status" aria-atomic="true" className="motion-status">
+            {status}{isGenerating && <span className="sr-only"> proposals</span>}
+          </span>
           <span className="motion-preview-badge">Preview Only</span>
           <button className="motion-cancel-btn" onClick={handleCancel}>Cancel</button>
         </div>
@@ -927,7 +929,7 @@ export function MotionPanel() {
         )}
 
         {isGenerating && (
-          <div className="motion-loading">Generating proposals...</div>
+          <div className="motion-loading" aria-hidden="true">Generating proposals...</div>
         )}
 
         {status === 'reviewing' && proposals.length === 0 && (

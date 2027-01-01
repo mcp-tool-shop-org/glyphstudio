@@ -267,7 +267,7 @@ describe('SandboxPanel', () => {
         analyzedSessionId: 'old-session',
       });
       render(<SandboxPanel />);
-      expect(screen.getByText(/results may be stale/)).toBeInTheDocument();
+      expect(screen.getByText(/results may be stale/)).toHaveAttribute('role', 'status');
     });
 
     it('shows Reanalyze when metrics exist', () => {

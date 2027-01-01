@@ -1,4 +1,4 @@
-import { describe, it, expect, afterEach } from 'vitest';
+import { describe, it, expect, afterEach, vi } from 'vitest';
 import { render, screen, cleanup, act } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { ToolRail } from '../components/ToolRail';
@@ -44,6 +44,38 @@ describe('ToolRail', () => {
       expect(sketchBtn.textContent).toBe('SketchN');
       const sketchEraseBtn = screen.getByTitle('S.Erase (Shift+N)');
       expect(sketchEraseBtn.textContent).toBe('S.EraseShift+N');
+    });
+
+    it('keeps both sketch shortcuts at full contrast before and after selection', async () => {
+      seed();
+      const style = document.createElement('style');
+      // Vitest stubs CSS imports, so read the same files as contrast.test.mjs.
+      const { readFileSync } = await vi.importActual<{
+        readFileSync(path: string, encoding: 'utf8'): string;
+      }>('node:fs');
+      const layout = readFileSync('src/styles/layout.css', 'utf8');
+      const globals = readFileSync('src/styles/globals.css', 'utf8');
+      style.textContent = layout + '\n' + globals.replace(/@import[^;]+;/, '');
+      document.head.append(style);
+      try {
+        render(<ToolRail />);
+        for (const title of ['Sketch (N)', 'S.Erase (Shift+N)']) {
+          const button = screen.getByTitle(title);
+          const shortcut = button.querySelector('.tool-shortcut')!;
+          expect(getComputedStyle(shortcut).flexShrink).toBe('0');
+          expect(button.matches('.tool-rail .tool-btn.sketch-tool')).toBe(true);
+          for (const active of [false, true]) {
+            if (active) act(() => { button.click(); });
+            expect(button).toHaveAttribute('aria-pressed', String(active));
+            expect(shortcut).toBeVisible();
+            for (const element of [button, shortcut]) {
+              expect(Number(getComputedStyle(element).opacity || 1)).toBe(1);
+            }
+          }
+        }
+      } finally {
+        style.remove();
+      }
     });
 
     it('active tool button has active class', () => {

@@ -13,12 +13,20 @@
           "path": ".github/dependabot.yml"
         },
         {
-          "hash": "fbb122ab7a956a2c22586eca97063f210027e5282749023f842b07497ffb9eed",
+          "hash": "333bbb78a9fb0dc7e04b1850dc5f0a98e8fbf9d69d4e8078b8644cdd9685f296",
+          "path": ".github/scripts/build-submission.sh"
+        },
+        {
+          "hash": "17c0575a2f7600a68b7a7a3c0bf878a6ff3047b94efde140e911fd3e53445181",
           "path": ".github/workflows/ci.yml"
         },
         {
-          "hash": "f9eb37a9b19de20bc62be7ec952cb2c23cb5ebf26592e855b3665611ca840c90",
+          "hash": "7892c54ae40b5a2de094d4c11713954e29dd92517340275991ba65155cbde578",
           "path": ".github/workflows/dogfood.yml"
+        },
+        {
+          "hash": "de3a0a47f5de487e2d28d902b7244fd4d543c04b025da35e07c7f2624c921f05",
+          "path": ".github/workflows/handbook.yml"
         },
         {
           "hash": "7c862ad377e76a6c8d0338544199719d04e837835a51d6dd1387e9b9e85c3096",
@@ -269,10 +277,10 @@
       "unresolvedSites": 0
     },
     {
-      "dynamicReads": 10,
+      "dynamicReads": 11,
       "dynamicSpawns": 0,
       "dynamicSpawnsInTests": 0,
-      "dynamicWrites": 59,
+      "dynamicWrites": 60,
       "entryPoints": [
         "apps/desktop/src-tauri/src/lib.rs",
         "apps/desktop/src-tauri/src/main.rs"
@@ -494,7 +502,7 @@
               "line": 706
             }
           ],
-          "hash": "ab2e205e5347bf813dfc63811b207f73e37610991575d733a1dd7154f9ace36e",
+          "hash": "82e14da246a78f6e89c91817215aeb5c7fcfc272c7e0317b1ed364e224fe53cb",
           "importOrder": [
             "apps/desktop/src-tauri/src/engine/anchor.rs",
             "apps/desktop/src-tauri/src/engine/canvas_state.rs",
@@ -537,47 +545,47 @@
           ],
           "failurePaths": [
             {
-              "in": "export_asset_bundle",
+              "in": "export_asset_bundle_worker",
               "kind": "err",
-              "line": 379
+              "line": 390
             },
             {
-              "in": "export_asset_bundle",
+              "in": "export_asset_bundle_worker",
               "kind": "err",
-              "line": 426
+              "line": 437
             },
             {
-              "in": "export_asset_bundle",
+              "in": "export_asset_bundle_worker",
               "kind": "err",
-              "line": 474
+              "line": 485
             },
             {
               "in": "resolve_clip",
               "kind": "err",
-              "line": 592
+              "line": 603
             },
             {
               "in": "preview_catalog_bundle",
               "kind": "match-err",
-              "line": 845
+              "line": 856
             },
             {
-              "in": "export_catalog_bundle",
+              "in": "export_catalog_bundle_worker",
               "kind": "err",
-              "line": 901
+              "line": 925
             },
             {
-              "in": "export_catalog_bundle",
+              "in": "export_catalog_bundle_worker",
               "kind": "err",
-              "line": 911
+              "line": 935
             },
             {
-              "in": "export_catalog_bundle",
+              "in": "export_catalog_bundle_worker",
               "kind": "match-err",
-              "line": 932
+              "line": 956
             }
           ],
-          "hash": "95956aa39c36ac7353a18a53852a0ec3766fe3b22d85591be3ec732f0017bc22",
+          "hash": "bb1dcd6c16fe983e505c874b477a2739b9b257f722b3a1c3282bb5164964bf67",
           "importOrder": [
             "apps/desktop/src-tauri/src/engine/canvas_state.rs",
             "apps/desktop/src-tauri/src/engine/asset_catalog.rs",
@@ -585,10 +593,12 @@
             "apps/desktop/src-tauri/src/persistence/project_io.rs",
             "apps/desktop/src-tauri/src/commands/export.rs",
             "apps/desktop/src-tauri/src/engine/clip.rs",
+            "apps/desktop/src-tauri/src/commands/mod.rs",
             "apps/desktop/src-tauri/src/time.rs"
           ],
           "importsFiles": [
             "apps/desktop/src-tauri/src/commands/export.rs",
+            "apps/desktop/src-tauri/src/commands/mod.rs",
             "apps/desktop/src-tauri/src/engine/asset_catalog.rs",
             "apps/desktop/src-tauri/src/engine/canvas_state.rs",
             "apps/desktop/src-tauri/src/engine/clip.rs",
@@ -602,6 +612,7 @@
           "exports": [
             "begin_stroke",
             "build_frame",
+            "build_frame_info",
             "create_layer",
             "delete_layer",
             "duplicate_layer",
@@ -617,10 +628,12 @@
             "render_template",
             "reorder_layer",
             "replace_color",
+            "restore_pixels",
             "select_layer",
             "set_layer_lock",
             "set_layer_opacity",
             "set_layer_visibility",
+            "stroke_delta",
             "stroke_points",
             "undo",
             "write_pixel"
@@ -629,45 +642,45 @@
             {
               "in": "write_pixel",
               "kind": "err",
-              "line": 153
+              "line": 174
             },
             {
               "in": "write_pixel",
               "kind": "err",
-              "line": 156
+              "line": 177
             },
             {
               "in": "fill_rect",
               "kind": "err",
-              "line": 391
+              "line": 429
             },
             {
               "in": "flood_fill",
               "kind": "err",
-              "line": 439
+              "line": 477
             },
             {
               "in": "flood_fill",
               "kind": "err",
-              "line": 443
+              "line": 481
             },
             {
               "in": "replace_color",
               "kind": "err",
-              "line": 542
+              "line": 580
             },
             {
               "in": "magic_select",
               "kind": "err",
-              "line": 626
+              "line": 664
             },
             {
               "in": "render_template",
               "kind": "err",
-              "line": 832
+              "line": 870
             }
           ],
-          "hash": "b0d7c0bf572be0ad0c35dbf869195e08e8ae4938bee5022730d5a14f149472a3",
+          "hash": "d3c2f6c959433df3107311b557541d2aa612ecb97afd912407cba12e56fff90a",
           "importsFiles": [
             "apps/desktop/src-tauri/src/engine/canvas_state.rs",
             "apps/desktop/src-tauri/src/engine/pixel_buffer.rs",
@@ -705,7 +718,7 @@
               "line": 389
             }
           ],
-          "hash": "6ebfb26be48bc3c79ee5f5cd9bcbc0871d99a7899fa6629b35a66c0707308c6f",
+          "hash": "4b8cd8c5c282319a871aa5b100b22ca3f21b09496bea6cf7498d7f79abcc28aa",
           "importsFiles": [
             "apps/desktop/src-tauri/src/engine/canvas_state.rs",
             "apps/desktop/src-tauri/src/engine/clip.rs",
@@ -727,44 +740,46 @@
           ],
           "failurePaths": [
             {
-              "in": "export_clip_sequence",
+              "in": "export_clip_sequence_worker",
               "kind": "err",
-              "line": 706
+              "line": 711
             },
             {
-              "in": "export_clip_sheet",
+              "in": "export_clip_sheet_worker",
               "kind": "err",
-              "line": 777
+              "line": 790
             },
             {
-              "in": "export_all_clips_sheet",
+              "in": "export_all_clips_sheet_worker",
               "kind": "err",
-              "line": 885
+              "line": 905
             },
             {
-              "in": "export_all_clips_sheet",
+              "in": "export_all_clips_sheet_worker",
               "kind": "err",
-              "line": 926
+              "line": 946
             },
             {
-              "in": "export_clip_sequence_with_manifest",
+              "in": "export_clip_sequence_with_manifest_worker",
               "kind": "err",
-              "line": 1047
+              "line": 1073
             },
             {
-              "in": "export_slice_regions",
+              "in": "export_slice_regions_worker",
               "kind": "err",
-              "line": 1337
+              "line": 1377
             }
           ],
-          "hash": "58680cf4838960d8d0b886cfa6c64631173393992b227919c84ca9b3572c6dfa",
+          "hash": "9aa9a726b200434ed8ab3b212959e67462298d2d717658806c880d992b44bbe9",
           "importOrder": [
             "apps/desktop/src-tauri/src/engine/canvas_state.rs",
             "apps/desktop/src-tauri/src/errors.rs",
             "apps/desktop/src-tauri/src/engine/clip.rs",
-            "apps/desktop/src-tauri/src/time.rs"
+            "apps/desktop/src-tauri/src/time.rs",
+            "apps/desktop/src-tauri/src/commands/mod.rs"
           ],
           "importsFiles": [
+            "apps/desktop/src-tauri/src/commands/mod.rs",
             "apps/desktop/src-tauri/src/engine/canvas_state.rs",
             "apps/desktop/src-tauri/src/engine/clip.rs",
             "apps/desktop/src-tauri/src/errors.rs",
@@ -774,7 +789,7 @@
           "testsInside": true
         },
         {
-          "hash": "586592932e21d8a10dc781a4ae4ea39d7d389d8ee4fd1b8d88c6efd454812758",
+          "hash": "edd3318c5868bf932ccd056a133a0f67bc9f6c7099050f554dc763d1fd5e9279",
           "importOrder": [
             "apps/desktop/src-tauri/src/commands/project.rs",
             "apps/desktop/src-tauri/src/commands/canvas.rs",
@@ -792,7 +807,9 @@
             "apps/desktop/src-tauri/src/commands/bundle.rs",
             "apps/desktop/src-tauri/src/commands/scene.rs",
             "apps/desktop/src-tauri/src/commands/slice.rs",
-            "apps/desktop/src-tauri/src/commands/analysis.rs"
+            "apps/desktop/src-tauri/src/commands/analysis.rs",
+            "apps/desktop/src-tauri/src/errors.rs",
+            "apps/desktop/src-tauri/src/engine/canvas_state.rs"
           ],
           "importsFiles": [
             "apps/desktop/src-tauri/src/commands/ai.rs",
@@ -811,7 +828,9 @@
             "apps/desktop/src-tauri/src/commands/secondary_motion.rs",
             "apps/desktop/src-tauri/src/commands/selection.rs",
             "apps/desktop/src-tauri/src/commands/slice.rs",
-            "apps/desktop/src-tauri/src/commands/timeline.rs"
+            "apps/desktop/src-tauri/src/commands/timeline.rs",
+            "apps/desktop/src-tauri/src/engine/canvas_state.rs",
+            "apps/desktop/src-tauri/src/errors.rs"
           ],
           "path": "apps/desktop/src-tauri/src/commands/mod.rs"
         },
@@ -861,7 +880,7 @@
               "line": 619
             }
           ],
-          "hash": "b71a61f72c14ea0382c105514b41e7f1f041a1c0b5e2fef0b95c98a5d7a131f1",
+          "hash": "496a94e53e35236713b1c9c6794296fde9003b9fa27f56c3b46baa8690952d29",
           "importOrder": [
             "apps/desktop/src-tauri/src/engine/canvas_state.rs",
             "apps/desktop/src-tauri/src/engine/motion.rs",
@@ -920,7 +939,7 @@
               "line": 639
             }
           ],
-          "hash": "a63605981d19e73a42f2d5b2fab9977be9f5ae5761b8eda280fae9c90c9300bc",
+          "hash": "29761b48ad0f485d669c7bf1bd1e99e4d9b0e3a9b76123b2a11d8a4c135b6847",
           "importsFiles": [
             "apps/desktop/src-tauri/src/engine/anchor.rs",
             "apps/desktop/src-tauri/src/engine/canvas_state.rs",
@@ -952,17 +971,22 @@
           ],
           "failurePaths": [
             {
-              "in": "export_animated_gif",
+              "in": "restore_recovery",
               "kind": "err",
-              "line": 503
+              "line": 362
             },
             {
-              "in": "export_animated_gif",
+              "in": "export_animated_gif_worker",
               "kind": "err",
-              "line": 509
+              "line": 547
+            },
+            {
+              "in": "export_animated_gif_worker",
+              "kind": "err",
+              "line": 553
             }
           ],
-          "hash": "78e1885b5ae3b35002fa397ee0d6d8d51d60efece14fc17275760da8b5b90efc",
+          "hash": "f15cd1f41ec25ba578f968d76418199b2a46f31c7af18b1b2183026d799c496a",
           "importOrder": [
             "apps/desktop/src-tauri/src/engine/canvas_state.rs",
             "apps/desktop/src-tauri/src/engine/asset_catalog.rs",
@@ -974,24 +998,29 @@
             "apps/desktop/src-tauri/src/commands/canvas.rs",
             "apps/desktop/src-tauri/src/time.rs",
             "apps/desktop/src-tauri/src/commands/asset.rs",
+            "apps/desktop/src-tauri/src/commands/mod.rs",
             "apps/desktop/src-tauri/src/persistence/autosave.rs",
-            "apps/desktop/src-tauri/src/persistence/recovery.rs"
+            "apps/desktop/src-tauri/src/persistence/recovery.rs",
+            "apps/desktop/src-tauri/src/persistence/names.rs"
           ],
           "importsFiles": [
             "apps/desktop/src-tauri/src/commands/asset.rs",
             "apps/desktop/src-tauri/src/commands/canvas.rs",
+            "apps/desktop/src-tauri/src/commands/mod.rs",
             "apps/desktop/src-tauri/src/engine/asset_catalog.rs",
             "apps/desktop/src-tauri/src/engine/canvas_state.rs",
             "apps/desktop/src-tauri/src/engine/motion.rs",
             "apps/desktop/src-tauri/src/errors.rs",
             "apps/desktop/src-tauri/src/persistence/autosave.rs",
+            "apps/desktop/src-tauri/src/persistence/names.rs",
             "apps/desktop/src-tauri/src/persistence/project_io.rs",
             "apps/desktop/src-tauri/src/persistence/recovery.rs",
             "apps/desktop/src-tauri/src/time.rs",
             "apps/desktop/src-tauri/src/types/api.rs",
             "apps/desktop/src-tauri/src/types/domain.rs"
           ],
-          "path": "apps/desktop/src-tauri/src/commands/project.rs"
+          "path": "apps/desktop/src-tauri/src/commands/project.rs",
+          "testsInside": true
         },
         {
           "exports": [
@@ -1167,6 +1196,7 @@
             "paste_selection",
             "rotate_selection_90_ccw",
             "rotate_selection_90_cw",
+            "set_selection_offset",
             "set_selection_rect"
           ],
           "failurePaths": [
@@ -1196,7 +1226,7 @@
               "line": 285
             }
           ],
-          "hash": "9edf5e8b889161d9a88ceb180af231467c20ef2d0b704f704c6a408c5fac2d9f",
+          "hash": "c14c1ef79300d694d65ecfe5b606c22bc32af4decba0ddc07b0adfc7edc06282",
           "importOrder": [
             "apps/desktop/src-tauri/src/engine/canvas_state.rs",
             "apps/desktop/src-tauri/src/engine/pixel_buffer.rs",
@@ -1232,7 +1262,7 @@
               "line": 57
             }
           ],
-          "hash": "157cd899798604974c58985c4140eb7192b2803cd1728a0e34a6bb7d70843195",
+          "hash": "7542ba4636bfa80b31f1d95c2f02f249d28b358a97913a13a2713b340f903e4f",
           "importsFiles": [
             "apps/desktop/src-tauri/src/engine/canvas_state.rs",
             "apps/desktop/src-tauri/src/engine/slice.rs",
@@ -1253,6 +1283,7 @@
             "insert_frame_at",
             "nudge_frame_range",
             "nudge_region_in_frame_range",
+            "playback_frame",
             "rename_frame",
             "reorder_frame",
             "select_frame",
@@ -1261,7 +1292,7 @@
             "snapshot_frame_range",
             "transform_frame_range"
           ],
-          "hash": "4996bf0ee092313887a62cfa8f632cd482398f250a14f9c245f600a45121e4cf",
+          "hash": "14b94e1979e2ba364a1aa11ee2eb9893a6470ca84e0305f9085a6476c5393c75",
           "importOrder": [
             "apps/desktop/src-tauri/src/engine/canvas_state.rs",
             "apps/desktop/src-tauri/src/engine/selection.rs",
@@ -1274,7 +1305,8 @@
             "apps/desktop/src-tauri/src/engine/selection.rs",
             "apps/desktop/src-tauri/src/errors.rs"
           ],
-          "path": "apps/desktop/src-tauri/src/commands/timeline.rs"
+          "path": "apps/desktop/src-tauri/src/commands/timeline.rs",
+          "testsInside": true
         },
         {
           "hash": "c8845e685c97146f820f8b24c223b6e5c1b148bef8760f418f41a95290bc8e58",
@@ -1289,127 +1321,137 @@
         {
           "failurePaths": [
             {
+              "in": "restore_pixels",
+              "kind": "err",
+              "line": 295
+            },
+            {
+              "in": "restore_pixels",
+              "kind": "err",
+              "line": 298
+            },
+            {
               "in": "delete_layer",
               "kind": "err",
-              "line": 293
+              "line": 376
             },
             {
               "in": "reorder_layer",
               "kind": "err",
-              "line": 336
+              "line": 419
             },
             {
               "in": "select_layer",
               "kind": "err",
-              "line": 345
+              "line": 428
             },
             {
               "in": "begin_stroke",
               "kind": "err",
-              "line": 355
+              "line": 438
             },
             {
               "in": "begin_stroke",
               "kind": "err",
-              "line": 364
+              "line": 447
             },
             {
               "in": "begin_stroke",
               "kind": "err",
-              "line": 367
+              "line": 450
             },
             {
               "in": "stroke_points",
               "kind": "err",
-              "line": 395
+              "line": 478
             },
             {
               "in": "nudge_frames",
               "kind": "err",
-              "line": 588
+              "line": 673
             },
             {
               "in": "nudge_region_in_frames",
               "kind": "err",
-              "line": 623
+              "line": 708
             },
             {
               "in": "transform_frames",
               "kind": "err",
-              "line": 659
+              "line": 744
             },
             {
               "in": "transform_frames",
               "kind": "err",
-              "line": 675
+              "line": 760
             },
             {
               "in": "duplicate_frame_range",
               "kind": "err",
-              "line": 799
+              "line": 884
             },
             {
               "in": "duplicate_frame_range",
               "kind": "err",
-              "line": 803
+              "line": 888
             },
             {
               "in": "delete_frame",
               "kind": "err",
-              "line": 872
+              "line": 957
             },
             {
               "in": "delete_frame_range",
               "kind": "err",
-              "line": 914
+              "line": 999
             },
             {
               "in": "delete_frame_range",
               "kind": "err",
-              "line": 918
+              "line": 1003
             },
             {
               "in": "reorder_frame",
               "kind": "err",
-              "line": 976
+              "line": 1061
             },
             {
               "in": "insert_frame_at",
               "kind": "err",
-              "line": 1005
+              "line": 1090
             },
             {
               "in": "duplicate_frame_at",
               "kind": "err",
-              "line": 1062
+              "line": 1147
             },
             {
               "in": "apply_span_timing",
               "kind": "err",
-              "line": 1201
+              "line": 1286
             },
             {
               "in": "apply_span_timing",
               "kind": "err",
-              "line": 1204
+              "line": 1289
             },
             {
               "in": "duplicate_span",
               "kind": "err",
-              "line": 1233
+              "line": 1318
             },
             {
               "in": "duplicate_span",
               "kind": "err",
-              "line": 1236
+              "line": 1321
             },
             {
               "in": "remove_frames_by_ids",
               "kind": "err",
-              "line": 1329
+              "line": 1414
             }
           ],
-          "hash": "aabf5bbaa089c555fade8f42d7e2921204c345499e75e691f1f7e70ec9f99c05",
+          "hash": "a63ee3dce058110d55534345e46a1b4d45e2039a2a99d6aad58d2cccadde9a9e",
           "importOrder": [
             "apps/desktop/src-tauri/src/engine/pixel_buffer.rs",
             "apps/desktop/src-tauri/src/engine/slice.rs",
@@ -1615,7 +1657,7 @@
           "exports": [
             "run"
           ],
-          "hash": "5e6498745b404f901e2ec9e0839c31d372014b6058f6acf40457239a023a5b32",
+          "hash": "2a734810073a3fad71b9b3d547c8ab17c4efb7fb3c749ad86483ffdeb8e77790",
           "importsFiles": [
             "apps/desktop/src-tauri/src/commands/ai.rs",
             "apps/desktop/src-tauri/src/commands/analysis.rs",
@@ -1794,31 +1836,89 @@
             "recovery_path",
             "write_recovery"
           ],
-          "hash": "850750ba69e25477be8e1d17d45fb1757a0cfca12ebffeb53a7ed7067d3515d6",
+          "failurePaths": [
+            {
+              "in": "clear_recovery",
+              "kind": "match-err",
+              "line": 35
+            },
+            {
+              "in": "clear_recovery",
+              "kind": "match-err",
+              "line": 36
+            },
+            {
+              "in": "clear_recovery",
+              "kind": "err",
+              "line": 36
+            }
+          ],
+          "hash": "68745664958349199595259dabe279040077b5664d5666565f5be730c4850f75",
+          "importOrder": [
+            "apps/desktop/src-tauri/src/engine/canvas_state.rs",
+            "apps/desktop/src-tauri/src/persistence/project_io.rs",
+            "apps/desktop/src-tauri/src/persistence/names.rs",
+            "apps/desktop/src-tauri/src/persistence/preset_io.rs"
+          ],
           "importsFiles": [
             "apps/desktop/src-tauri/src/engine/canvas_state.rs",
+            "apps/desktop/src-tauri/src/persistence/names.rs",
+            "apps/desktop/src-tauri/src/persistence/preset_io.rs",
             "apps/desktop/src-tauri/src/persistence/project_io.rs"
           ],
           "path": "apps/desktop/src-tauri/src/persistence/autosave.rs",
           "testsInside": true
         },
         {
-          "hash": "30abcb90de3eb64488c7f06b3bd640a98f4a3573f8f2bd63024a088fe0ad0afd",
+          "hash": "01d58bb3a8ee4a00a489cf49751d20c7d540220e4dba8f714897cb9b5e049063",
           "importOrder": [
             "apps/desktop/src-tauri/src/persistence/project_io.rs",
             "apps/desktop/src-tauri/src/persistence/autosave.rs",
             "apps/desktop/src-tauri/src/persistence/recovery.rs",
             "apps/desktop/src-tauri/src/persistence/preset_io.rs",
-            "apps/desktop/src-tauri/src/persistence/scene_io.rs"
+            "apps/desktop/src-tauri/src/persistence/scene_io.rs",
+            "apps/desktop/src-tauri/src/persistence/names.rs"
           ],
           "importsFiles": [
             "apps/desktop/src-tauri/src/persistence/autosave.rs",
+            "apps/desktop/src-tauri/src/persistence/names.rs",
             "apps/desktop/src-tauri/src/persistence/preset_io.rs",
             "apps/desktop/src-tauri/src/persistence/project_io.rs",
             "apps/desktop/src-tauri/src/persistence/recovery.rs",
             "apps/desktop/src-tauri/src/persistence/scene_io.rs"
           ],
           "path": "apps/desktop/src-tauri/src/persistence/mod.rs"
+        },
+        {
+          "exports": [
+            "file",
+            "validate"
+          ],
+          "failurePaths": [
+            {
+              "in": "validate",
+              "kind": "err",
+              "line": 14
+            },
+            {
+              "in": "file",
+              "kind": "err",
+              "line": 23
+            },
+            {
+              "in": "file",
+              "kind": "match-err",
+              "line": 24
+            },
+            {
+              "in": "file",
+              "kind": "err",
+              "line": 24
+            }
+          ],
+          "hash": "4883ce26138b0d084276e638f9f3c949cad5530c3cd2b4adf21527ff26481954",
+          "path": "apps/desktop/src-tauri/src/persistence/names.rs",
+          "testsInside": true
         },
         {
           "exports": [
@@ -1830,14 +1930,20 @@
           ],
           "failurePaths": [
             {
+              "in": "load_preset",
+              "kind": "err",
+              "line": 42
+            },
+            {
               "in": "list_presets",
               "kind": "match-err",
-              "line": 52
+              "line": 56
             }
           ],
-          "hash": "99444d66b99076ab1634ba8d58f89924aa4ed80565e9bfc29b39dba0bcbf6656",
+          "hash": "2ba5987919ba3d7d87a06b05c953265f347b36caf26afcff7cd81750c492bffa",
           "importsFiles": [
-            "apps/desktop/src-tauri/src/engine/preset.rs"
+            "apps/desktop/src-tauri/src/engine/preset.rs",
+            "apps/desktop/src-tauri/src/persistence/names.rs"
           ],
           "path": "apps/desktop/src-tauri/src/persistence/preset_io.rs"
         },
@@ -1855,10 +1961,10 @@
             {
               "in": "load_from_file",
               "kind": "err",
-              "line": 234
+              "line": 235
             }
           ],
-          "hash": "ec9af062cc31cd5311bf5fb8f481b6f8dd1edda0a77a9e7b222ddaa2e4102620",
+          "hash": "3cdcb15b947829492d01649bd6e342a6ccb6ec7ebb62926a93fbe41f6eb73c22",
           "importOrder": [
             "apps/desktop/src-tauri/src/engine/canvas_state.rs",
             "apps/desktop/src-tauri/src/types/domain.rs",
@@ -1866,7 +1972,8 @@
             "apps/desktop/src-tauri/src/engine/slice.rs",
             "apps/desktop/src-tauri/src/engine/clip.rs",
             "apps/desktop/src-tauri/src/engine/pixel_buffer.rs",
-            "apps/desktop/src-tauri/src/time.rs"
+            "apps/desktop/src-tauri/src/time.rs",
+            "apps/desktop/src-tauri/src/persistence/names.rs"
           ],
           "importsFiles": [
             "apps/desktop/src-tauri/src/engine/anchor.rs",
@@ -1874,6 +1981,7 @@
             "apps/desktop/src-tauri/src/engine/clip.rs",
             "apps/desktop/src-tauri/src/engine/pixel_buffer.rs",
             "apps/desktop/src-tauri/src/engine/slice.rs",
+            "apps/desktop/src-tauri/src/persistence/names.rs",
             "apps/desktop/src-tauri/src/time.rs",
             "apps/desktop/src-tauri/src/types/domain.rs"
           ],
@@ -1885,7 +1993,7 @@
             "detect_recoverable_projects",
             "discard_recovery"
           ],
-          "hash": "cdcb577f71e4a494538d2824870aeafb792481a5b41fc041ab647246f9fd2663",
+          "hash": "94c46ec112c33a146166124b6c4e70ba7e09781232f0f76de3e67f3d5a57796f",
           "importOrder": [
             "apps/desktop/src-tauri/src/persistence/autosave.rs",
             "apps/desktop/src-tauri/src/persistence/project_io.rs",
@@ -1949,7 +2057,7 @@
           "path": "apps/desktop/src-tauri/src/types/mod.rs"
         },
         {
-          "hash": "37f66a7736fdf0858ba5721b100a61484be14021c2f1ad82fd45fe9e1f0ddff7",
+          "hash": "894e351cc800ad6479fa2907634100c305f0fc0c80b79fa2f1ffc9c8d07cb491",
           "path": "apps/desktop/src-tauri/tauri.conf.json"
         },
         {
@@ -1974,15 +2082,15 @@
             {
               "in": "AppShell",
               "kind": "catch",
-              "line": 84
+              "line": 91
             },
             {
               "in": "AppShell",
               "kind": "catch",
-              "line": 96
+              "line": 103
             }
           ],
-          "hash": "5ea84c622f26dd83311d4695c214e3b4e518e3119625f263a4201f53dcf51a3e",
+          "hash": "2d9f636301aea90c0dd1d43f5009ecd2426a4976c6d436ff8525772635c08a85",
           "importNames": [
             {
               "form": "import",
@@ -2220,7 +2328,7 @@
               "line": 67
             }
           ],
-          "hash": "83c9720d9ed547eaa2c048676fe7ebc2ee1fa139223a4d5ae2e9be15334803b1",
+          "hash": "8ae8f94468624c8471a0002da0957092dfebb84097195fb394b96f1fb35f4032",
           "importNames": [
             {
               "form": "import",
@@ -2260,24 +2368,24 @@
             {
               "in": "AnalysisPanel",
               "kind": "catch",
-              "line": 77
+              "line": 78
             },
             {
               "in": "AnalysisPanel",
               "kind": "catch",
-              "line": 89
+              "line": 90
             },
             {
               "in": "AnalysisPanel",
               "kind": "catch",
-              "line": 104
+              "line": 105
             }
           ],
-          "hash": "aca2bec1fcb1e95bdc7632391f2d69b0db8e0a966b1960000d51942c8e9e5724",
+          "hash": "5e689029e6c98b172f98b4965253bfb4aee60fbe09417186a790e7caf5e5d039",
           "importNames": [
             {
               "form": "import",
-              "line": 7,
+              "line": 8,
               "names": [
                 {
                   "name": "useCallback"
@@ -2292,7 +2400,7 @@
             },
             {
               "form": "import",
-              "line": 8,
+              "line": 9,
               "names": [
                 {
                   "name": "invoke"
@@ -2303,8 +2411,13 @@
               "typeOnly": false
             }
           ],
-          "importsFiles": [
+          "importOrder": [
+            "apps/desktop/src/lib/editorKeys.ts",
             "apps/desktop/src/lib/canvasFrameStore.ts"
+          ],
+          "importsFiles": [
+            "apps/desktop/src/lib/canvasFrameStore.ts",
+            "apps/desktop/src/lib/editorKeys.ts"
           ],
           "packages": [
             {
@@ -2512,7 +2625,7 @@
               "line": 287
             }
           ],
-          "hash": "e0cba5cc7da7bb08091869c02dd56845dff685841e4fc73fb231837a01a8a094",
+          "hash": "47e62ec8fb1f2ed09de1fe399b8245e16abb4d2688a13dfe683f9a1dc644cc3a",
           "importNames": [
             {
               "form": "import",
@@ -2667,7 +2780,7 @@
           "path": "apps/desktop/src/components/AnchorPanel.tsx"
         },
         {
-          "hash": "5fb7e516bfabacd5768622e93d21556893a376627272454397c8cfca90a58b93",
+          "hash": "44f5793bfa79c1e7bcf6fe6e5034c1c5b2bb763631a52c8d3fdee7762e72d331",
           "importNames": [
             {
               "form": "import",
@@ -2803,45 +2916,45 @@
             {
               "in": "AssetBrowserPanel",
               "kind": "catch",
-              "line": 48
+              "line": 49
             },
             {
               "in": "AssetBrowserPanel",
               "kind": "catch",
-              "line": 71
+              "line": 72
             },
             {
               "in": "AssetBrowserPanel",
               "kind": "catch",
-              "line": 83
+              "line": 84
             },
             {
               "in": "AssetBrowserPanel",
               "kind": "catch",
-              "line": 91
+              "line": 92
             },
             {
               "in": "AssetBrowserPanel",
               "kind": "catch",
-              "line": 284
+              "line": 285
             },
             {
               "in": "AssetBrowserPanel",
               "kind": "catch",
-              "line": 316
+              "line": 317
             },
             {
               "in": "AssetBrowserPanel",
               "kind": "catch",
-              "line": 337
+              "line": 338
             },
             {
               "in": "formatRelativeDate",
               "kind": "catch",
-              "line": 840
+              "line": 842
             }
           ],
-          "hash": "432ce7819b6c072528a3d8ff892a8a6e40831419fcddfbd37c8af5359911a715",
+          "hash": "61f201bd3a216c7eaf07c82a1361b679f3abd9cbe6f2cb08568fdd3061a90846",
           "importNames": [
             {
               "form": "import",
@@ -2869,7 +2982,7 @@
             },
             {
               "form": "import",
-              "line": 2,
+              "line": 3,
               "names": [
                 {
                   "name": "invoke"
@@ -2884,7 +2997,7 @@
             },
             {
               "form": "import",
-              "line": 3,
+              "line": 4,
               "names": [
                 {
                   "name": "save"
@@ -2896,7 +3009,7 @@
             },
             {
               "form": "import",
-              "line": 4,
+              "line": 5,
               "names": [
                 {
                   "name": "AssetSummary",
@@ -2929,7 +3042,7 @@
             },
             {
               "form": "import",
-              "line": 9,
+              "line": 10,
               "names": [
                 {
                   "name": "useProjectStore"
@@ -2941,11 +3054,13 @@
             }
           ],
           "importOrder": [
+            "apps/desktop/src/components/LiveStatus.tsx",
             "packages/domain/src/index.ts",
             "packages/state/src/index.ts",
             "apps/desktop/src/lib/packagingSettings.ts"
           ],
           "importsFiles": [
+            "apps/desktop/src/components/LiveStatus.tsx",
             "apps/desktop/src/lib/packagingSettings.ts",
             "packages/domain/src/index.ts",
             "packages/state/src/index.ts"
@@ -3120,65 +3235,65 @@
             {
               "in": "BottomDock",
               "kind": "catch",
-              "line": 211
+              "line": 215
             },
             {
               "in": "BottomDock",
               "kind": "catch",
-              "line": 221
+              "line": 225
             },
             {
               "in": "BottomDock",
               "kind": "catch",
-              "line": 232
+              "line": 236
             },
             {
               "in": "BottomDock",
               "kind": "catch",
-              "line": 241
+              "line": 245
             },
             {
               "in": "BottomDock",
               "kind": "catch",
-              "line": 271
+              "line": 275
             },
             {
               "in": "BottomDock",
               "kind": "catch",
-              "line": 282
+              "line": 286
             },
             {
               "in": "BottomDock",
               "kind": "catch",
-              "line": 293
+              "line": 297
             },
             {
               "in": "BottomDock",
               "kind": "catch",
-              "line": 303
+              "line": 307
             },
             {
               "in": "BottomDock",
               "kind": "catch",
-              "line": 332
+              "line": 336
             },
             {
               "in": "BottomDock",
               "kind": "catch",
-              "line": 346
+              "line": 350
             },
             {
               "in": "BottomDock",
               "kind": "catch",
-              "line": 366
+              "line": 370
             },
             {
               "in": "BottomDock",
               "kind": "catch",
-              "line": 387
+              "line": 391
             }
           ],
-          "hash": "e0b4e8cba93c87ef270f95807204adf6e710e047d5e6a31f7c81df873faa7fe9",
+          "hash": "e4d53c3a4071f3785c3c9bb4c16b3b114036dac562d137b75964131c375cad39",
           "importNames": [
             {
               "form": "import",
@@ -3311,7 +3426,8 @@
             "apps/desktop/src/components/ClipPanel.tsx",
             "apps/desktop/src/components/ExportPreviewPanel.tsx",
             "apps/desktop/src/components/ScenePlaybackControls.tsx",
-            "apps/desktop/src/components/CameraTimelineLane.tsx"
+            "apps/desktop/src/components/CameraTimelineLane.tsx",
+            "apps/desktop/src/lib/playbackFrame.ts"
           ],
           "importsFiles": [
             "apps/desktop/src/components/AnchorPanel.tsx",
@@ -3323,6 +3439,7 @@
             "apps/desktop/src/components/SandboxPanel.tsx",
             "apps/desktop/src/components/ScenePlaybackControls.tsx",
             "apps/desktop/src/lib/canvasFrameStore.ts",
+            "apps/desktop/src/lib/playbackFrame.ts",
             "apps/desktop/src/lib/syncLayers.ts",
             "packages/domain/src/index.ts",
             "packages/state/src/index.ts"
@@ -3649,29 +3766,29 @@
             {
               "in": "CameraKeyframePanel",
               "kind": "catch",
-              "line": 34
+              "line": 35
             },
             {
               "in": "CameraKeyframePanel",
               "kind": "catch",
-              "line": 67
+              "line": 68
             },
             {
               "in": "CameraKeyframePanel",
               "kind": "catch",
-              "line": 82
+              "line": 83
             },
             {
               "in": "CameraKeyframePanel",
               "kind": "catch",
-              "line": 155
+              "line": 156
             }
           ],
-          "hash": "85de9a0d35909d80fc5f4af506003fc1adfd1ef25a6aaf0bef585c6a6933a7c2",
+          "hash": "fa2420c100878bfc129910721ba7dfb9c19c48c499e6ec77b6441730b473800b",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 2,
               "names": [
                 {
                   "name": "useCallback"
@@ -3692,7 +3809,7 @@
             },
             {
               "form": "import",
-              "line": 2,
+              "line": 3,
               "names": [
                 {
                   "name": "invoke"
@@ -3704,7 +3821,7 @@
             },
             {
               "form": "import",
-              "line": 3,
+              "line": 4,
               "names": [
                 {
                   "name": "SceneCameraKeyframe",
@@ -3725,7 +3842,7 @@
             },
             {
               "form": "import",
-              "line": 4,
+              "line": 5,
               "names": [
                 {
                   "name": "useScenePlaybackStore"
@@ -3743,6 +3860,7 @@
             }
           ],
           "importsFiles": [
+            "apps/desktop/src/lib/editorKeys.ts",
             "packages/domain/src/index.ts",
             "packages/state/src/index.ts"
           ],
@@ -3911,7 +4029,7 @@
               "line": 96
             }
           ],
-          "hash": "24c77f0389e83d8f9184c96eae4169b0c32135a010c05ddf0a2d9534a0e856b0",
+          "hash": "fde06965e68c61a72dc773732b9f84fd392a88be632279504fe0e1119a94ee7f",
           "importNames": [
             {
               "form": "import",
@@ -4228,120 +4346,120 @@
             {
               "in": "init",
               "kind": "catch",
-              "line": 204
+              "line": 206
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1064
+              "line": 1066
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1085
+              "line": 1087
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1105
+              "line": 1107
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1138
+              "line": 1140
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1167
+              "line": 1169
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1208
+              "line": 1210
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1238
+              "line": 1240
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1278
+              "line": 1280
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1295
+              "line": 1297
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1309
+              "line": 1311
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1319
+              "line": 1321
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1331
+              "line": 1333
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1343
+              "line": 1345
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1356
+              "line": 1358
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1388
+              "line": 1390
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1424
+              "line": 1426
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1463
+              "line": 1465
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1501
+              "line": 1503
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1514
+              "line": 1516
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1535
+              "line": 1537
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1561
+              "line": 1563
             },
             {
               "in": "handleKeyDown",
               "kind": "catch",
-              "line": 1574
+              "line": 1576
             }
           ],
-          "hash": "01d580f7bd768ab56707838771afe3e192b8988ae462299008c580cf32893746",
+          "hash": "e233be8371b8e7990a3b709aa9de8a12f692c9cd9f39e78c7b84caf354ffe289",
           "importNames": [
             {
               "form": "import",
@@ -4369,7 +4487,7 @@
             },
             {
               "form": "import",
-              "line": 2,
+              "line": 3,
               "names": [
                 {
                   "name": "invoke"
@@ -4381,7 +4499,7 @@
             },
             {
               "form": "import",
-              "line": 3,
+              "line": 4,
               "names": [
                 {
                   "name": "useCanvasViewStore"
@@ -4393,7 +4511,7 @@
             },
             {
               "form": "import",
-              "line": 4,
+              "line": 5,
               "names": [
                 {
                   "name": "useToolStore"
@@ -4405,7 +4523,7 @@
             },
             {
               "form": "import",
-              "line": 5,
+              "line": 6,
               "names": [
                 {
                   "name": "useProjectStore"
@@ -4417,7 +4535,7 @@
             },
             {
               "form": "import",
-              "line": 6,
+              "line": 7,
               "names": [
                 {
                   "name": "useSelectionStore"
@@ -4429,7 +4547,7 @@
             },
             {
               "form": "import",
-              "line": 7,
+              "line": 8,
               "names": [
                 {
                   "name": "useTimelineStore"
@@ -4441,7 +4559,7 @@
             },
             {
               "form": "import",
-              "line": 8,
+              "line": 9,
               "names": [
                 {
                   "name": "useSnapshotStore"
@@ -4453,7 +4571,7 @@
             },
             {
               "form": "import",
-              "line": 9,
+              "line": 10,
               "names": [
                 {
                   "name": "useRangeSnapshotStore"
@@ -4465,7 +4583,7 @@
             },
             {
               "form": "import",
-              "line": 10,
+              "line": 11,
               "names": [
                 {
                   "name": "useAnchorStore"
@@ -4477,7 +4595,7 @@
             },
             {
               "form": "import",
-              "line": 11,
+              "line": 12,
               "names": [
                 {
                   "name": "useSliceStore"
@@ -4489,7 +4607,7 @@
             },
             {
               "form": "import",
-              "line": 12,
+              "line": 13,
               "names": [
                 {
                   "name": "isSketchTool"
@@ -4507,7 +4625,7 @@
             },
             {
               "form": "dynamic",
-              "line": 1528,
+              "line": 1530,
               "names": [
                 {
                   "name": "useRangeSnapshotStore"
@@ -4519,6 +4637,7 @@
             }
           ],
           "importOrder": [
+            "apps/desktop/src/components/LiveStatus.tsx",
             "packages/state/src/index.ts",
             "packages/domain/src/index.ts",
             "apps/desktop/src/lib/canvasFrameStore.ts",
@@ -4529,6 +4648,7 @@
             "apps/desktop/src/lib/toast.ts"
           ],
           "importsFiles": [
+            "apps/desktop/src/components/LiveStatus.tsx",
             "apps/desktop/src/lib/canvasFrameStore.ts",
             "apps/desktop/src/lib/canvasPixelMath.ts",
             "apps/desktop/src/lib/canvasRenderHelpers.ts",
@@ -4559,7 +4679,7 @@
           "path": "apps/desktop/src/components/Canvas.tsx"
         },
         {
-          "hash": "864fd304948afb274df98d4b29b750faf93895b56ff910e7660e55931b483220",
+          "hash": "428948c29c9d44f8a2c9a250512184c6bace445542ca3141921a30feed70c75f",
           "importNames": [
             {
               "form": "import",
@@ -4722,11 +4842,11 @@
           "exports": [
             "CharacterBuilderPanel"
           ],
-          "hash": "89578aa964fd4c1ac99d00159b6343ed4635e88dc2efef89faa79dd0cf384f35",
+          "hash": "69b35b4abce0d7511b414a5bb6cdf8153aa6296bf6621e7951ce9d2b99f993f7",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 2,
               "names": [
                 {
                   "name": "useCallback"
@@ -4741,7 +4861,7 @@
             },
             {
               "form": "import",
-              "line": 2,
+              "line": 3,
               "names": [
                 {
                   "name": "CHARACTER_SLOT_IDS"
@@ -4759,7 +4879,7 @@
             },
             {
               "form": "import",
-              "line": 7,
+              "line": 8,
               "names": [
                 {
                   "name": "CharacterPartPreset",
@@ -4776,7 +4896,7 @@
             },
             {
               "form": "import",
-              "line": 8,
+              "line": 9,
               "names": [
                 {
                   "name": "useCharacterStore"
@@ -4815,7 +4935,7 @@
             },
             {
               "form": "import",
-              "line": 20,
+              "line": 21,
               "names": [
                 {
                   "name": "SceneAssetInstance",
@@ -4828,7 +4948,7 @@
             },
             {
               "form": "type-import",
-              "line": 26,
+              "line": 27,
               "names": [
                 {
                   "name": "CharacterBuildLibrary",
@@ -4841,6 +4961,7 @@
             }
           ],
           "importsFiles": [
+            "apps/desktop/src/lib/editorKeys.ts",
             "packages/domain/src/index.ts",
             "packages/state/src/index.ts"
           ],
@@ -5048,7 +5169,7 @@
               "line": 185
             }
           ],
-          "hash": "f6b76387db4b05563b1a28d78abedee036b80631f3c1f9ee794505aa4e5350ee",
+          "hash": "fecbf1e6d8e25bc8fa33aef9b48d17e14024aa0cc643ad5760b1ed43f521fe70",
           "importNames": [
             {
               "form": "import",
@@ -5256,7 +5377,7 @@
           "exports": [
             "ColorPickerPopover"
           ],
-          "hash": "f884e84803fef5cf232af8447b1da626f2e45c71c16ee1ebe31edc9392f1091d",
+          "hash": "6814ba4ed6b08ca47b5b76541464c1562b354f75670100efa456f20a0a39c7f0",
           "importNames": [
             {
               "form": "import",
@@ -5400,7 +5521,7 @@
               "line": 116
             }
           ],
-          "hash": "97afd54ad94df2249d332acb4abf375774c8fc4a6e42be0526ed2a2ec8600340",
+          "hash": "09c83bc23e532293e6292e4f90ddc1cd732629a23acb822261f56575d65dfbfc",
           "importNames": [
             {
               "form": "import",
@@ -5536,20 +5657,20 @@
             {
               "in": "CopilotPanel",
               "kind": "catch",
-              "line": 66
+              "line": 67
             },
             {
               "in": "CopilotPanel",
               "kind": "catch",
-              "line": 216
+              "line": 217
             },
             {
               "in": "CopilotPanel",
               "kind": "catch",
-              "line": 287
+              "line": 288
             }
           ],
-          "hash": "83d0260707ea9ed319e0a5b402e5a8836643ee3290f35a98d1dd4e82b5f69689",
+          "hash": "2ed70a35351d2368156dbe902ceb74e5d9bfa55ad042b897bd131131e3117f89",
           "importNames": [
             {
               "form": "import",
@@ -5574,12 +5695,14 @@
             }
           ],
           "importOrder": [
+            "apps/desktop/src/components/LiveStatus.tsx",
             "apps/desktop/src/lib/aiSettings.ts",
             "apps/desktop/src/lib/aiToolRegistry.ts",
             "apps/desktop/src/lib/aiToolDispatcher.ts",
             "apps/desktop/src/lib/aiSuggestions.ts"
           ],
           "importsFiles": [
+            "apps/desktop/src/components/LiveStatus.tsx",
             "apps/desktop/src/lib/aiSettings.ts",
             "apps/desktop/src/lib/aiSuggestions.ts",
             "apps/desktop/src/lib/aiToolDispatcher.ts",
@@ -5735,7 +5858,7 @@
           "path": "apps/desktop/src/components/EditorStatusBar.tsx"
         },
         {
-          "hash": "b7f7cb481741e534eda93c47795cddae145e072dd742420a2b2211dc7213365c",
+          "hash": "fa408b2f084561e40f453f22c2b9c31933359725449790755d8ed8267e1550f2",
           "importNames": [
             {
               "form": "import",
@@ -5867,55 +5990,55 @@
             {
               "in": "ExportPreviewPanel",
               "kind": "catch",
-              "line": 182
+              "line": 183
             },
             {
               "in": "ExportPreviewPanel",
               "kind": "catch",
-              "line": 215
+              "line": 216
             },
             {
               "in": "ExportPreviewPanel",
               "kind": "catch",
-              "line": 250
+              "line": 251
             },
             {
               "in": "ExportPreviewPanel",
               "kind": "catch",
-              "line": 283
+              "line": 284
             },
             {
               "in": "ExportPreviewPanel",
               "kind": "catch",
-              "line": 310
+              "line": 311
             },
             {
               "in": "ExportPreviewPanel",
               "kind": "catch",
-              "line": 331
+              "line": 332
             },
             {
               "in": "ExportPreviewPanel",
               "kind": "catch",
-              "line": 385
+              "line": 386
             },
             {
               "in": "ExportPreviewPanel",
               "kind": "catch",
-              "line": 473
+              "line": 474
             },
             {
               "in": "ExportPreviewPanel",
               "kind": "catch",
-              "line": 506
+              "line": 507
             },
             {
               "in": "ExportPreviewPanel",
               "kind": "catch",
-              "line": 529
+              "line": 530
             }
           ],
-          "hash": "93890203babf58c99024db04bbb5fd3aafdf3f0ce1893424c99af71ac96e7a09",
+          "hash": "b4e104697b0e24c72b6c33fd9630ecfc920633afb08baa7a0ba4881e1c5d59d0",
           "importNames": [
             {
               "form": "import",
@@ -5940,7 +6063,7 @@
             },
             {
               "form": "import",
-              "line": 2,
+              "line": 3,
               "names": [
                 {
                   "name": "invoke"
@@ -5952,7 +6075,7 @@
             },
             {
               "form": "import",
-              "line": 3,
+              "line": 4,
               "names": [
                 {
                   "name": "save"
@@ -5964,7 +6087,7 @@
             },
             {
               "form": "import",
-              "line": 4,
+              "line": 5,
               "names": [
                 {
                   "name": "ExportScope",
@@ -6013,7 +6136,7 @@
             },
             {
               "form": "import",
-              "line": 16,
+              "line": 17,
               "names": [
                 {
                   "name": "useTimelineStore"
@@ -6025,7 +6148,7 @@
             },
             {
               "form": "import",
-              "line": 17,
+              "line": 18,
               "names": [
                 {
                   "name": "useProjectStore"
@@ -6037,12 +6160,14 @@
             }
           ],
           "importOrder": [
+            "apps/desktop/src/components/LiveStatus.tsx",
             "packages/domain/src/index.ts",
             "packages/state/src/index.ts",
             "apps/desktop/src/lib/exportSettings.ts",
             "apps/desktop/src/lib/packagingSettings.ts"
           ],
           "importsFiles": [
+            "apps/desktop/src/components/LiveStatus.tsx",
             "apps/desktop/src/lib/exportSettings.ts",
             "apps/desktop/src/lib/packagingSettings.ts",
             "packages/domain/src/index.ts",
@@ -6155,7 +6280,7 @@
           "path": "apps/desktop/src/components/HintBar.tsx"
         },
         {
-          "hash": "52e1adc81a1fb47c44f360482aae71608e779e07e3fd90de6f85a82db04698d2",
+          "hash": "c4f3af84551c73a70217834b5b445e6ef9f0eaf75f6dfdff56fac7fdc977171e",
           "importNames": [
             {
               "form": "import",
@@ -6275,54 +6400,54 @@
             {
               "in": "LayerPanel",
               "kind": "catch",
-              "line": 41
+              "line": 47
             },
             {
               "in": "LayerPanel",
               "kind": "catch",
-              "line": 57
+              "line": 63
             },
             {
               "in": "LayerPanel",
               "kind": "catch",
-              "line": 73
+              "line": 79
             },
             {
               "in": "LayerPanel",
               "kind": "catch",
-              "line": 85
+              "line": 91
             },
             {
               "in": "LayerPanel",
               "kind": "catch",
-              "line": 100
+              "line": 106
             },
             {
               "in": "LayerPanel",
               "kind": "catch",
-              "line": 119
+              "line": 125
             },
             {
               "in": "LayerPanel",
               "kind": "catch",
-              "line": 136
+              "line": 142
             },
             {
               "in": "LayerPanel",
               "kind": "catch",
-              "line": 149
+              "line": 155
             },
             {
               "in": "LayerPanel",
               "kind": "catch",
-              "line": 173
+              "line": 179
             }
           ],
-          "hash": "7529fc7a776f38e7de941f280dfce10cc79346aca119e973585310d4846fc4fa",
+          "hash": "110b63181ad7a9fab7f3acd4b3931271bf35ec6ff90da92ee8158274477cf131",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 2,
               "names": [
                 {
                   "name": "useCallback"
@@ -6340,7 +6465,7 @@
             },
             {
               "form": "import",
-              "line": 2,
+              "line": 3,
               "names": [
                 {
                   "name": "invoke"
@@ -6352,7 +6477,7 @@
             },
             {
               "form": "import",
-              "line": 3,
+              "line": 4,
               "names": [
                 {
                   "name": "useLayerStore"
@@ -6367,6 +6492,7 @@
             }
           ],
           "importOrder": [
+            "apps/desktop/src/lib/editorKeys.ts",
             "packages/state/src/index.ts",
             "apps/desktop/src/lib/toast.ts",
             "apps/desktop/src/lib/canvasFrameStore.ts",
@@ -6374,6 +6500,7 @@
           ],
           "importsFiles": [
             "apps/desktop/src/lib/canvasFrameStore.ts",
+            "apps/desktop/src/lib/editorKeys.ts",
             "apps/desktop/src/lib/syncLayers.ts",
             "apps/desktop/src/lib/toast.ts",
             "packages/state/src/index.ts"
@@ -6502,11 +6629,11 @@
           "exports": [
             "LibraryPanel"
           ],
-          "hash": "a92f54b710882621d98373318b32c9f67249e3f435b05683eaed02d5c393f8c6",
+          "hash": "a100b6c576da25c5fd10f62b258ee8e1d26f94b357a4b45007f0053d0f1505d3",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 2,
               "names": [
                 {
                   "name": "useCallback"
@@ -6530,7 +6657,7 @@
             },
             {
               "form": "import",
-              "line": 2,
+              "line": 3,
               "names": [
                 {
                   "name": "useSpriteEditorStore"
@@ -6542,7 +6669,7 @@
             },
             {
               "form": "import",
-              "line": 3,
+              "line": 4,
               "names": [
                 {
                   "name": "buildLibraryIndex"
@@ -6566,7 +6693,7 @@
             },
             {
               "form": "import",
-              "line": 4,
+              "line": 5,
               "names": [
                 {
                   "name": "useLibraryStore"
@@ -6578,7 +6705,7 @@
             },
             {
               "form": "import",
-              "line": 5,
+              "line": 6,
               "names": [
                 {
                   "name": "exportPaletteSets"
@@ -6620,7 +6747,7 @@
             },
             {
               "form": "import",
-              "line": 18,
+              "line": 19,
               "names": [
                 {
                   "name": "addPartToLibrary"
@@ -6635,7 +6762,7 @@
             },
             {
               "form": "import",
-              "line": 22,
+              "line": 23,
               "names": [
                 {
                   "name": "LibraryItem",
@@ -6672,7 +6799,7 @@
             },
             {
               "form": "import",
-              "line": 23,
+              "line": 24,
               "names": [
                 {
                   "name": "PartLibrary",
@@ -6689,7 +6816,7 @@
             },
             {
               "form": "import",
-              "line": 24,
+              "line": 25,
               "names": [
                 {
                   "name": "generatePartId"
@@ -6704,6 +6831,7 @@
             }
           ],
           "importOrder": [
+            "apps/desktop/src/lib/editorKeys.ts",
             "packages/state/src/index.ts",
             "packages/domain/src/index.ts",
             "apps/desktop/src/lib/partLibraryStorage.ts",
@@ -6711,6 +6839,7 @@
             "apps/desktop/src/lib/packLibraryStorage.ts"
           ],
           "importsFiles": [
+            "apps/desktop/src/lib/editorKeys.ts",
             "apps/desktop/src/lib/packLibraryStorage.ts",
             "apps/desktop/src/lib/partLibraryStorage.ts",
             "apps/desktop/src/lib/templateLibraryStorage.ts",
@@ -6734,7 +6863,41 @@
           "path": "apps/desktop/src/components/LibraryPanel.tsx"
         },
         {
-          "hash": "2333a2242f911dcfc1c58b808d0b83e107dec7f6f70823ca0b9c6d9ff100aed7",
+          "exports": [
+            "LiveStatus"
+          ],
+          "hash": "107cb2b5c3cab9b81f6394274fe7aedd9d941be157f9f5023bf64723a9246949",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "useEffect"
+                },
+                {
+                  "name": "useState"
+                },
+                {
+                  "name": "ReactNode",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/react",
+              "specifier": "react",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "apps/desktop/package.json",
+              "purl": "pkg:npm/react"
+            }
+          ],
+          "path": "apps/desktop/src/components/LiveStatus.tsx"
+        },
+        {
+          "hash": "31f13607ec1ed5fd3ed5d6f1f7d17a34020f5c3777b92508dcbd168e16ae0d38",
           "importNames": [
             {
               "form": "import",
@@ -6899,59 +7062,59 @@
             {
               "in": "MotionPanel",
               "kind": "catch",
-              "line": 400
+              "line": 401
             },
             {
               "in": "MotionPanel",
               "kind": "catch",
-              "line": 414
+              "line": 415
             },
             {
               "in": "MotionPanel",
               "kind": "catch",
-              "line": 430
+              "line": 431
             },
             {
               "in": "MotionPanel",
               "kind": "catch",
-              "line": 440
+              "line": 441
             },
             {
               "in": "MotionPanel",
               "kind": "catch",
-              "line": 451
+              "line": 452
             },
             {
               "in": "MotionPanel",
               "kind": "catch",
-              "line": 462
+              "line": 463
             },
             {
               "in": "MotionPanel",
               "kind": "catch",
-              "line": 471
+              "line": 472
             },
             {
               "in": "MotionPanel",
               "kind": "catch",
-              "line": 531
+              "line": 532
             },
             {
               "in": "MotionPanel",
               "kind": "catch",
-              "line": 553
+              "line": 554
             },
             {
               "in": "MotionPanel",
               "kind": "catch",
-              "line": 562
+              "line": 563
             }
           ],
-          "hash": "45a2275e83e0c403b159250c713199f03ad2efe8fabfb9a7010c41de75a52a02",
+          "hash": "d19bf40ee32900e892d2054b2e86b6540f0a7ae3401eda91e0aa020359395271",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 2,
               "names": [
                 {
                   "name": "useCallback"
@@ -6972,7 +7135,7 @@
             },
             {
               "form": "import",
-              "line": 2,
+              "line": 3,
               "names": [
                 {
                   "name": "invoke"
@@ -6984,7 +7147,7 @@
             },
             {
               "form": "import",
-              "line": 3,
+              "line": 4,
               "names": [
                 {
                   "name": "MotionIntent",
@@ -7037,7 +7200,7 @@
             },
             {
               "form": "import",
-              "line": 4,
+              "line": 5,
               "names": [
                 {
                   "name": "useMotionStore"
@@ -7049,7 +7212,7 @@
             },
             {
               "form": "import",
-              "line": 5,
+              "line": 6,
               "names": [
                 {
                   "name": "useSelectionStore"
@@ -7061,7 +7224,7 @@
             },
             {
               "form": "import",
-              "line": 6,
+              "line": 7,
               "names": [
                 {
                   "name": "useTimelineStore"
@@ -7073,7 +7236,7 @@
             },
             {
               "form": "import",
-              "line": 7,
+              "line": 8,
               "names": [
                 {
                   "name": "useAnchorStore"
@@ -7085,7 +7248,7 @@
             },
             {
               "form": "import",
-              "line": 8,
+              "line": 9,
               "names": [
                 {
                   "name": "useProjectStore"
@@ -7097,7 +7260,7 @@
             },
             {
               "form": "import",
-              "line": 9,
+              "line": 10,
               "names": [
                 {
                   "name": "PresetAnchor",
@@ -7122,7 +7285,7 @@
             },
             {
               "form": "import",
-              "line": 10,
+              "line": 11,
               "names": [
                 {
                   "name": "ANCHOR_KIND_LABELS"
@@ -7134,7 +7297,7 @@
             },
             {
               "form": "import",
-              "line": 11,
+              "line": 12,
               "names": [
                 {
                   "name": "AnchorKind",
@@ -7147,6 +7310,7 @@
             }
           ],
           "importsFiles": [
+            "apps/desktop/src/lib/editorKeys.ts",
             "packages/domain/src/index.ts",
             "packages/state/src/index.ts"
           ],
@@ -7171,7 +7335,7 @@
           "path": "apps/desktop/src/components/MotionPanel.tsx"
         },
         {
-          "hash": "b06838888eaf78fa856696bb76d09592e2266ef330e95baca4057385edb4c03f",
+          "hash": "9dffeba473136a4da0e489c7a16654483f1c33be12a5c219e2ce8caf1dd80ddc",
           "importNames": [
             {
               "form": "import",
@@ -7307,7 +7471,7 @@
             },
             {
               "form": "dynamic",
-              "line": 111,
+              "line": 114,
               "names": [
                 {
                   "name": "invoke"
@@ -7319,7 +7483,7 @@
             },
             {
               "form": "dynamic",
-              "line": 120,
+              "line": 123,
               "names": [
                 {
                   "name": "invoke"
@@ -7367,10 +7531,10 @@
             {
               "in": "OutputPresetsPanel",
               "kind": "catch",
-              "line": 75
+              "line": 76
             }
           ],
-          "hash": "566c71fdcfc44da81aeb2753936ea029e5f6fff7af4e459bfd181642a68bb078",
+          "hash": "dfe90844b4e60f9280fcb8ae0cbe594d7fbb7c3d64dfeaff260f2ad1db1f4126",
           "importNames": [
             {
               "form": "import",
@@ -7389,7 +7553,7 @@
             },
             {
               "form": "import",
-              "line": 2,
+              "line": 3,
               "names": [
                 {
                   "name": "invoke"
@@ -7401,7 +7565,7 @@
             },
             {
               "form": "import",
-              "line": 3,
+              "line": 4,
               "names": [
                 {
                   "name": "save"
@@ -7413,7 +7577,7 @@
             },
             {
               "form": "import",
-              "line": 4,
+              "line": 5,
               "names": [
                 {
                   "name": "useProjectStore"
@@ -7425,6 +7589,7 @@
             }
           ],
           "importsFiles": [
+            "apps/desktop/src/components/LiveStatus.tsx",
             "packages/state/src/index.ts"
           ],
           "packages": [
@@ -7574,11 +7739,11 @@
           "exports": [
             "PalettePropsPanel"
           ],
-          "hash": "fa77cece7f62f58b07c5f7130674184ff546e2f7c490f95d9363ad0fcadb5d09",
+          "hash": "aab85af183274b23519fc233fd0c645348a437f746046368d03e02723dbbc69a",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 2,
               "names": [
                 {
                   "name": "useState"
@@ -7590,7 +7755,7 @@
             },
             {
               "form": "import",
-              "line": 2,
+              "line": 3,
               "names": [
                 {
                   "name": "useSpriteEditorStore"
@@ -7602,7 +7767,7 @@
             },
             {
               "form": "import",
-              "line": 3,
+              "line": 4,
               "names": [
                 {
                   "name": "SpriteColor",
@@ -7619,10 +7784,12 @@
             }
           ],
           "importOrder": [
+            "apps/desktop/src/lib/editorKeys.ts",
             "packages/state/src/index.ts",
             "packages/domain/src/index.ts"
           ],
           "importsFiles": [
+            "apps/desktop/src/lib/editorKeys.ts",
             "packages/domain/src/index.ts",
             "packages/state/src/index.ts"
           ],
@@ -7726,11 +7893,11 @@
           "exports": [
             "PaletteSetsPanel"
           ],
-          "hash": "eb57cb9ccc266491628a654e923445e3450bf99b4f4ff8f5560863da0aa4e221",
+          "hash": "d8e34f2115e9a8b9cfe991c22a2aa902edbea84306fadaa9a1a8b21ff1881897",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 2,
               "names": [
                 {
                   "name": "useCallback"
@@ -7745,7 +7912,7 @@
             },
             {
               "form": "import",
-              "line": 2,
+              "line": 3,
               "names": [
                 {
                   "name": "useSpriteEditorStore"
@@ -7757,7 +7924,7 @@
             },
             {
               "form": "import",
-              "line": 3,
+              "line": 4,
               "names": [
                 {
                   "name": "PaletteSet",
@@ -7770,10 +7937,12 @@
             }
           ],
           "importOrder": [
+            "apps/desktop/src/lib/editorKeys.ts",
             "packages/state/src/index.ts",
             "packages/domain/src/index.ts"
           ],
           "importsFiles": [
+            "apps/desktop/src/lib/editorKeys.ts",
             "packages/domain/src/index.ts",
             "packages/state/src/index.ts"
           ],
@@ -7882,11 +8051,11 @@
           "exports": [
             "PartsPanel"
           ],
-          "hash": "93f63daab5737b83c148521841aec5b1fe184fd1df47e4c8f751b57b2f21857f",
+          "hash": "73b90794df384f64735905e335fe74b23bb32dd64dec9c4ca9a0417e1a3298cb",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 2,
               "names": [
                 {
                   "name": "useCallback"
@@ -7907,7 +8076,7 @@
             },
             {
               "form": "import",
-              "line": 2,
+              "line": 3,
               "names": [
                 {
                   "name": "useSpriteEditorStore"
@@ -7919,7 +8088,7 @@
             },
             {
               "form": "import",
-              "line": 3,
+              "line": 4,
               "names": [
                 {
                   "name": "createEmptyPartLibrary"
@@ -7952,7 +8121,7 @@
             },
             {
               "form": "import",
-              "line": 13,
+              "line": 14,
               "names": [
                 {
                   "name": "Part",
@@ -7969,11 +8138,13 @@
             }
           ],
           "importOrder": [
+            "apps/desktop/src/lib/editorKeys.ts",
             "packages/state/src/index.ts",
             "packages/domain/src/index.ts",
             "apps/desktop/src/lib/partLibraryStorage.ts"
           ],
           "importsFiles": [
+            "apps/desktop/src/lib/editorKeys.ts",
             "apps/desktop/src/lib/partLibraryStorage.ts",
             "packages/domain/src/index.ts",
             "packages/state/src/index.ts"
@@ -8142,29 +8313,29 @@
             {
               "in": "PresetPanel",
               "kind": "catch",
-              "line": 115
+              "line": 116
             },
             {
               "in": "PresetPanel",
               "kind": "catch",
-              "line": 156
+              "line": 157
             },
             {
               "in": "PresetPanel",
               "kind": "catch",
-              "line": 167
+              "line": 168
             },
             {
               "in": "PresetPanel",
               "kind": "catch",
-              "line": 177
+              "line": 178
             }
           ],
-          "hash": "8156f481f7e9a25c5a3a96e0b4404e13e2263cd719ec80720ed045bf22594ddd",
+          "hash": "7252f5fa5832f5d52d2bfde050ba5e41750f6f29d4587f237cc18481ff5367f0",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 2,
               "names": [
                 {
                   "name": "useCallback"
@@ -8182,7 +8353,7 @@
             },
             {
               "form": "import",
-              "line": 2,
+              "line": 3,
               "names": [
                 {
                   "name": "invoke"
@@ -8194,7 +8365,7 @@
             },
             {
               "form": "import",
-              "line": 3,
+              "line": 4,
               "names": [
                 {
                   "name": "MotionPresetSummary",
@@ -8227,7 +8398,7 @@
             },
             {
               "form": "import",
-              "line": 4,
+              "line": 5,
               "names": [
                 {
                   "name": "useAnchorStore"
@@ -8239,7 +8410,7 @@
             },
             {
               "form": "import",
-              "line": 5,
+              "line": 6,
               "names": [
                 {
                   "name": "useTimelineStore"
@@ -8251,6 +8422,7 @@
             }
           ],
           "importsFiles": [
+            "apps/desktop/src/lib/editorKeys.ts",
             "packages/domain/src/index.ts",
             "packages/state/src/index.ts"
           ],
@@ -8387,24 +8559,24 @@
             {
               "in": "loadPinnedStarts",
               "kind": "catch",
-              "line": 40
+              "line": 41
             },
             {
               "in": "savePinnedStarts",
               "kind": "catch",
-              "line": 44
+              "line": 45
             },
             {
               "in": "handleOpen",
               "kind": "catch",
-              "line": 196
+              "line": 197
             }
           ],
-          "hash": "ecea60fae7a2cb5eb0cce06feb8cc7d768ad6bc41ef2c15d1ba5e0ade38e8ef9",
+          "hash": "f6407a941033e5725204663b33b8ac535ccc017817f1bc10b71895a4cee5b357",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 2,
               "names": [
                 {
                   "name": "useState"
@@ -8422,7 +8594,7 @@
             },
             {
               "form": "import",
-              "line": 2,
+              "line": 3,
               "names": [
                 {
                   "name": "invoke"
@@ -8434,7 +8606,7 @@
             },
             {
               "form": "import",
-              "line": 3,
+              "line": 4,
               "names": [
                 {
                   "name": "open"
@@ -8446,7 +8618,7 @@
             },
             {
               "form": "import",
-              "line": 4,
+              "line": 5,
               "names": [
                 {
                   "name": "useWorkflowStore"
@@ -8461,7 +8633,7 @@
             },
             {
               "form": "import",
-              "line": 5,
+              "line": 6,
               "names": [
                 {
                   "name": "parsePack"
@@ -8479,7 +8651,7 @@
             },
             {
               "form": "import",
-              "line": 6,
+              "line": 7,
               "names": [
                 {
                   "name": "STARTER_RECIPES"
@@ -8494,7 +8666,7 @@
             },
             {
               "form": "import",
-              "line": 7,
+              "line": 8,
               "names": [
                 {
                   "name": "SavedTemplate",
@@ -8515,7 +8687,7 @@
             },
             {
               "form": "import",
-              "line": 8,
+              "line": 9,
               "names": [
                 {
                   "name": "Part",
@@ -8528,7 +8700,7 @@
             },
             {
               "form": "import",
-              "line": 9,
+              "line": 10,
               "names": [
                 {
                   "name": "generatePartId"
@@ -8540,7 +8712,7 @@
             },
             {
               "form": "import",
-              "line": 10,
+              "line": 11,
               "names": [
                 {
                   "name": "WorkflowDef",
@@ -8557,6 +8729,7 @@
             }
           ],
           "importOrder": [
+            "apps/desktop/src/lib/editorKeys.ts",
             "packages/state/src/index.ts",
             "packages/domain/src/index.ts",
             "apps/desktop/src/workflows/definitions.ts",
@@ -8569,6 +8742,7 @@
           ],
           "importsFiles": [
             "apps/desktop/src/components/WorkflowRunner.tsx",
+            "apps/desktop/src/lib/editorKeys.ts",
             "apps/desktop/src/lib/packLibraryStorage.ts",
             "apps/desktop/src/lib/partLibraryStorage.ts",
             "apps/desktop/src/lib/templateLibraryStorage.ts",
@@ -8860,7 +9034,7 @@
               "line": 58
             }
           ],
-          "hash": "3f20937869269f7e0c2e2941498cb7f77e1fbcce6e7cce080c8b15d177ff2ff2",
+          "hash": "0955cd935b54b450e5dcb62795d3f75eedd142ad5577fa49f7ef2ab71f9f5596",
           "importNames": [
             {
               "form": "import",
@@ -8932,7 +9106,7 @@
           "exports": [
             "ReferencePanel"
           ],
-          "hash": "e2f3a6351eabcf0fe004e4ebe3fd0982e2af4b6c001695b927e162e3d240aba2",
+          "hash": "7fc87be787aab280260e265d2c8b3fd96504458ea31922a4867f9ff67e340c11",
           "importNames": [
             {
               "form": "import",
@@ -9116,11 +9290,11 @@
           "exports": [
             "RightDock"
           ],
-          "hash": "438487bf920a894b72c7df2b5e352a8184640d4381db72ecf9e010d5a5ee579e",
+          "hash": "42365bcde6103e4713848e14f58960cf1220de9092593c6c8ea92cb4474e3285",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 3,
               "names": [
                 {
                   "name": "default"
@@ -9144,7 +9318,7 @@
             },
             {
               "form": "import",
-              "line": 2,
+              "line": 4,
               "names": [
                 {
                   "name": "WorkspaceMode",
@@ -9157,6 +9331,8 @@
             }
           ],
           "importOrder": [
+            "apps/desktop/src/lib/editorKeys.ts",
+            "apps/desktop/src/components/LiveStatus.tsx",
             "packages/domain/src/index.ts",
             "apps/desktop/src/components/LayerPanel.tsx",
             "apps/desktop/src/components/AssetBrowserPanel.tsx",
@@ -9196,6 +9372,7 @@
             "apps/desktop/src/components/CopilotPanel.tsx",
             "apps/desktop/src/components/LayerPanel.tsx",
             "apps/desktop/src/components/LibraryPanel.tsx",
+            "apps/desktop/src/components/LiveStatus.tsx",
             "apps/desktop/src/components/OutputPresetsPanel.tsx",
             "apps/desktop/src/components/PalettePropsPanel.tsx",
             "apps/desktop/src/components/PaletteSetsPanel.tsx",
@@ -9212,6 +9389,7 @@
             "apps/desktop/src/components/VectorPropertiesPanel.tsx",
             "apps/desktop/src/components/VectorReductionPanel.tsx",
             "apps/desktop/src/components/VectorShapesPanel.tsx",
+            "apps/desktop/src/lib/editorKeys.ts",
             "packages/domain/src/index.ts"
           ],
           "packages": [
@@ -9227,7 +9405,7 @@
           "path": "apps/desktop/src/components/RightDock.tsx"
         },
         {
-          "hash": "b509b5a3c68b18d860e368de348b50815788097c5383d7e31f30efb74f6edbb6",
+          "hash": "7c8afe916c8652a305dfc0300aac7105df2a5c142a93411f584739fd8e7ae5eb",
           "importNames": [
             {
               "form": "import",
@@ -9380,40 +9558,40 @@
             {
               "in": "SandboxPanel",
               "kind": "catch",
-              "line": 240
+              "line": 241
             },
             {
               "in": "SandboxPanel",
               "kind": "catch",
-              "line": 249
+              "line": 250
             },
             {
               "in": "SandboxPanel",
               "kind": "catch",
-              "line": 277
+              "line": 278
             },
             {
               "in": "SandboxPanel",
               "kind": "catch",
-              "line": 289
+              "line": 290
             },
             {
               "in": "SandboxPanel",
               "kind": "catch",
-              "line": 307
+              "line": 308
             },
             {
               "in": "SandboxPanel",
               "kind": "catch",
-              "line": 327
+              "line": 328
             },
             {
               "in": "SandboxPanel",
               "kind": "catch",
-              "line": 344
+              "line": 345
             }
           ],
-          "hash": "7b1bdcd939c58ebdd6a11941d13683ce8a6a4265253f45e3e716504356372f0d",
+          "hash": "d84e85861590f6d1de001e15c61f276dd609c7adfb743cab4f58c3a46f569928",
           "importNames": [
             {
               "form": "import",
@@ -9435,7 +9613,7 @@
             },
             {
               "form": "import",
-              "line": 2,
+              "line": 3,
               "names": [
                 {
                   "name": "invoke"
@@ -9447,7 +9625,7 @@
             },
             {
               "form": "import",
-              "line": 3,
+              "line": 4,
               "names": [
                 {
                   "name": "useSandboxStore"
@@ -9459,7 +9637,7 @@
             },
             {
               "form": "import",
-              "line": 4,
+              "line": 5,
               "names": [
                 {
                   "name": "useTimelineStore"
@@ -9471,7 +9649,7 @@
             },
             {
               "form": "import",
-              "line": 5,
+              "line": 6,
               "names": [
                 {
                   "name": "SandboxSessionInfo",
@@ -9516,7 +9694,7 @@
             },
             {
               "form": "import",
-              "line": 18,
+              "line": 19,
               "names": [
                 {
                   "name": "useSelectionStore"
@@ -9531,12 +9709,14 @@
             }
           ],
           "importOrder": [
+            "apps/desktop/src/components/LiveStatus.tsx",
             "packages/state/src/index.ts",
             "packages/domain/src/index.ts",
             "apps/desktop/src/lib/canvasFrameStore.ts",
             "apps/desktop/src/lib/syncLayers.ts"
           ],
           "importsFiles": [
+            "apps/desktop/src/components/LiveStatus.tsx",
             "apps/desktop/src/lib/canvasFrameStore.ts",
             "apps/desktop/src/lib/syncLayers.ts",
             "packages/domain/src/index.ts",
@@ -9756,7 +9936,7 @@
               "line": 698
             }
           ],
-          "hash": "4801af330c522f7d232624fd6ab263956a24699188af845bd78bfa1bbeed361c",
+          "hash": "b0e7924a0794534fe012e4f5bbf3d7cfb498e08fa411ed85718d959fecfbbac4",
           "importNames": [
             {
               "form": "import",
@@ -9991,7 +10171,7 @@
           "path": "apps/desktop/src/components/SceneComparisonPane.tsx"
         },
         {
-          "hash": "e154013bad4bf1bd7e0b70c863d3343609a0823df4e7c5b4c9f2d4a0fa7b302f",
+          "hash": "40848733ea934870eee718521d7f72145c1e31c25d9f61df6fd26a2b83448f95",
           "importNames": [
             {
               "form": "import",
@@ -10139,55 +10319,55 @@
             {
               "in": "SceneInstancesPanel",
               "kind": "catch",
-              "line": 35
+              "line": 36
             },
             {
               "in": "SceneInstancesPanel",
               "kind": "catch",
-              "line": 70
+              "line": 71
             },
             {
               "in": "SceneInstancesPanel",
               "kind": "catch",
-              "line": 80
+              "line": 81
             },
             {
               "in": "SceneInstancesPanel",
               "kind": "catch",
-              "line": 94
+              "line": 95
             },
             {
               "in": "SceneInstancesPanel",
               "kind": "catch",
-              "line": 108
+              "line": 109
             },
             {
               "in": "SceneInstancesPanel",
               "kind": "catch",
-              "line": 119
+              "line": 120
             },
             {
               "in": "SceneInstancesPanel",
               "kind": "catch",
-              "line": 155
+              "line": 156
             },
             {
               "in": "SceneInstancesPanel",
               "kind": "catch",
-              "line": 165
+              "line": 166
             },
             {
               "in": "SceneInstancesPanel",
               "kind": "catch",
-              "line": 273
+              "line": 275
             },
             {
               "in": "SceneInstancesPanel",
               "kind": "catch",
-              "line": 282
+              "line": 284
             }
           ],
-          "hash": "03bba0171b8f5e86f6c0da2d062ed90ce77476cf5a854194e3f871ef4dff4a9b",
+          "hash": "c556eccbdddd8ac3c1f754a644d236aa179d032c3e6546e2097c48000091ace1",
           "importNames": [
             {
               "form": "import",
@@ -10212,7 +10392,7 @@
             },
             {
               "form": "import",
-              "line": 2,
+              "line": 3,
               "names": [
                 {
                   "name": "invoke"
@@ -10224,7 +10404,7 @@
             },
             {
               "form": "import",
-              "line": 3,
+              "line": 4,
               "names": [
                 {
                   "name": "SceneAssetInstance",
@@ -10253,7 +10433,7 @@
             },
             {
               "form": "import",
-              "line": 4,
+              "line": 5,
               "names": [
                 {
                   "name": "useScenePlaybackStore"
@@ -10334,6 +10514,7 @@
             }
           ],
           "importsFiles": [
+            "apps/desktop/src/components/LiveStatus.tsx",
             "packages/domain/src/index.ts",
             "packages/state/src/index.ts"
           ],
@@ -10358,7 +10539,7 @@
           "path": "apps/desktop/src/components/SceneInstancesPanel.tsx"
         },
         {
-          "hash": "113b0975855fa43ab541c973de223a6276523597552515d9106ed7a10f252c83",
+          "hash": "43aa0930c0d362a07412793978f6e2c78e68559813ec2a4bee58298b8055922b",
           "importNames": [
             {
               "form": "import",
@@ -10434,6 +10615,18 @@
               "purl": "pkg:npm/%40glyphstudio/state",
               "specifier": "@glyphstudio/state",
               "typeOnly": false
+            },
+            {
+              "form": "dynamic",
+              "line": 139,
+              "names": [
+                {
+                  "name": "save"
+                }
+              ],
+              "purl": "pkg:npm/%40tauri-apps/plugin-dialog",
+              "specifier": "@tauri-apps/plugin-dialog",
+              "typeOnly": false
             }
           ],
           "importOrder": [
@@ -10450,6 +10643,10 @@
             {
               "manifest": "apps/desktop/package.json",
               "purl": "pkg:npm/%40glyphstudio/state"
+            },
+            {
+              "manifest": "apps/desktop/package.json",
+              "purl": "pkg:npm/%40tauri-apps/plugin-dialog"
             },
             {
               "manifest": "apps/desktop/package.json",
@@ -10475,30 +10672,30 @@
             {
               "in": "ScenePlaybackControls",
               "kind": "catch",
-              "line": 39
+              "line": 41
             },
             {
               "in": "ScenePlaybackControls",
               "kind": "catch",
-              "line": 54
+              "line": 56
             },
             {
               "in": "ScenePlaybackControls",
               "kind": "catch",
-              "line": 114
+              "line": 116
             },
             {
               "in": "ScenePlaybackControls",
               "kind": "catch",
-              "line": 124
+              "line": 126
             },
             {
               "in": "ScenePlaybackControls",
               "kind": "catch",
-              "line": 175
+              "line": 178
             }
           ],
-          "hash": "d4be09f7ce9cc7cf7f6e6554cdbcf512d63245d1f06b2bb26dbd04c51136beed",
+          "hash": "6886c4aad0e27a140a5f223b36fa069c72cac5e289f420451766e7b99a75832c",
           "importNames": [
             {
               "form": "import",
@@ -10523,7 +10720,7 @@
             },
             {
               "form": "import",
-              "line": 2,
+              "line": 3,
               "names": [
                 {
                   "name": "invoke"
@@ -10535,7 +10732,7 @@
             },
             {
               "form": "import",
-              "line": 3,
+              "line": 4,
               "names": [
                 {
                   "name": "save"
@@ -10547,7 +10744,7 @@
             },
             {
               "form": "import",
-              "line": 4,
+              "line": 5,
               "names": [
                 {
                   "name": "ScenePlaybackState",
@@ -10572,7 +10769,7 @@
             },
             {
               "form": "import",
-              "line": 5,
+              "line": 6,
               "names": [
                 {
                   "name": "useScenePlaybackStore"
@@ -10584,6 +10781,7 @@
             }
           ],
           "importsFiles": [
+            "apps/desktop/src/components/LiveStatus.tsx",
             "packages/domain/src/index.ts",
             "packages/state/src/index.ts"
           ],
@@ -10821,7 +11019,7 @@
               "line": 21
             }
           ],
-          "hash": "371c2e873e75045246f7d1de6d78d809670e828e806601b506c29900594d0574",
+          "hash": "13c31e6252578348b8d882835dc2b6b73e07770734d012d5260cbd91aa12ec11",
           "importNames": [
             {
               "form": "import",
@@ -10903,7 +11101,7 @@
           "exports": [
             "SceneRestorePreviewPane"
           ],
-          "hash": "a38bd055d22edcc38dc0f222b0b631473787fea2903e0f1668b73ff523f7c1cb",
+          "hash": "b2976cf4fb2ffb9f07d1eeb05badc318bab4e53059331ad1c21a947650fa5fe9",
           "importNames": [
             {
               "form": "import",
@@ -11192,7 +11390,7 @@
           "path": "apps/desktop/src/components/ShortcutStrip.tsx"
         },
         {
-          "hash": "25f7a3d6a3dd54db56160b0652b8337005091ea9b37e4edb3fbc27dacb30fd88",
+          "hash": "5dd9611542ba1237e9f688a7b1aea43da9b98e3cc8f73a874c468155edd2eef3",
           "importNames": [
             {
               "form": "import",
@@ -11304,7 +11502,7 @@
             },
             {
               "form": "dynamic",
-              "line": 182,
+              "line": 183,
               "names": [
                 {
                   "name": "invoke"
@@ -11316,7 +11514,7 @@
             },
             {
               "form": "dynamic",
-              "line": 226,
+              "line": 227,
               "names": [
                 {
                   "name": "invoke"
@@ -11328,7 +11526,7 @@
             },
             {
               "form": "dynamic",
-              "line": 275,
+              "line": 276,
               "names": [
                 {
                   "name": "invoke"
@@ -11340,7 +11538,7 @@
             },
             {
               "form": "dynamic",
-              "line": 291,
+              "line": 292,
               "names": [
                 {
                   "name": "invoke"
@@ -11352,7 +11550,7 @@
             },
             {
               "form": "dynamic",
-              "line": 318,
+              "line": 319,
               "names": [
                 {
                   "name": "invoke"
@@ -11406,25 +11604,25 @@
             {
               "in": "SliceManagerPanel",
               "kind": "catch",
-              "line": 62
+              "line": 57
             },
             {
               "in": "SliceManagerPanel",
               "kind": "catch",
-              "line": 77
+              "line": 69
             },
             {
               "in": "SliceManagerPanel",
               "kind": "catch",
-              "line": 91
+              "line": 80
             },
             {
               "in": "SliceManagerPanel",
               "kind": "catch",
-              "line": 104
+              "line": 93
             }
           ],
-          "hash": "ead68861e624ffafefeb891dc237da8ed22519fac182cf1e8adb2d7291fa77df",
+          "hash": "30dc935cba3248fc9638b721b25232ac655e43db1d07d93c5ea09f80d0388469",
           "importNames": [
             {
               "form": "import",
@@ -11458,7 +11656,7 @@
               "line": 3,
               "names": [
                 {
-                  "name": "save"
+                  "name": "open"
                 }
               ],
               "purl": "pkg:npm/%40tauri-apps/plugin-dialog",
@@ -11494,7 +11692,7 @@
             },
             {
               "form": "import",
-              "line": 9,
+              "line": 8,
               "names": [
                 {
                   "name": "useProjectStore"
@@ -11508,11 +11706,11 @@
           "importOrder": [
             "packages/state/src/index.ts",
             "apps/desktop/src/lib/canvasFrameStore.ts",
-            "apps/desktop/src/lib/syncLayers.ts"
+            "apps/desktop/src/lib/toast.ts"
           ],
           "importsFiles": [
             "apps/desktop/src/lib/canvasFrameStore.ts",
-            "apps/desktop/src/lib/syncLayers.ts",
+            "apps/desktop/src/lib/toast.ts",
             "packages/state/src/index.ts"
           ],
           "packages": [
@@ -11543,14 +11741,14 @@
             {
               "in": "SnapshotPanel",
               "kind": "catch",
-              "line": 41
+              "line": 43
             }
           ],
-          "hash": "352fba1bbc641057fb38ba452044df1b29d3ae108f8538c707f066569e0966bf",
+          "hash": "4b7ef7f8df244ca49282d70e8c9d7fcb4a657d1a7e2216700f58c60788949311",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 2,
               "names": [
                 {
                   "name": "useCallback"
@@ -11565,7 +11763,7 @@
             },
             {
               "form": "import",
-              "line": 2,
+              "line": 3,
               "names": [
                 {
                   "name": "invoke"
@@ -11577,8 +11775,11 @@
             },
             {
               "form": "import",
-              "line": 3,
+              "line": 5,
               "names": [
+                {
+                  "name": "useProjectStore"
+                },
                 {
                   "name": "useSnapshotStore"
                 },
@@ -11592,13 +11793,17 @@
             }
           ],
           "importOrder": [
+            "apps/desktop/src/lib/editorKeys.ts",
+            "apps/desktop/src/lib/toast.ts",
             "packages/state/src/index.ts",
             "apps/desktop/src/lib/canvasFrameStore.ts",
             "apps/desktop/src/lib/syncLayers.ts"
           ],
           "importsFiles": [
             "apps/desktop/src/lib/canvasFrameStore.ts",
+            "apps/desktop/src/lib/editorKeys.ts",
             "apps/desktop/src/lib/syncLayers.ts",
+            "apps/desktop/src/lib/toast.ts",
             "packages/state/src/index.ts"
           ],
           "packages": [
@@ -11684,19 +11889,19 @@
             {
               "in": "TemplateBrowserPanel",
               "kind": "catch",
-              "line": 87
+              "line": 88
             },
             {
               "in": "TemplateBrowserPanel",
               "kind": "catch",
-              "line": 122
+              "line": 123
             }
           ],
-          "hash": "cbf4a3b2ab7a1e38374b0fc82b590b036d8e1371ee15a05fccbf155b574c6d99",
+          "hash": "8d95ff53978c3062fbd75e69dcbf85c259b6fc722744ee8e57cb4fc3ad8b5664",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 2,
               "names": [
                 {
                   "name": "useState"
@@ -11714,7 +11919,7 @@
             },
             {
               "form": "import",
-              "line": 2,
+              "line": 3,
               "names": [
                 {
                   "name": "invoke"
@@ -11726,7 +11931,7 @@
             },
             {
               "form": "import",
-              "line": 3,
+              "line": 4,
               "names": [
                 {
                   "name": "SpriteTemplate",
@@ -11751,6 +11956,7 @@
             }
           ],
           "importOrder": [
+            "apps/desktop/src/lib/editorKeys.ts",
             "packages/domain/src/index.ts",
             "apps/desktop/src/lib/spriteTemplateLibrary.ts",
             "apps/desktop/src/lib/spriteTemplateRenderer.ts",
@@ -11760,6 +11966,7 @@
           "importsFiles": [
             "apps/desktop/src/lib/animationPresetLibrary.ts",
             "apps/desktop/src/lib/animationSequenceGenerator.ts",
+            "apps/desktop/src/lib/editorKeys.ts",
             "apps/desktop/src/lib/spriteTemplateLibrary.ts",
             "apps/desktop/src/lib/spriteTemplateRenderer.ts",
             "packages/domain/src/index.ts"
@@ -11781,7 +11988,7 @@
           "path": "apps/desktop/src/components/TemplateBrowserPanel.tsx"
         },
         {
-          "hash": "2db1e8b70c074bfe4d61d6fe3cececaca3f763b28d4515e69b1e9c574919413b",
+          "hash": "b50ca7d822fef53f2d2ef4cf086e8e66bdd3d3ca70649a57d426f4d522cdd9d7",
           "importNames": [
             {
               "form": "import",
@@ -11825,6 +12032,12 @@
                 },
                 {
                   "name": "waitFor"
+                },
+                {
+                  "name": "fireEvent"
+                },
+                {
+                  "name": "within"
                 }
               ],
               "purl": "pkg:npm/%40testing-library/react",
@@ -11869,7 +12082,7 @@
           "exports": [
             "ToastStack"
           ],
-          "hash": "72f1001cb4a9b7944a1f70c1eb1c1db972ace830f07d2b3ebb21bc031d4c65a5",
+          "hash": "9ca929c18c6e959e233532e4bd3c1226523a27c82d1d1edf4350bf339b902d15",
           "importNames": [
             {
               "form": "import",
@@ -11899,7 +12112,7 @@
           "path": "apps/desktop/src/components/ToastStack.tsx"
         },
         {
-          "hash": "e7094b86644f152bcb8fcee1e600bef33e0301f173bcc4554fe55ff910e95b49",
+          "hash": "f92b66f30fea176889c6a1ca955015c044cde179823e0f1959d1767c7c0a909e",
           "importNames": [
             {
               "form": "import",
@@ -11924,7 +12137,7 @@
             },
             {
               "form": "import",
-              "line": 2,
+              "line": 3,
               "names": [
                 {
                   "name": "render"
@@ -11945,7 +12158,7 @@
             },
             {
               "form": "import",
-              "line": 3,
+              "line": 4,
               "names": [
                 {
                   "name": "default"
@@ -11957,7 +12170,7 @@
             },
             {
               "form": "import",
-              "line": 5,
+              "line": 6,
               "names": [
                 {
                   "name": "useToolStore"
@@ -11981,7 +12194,7 @@
             },
             {
               "form": "import",
-              "line": 6,
+              "line": 7,
               "names": [
                 {
                   "name": "SHORTCUT_MANIFEST"
@@ -12041,19 +12254,19 @@
             {
               "in": "ToolRail",
               "kind": "catch",
-              "line": 81
+              "line": 82
             },
             {
               "in": "ToolRail",
               "kind": "catch",
-              "line": 91
+              "line": 92
             }
           ],
-          "hash": "94add477d78da72f2cb3839faf3837dc64367949a38706bc9cf86d4135a96485",
+          "hash": "4129cb4fb8a40e5f3f52741e5a2c22656ece86cde4ad0cc9220e6b9202ee52c0",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 2,
               "names": [
                 {
                   "name": "useState"
@@ -12068,7 +12281,7 @@
             },
             {
               "form": "import",
-              "line": 2,
+              "line": 3,
               "names": [
                 {
                   "name": "invoke"
@@ -12080,7 +12293,7 @@
             },
             {
               "form": "import",
-              "line": 3,
+              "line": 4,
               "names": [
                 {
                   "name": "ToolId",
@@ -12093,7 +12306,7 @@
             },
             {
               "form": "import",
-              "line": 4,
+              "line": 5,
               "names": [
                 {
                   "name": "isSketchTool"
@@ -12111,7 +12324,7 @@
             },
             {
               "form": "import",
-              "line": 5,
+              "line": 6,
               "names": [
                 {
                   "name": "useToolStore"
@@ -12132,7 +12345,7 @@
             },
             {
               "form": "import",
-              "line": 6,
+              "line": 7,
               "names": [
                 {
                   "name": "MirrorMode",
@@ -12149,7 +12362,7 @@
             },
             {
               "form": "import",
-              "line": 11,
+              "line": 12,
               "names": [
                 {
                   "name": "useProjectStore"
@@ -12161,6 +12374,7 @@
             }
           ],
           "importOrder": [
+            "apps/desktop/src/lib/editorKeys.ts",
             "packages/domain/src/index.ts",
             "packages/state/src/index.ts",
             "apps/desktop/src/lib/canvasPixelMath.ts",
@@ -12174,6 +12388,7 @@
             "apps/desktop/src/components/QuickPaletteStrip.tsx",
             "apps/desktop/src/lib/canvasFrameStore.ts",
             "apps/desktop/src/lib/canvasPixelMath.ts",
+            "apps/desktop/src/lib/editorKeys.ts",
             "apps/desktop/src/lib/syncLayers.ts",
             "packages/domain/src/index.ts",
             "packages/state/src/index.ts"
@@ -12199,7 +12414,7 @@
           "path": "apps/desktop/src/components/ToolRail.tsx"
         },
         {
-          "hash": "35243f5097d4535f3bc6c8e0a3d3cfb1b60825e729506cec8d9571cf8aa5eb7f",
+          "hash": "31ec3cc484767ba42a4f2e83193605b3edb8ed08421d37ba0154d25bfb6feb86",
           "importNames": [
             {
               "form": "import",
@@ -12263,6 +12478,18 @@
               "line": 5,
               "names": [
                 {
+                  "name": "fireEvent"
+                }
+              ],
+              "purl": "pkg:npm/%40testing-library/react",
+              "specifier": "@testing-library/react",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 6,
+              "names": [
+                {
                   "name": "useProjectStore"
                 }
               ],
@@ -12300,11 +12527,11 @@
           "exports": [
             "TopBar"
           ],
-          "hash": "1e48c8fa2e473faccc316ddb03d90564a2664d415f5bca19c3c908a76ec0f10c",
+          "hash": "b020f7abc26074373c8236311080504c2c10ff52a24831325c410b046b6441a6",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 2,
               "names": [
                 {
                   "name": "WorkspaceMode",
@@ -12317,7 +12544,7 @@
             },
             {
               "form": "import",
-              "line": 2,
+              "line": 3,
               "names": [
                 {
                   "name": "useProjectStore"
@@ -12329,6 +12556,7 @@
             }
           ],
           "importsFiles": [
+            "apps/desktop/src/lib/editorKeys.ts",
             "packages/domain/src/index.ts",
             "packages/state/src/index.ts"
           ],
@@ -12444,7 +12672,7 @@
               "line": 78
             }
           ],
-          "hash": "db70c292205d1f551400d39d3c6bc465808b2954c2d3cd3a95767e46070263e3",
+          "hash": "a14bdce58296989fb24ab59f511654e1b77718045087e875e8d73052d87f9a85",
           "importNames": [
             {
               "form": "import",
@@ -12525,7 +12753,7 @@
           "path": "apps/desktop/src/components/TransformBar.tsx"
         },
         {
-          "hash": "32358d69dc343e8e5ec34d109c6f33aeac73cb4084cc3d53584ca25f97433635",
+          "hash": "b62bc3800dacd25f293ad3f0be1ba1d4635963dbe6d1b8077bf46bd6d6d4fe8f",
           "importNames": [
             {
               "form": "import",
@@ -12654,7 +12882,7 @@
           "exports": [
             "ValidationPanel"
           ],
-          "hash": "c47edbc6f6d2af597d68468dc2f6b0a2113b5bc587310aaa09a8ec0ab787b759",
+          "hash": "bf8d440c1cec5e2b7a816f99d03098d525f9d08978431493e6ceb1455b5603ee",
           "importNames": [
             {
               "form": "import",
@@ -12834,11 +13062,11 @@
           "exports": [
             "VariantBar"
           ],
-          "hash": "11c1cb3e90ad024278c85dc4b3b47f36885d9914b553dc9da0bb781a15671568",
+          "hash": "1615d94d6c8d12c9fb7d252cf44d041f7c4aaf0f816a50ee0d19042c47e26e09",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 2,
               "names": [
                 {
                   "name": "useCallback"
@@ -12853,7 +13081,7 @@
             },
             {
               "form": "import",
-              "line": 2,
+              "line": 3,
               "names": [
                 {
                   "name": "useSpriteEditorStore"
@@ -12865,7 +13093,7 @@
             },
             {
               "form": "import",
-              "line": 3,
+              "line": 4,
               "names": [
                 {
                   "name": "DocumentVariant",
@@ -12878,10 +13106,12 @@
             }
           ],
           "importOrder": [
+            "apps/desktop/src/lib/editorKeys.ts",
             "packages/state/src/index.ts",
             "packages/domain/src/index.ts"
           ],
           "importsFiles": [
+            "apps/desktop/src/lib/editorKeys.ts",
             "packages/domain/src/index.ts",
             "packages/state/src/index.ts"
           ],
@@ -13032,14 +13262,14 @@
             {
               "in": "VectorAICreationPanel",
               "kind": "catch",
-              "line": 149
+              "line": 150
             }
           ],
-          "hash": "f9c26da518e55000b669a912270996d3da31ccd5a6462670a8ac4ed1d5c504b6",
+          "hash": "a85574f4525ef85ff125dbc6b6619b51cab21c687898a28f7e38bb4e93744430",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 2,
               "names": [
                 {
                   "name": "useState"
@@ -13057,7 +13287,7 @@
             },
             {
               "form": "import",
-              "line": 2,
+              "line": 3,
               "names": [
                 {
                   "name": "useVectorMasterStore"
@@ -13129,7 +13359,7 @@
             },
             {
               "form": "import",
-              "line": 25,
+              "line": 26,
               "names": [
                 {
                   "name": "ProposalSession",
@@ -13170,7 +13400,7 @@
             },
             {
               "form": "import",
-              "line": 35,
+              "line": 36,
               "names": [
                 {
                   "name": "VectorMasterDocument",
@@ -13183,10 +13413,12 @@
             }
           ],
           "importOrder": [
+            "apps/desktop/src/lib/editorKeys.ts",
             "packages/state/src/index.ts",
             "packages/domain/src/index.ts"
           ],
           "importsFiles": [
+            "apps/desktop/src/lib/editorKeys.ts",
             "packages/domain/src/index.ts",
             "packages/state/src/index.ts"
           ],
@@ -13496,7 +13728,7 @@
           "exports": [
             "VectorCopilotPanel"
           ],
-          "hash": "b4b3de3165a91e4b9368667646ce38755f0cba293d7f4a4185dcfab1483c0442",
+          "hash": "49697ba173a550b08d8a88b70e4365719d43bc892e7a5290279c060ef804f172",
           "importNames": [
             {
               "form": "import",
@@ -13518,7 +13750,7 @@
             },
             {
               "form": "import",
-              "line": 2,
+              "line": 3,
               "names": [
                 {
                   "name": "useVectorMasterStore"
@@ -13563,7 +13795,7 @@
             },
             {
               "form": "import",
-              "line": 16,
+              "line": 17,
               "names": [
                 {
                   "name": "CopilotContext",
@@ -13600,6 +13832,7 @@
             }
           ],
           "importsFiles": [
+            "apps/desktop/src/components/LiveStatus.tsx",
             "packages/state/src/index.ts"
           ],
           "packages": [
@@ -13974,7 +14207,7 @@
           "exports": [
             "VectorPropertiesPanel"
           ],
-          "hash": "b85cac2874d9b0f0718160d9ef945cd166cae0eaa3073757fff7f184c8319798",
+          "hash": "c3fcceaee258de460dc1f837ef0c3d985dcde0c09489069b68d23325bf3a0335",
           "importNames": [
             {
               "form": "import",
@@ -14183,7 +14416,7 @@
           "exports": [
             "VectorReductionPanel"
           ],
-          "hash": "7349f684feea252b1452a2413361e98c0b34e987a2528bcead406ca131922182",
+          "hash": "87fc1875b7f762de2571277dc8e06e3f462316eee9f4111eabbd57ea803551bc",
           "importNames": [
             {
               "form": "import",
@@ -14393,7 +14626,7 @@
           "exports": [
             "VectorShapesPanel"
           ],
-          "hash": "81126738b0d497fd3b2e4e7a0ba19000712e19b6a3bbab8a6836e0c08b33afd9",
+          "hash": "17353ac595ef17d6313777821aeb6cd532dc09273f0755124d2c5ffaf3f2c6cf",
           "importNames": [
             {
               "form": "import",
@@ -14694,11 +14927,11 @@
           "exports": [
             "VectorToolRail"
           ],
-          "hash": "926791ea2695cbc6d8f07cef9c161f2bfb9639d60eb3c44c3c6fb0ba9826de8a",
+          "hash": "b5a1bd9b4437e1fd7e08ca1d31ce41c8512a89fce826d33ad3f26a416c2edac6",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 2,
               "names": [
                 {
                   "name": "useState"
@@ -14713,7 +14946,7 @@
             },
             {
               "form": "import",
-              "line": 3,
+              "line": 4,
               "names": [
                 {
                   "name": "Rgba",
@@ -14725,8 +14958,14 @@
               "typeOnly": true
             }
           ],
+          "importOrder": [
+            "apps/desktop/src/lib/editorKeys.ts",
+            "apps/desktop/src/components/VectorCanvas.tsx",
+            "packages/domain/src/index.ts"
+          ],
           "importsFiles": [
             "apps/desktop/src/components/VectorCanvas.tsx",
+            "apps/desktop/src/lib/editorKeys.ts",
             "packages/domain/src/index.ts"
           ],
           "packages": [
@@ -14745,7 +14984,7 @@
           "exports": [
             "VectorWorkspace"
           ],
-          "hash": "885a9d269711aefe5e3c02844f03bf99bd13fde4b81beb6fb9db4f22d31fd764",
+          "hash": "09da925a75e8d0241ed6b917345cef07e5c4d372ddecd13d07fcf835a3f76af9",
           "importNames": [
             {
               "form": "import",
@@ -14848,7 +15087,7 @@
           "exports": [
             "WorkflowRunner"
           ],
-          "hash": "ac0ca46e4fe4bd98c202812b74651d35eda8d28fe4ef3a56e435d0f168f3edca",
+          "hash": "37464e25a41dbd1867ad4839fa2178a80fdb6d9ad22c3c62b51e40028db73f2e",
           "importNames": [
             {
               "form": "import",
@@ -15452,7 +15691,19 @@
           "path": "apps/desktop/src/lib/animationSequenceGenerator.ts"
         },
         {
-          "hash": "a959235229f15e0b36e2b79aa7d5c14f6db6a08c3009db72644bbfcc69f0bcc1",
+          "failurePaths": [
+            {
+              "in": "previewStroke",
+              "kind": "throw",
+              "line": 39
+            },
+            {
+              "in": "previewStroke",
+              "kind": "throw",
+              "line": 44
+            }
+          ],
+          "hash": "86ef5df0997b6fefcd85e320471f3127aaf285946b5feff8ec123a20645e18be",
           "importNames": [
             {
               "form": "import",
@@ -15753,6 +16004,35 @@
           ],
           "hash": "5f2d04c8e92dd8847e75cc18c8f5b7d5b28893c6d6ca72cb7e5beecbcac9d300",
           "path": "apps/desktop/src/lib/comfyuiWorkflows.ts"
+        },
+        {
+          "exports": [
+            "navigateChoices",
+            "renameKey"
+          ],
+          "hash": "2c9ad3e68f3bc399f57fc46317ca250ec0c13ed2eb82cc30d7b5e3dab80983b5",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "KeyboardEvent",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/react",
+              "specifier": "react",
+              "typeOnly": true
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "apps/desktop/package.json",
+              "purl": "pkg:npm/react"
+            }
+          ],
+          "path": "apps/desktop/src/lib/editorKeys.ts"
         },
         {
           "exports": [
@@ -16079,6 +16359,59 @@
           "path": "apps/desktop/src/lib/partLibraryStorage.ts"
         },
         {
+          "hash": "2e4359800774298fdd4b72eb49ab8afe10c2b11a1cb8f7f8d352e4868942f712",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "apps/desktop/src/lib/playbackFrame.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "apps/desktop/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "apps/desktop/src/lib/playbackFrame.test.ts",
+          "testFramework": "vitest"
+        },
+        {
+          "exports": [
+            "decodePlayback"
+          ],
+          "failurePaths": [
+            {
+              "in": "decodePlayback",
+              "kind": "throw",
+              "line": 12
+            },
+            {
+              "in": "decodePlayback",
+              "kind": "throw",
+              "line": 18
+            }
+          ],
+          "hash": "7b5eb01fc68f4e9dbf7598d087967476161e73bd8b0e360ab3ed62c5f84799fc",
+          "importsFiles": [
+            "apps/desktop/src/lib/canvasFrameStore.ts"
+          ],
+          "path": "apps/desktop/src/lib/playbackFrame.ts"
+        },
+        {
           "exports": [
             "seedSampleContentIfNeeded"
           ],
@@ -16333,6 +16666,49 @@
           "path": "apps/desktop/src/lib/spriteTemplateRenderer.ts"
         },
         {
+          "hash": "90097a1b1f00ed01716555893a49951eb4662812ae36b208d9f46aa97eb61ac0",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "apps/desktop/src/lib/strokeQueue.ts",
+            "apps/desktop/src/lib/canvasFrameStore.ts"
+          ],
+          "importsFiles": [
+            "apps/desktop/src/lib/canvasFrameStore.ts",
+            "apps/desktop/src/lib/strokeQueue.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "apps/desktop/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "apps/desktop/src/lib/strokeQueue.test.ts",
+          "testFramework": "vitest"
+        },
+        {
+          "exports": [
+            "strokeQueue"
+          ],
+          "hash": "2c10a2e9635ba254ee00ee1773d37e56426b562f80f39be63617e5926d7109b3",
+          "path": "apps/desktop/src/lib/strokeQueue.ts"
+        },
+        {
           "exports": [
             "syncLayersFromFrame"
           ],
@@ -16433,9 +16809,11 @@
         {
           "exports": [
             "dismiss",
+            "pause",
+            "resume",
             "subscribe"
           ],
-          "hash": "64589d1d8785320620e3676249a4e6a296ecc84879a1d081ddb77ce56e0607f1",
+          "hash": "199f632974919691987a8e553e132380f25b16af3711fc141f39972252d96761",
           "path": "apps/desktop/src/lib/toast.ts"
         },
         {
@@ -16522,55 +16900,55 @@
             {
               "in": "useCanvasPointerHandlers",
               "kind": "catch",
-              "line": 184
+              "line": 167
             },
             {
               "in": "useCanvasPointerHandlers",
               "kind": "catch",
-              "line": 228
+              "line": 233
             },
             {
               "in": "useCanvasPointerHandlers",
               "kind": "catch",
-              "line": 253
+              "line": 258
             },
             {
               "in": "useCanvasPointerHandlers",
               "kind": "catch",
-              "line": 270
+              "line": 275
             },
             {
               "in": "useCanvasPointerHandlers",
               "kind": "catch",
-              "line": 288
+              "line": 293
             },
             {
               "in": "useCanvasPointerHandlers",
               "kind": "catch",
-              "line": 320
+              "line": 325
             },
             {
               "in": "useCanvasPointerHandlers",
               "kind": "catch",
-              "line": 356
+              "line": 361
             },
             {
               "in": "useCanvasPointerHandlers",
               "kind": "catch",
-              "line": 410
+              "line": 415
             },
             {
               "in": "useCanvasPointerHandlers",
               "kind": "catch",
-              "line": 652
+              "line": 661
             },
             {
               "in": "useCanvasPointerHandlers",
               "kind": "catch",
-              "line": 693
+              "line": 703
             }
           ],
-          "hash": "fb5fd1ce23ed58dabbb96f6d325ddf76bc08642c6a38348ee73738b458e82e75",
+          "hash": "85b0785951d3c09a46b26854886ebe2d814845be1d4f735ece4f721ec3ab7ae6",
           "importNames": [
             {
               "form": "import",
@@ -16662,7 +17040,7 @@
             },
             {
               "form": "import",
-              "line": 26,
+              "line": 27,
               "names": [
                 {
                   "name": "useProjectStore"
@@ -16677,12 +17055,14 @@
             "packages/state/src/index.ts",
             "packages/domain/src/index.ts",
             "apps/desktop/src/lib/canvasFrameStore.ts",
+            "apps/desktop/src/lib/strokeQueue.ts",
             "apps/desktop/src/lib/syncLayers.ts",
             "apps/desktop/src/lib/canvasPixelMath.ts"
           ],
           "importsFiles": [
             "apps/desktop/src/lib/canvasFrameStore.ts",
             "apps/desktop/src/lib/canvasPixelMath.ts",
+            "apps/desktop/src/lib/strokeQueue.ts",
             "apps/desktop/src/lib/syncLayers.ts",
             "packages/domain/src/index.ts",
             "packages/state/src/index.ts"
@@ -16706,6 +17086,37 @@
             }
           ],
           "path": "apps/desktop/src/lib/useCanvasPointerHandlers.ts"
+        },
+        {
+          "hash": "eb8983c1654d8930ad25f6093264e7f6e3441cb4f8348cd4f9e256a92c2d947f",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "apps/desktop/src-tauri/tauri.conf.json"
+          ],
+          "packages": [
+            {
+              "manifest": "apps/desktop/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "apps/desktop/src/lib/webviewPolicy.test.ts",
+          "testFramework": "vitest"
         },
         {
           "hash": "08dd9265b05de83e2c9305906e11e1fa0118c29caf7a3d1b1122a19a237deeb0",
@@ -16752,11 +17163,19 @@
           "path": "apps/desktop/src/main.tsx"
         },
         {
-          "hash": "73c031e8774c12f28c8e94ed01b56afa65a8f09c229a0418b50be309005cff21",
+          "entry": "rgb",
+          "entryRule": 1,
+          "hash": "23bdfa0545034776eaeeea834117ea9708a965a8f6f833e78d763f2528881213",
+          "path": "apps/desktop/src/styles/contrast.test.mjs",
+          "sequences": [],
+          "testFramework": "node --test"
+        },
+        {
+          "hash": "1ebc3f339a6401bc4e0c4951f31aabd6ced42e9bdadedc0b9ba74d2dca632305",
           "path": "apps/desktop/src/styles/globals.css"
         },
         {
-          "hash": "b146be110b5817cec9bf678c087312b8a286895395778182e297b72131616e28",
+          "hash": "6423e4086fe1977abc6f8e198da47ff54268a1402731b8f88c1c579e901d1e8c",
           "path": "apps/desktop/src/styles/layout.css"
         },
         {
@@ -17275,21 +17694,22 @@
       "origin": "mixed",
       "outsidePlaces": [
         {
-          "reads": 15,
+          "reads": 17,
           "where": [
             "caller"
           ],
-          "writes": 9
+          "writes": 8
         }
       ],
-      "outsideReads": 15,
-      "outsideWrites": 9,
+      "outsideReads": 17,
+      "outsideWrites": 8,
       "role": "code",
       "testRunners": [
         "cargo test",
+        "node --test",
         "vitest"
       ],
-      "testedBy": 80,
+      "testedBy": 86,
       "unresolvedSites": 0
     },
     {
@@ -18711,7 +19131,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 140,
+      "testedBy": 141,
       "unresolvedSites": 0
     },
     {
@@ -19062,7 +19482,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "d1a07753c58a5b2cb221e64014dbd127ec97841f9c43b622adb4d415a70d16d6",
+          "hash": "96872f85630ab1a23a14d576f45f8341c068f3a761910952b616649175833b20",
           "importNames": [
             {
               "form": "import",
@@ -19465,10 +19885,10 @@
             {
               "in": "storeSaveDocument",
               "kind": "catch",
-              "line": 246
+              "line": 249
             }
           ],
-          "hash": "9a6b4ac28304291b9dc84f65a1c1eb3eb2e558dd1c596e0c919b92b236b6fd88",
+          "hash": "6000f85d6876e6c513a908ba222cd79a14ce5d0782646f13d028120e7c6c7e96",
           "importNames": [
             {
               "form": "import",
@@ -19677,18 +20097,6 @@
               "line": 53,
               "names": [
                 {
-                  "name": "captureSpriteSnapshot"
-                }
-              ],
-              "purl": "pkg:npm/%40glyphstudio/state",
-              "specifier": "@glyphstudio/state",
-              "typeOnly": false
-            },
-            {
-              "form": "import",
-              "line": 54,
-              "names": [
-                {
                   "name": "SpriteHistoryState",
                   "type": true
                 }
@@ -19699,7 +20107,7 @@
             },
             {
               "form": "import",
-              "line": 55,
+              "line": 54,
               "names": [
                 {
                   "name": "createEmptySpriteHistoryState"
@@ -19732,7 +20140,7 @@
             },
             {
               "form": "import",
-              "line": 65,
+              "line": 64,
               "names": [
                 {
                   "name": "createSpriteHistoryEntry"
@@ -19744,7 +20152,7 @@
             },
             {
               "form": "import",
-              "line": 66,
+              "line": 65,
               "names": [
                 {
                   "name": "rotateBuffer"
@@ -19759,7 +20167,7 @@
             },
             {
               "form": "import",
-              "line": 67,
+              "line": 66,
               "names": [
                 {
                   "name": "RotationAngle",
@@ -19772,7 +20180,7 @@
             },
             {
               "form": "import",
-              "line": 68,
+              "line": 67,
               "names": [
                 {
                   "name": "analyzeSpriteBounds"
@@ -19790,7 +20198,7 @@
             },
             {
               "form": "import",
-              "line": 69,
+              "line": 68,
               "names": [
                 {
                   "name": "SpriteBounds",
@@ -22627,11 +23035,11 @@
           "path": "llm-sync-drive.yaml"
         },
         {
-          "hash": "d01538f57809ba65f874a3eacca5097d34305ba2679113cbed484aaa8126866d",
+          "hash": "c33278b9ecf13b219e70bcea0c89f18c8939d39608efb6495627eeb633d71e6b",
           "path": "package.json"
         },
         {
-          "hash": "e8a8f162bb02e7e7c93f36ecfee3e28954089ff958cc7ea9faef176bccd0e876",
+          "hash": "f338a6030972b64a7036a7dce3d80425571933aae65df97519d44a3692d442ff",
           "path": "pnpm-lock.yaml"
         },
         {
@@ -22940,8 +23348,8 @@
       "unresolvedSites": 0
     },
     {
-      "dynamicReads": 0,
-      "dynamicSpawns": 0,
+      "dynamicReads": 1,
+      "dynamicSpawns": 1,
       "dynamicSpawnsInTests": 0,
       "dynamicWrites": 0,
       "entryPoints": [],
@@ -23004,11 +23412,15 @@
           "path": "site/astro.config.mjs"
         },
         {
-          "hash": "9186604550ce8bf15278ff60db44dc33551b5a02fd2f28e21e5c46abfca492be",
+          "hash": "08c6108ae09371eb3e35b918e59bd2f7f3cc235bad2aa24f36a8b341fe2acf86",
+          "path": "site/check-contrast.mjs"
+        },
+        {
+          "hash": "d7eb7b72f3df410b922189f949d241302e4cfbbf00a1944060a6e5cc65ed6e84",
           "path": "site/package-lock.json"
         },
         {
-          "hash": "b70dd4a122f00452414fb55ee0b2db3af51686cdc93c757d629d87db965c67be",
+          "hash": "06f46474107087caa024355c5960e15b542dac4853747dcd2685f3de99d638ff",
           "path": "site/package.json"
         },
         {
@@ -23211,7 +23623,7 @@
           "path": "site/src/styles/global.css"
         },
         {
-          "hash": "5adc34a0a6dd278f2bbab0af206824cb0df9e3403edad98c5b522b88a50d417e",
+          "hash": "a8c98e7ff0892ba9a7cfafa832215d1474fe04eebb9f12132af57061f57b0047",
           "path": "site/src/styles/starlight-custom.css"
         },
         {
@@ -29880,10 +30292,10 @@
             {
               "in": "saveDocument",
               "kind": "catch",
-              "line": 391
+              "line": 415
             }
           ],
-          "hash": "d76c7ca1d29d430d4dfbba7cec3578cb0d0d0d26de392a450ff8fe7044380b55",
+          "hash": "766c37604202ba3f0aecdf502ef4296635240dd996af5534799c90f796dbad74",
           "importNames": [
             {
               "form": "import",
@@ -30218,7 +30630,7 @@
             "createSpriteHistoryEntry",
             "describeSpriteHistoryOperation"
           ],
-          "hash": "996aa2e08c430735df72854cac189a4d47c7012e6a66b438e7657e039fbb8cb3",
+          "hash": "de94d1a00047c011d4ce2bc31f8e83a4386960427c300377ba7e1528ae9b7a25",
           "importNames": [
             {
               "form": "import",
@@ -30979,6 +31391,58 @@
             }
           ],
           "path": "packages/state/src/spriteValidation.ts"
+        },
+        {
+          "hash": "0ca1207218fa888330b9266843862c9f4bb70adfd0b481c5eb163324113e8e38",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "beforeEach"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "createBlankPixelBuffer"
+                }
+              ],
+              "purl": "pkg:npm/%40glyphstudio/domain",
+              "specifier": "@glyphstudio/domain",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "packages/domain/src/index.ts",
+            "packages/state/src/spriteEditorStore.ts",
+            "packages/state/src/spriteRaster.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/state/package.json",
+              "purl": "pkg:npm/%40glyphstudio/domain"
+            },
+            {
+              "manifest": "packages/state/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/state/src/spriteVariantIsolation.test.ts",
+          "testFramework": "vitest"
         },
         {
           "hash": "c2def4d22ac6f5b0e1afe62350d8b24a3646bb9831c4ff96f091573540eddcad",
@@ -32792,7 +33256,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 145,
+      "testedBy": 146,
       "unresolvedSites": 0
     }
   ],
@@ -32800,6 +33264,15 @@
     {
       "checksCount": 4,
       "commands": [
+        {
+          "dir": "",
+          "job": "submission",
+          "programs": [
+            "bash",
+            "jq"
+          ],
+          "step": "Round-trip a local submission without dispatching"
+        },
         {
           "dir": "",
           "job": "test",
@@ -32844,6 +33317,14 @@
           "dir": "",
           "job": "desktop",
           "programs": [
+            "node"
+          ],
+          "step": "Check desktop contrast against the source stylesheets"
+        },
+        {
+          "dir": "",
+          "job": "desktop",
+          "programs": [
             "pnpm"
           ],
           "step": "Typecheck desktop"
@@ -32868,6 +33349,22 @@
       "elsewhere": [],
       "file": ".github/workflows/ci.yml",
       "jobs": [
+        {
+          "basis": "declared",
+          "name": "submission",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        },
         {
           "basis": "declared",
           "name": "test",
@@ -32971,9 +33468,14 @@
       "pushes": false,
       "reach": [
         {
+          "boundary": ".github",
+          "depth": 0,
+          "files": 1
+        },
+        {
           "boundary": "desktop",
           "depth": 0,
-          "files": 175
+          "files": 205
         },
         {
           "boundary": "domain",
@@ -32988,7 +33490,7 @@
         {
           "boundary": "state",
           "depth": 0,
-          "files": 173
+          "files": 174
         },
         {
           "boundary": "api-contract",
@@ -33023,6 +33525,11 @@
       ],
       "runs": [
         {
+          "job": "submission",
+          "path": ".github/scripts/build-submission.sh",
+          "runKind": "executes"
+        },
+        {
           "job": "rust",
           "matched": true,
           "path": "apps/desktop/src-tauri/build.rs",
@@ -33033,6 +33540,20 @@
           "job": "rust",
           "matched": true,
           "path": "apps/desktop/src-tauri/src/commands/export.rs",
+          "runKind": "executes",
+          "via": "cargo test"
+        },
+        {
+          "job": "rust",
+          "matched": true,
+          "path": "apps/desktop/src-tauri/src/commands/project.rs",
+          "runKind": "executes",
+          "via": "cargo test"
+        },
+        {
+          "job": "rust",
+          "matched": true,
+          "path": "apps/desktop/src-tauri/src/commands/timeline.rs",
           "runKind": "executes",
           "via": "cargo test"
         },
@@ -33110,6 +33631,13 @@
           "job": "rust",
           "matched": true,
           "path": "apps/desktop/src-tauri/src/persistence/autosave.rs",
+          "runKind": "executes",
+          "via": "cargo test"
+        },
+        {
+          "job": "rust",
+          "matched": true,
+          "path": "apps/desktop/src-tauri/src/persistence/names.rs",
           "runKind": "executes",
           "via": "cargo test"
         },
@@ -33573,6 +34101,13 @@
         {
           "job": "desktop",
           "matched": true,
+          "path": "apps/desktop/src/lib/playbackFrame.test.ts",
+          "runKind": "executes",
+          "via": "vitest apps/desktop/vitest.config.ts"
+        },
+        {
+          "job": "desktop",
+          "matched": true,
           "path": "apps/desktop/src/lib/spriteTemplateLibrary.test.ts",
           "runKind": "executes",
           "via": "vitest apps/desktop/vitest.config.ts"
@@ -33587,9 +34122,28 @@
         {
           "job": "desktop",
           "matched": true,
+          "path": "apps/desktop/src/lib/strokeQueue.test.ts",
+          "runKind": "executes",
+          "via": "vitest apps/desktop/vitest.config.ts"
+        },
+        {
+          "job": "desktop",
+          "matched": true,
           "path": "apps/desktop/src/lib/useCanvasPointerHandlers.test.ts",
           "runKind": "executes",
           "via": "vitest apps/desktop/vitest.config.ts"
+        },
+        {
+          "job": "desktop",
+          "matched": true,
+          "path": "apps/desktop/src/lib/webviewPolicy.test.ts",
+          "runKind": "executes",
+          "via": "vitest apps/desktop/vitest.config.ts"
+        },
+        {
+          "job": "desktop",
+          "path": "apps/desktop/src/styles/contrast.test.mjs",
+          "runKind": "executes"
         },
         {
           "job": "desktop",
@@ -34371,65 +34925,9 @@
           "path": "packages/state/src/spriteValidation.test.ts",
           "runKind": "executes",
           "via": "vitest"
-        },
-        {
-          "job": "test",
-          "matched": true,
-          "path": "packages/state/src/starterRecipes.test.ts",
-          "runKind": "executes",
-          "via": "vitest"
-        },
-        {
-          "job": "test",
-          "matched": true,
-          "path": "packages/state/src/structuredValueSummary.test.ts",
-          "runKind": "executes",
-          "via": "vitest"
-        },
-        {
-          "job": "test",
-          "matched": true,
-          "path": "packages/state/src/syncLayers.test.ts",
-          "runKind": "executes",
-          "via": "vitest"
-        },
-        {
-          "job": "test",
-          "matched": true,
-          "path": "packages/state/src/templateLibrary.test.ts",
-          "runKind": "executes",
-          "via": "vitest"
-        },
-        {
-          "job": "test",
-          "matched": true,
-          "path": "packages/state/src/timelineStore.test.ts",
-          "runKind": "executes",
-          "via": "vitest"
-        },
-        {
-          "job": "test",
-          "matched": true,
-          "path": "packages/state/src/toolStore.test.ts",
-          "runKind": "executes",
-          "via": "vitest"
-        },
-        {
-          "job": "test",
-          "matched": true,
-          "path": "packages/state/src/translationComparison.test.ts",
-          "runKind": "executes",
-          "via": "vitest"
-        },
-        {
-          "job": "test",
-          "matched": true,
-          "path": "packages/state/src/translationStore.test.ts",
-          "runKind": "executes",
-          "via": "vitest"
         }
       ],
-      "runsCount": 210,
+      "runsCount": 219,
       "runsCut": true,
       "secrets": [],
       "sends": {
@@ -34459,7 +34957,7 @@
         {
           "coverage": true,
           "dir": "packages/state",
-          "files": 93,
+          "files": 94,
           "job": "test",
           "junit": true,
           "runner": "vitest",
@@ -34481,9 +34979,15 @@
           ]
         },
         {
+          "files": 1,
+          "job": "desktop",
+          "runner": "node --test",
+          "step": "Check desktop contrast against the source stylesheets"
+        },
+        {
           "config": "apps/desktop/vitest.config.ts",
           "dir": "apps/desktop",
-          "files": 64,
+          "files": 67,
           "job": "desktop",
           "runner": "vitest",
           "step": "Test desktop",
@@ -34493,7 +34997,7 @@
         },
         {
           "dir": "apps/desktop/src-tauri",
-          "files": 18,
+          "files": 21,
           "job": "rust",
           "runner": "cargo test",
           "step": "Test Rust backend and fuzz corpus"
@@ -34549,9 +35053,7 @@
           "dir": "",
           "job": "submit",
           "programs": [
-            "date",
-            "echo",
-            "jq"
+            "bash"
           ],
           "step": "Build submission"
         },
@@ -34594,10 +35096,22 @@
         "contents:read"
       ],
       "pushes": false,
-      "reach": [],
+      "reach": [
+        {
+          "boundary": ".github",
+          "depth": 0,
+          "files": 1
+        }
+      ],
       "readers": [],
-      "runs": [],
-      "runsCount": 0,
+      "runs": [
+        {
+          "job": "submit",
+          "path": ".github/scripts/build-submission.sh",
+          "runKind": "executes"
+        }
+      ],
+      "runsCount": 1,
       "secrets": [
         "DOGFOOD_TOKEN"
       ],
@@ -34621,6 +35135,142 @@
       ],
       "uses": [
         "actions/checkout"
+      ],
+      "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [
+        {
+          "dir": "site",
+          "job": "contrast",
+          "programs": [
+            "npm"
+          ],
+          "step": "2"
+        },
+        {
+          "dir": "site",
+          "job": "contrast",
+          "programs": [
+            "npm"
+          ],
+          "step": "3"
+        },
+        {
+          "dir": "site",
+          "job": "contrast",
+          "programs": [
+            "node"
+          ],
+          "step": "4"
+        }
+      ],
+      "elsewhere": [],
+      "file": ".github/workflows/handbook.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "contrast",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ],
+          "setup": [
+            {
+              "ranges": [
+                {
+                  "from": "24",
+                  "range": ">=24.0.0 <25.0.0-0"
+                }
+              ],
+              "step": "1",
+              "uses": "actions/setup-node",
+              "version": "24"
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "Handbook",
+      "permissions": [
+        "contents:read"
+      ],
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "site",
+          "depth": 0,
+          "files": 6
+        }
+      ],
+      "readers": [],
+      "runs": [
+        {
+          "job": "contrast",
+          "matched": true,
+          "path": "site/astro.config.mjs",
+          "runKind": "executes",
+          "via": "astro build"
+        },
+        {
+          "job": "contrast",
+          "path": "site/check-contrast.mjs",
+          "runKind": "executes"
+        },
+        {
+          "directory": true,
+          "job": "contrast",
+          "matched": true,
+          "path": "site/src/",
+          "runKind": "executes",
+          "via": "astro build"
+        }
+      ],
+      "runsCount": 3,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "event": "pull_request",
+          "paths": [
+            ".github/workflows/handbook.yml",
+            "site/**"
+          ]
+        },
+        {
+          "branches": [
+            "main"
+          ],
+          "event": "push",
+          "paths": [
+            ".github/workflows/handbook.yml",
+            "site/**"
+          ]
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/setup-node"
       ],
       "usesWorkflowToken": false
     },
@@ -34851,7 +35501,7 @@
         {
           "boundary": "desktop",
           "depth": 0,
-          "files": 46
+          "files": 47
         }
       ],
       "readers": [],
@@ -35122,8 +35772,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "044a0aad0d371db3736a694923393308e2eb502b",
-    "tracked": 868
+    "commit": "cdc054f5bf0a46e17c1eee4b1a0268cbace89c0d",
+    "tracked": 881
   },
   "landings": [
     {
@@ -35289,6 +35939,30 @@
         }
       ],
       "target": "apps/desktop/src/lib/useCanvasPointerHandlers.ts",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "apps/desktop/src/styles/contrast.test.mjs",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "apps/desktop/src/styles/globals.css",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "apps/desktop/src/styles/contrast.test.mjs",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "apps/desktop/src/styles/layout.css",
       "writers": []
     },
     {
@@ -36005,7 +36679,7 @@
       "path": "site/package.json",
       "private": true,
       "role": "installed",
-      "roleFrom": "door Deploy site to GitHub Pages, job build, step Install site dependencies: npm ci in site",
+      "roleFrom": "door Handbook, job contrast, step 2: npm ci in site",
       "version": "0.0.1"
     }
   ],
@@ -36526,7 +37200,7 @@
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 208,
+  "testFiles": 216,
   "unassigned": [],
   "workspaces": [
     "apps/desktop",
