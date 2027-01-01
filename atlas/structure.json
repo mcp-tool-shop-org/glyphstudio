@@ -14253,7 +14253,7 @@
           "path": "apps/desktop/src/components/VectorLivePreview.tsx"
         },
         {
-          "hash": "cd49ab13e02a2b58f910bc37c9038c8dd50a368a65f8c17b717fd3f7e9cb0fed",
+          "hash": "c8bcd1473316d10da29e2c4ff6c2b44ccb46578c7a84f2e4c27be421c9610079",
           "importNames": [
             {
               "form": "import",
@@ -14399,7 +14399,7 @@
           "exports": [
             "VectorPropertiesPanel"
           ],
-          "hash": "811b0d6053165af70dcab15930e901539b71294b59e8270ed6524326138db99d",
+          "hash": "00076577ee39a90d6e05a5f77102e7eb7145d523bea75226e78fb947b38fb0e7",
           "importNames": [
             {
               "form": "import",
@@ -14445,6 +14445,9 @@
                 },
                 {
                   "name": "pathDeletePoint"
+                },
+                {
+                  "name": "pathMovePoint"
                 }
               ],
               "purl": "pkg:npm/%40glyphstudio/domain",
@@ -14454,9 +14457,11 @@
           ],
           "importOrder": [
             "packages/state/src/index.ts",
-            "packages/domain/src/index.ts"
+            "packages/domain/src/index.ts",
+            "apps/desktop/src/components/DirectionButtons.tsx"
           ],
           "importsFiles": [
+            "apps/desktop/src/components/DirectionButtons.tsx",
             "packages/domain/src/index.ts",
             "packages/state/src/index.ts"
           ],
@@ -17398,7 +17403,7 @@
           "path": "apps/desktop/src/styles/globals.css"
         },
         {
-          "hash": "c3950fe8451d3a078acd4405a8e04a3b1ce2d434f719928645fcfa3004b54bb8",
+          "hash": "b0905d3dea836cdcd5e4cbf31200c0ca33905eff18240892f41b63ec38c71000",
           "path": "apps/desktop/src/styles/layout.css"
         },
         {
@@ -35995,7 +36000,7 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "2baf3876bea28d9c145f07d4915e2541cae2b17c",
+    "commit": "5ab8f1cf5aa887ae36fdffca496e82ba93b9c745",
     "tracked": 884
   },
   "landings": [
