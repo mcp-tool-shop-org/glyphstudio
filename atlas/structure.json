@@ -2075,6 +2075,89 @@
           "testsInside": true
         },
         {
+          "hash": "77f9603b44195627bb597812e8153c2cd9cd031c0f583494cb07ae7bae36d7fe",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "afterEach"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "vi"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "cleanup"
+                },
+                {
+                  "name": "render"
+                },
+                {
+                  "name": "screen"
+                },
+                {
+                  "name": "waitFor"
+                }
+              ],
+              "purl": "pkg:npm/%40testing-library/react",
+              "specifier": "@testing-library/react",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40testing-library/user-event",
+              "specifier": "@testing-library/user-event",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "apps/desktop/src/test/helpers.ts",
+            "apps/desktop/src/app/AppShell.tsx"
+          ],
+          "importsFiles": [
+            "apps/desktop/src/app/AppShell.tsx",
+            "apps/desktop/src/test/helpers.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "apps/desktop/package.json",
+              "purl": "pkg:npm/%40testing-library/react"
+            },
+            {
+              "manifest": "apps/desktop/package.json",
+              "purl": "pkg:npm/%40testing-library/user-event"
+            },
+            {
+              "manifest": "apps/desktop/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "apps/desktop/src/app/AppShell.landmarks.test.tsx",
+          "testFramework": "vitest"
+        },
+        {
           "hash": "02d7ad006b89fac5115880773ca2aff3ca9d488d2d077ee1c7a9dd72c1ef120c",
           "importNames": [
             {
@@ -2168,7 +2251,7 @@
               "line": 104
             }
           ],
-          "hash": "bdf74b1346cffc87fa781787bd05599b61b6bd8a7e1dabc9645de0d93a9fe453",
+          "hash": "4268c321abae3fc1dac9aec09ad99fa85a75e69efd9c3f26c2e053034b0bb3fa",
           "importNames": [
             {
               "form": "import",
@@ -4566,7 +4649,7 @@
               "line": 1579
             }
           ],
-          "hash": "8eff11ffce61c85dc9f1099517de249426d32257f8aa477ecdd28ba7feaeba29",
+          "hash": "b5b378de5b8666d0bf6152e149b7679a868b555cfd72009c2ee9b20f2d4539fc",
           "importNames": [
             {
               "form": "import",
@@ -5935,7 +6018,7 @@
           "exports": [
             "EditorStatusBar"
           ],
-          "hash": "6eefa8dcaaacd13deee5a386ea6d2711cd219e299ef1db1302bc47dbe2e65060",
+          "hash": "d62407c14eaf27db1af3a131f537e83a60cabca0e28cb194c114f0865b14511d",
           "importNames": [
             {
               "form": "import",
@@ -8598,7 +8681,7 @@
           "path": "apps/desktop/src/components/PresetPanel.tsx"
         },
         {
-          "hash": "7567ba58aebe35a88c07eb43b7a930d2905ff13ff69a429f955021b74cf12077",
+          "hash": "bf0ba3acdc725244d26b34322624ab5a4676bac8072f5348abf9592e1f761417",
           "importNames": [
             {
               "form": "import",
@@ -8675,10 +8758,12 @@
           ],
           "importOrder": [
             "packages/state/src/index.ts",
+            "apps/desktop/src/workflows/definitions.ts",
             "apps/desktop/src/components/ProjectHome.tsx"
           ],
           "importsFiles": [
             "apps/desktop/src/components/ProjectHome.tsx",
+            "apps/desktop/src/workflows/definitions.ts",
             "packages/state/src/index.ts"
           ],
           "packages": [
@@ -8723,7 +8808,7 @@
               "line": 198
             }
           ],
-          "hash": "a8e1d4dbf5cdb35dafe8f74c604c88a0692a2b97a3570e2d7ce3c6304da08e5c",
+          "hash": "63f56eac20546de3f7f07805899c6f0580f2ee68a3144358cb2eb393df3607ee",
           "importNames": [
             {
               "form": "import",
@@ -9063,7 +9148,7 @@
           "path": "apps/desktop/src/components/QuickPaletteStrip.tsx"
         },
         {
-          "hash": "64704f360e8845f2ebeb8427448456660e3e139c8c7cd9757da337fb55c626fe",
+          "hash": "2d2476fddebd4b3cde7b35e1b2df427c65f0067335733b9839e688e13583419b",
           "importNames": [
             {
               "form": "import",
@@ -9185,7 +9270,7 @@
               "line": 58
             }
           ],
-          "hash": "0955cd935b54b450e5dcb62795d3f75eedd142ad5577fa49f7ef2ab71f9f5596",
+          "hash": "0b5d6a9b29fc8d407d83227ecc00d89054660a35283176bbfa0365bea69ee05f",
           "importNames": [
             {
               "form": "import",
@@ -9441,7 +9526,7 @@
           "exports": [
             "RightDock"
           ],
-          "hash": "c54e007f46c26e5bb57f6e154bf00ac20782c1c310f1e1cf3cca4eee07658fc4",
+          "hash": "50823e097a20a32dc20e06519cf38e650357afada45ee51753c90c143d18d0c7",
           "importNames": [
             {
               "form": "import",
@@ -9894,7 +9979,7 @@
           "path": "apps/desktop/src/components/SandboxPanel.tsx"
         },
         {
-          "hash": "d7f0d4ded15461a0e2cdf1371279653c38ae02c66259fa47445a3115d162600d",
+          "hash": "60d027249908f60b6f995ef32a3a25308ad6ae879128eb2b06259832ecd6c728",
           "importNames": [
             {
               "form": "import",
@@ -10093,7 +10178,7 @@
               "line": 761
             }
           ],
-          "hash": "ce760e62a6777c9c458aeed02896b7b3efc2af4cb2fb9b970c81c28da189b340",
+          "hash": "e3fba6c4c58f434b8624dcfa420ad6d008de9ea21c4cd507536b6a3a0ddbd8cd",
           "importNames": [
             {
               "form": "import",
@@ -12449,7 +12534,7 @@
               "line": 92
             }
           ],
-          "hash": "d0788db75315e4e5f6c8e5d8f2745b424c49278b240731e10d7d06852429361e",
+          "hash": "6298366f92404ff92f880b44aa3ecb388f06107e2e0c6655d9962f57fb8bec5a",
           "importNames": [
             {
               "form": "import",
@@ -12714,7 +12799,7 @@
           "exports": [
             "TopBar"
           ],
-          "hash": "b020f7abc26074373c8236311080504c2c10ff52a24831325c410b046b6441a6",
+          "hash": "2546fba4fae2c820b66ea56e95d79527ebe4d1622230647da5395b278989d4b0",
           "importNames": [
             {
               "form": "import",
@@ -13748,7 +13833,7 @@
           "exports": [
             "VectorCanvas"
           ],
-          "hash": "7ec118d329d3037443a3906534bf7c7f884d40228c052877c3466ee1733b4c5f",
+          "hash": "309904208a30f2fc7120dbe66aeda2bfc2ce8722ac53e9afe9b67904cda7b23a",
           "importNames": [
             {
               "form": "import",
@@ -14282,7 +14367,7 @@
           "exports": [
             "VectorLivePreview"
           ],
-          "hash": "71595d1a4cc20af226686ab47676ce1bdfd093bd2685d59aa8f29685e361a9ff",
+          "hash": "a4df4e5566dd8165b97be20f92530e314b47c3e2c12dad899741b0f1fd65e68d",
           "importNames": [
             {
               "form": "import",
@@ -15243,7 +15328,7 @@
           "exports": [
             "VectorToolRail"
           ],
-          "hash": "a1cbe42a6a8518b8af1879a1df158e67fd45b4074220a375bec70e78b7cf2df9",
+          "hash": "51dbc818e6ef8be7287ca65525b3a1772a9cf2b29dd2f9fcda3ff7cfbc2956d9",
           "importNames": [
             {
               "form": "import",
@@ -15302,7 +15387,7 @@
           "exports": [
             "VectorWorkspace"
           ],
-          "hash": "42ae656fd0a2a4a3ed4e5897908d0f3e54683c850a9af989e61e4de6276c677e",
+          "hash": "ec46aabdaed96e833ecdd11f62d77c9a3190e53edb373ca94a0972a2af05faa1",
           "importNames": [
             {
               "form": "import",
@@ -15407,7 +15492,7 @@
           "exports": [
             "WorkflowRunner"
           ],
-          "hash": "37464e25a41dbd1867ad4839fa2178a80fdb6d9ad22c3c62b51e40028db73f2e",
+          "hash": "8f9b79808ad47adb9e40daddacf38530a7d033a5eb479cdf2fa427e7b9a8167e",
           "importNames": [
             {
               "form": "import",
@@ -17580,11 +17665,11 @@
           "testFramework": "node --test"
         },
         {
-          "hash": "1ebc3f339a6401bc4e0c4951f31aabd6ced42e9bdadedc0b9ba74d2dca632305",
+          "hash": "f458fbb695e86ab5b531b0dc9b5697e52469158882a31cd6b22a352242abf9c2",
           "path": "apps/desktop/src/styles/globals.css"
         },
         {
-          "hash": "92072c34819914ccd890c30f5aa3da505592bec0e889c0739467d9c317e650dc",
+          "hash": "aea719f7e13e1488e10148960818d411c80ef3ba3b22f5b805254d486188e2dd",
           "path": "apps/desktop/src/styles/layout.css"
         },
         {
@@ -18118,7 +18203,7 @@
         "node --test",
         "vitest"
       ],
-      "testedBy": 89,
+      "testedBy": 90,
       "unresolvedSites": 0
     },
     {
@@ -19540,7 +19625,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 143,
+      "testedBy": 144,
       "unresolvedSites": 0
     },
     {
@@ -33665,7 +33750,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 148,
+      "testedBy": 149,
       "unresolvedSites": 0
     }
   ],
@@ -33884,7 +33969,7 @@
         {
           "boundary": "desktop",
           "depth": 0,
-          "files": 211
+          "files": 212
         },
         {
           "boundary": "domain",
@@ -34093,6 +34178,13 @@
           "path": "apps/desktop/src/",
           "runKind": "checks",
           "via": "tsc apps/desktop/tsconfig.json"
+        },
+        {
+          "job": "desktop",
+          "matched": true,
+          "path": "apps/desktop/src/app/AppShell.landmarks.test.tsx",
+          "runKind": "executes",
+          "via": "vitest apps/desktop/vitest.config.ts"
         },
         {
           "job": "desktop",
@@ -35327,16 +35419,9 @@
           "path": "packages/state/src/spritePersistence.test.ts",
           "runKind": "executes",
           "via": "vitest"
-        },
-        {
-          "job": "test",
-          "matched": true,
-          "path": "packages/state/src/spriteRaster.removeCorners.test.ts",
-          "runKind": "executes",
-          "via": "vitest"
         }
       ],
-      "runsCount": 222,
+      "runsCount": 223,
       "runsCut": true,
       "secrets": [],
       "sends": {
@@ -35396,7 +35481,7 @@
         {
           "config": "apps/desktop/vitest.config.ts",
           "dir": "apps/desktop",
-          "files": 70,
+          "files": 71,
           "job": "desktop",
           "runner": "vitest",
           "step": "Test desktop",
@@ -36181,8 +36266,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "45f0d64481a7a4500f96177ca02541d742ff3fa8",
-    "tracked": 887
+    "commit": "48c5d84e26f3c850066d6ab83b1b962fb69b7f47",
+    "tracked": 888
   },
   "landings": [
     {
@@ -37609,7 +37694,7 @@
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 219,
+  "testFiles": 220,
   "unassigned": [],
   "workspaces": [
     "apps/desktop",
