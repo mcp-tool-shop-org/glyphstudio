@@ -91,52 +91,78 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 1,
+      "added": 0,
       "assigned": 0,
-      "changed": 24,
+      "changed": 25,
       "moved": 0,
-      "parts": 3,
+      "parts": 4,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
         "kind": "door",
-        "sentence": "CI runs 1 more file than before.",
+        "sentence": "CI now also runs files in packages/api-contract/src/.",
+        "subjects": [
+          ".github/workflows/ci.yml",
+          "packages/api-contract/src/"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "CI runs 2 more files than before.",
         "subjects": [
           ".github/workflows/ci.yml"
         ]
       },
       {
         "kind": "counts",
-        "sentence": "1 file added and 24 changed content, across 3 parts.",
+        "sentence": "25 files changed content, across 4 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "48c5d84e26f3c850066d6ab83b1b962fb69b7f47",
-      "generatedAt": "2027-01-01T10:50:55.710Z"
+      "commit": "7e8943325e95f8b30a178bb8e5552c8a2a007049",
+      "generatedAt": "2027-01-02T04:39:24.155Z"
     },
     "unchanged": false
   },
-  "changesTogether": [],
+  "changesTogether": [
+    {
+      "a": "apps/desktop/src/components/ToolRail.tsx",
+      "b": "apps/desktop/src/components/VectorToolRail.tsx",
+      "either": 7,
+      "partLabels": [
+        "desktop",
+        "desktop"
+      ],
+      "parts": [
+        "desktop",
+        "desktop"
+      ],
+      "relation": "inside",
+      "shared": 4
+    }
+  ],
   "changesTogetherNote": [
+    "Confidence is low: fewer than 25 source files reach 10 revisions in the window.",
     "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "7e8943325e95f8b30a178bb8e5552c8a2a007049",
+  "commit": "0030bc78e9d528b022f828b6000b5673780b34db",
   "defaultBranch": "main",
   "derived": "16 parts, mostly TypeScript (446 files), Rust (52), JavaScript (23), CSS (4), Astro (1), HTML (1) and shell (1). Work enters through 10 doors; the busiest is CI, which reaches 6 parts. It deploys a site to GitHub Pages. People run glyphstudio-mcp. fuzz_pixel_ops, fuzz_project_io and fuzz_scene_io are commands built from fuzz (nothing ships them). glyphstudio is a desktop app built from apps/desktop/src-tauri (nothing ships it).",
   "doors": [
     {
       "checks": [
         "apps/desktop/src/",
+        "packages/api-contract/src/",
         "packages/domain/src/",
         "packages/mcp-sprite-server/src/",
         "packages/state/src/"
       ],
-      "checksCount": 4,
-      "checksMore": 174,
+      "checksCount": 5,
+      "checksMore": 236,
       "file": ".github/workflows/ci.yml",
       "id": ".github/workflows/ci.yml",
       "landings": [
@@ -150,6 +176,11 @@
           "boundary": ".github",
           "depth": 0,
           "files": 1
+        },
+        {
+          "boundary": "api-contract",
+          "depth": 0,
+          "files": 4
         },
         {
           "boundary": "desktop",
@@ -170,17 +201,13 @@
           "boundary": "state",
           "depth": 0,
           "files": 174
-        },
-        {
-          "boundary": "api-contract",
-          "depth": 1,
-          "files": 4
         }
       ],
       "runs": [
         ".github/scripts/build-submission.sh",
         "apps/desktop/src/styles/contrast.test.mjs",
         "apps/desktop/src-tauri/build.rs",
+        "apps/desktop/src-tauri/src/commands/ai.rs",
         "apps/desktop/src-tauri/src/commands/export.rs",
         "apps/desktop/src-tauri/src/commands/project.rs",
         "apps/desktop/src-tauri/src/commands/timeline.rs",
@@ -371,12 +398,10 @@
         "packages/state/src/snapshotStore.test.ts",
         "packages/state/src/spriteAnalysis.test.ts",
         "packages/state/src/spriteEditorStore.test.ts",
-        "packages/state/src/spriteExport.test.ts",
-        "packages/state/src/spriteHistoryEngine.test.ts",
-        "packages/state/src/spriteImportExport.test.ts"
+        "packages/state/src/spriteExport.test.ts"
       ],
-      "runsCount": 220,
-      "runsMore": 218,
+      "runsCount": 221,
+      "runsMore": 219,
       "sends": [
         "uploads coverage to Codecov"
       ],
@@ -517,18 +542,18 @@
           "files": 27
         },
         {
+          "boundary": "state",
+          "depth": 3,
+          "files": 79
+        },
+        {
           "boundary": "domain",
           "depth": 4,
           "files": 28
         },
         {
-          "boundary": "state",
-          "depth": 4,
-          "files": 79
-        },
-        {
           "boundary": "api-contract",
-          "depth": 6,
+          "depth": 5,
           "files": 4
         }
       ],
@@ -885,13 +910,13 @@
       ]
     }
   ],
-  "generatedAt": "2027-01-02T04:39:24.155Z",
+  "generatedAt": "2027-01-02T09:08:33.312Z",
   "limits": [
     "23 imports could not be resolved: `fuzz/fuzz_targets/fuzz_pixel_ops.rs` imports `glyphstudio_lib::engine::canvas_state::CanvasState`; `fuzz/fuzz_targets/fuzz_pixel_ops.rs` imports `glyphstudio_lib::engine::pixel_buffer::Color`; `fuzz/fuzz_targets/fuzz_pixel_ops.rs` imports `glyphstudio_lib::engine::pixel_buffer::PixelBuffer`; and 20 more.",
     "60 writes and 12 reads use paths built at run time and are not named here.",
-    "12 writes and 33 reads go to a path their caller passes, not to this repository.",
+    "12 writes and 34 reads go to a path their caller passes, not to this repository.",
     "1 command is built at run time and not followed.",
-    "CI runs or checks 224 files and directories; the map records 200 of them, some from every directory, and walks its reach from all 224.",
+    "CI runs or checks 226 files and directories; the map records 200 of them, some from every directory, and walks its reach from all 226.",
     "Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window."
   ],
   "mainDoor": ".github/workflows/ci.yml",
@@ -971,10 +996,10 @@
   "startReason": "This path follows glyphstudio-mcp (a command people run) from its entry, since CI runs only tests, scripts that import no code here and checks.",
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 221,
+  "testFiles": 222,
   "testedBy": {
     "api-contract": 5,
-    "desktop": 91,
+    "desktop": 92,
     "domain": 145,
     "fuzz": 0,
     "mcp-sprite-server": 27,

@@ -17,19 +17,19 @@
           "path": ".github/scripts/build-submission.sh"
         },
         {
-          "hash": "17c0575a2f7600a68b7a7a3c0bf878a6ff3047b94efde140e911fd3e53445181",
+          "hash": "aec7923fb456cc03f0137a8163692edf7f4eb3e246e24711ad89d92d68dea407",
           "path": ".github/workflows/ci.yml"
         },
         {
-          "hash": "7892c54ae40b5a2de094d4c11713954e29dd92517340275991ba65155cbde578",
+          "hash": "7630933b2e8fbafde408cc19f10622a89b04aea8f5f049e312af2f6f832a2ad7",
           "path": ".github/workflows/dogfood.yml"
         },
         {
-          "hash": "af163c6721432d8eae5f8490ecbd9744177fa299109871f549fdd714f08e0819",
+          "hash": "6f61b5fdf2c64f8050a837612c3370ae814145ddce6cd68d48b10578ae3bb74f",
           "path": ".github/workflows/handbook.yml"
         },
         {
-          "hash": "1d13972944ff6216f06e4f8684801edd27903acd9080dc8aeefebbd6e162646a",
+          "hash": "1d2b7deba3342ba031af9e1a65dc8e27b648fdb0fb5663758b95edcdb22fa4b0",
           "path": ".github/workflows/pages.yml"
         },
         {
@@ -361,47 +361,97 @@
             "ai_get_canvas_context",
             "ai_ollama_chat",
             "ai_ollama_models",
-            "ai_ollama_status"
+            "ai_ollama_status",
+            "validate_ai_endpoint",
+            "validate_prompt_id"
           ],
           "failurePaths": [
             {
+              "in": "validate_ai_endpoint",
+              "kind": "err",
+              "line": 128
+            },
+            {
+              "in": "validate_ai_endpoint",
+              "kind": "err",
+              "line": 135
+            },
+            {
+              "in": "validate_ai_endpoint",
+              "kind": "err",
+              "line": 141
+            },
+            {
+              "in": "validate_ai_endpoint",
+              "kind": "err",
+              "line": 157
+            },
+            {
+              "in": "validate_prompt_id",
+              "kind": "err",
+              "line": 168
+            },
+            {
+              "in": "validate_prompt_id",
+              "kind": "err",
+              "line": 176
+            },
+            {
               "in": "ai_ollama_status",
               "kind": "match-err",
-              "line": 145
+              "line": 220
             },
             {
               "in": "ai_comfyui_status",
               "kind": "match-err",
-              "line": 183
+              "line": 256
             },
             {
               "in": "ai_ollama_models",
               "kind": "err",
-              "line": 208
+              "line": 279
             },
             {
               "in": "ai_comfyui_generate",
               "kind": "err",
-              "line": 275
+              "line": 344
             },
             {
               "in": "ai_comfyui_fetch_image",
               "kind": "err",
-              "line": 440
+              "line": 501
+            },
+            {
+              "in": "ai_comfyui_fetch_image",
+              "kind": "err",
+              "line": 509
+            },
+            {
+              "in": "ai_comfyui_fetch_image",
+              "kind": "err",
+              "line": 523
             },
             {
               "in": "ai_ollama_chat",
               "kind": "err",
-              "line": 531
+              "line": 611
             }
           ],
-          "hash": "b8a249cb8558579ac93f0a71767c955284299de8d606cff3c2771326cfdd1b61",
+          "hash": "adf0ed990891d5ed553f8bb152ebdb4b2c5185a8ea72b5f0f56f7c2c89014c67",
+          "importOrder": [
+            "apps/desktop/src-tauri/src/engine/canvas_state.rs",
+            "apps/desktop/src-tauri/src/engine/selection.rs",
+            "apps/desktop/src-tauri/src/errors.rs",
+            "apps/desktop/src-tauri/src/engine/pixel_buffer.rs"
+          ],
           "importsFiles": [
             "apps/desktop/src-tauri/src/engine/canvas_state.rs",
+            "apps/desktop/src-tauri/src/engine/pixel_buffer.rs",
             "apps/desktop/src-tauri/src/engine/selection.rs",
             "apps/desktop/src-tauri/src/errors.rs"
           ],
-          "path": "apps/desktop/src-tauri/src/commands/ai.rs"
+          "path": "apps/desktop/src-tauri/src/commands/ai.rs",
+          "testsInside": true
         },
         {
           "exports": [
@@ -642,45 +692,45 @@
             {
               "in": "write_pixel",
               "kind": "err",
-              "line": 174
+              "line": 176
             },
             {
               "in": "write_pixel",
               "kind": "err",
-              "line": 177
+              "line": 179
             },
             {
               "in": "fill_rect",
               "kind": "err",
-              "line": 429
+              "line": 431
             },
             {
               "in": "flood_fill",
               "kind": "err",
-              "line": 477
+              "line": 479
             },
             {
               "in": "flood_fill",
               "kind": "err",
-              "line": 481
+              "line": 483
             },
             {
               "in": "replace_color",
               "kind": "err",
-              "line": 580
+              "line": 582
             },
             {
               "in": "magic_select",
               "kind": "err",
-              "line": 664
+              "line": 666
             },
             {
               "in": "render_template",
               "kind": "err",
-              "line": 870
+              "line": 872
             }
           ],
-          "hash": "d3c2f6c959433df3107311b557541d2aa612ecb97afd912407cba12e56fff90a",
+          "hash": "1ce5a4b67c1f87ce9f630c2320bbd318e892f2911c53f2c1b2cc5112f5340da1",
           "importsFiles": [
             "apps/desktop/src-tauri/src/engine/canvas_state.rs",
             "apps/desktop/src-tauri/src/engine/pixel_buffer.rs",
@@ -973,20 +1023,20 @@
             {
               "in": "restore_recovery",
               "kind": "err",
-              "line": 362
+              "line": 371
             },
             {
               "in": "export_animated_gif_worker",
               "kind": "err",
-              "line": 547
+              "line": 562
             },
             {
               "in": "export_animated_gif_worker",
               "kind": "err",
-              "line": 553
+              "line": 568
             }
           ],
-          "hash": "f15cd1f41ec25ba578f968d76418199b2a46f31c7af18b1b2183026d799c496a",
+          "hash": "ea74a68169bd698d1a80e563a2e2e3d5ebb2e6884e9402ee557fd018049135d7",
           "importOrder": [
             "apps/desktop/src-tauri/src/engine/canvas_state.rs",
             "apps/desktop/src-tauri/src/engine/asset_catalog.rs",
@@ -998,6 +1048,7 @@
             "apps/desktop/src-tauri/src/commands/canvas.rs",
             "apps/desktop/src-tauri/src/time.rs",
             "apps/desktop/src-tauri/src/commands/asset.rs",
+            "apps/desktop/src-tauri/src/engine/pixel_buffer.rs",
             "apps/desktop/src-tauri/src/commands/mod.rs",
             "apps/desktop/src-tauri/src/persistence/autosave.rs",
             "apps/desktop/src-tauri/src/persistence/recovery.rs",
@@ -1010,6 +1061,7 @@
             "apps/desktop/src-tauri/src/engine/asset_catalog.rs",
             "apps/desktop/src-tauri/src/engine/canvas_state.rs",
             "apps/desktop/src-tauri/src/engine/motion.rs",
+            "apps/desktop/src-tauri/src/engine/pixel_buffer.rs",
             "apps/desktop/src-tauri/src/errors.rs",
             "apps/desktop/src-tauri/src/persistence/autosave.rs",
             "apps/desktop/src-tauri/src/persistence/names.rs",
@@ -1100,41 +1152,56 @@
             {
               "in": "add_scene_instance",
               "kind": "err",
-              "line": 126
+              "line": 128
             },
             {
               "in": "list_source_clips",
               "kind": "err",
-              "line": 355
+              "line": 357
             },
             {
               "in": "get_source_asset_frames",
               "kind": "err",
-              "line": 374
+              "line": 376
+            },
+            {
+              "in": "export_scene_frame",
+              "kind": "err",
+              "line": 663
             },
             {
               "in": "unlink_scene_instance_from_source",
               "kind": "err",
-              "line": 724
+              "line": 739
             },
             {
               "in": "unlink_scene_instance_from_source",
               "kind": "err",
-              "line": 732
+              "line": 747
             },
             {
               "in": "relink_scene_instance_to_source",
               "kind": "err",
-              "line": 768
+              "line": 783
             },
             {
               "in": "relink_scene_instance_to_source",
               "kind": "err",
-              "line": 776
+              "line": 791
             }
           ],
-          "hash": "f638dbb8408a479f598f1a6a3d49673d192dd8037bbdb1c02c5b63b8b10778f9",
+          "hash": "51e4dacc25dce5bf565db1057d725b9fba3e3fc6c9bee4c8923b8a3fdb35002e",
+          "importOrder": [
+            "apps/desktop/src-tauri/src/engine/scene.rs",
+            "apps/desktop/src-tauri/src/errors.rs",
+            "apps/desktop/src-tauri/src/persistence/scene_io.rs",
+            "apps/desktop/src-tauri/src/engine/pixel_buffer.rs",
+            "apps/desktop/src-tauri/src/time.rs",
+            "apps/desktop/src-tauri/src/commands/mod.rs"
+          ],
           "importsFiles": [
+            "apps/desktop/src-tauri/src/commands/mod.rs",
+            "apps/desktop/src-tauri/src/engine/pixel_buffer.rs",
             "apps/desktop/src-tauri/src/engine/scene.rs",
             "apps/desktop/src-tauri/src/errors.rs",
             "apps/desktop/src-tauri/src/persistence/scene_io.rs",
@@ -1543,19 +1610,42 @@
           "testsInside": true
         },
         {
+          "exports": [
+            "validate_canvas_dimensions"
+          ],
           "failurePaths": [
+            {
+              "in": "validate_canvas_dimensions",
+              "kind": "err",
+              "line": 18
+            },
+            {
+              "in": "validate_canvas_dimensions",
+              "kind": "err",
+              "line": 21
+            },
+            {
+              "in": "validate_canvas_dimensions",
+              "kind": "err",
+              "line": 30
+            },
+            {
+              "in": "try_from_bytes",
+              "kind": "err",
+              "line": 116
+            },
             {
               "in": "rotate_90_cw",
               "kind": "err",
-              "line": 190
+              "line": 250
             },
             {
               "in": "rotate_90_ccw",
               "kind": "err",
-              "line": 208
+              "line": 268
             }
           ],
-          "hash": "70619875c1a38f8a89efe60e0f0b7617cf4d1de2826960d8f622c68ef6621bb3",
+          "hash": "9ec581a57dcf04e48127bbb5f50519d5270a33b7e614834983b2652def8ffec4",
           "path": "apps/desktop/src-tauri/src/engine/pixel_buffer.rs",
           "testsInside": true
         },
@@ -1602,24 +1692,50 @@
             {
               "in": "composite_scene_frame",
               "kind": "match-err",
-              "line": 964
+              "line": 947
+            },
+            {
+              "in": "composite_scene_frame",
+              "kind": "match-err",
+              "line": 974
+            },
+            {
+              "in": "composite_scene_frame",
+              "kind": "match-err",
+              "line": 981
             },
             {
               "in": "resolve_instance_frame_data",
               "kind": "err",
-              "line": 1034
+              "line": 1063
+            },
+            {
+              "in": "resolve_instance_frame_data",
+              "kind": "match-err",
+              "line": 1075
+            },
+            {
+              "in": "resolve_instance_frame_data",
+              "kind": "err",
+              "line": 1075
             }
           ],
-          "hash": "f6c36e2dba052aed8b56a49f1339d24d84405468a38fd6ec889d7f0e64c7fe5d",
+          "hash": "32c50e96df5b7bd47e1c7503f3c20197e31c0039ba6188f4ff0e32b53f42d9f1",
           "importOrder": [
             "apps/desktop/src-tauri/src/time.rs",
             "apps/desktop/src-tauri/src/engine/clip.rs",
-            "apps/desktop/src-tauri/src/persistence/project_io.rs"
+            "apps/desktop/src-tauri/src/persistence/project_io.rs",
+            "apps/desktop/src-tauri/src/engine/pixel_buffer.rs",
+            "apps/desktop/src-tauri/src/engine/canvas_state.rs",
+            "apps/desktop/src-tauri/src/types/domain.rs"
           ],
           "importsFiles": [
+            "apps/desktop/src-tauri/src/engine/canvas_state.rs",
             "apps/desktop/src-tauri/src/engine/clip.rs",
+            "apps/desktop/src-tauri/src/engine/pixel_buffer.rs",
             "apps/desktop/src-tauri/src/persistence/project_io.rs",
-            "apps/desktop/src-tauri/src/time.rs"
+            "apps/desktop/src-tauri/src/time.rs",
+            "apps/desktop/src-tauri/src/types/domain.rs"
           ],
           "path": "apps/desktop/src-tauri/src/engine/scene.rs",
           "testsInside": true
@@ -1954,17 +2070,42 @@
           ],
           "failurePaths": [
             {
-              "in": "load_from_file",
+              "in": "validate",
               "kind": "err",
-              "line": 226
+              "line": 117
+            },
+            {
+              "in": "validate",
+              "kind": "err",
+              "line": 126
+            },
+            {
+              "in": "validate",
+              "kind": "err",
+              "line": 135
+            },
+            {
+              "in": "validate",
+              "kind": "err",
+              "line": 144
+            },
+            {
+              "in": "validate",
+              "kind": "err",
+              "line": 152
             },
             {
               "in": "load_from_file",
               "kind": "err",
-              "line": 235
+              "line": 278
+            },
+            {
+              "in": "load_from_file",
+              "kind": "err",
+              "line": 287
             }
           ],
-          "hash": "3cdcb15b947829492d01649bd6e342a6ccb6ec7ebb62926a93fbe41f6eb73c22",
+          "hash": "0c8d163f2215461879a8495e862d04a908b4c28eb35f52df563760c8941ad1dc",
           "importOrder": [
             "apps/desktop/src-tauri/src/engine/canvas_state.rs",
             "apps/desktop/src-tauri/src/types/domain.rs",
@@ -1993,16 +2134,23 @@
             "detect_recoverable_projects",
             "discard_recovery"
           ],
-          "hash": "94c46ec112c33a146166124b6c4e70ba7e09781232f0f76de3e67f3d5a57796f",
+          "failurePaths": [
+            {
+              "in": "read_recovery_metadata",
+              "kind": "err",
+              "line": 26
+            }
+          ],
+          "hash": "2f17f3a5e525e5715725d04ebfc03993a9f11868ecfaa9424273543cb2f304db",
           "importOrder": [
             "apps/desktop/src-tauri/src/persistence/autosave.rs",
-            "apps/desktop/src-tauri/src/persistence/project_io.rs",
+            "apps/desktop/src-tauri/src/persistence/names.rs",
             "apps/desktop/src-tauri/src/engine/canvas_state.rs"
           ],
           "importsFiles": [
             "apps/desktop/src-tauri/src/engine/canvas_state.rs",
             "apps/desktop/src-tauri/src/persistence/autosave.rs",
-            "apps/desktop/src-tauri/src/persistence/project_io.rs"
+            "apps/desktop/src-tauri/src/persistence/names.rs"
           ],
           "path": "apps/desktop/src-tauri/src/persistence/recovery.rs",
           "testsInside": true
@@ -2019,8 +2167,14 @@
               "line": 37
             }
           ],
-          "hash": "3486929f87c98d95516397c6ea88ea2183397719e554dc6c7629594c70cd6103",
+          "hash": "79376944ca38aff5b7fb8dda7343321de34d56472da3a1b48decf7e850ff9cd7",
+          "importOrder": [
+            "apps/desktop/src-tauri/src/engine/scene.rs",
+            "apps/desktop/src-tauri/src/errors.rs",
+            "apps/desktop/src-tauri/src/engine/pixel_buffer.rs"
+          ],
           "importsFiles": [
+            "apps/desktop/src-tauri/src/engine/pixel_buffer.rs",
             "apps/desktop/src-tauri/src/engine/scene.rs",
             "apps/desktop/src-tauri/src/errors.rs"
           ],
@@ -18271,14 +18425,14 @@
       "origin": "mixed",
       "outsidePlaces": [
         {
-          "reads": 17,
+          "reads": 18,
           "where": [
             "caller"
           ],
           "writes": 8
         }
       ],
-      "outsideReads": 17,
+      "outsideReads": 18,
       "outsideWrites": 8,
       "role": "code",
       "testRunners": [
@@ -18286,7 +18440,7 @@
         "node --test",
         "vitest"
       ],
-      "testedBy": 91,
+      "testedBy": 92,
       "unresolvedSites": 0
     },
     {
@@ -20022,7 +20176,7 @@
           "path": "packages/mcp-sprite-server/src/__fixtures__/base-tools-list-v1.0.1.json"
         },
         {
-          "hash": "e0dcaeae9975de892efe5cb6924ed1d40419646e4013420d1bba082ccf85f463",
+          "hash": "6638ab4f0aae79bf384dce44a12b75568d5a2e64b39664d9623a9fbf8d2908aa",
           "importNames": [
             {
               "form": "import",
@@ -20204,7 +20358,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "f27950c0633a40b0a6a5b9de1720ed60d628270af58328a925e581ef1ec5ff7e",
+          "hash": "0f9b4751ac7c90a00daa85aff4275973a194d7c30e34b7974a146d36706aa9f2",
           "importNames": [
             {
               "form": "import",
@@ -20228,8 +20382,13 @@
               "typeOnly": false
             }
           ],
-          "importsFiles": [
+          "importOrder": [
+            "packages/mcp-sprite-server/src/tools/renderTools.ts",
             "packages/mcp-sprite-server/src/adapters/storeAdapter.ts"
+          ],
+          "importsFiles": [
+            "packages/mcp-sprite-server/src/adapters/storeAdapter.ts",
+            "packages/mcp-sprite-server/src/tools/renderTools.ts"
           ],
           "packages": [
             {
@@ -20241,7 +20400,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "bdcc8bd7c8f2ea520a8f8ffb60a4ae737aba9872745ac07cc2065275ba0c5919",
+          "hash": "2bf5c02f3f8ed56c087b33636585d38cc06a9db335d2206fca24c747d01a5698",
           "importNames": [
             {
               "form": "import",
@@ -20462,10 +20621,10 @@
             {
               "in": "storeSaveDocument",
               "kind": "catch",
-              "line": 249
+              "line": 250
             }
           ],
-          "hash": "6000f85d6876e6c513a908ba222cd79a14ce5d0782646f13d028120e7c6c7e96",
+          "hash": "59d7761faf35410a941f9f8f66f0b448bca86a6125663bf132da2108cd77e66f",
           "importNames": [
             {
               "form": "import",
@@ -20576,6 +20735,9 @@
                   "name": "samplePixel"
                 },
                 {
+                  "name": "clipLineToBounds"
+                },
+                {
                   "name": "bresenhamLine"
                 },
                 {
@@ -20597,7 +20759,7 @@
             },
             {
               "form": "import",
-              "line": 44,
+              "line": 45,
               "names": [
                 {
                   "name": "Rgba",
@@ -20610,7 +20772,7 @@
             },
             {
               "form": "import",
-              "line": 45,
+              "line": 46,
               "names": [
                 {
                   "name": "sliceSpriteSheet"
@@ -20628,7 +20790,7 @@
             },
             {
               "form": "import",
-              "line": 50,
+              "line": 51,
               "names": [
                 {
                   "name": "generateSpriteSheetMeta"
@@ -20643,7 +20805,7 @@
             },
             {
               "form": "import",
-              "line": 51,
+              "line": 52,
               "names": [
                 {
                   "name": "serializeSpriteFile"
@@ -20658,7 +20820,7 @@
             },
             {
               "form": "import",
-              "line": 52,
+              "line": 53,
               "names": [
                 {
                   "name": "SpriteHistoryOperationKind",
@@ -20671,7 +20833,7 @@
             },
             {
               "form": "import",
-              "line": 53,
+              "line": 54,
               "names": [
                 {
                   "name": "SpriteHistoryState",
@@ -20684,7 +20846,7 @@
             },
             {
               "form": "import",
-              "line": 54,
+              "line": 55,
               "names": [
                 {
                   "name": "createEmptySpriteHistoryState"
@@ -20717,7 +20879,7 @@
             },
             {
               "form": "import",
-              "line": 64,
+              "line": 65,
               "names": [
                 {
                   "name": "createSpriteHistoryEntry"
@@ -20729,7 +20891,7 @@
             },
             {
               "form": "import",
-              "line": 65,
+              "line": 66,
               "names": [
                 {
                   "name": "rotateBuffer"
@@ -20744,7 +20906,7 @@
             },
             {
               "form": "import",
-              "line": 66,
+              "line": 67,
               "names": [
                 {
                   "name": "RotationAngle",
@@ -20757,7 +20919,7 @@
             },
             {
               "form": "import",
-              "line": 67,
+              "line": 68,
               "names": [
                 {
                   "name": "analyzeSpriteBounds"
@@ -20775,7 +20937,7 @@
             },
             {
               "form": "import",
-              "line": 68,
+              "line": 69,
               "names": [
                 {
                   "name": "SpriteBounds",
@@ -22631,16 +22793,17 @@
         },
         {
           "exports": [
-            "registerRenderTools"
+            "registerRenderTools",
+            "validatePngSheetPayload"
           ],
           "failurePaths": [
             {
               "in": "registerRenderTools",
               "kind": "catch",
-              "line": 143
+              "line": 197
             }
           ],
-          "hash": "ae9717a32394778b456002598a18a25cf2c778eb72ca85ff3b7d2ce791908292",
+          "hash": "49ef6b03b9e0938d3891ce9ccd0e1a6671b65681d26ff2e47e7f8ac7d017d989",
           "importNames": [
             {
               "form": "import",
@@ -22680,8 +22843,20 @@
               "typeOnly": false
             },
             {
+              "form": "import",
+              "line": 12,
+              "names": [
+                {
+                  "name": "validateSheetDimensions"
+                }
+              ],
+              "purl": "pkg:npm/%40glyphstudio/state",
+              "specifier": "@glyphstudio/state",
+              "typeOnly": false
+            },
+            {
               "form": "dynamic",
-              "line": 137,
+              "line": 192,
               "names": [
                 {
                   "name": "decode"
@@ -22693,6 +22868,7 @@
             }
           ],
           "importOrder": [
+            "packages/state/src/index.ts",
             "packages/mcp-sprite-server/src/session/sessionManager.ts",
             "packages/mcp-sprite-server/src/schemas/result.ts",
             "packages/mcp-sprite-server/src/schemas/toolSchemas.ts",
@@ -22704,9 +22880,14 @@
             "packages/mcp-sprite-server/src/schemas/result.ts",
             "packages/mcp-sprite-server/src/schemas/toolSchemas.ts",
             "packages/mcp-sprite-server/src/session/sessionManager.ts",
-            "packages/mcp-sprite-server/src/tools/shared.ts"
+            "packages/mcp-sprite-server/src/tools/shared.ts",
+            "packages/state/src/index.ts"
           ],
           "packages": [
+            {
+              "manifest": "packages/mcp-sprite-server/package.json",
+              "purl": "pkg:npm/%40glyphstudio/state"
+            },
             {
               "manifest": "packages/mcp-sprite-server/package.json",
               "purl": "pkg:npm/%40modelcontextprotocol/sdk"
@@ -26295,7 +26476,7 @@
           "path": "packages/state/src/hintStore.ts"
         },
         {
-          "hash": "047854c7f07ed135f2ed4bb6358d89ee0a4f3f00190a16223c9ddeaf3dc72f82",
+          "hash": "6db84743c1838961cc5f994f5e733b1df13cac96496286dae8c24a8332a5673d",
           "importNames": [
             {
               "form": "reexport",
@@ -31320,7 +31501,7 @@
           "path": "packages/state/src/spriteHistoryEngine.ts"
         },
         {
-          "hash": "37475c300e87e465c118a23c27d32d2e7462105b531f3e4a10015b5879b034bf",
+          "hash": "25b3059756b46a821d4e60f07596c580e632cc32d41a266758932ae51dd2ab68",
           "importNames": [
             {
               "form": "import",
@@ -31378,7 +31559,7 @@
             "sliceSpriteSheet",
             "validateSheetDimensions"
           ],
-          "hash": "998c817763ff0a6fe9ae708f714395dd64b7d30e6c5cebb4ed53f8502cf12cf9",
+          "hash": "15e6baced9b2d6a3d402761ebba45e988a4b72f435f5403f686bbd801a72eb2a",
           "importNames": [
             {
               "form": "import",
@@ -31418,7 +31599,7 @@
           "path": "packages/state/src/spriteImportExport.ts"
         },
         {
-          "hash": "1aa77c116e223e61d97061e740c4b1c2346f150450fd31eb9369e34912654b46",
+          "hash": "07867cadff7c9ebf823df638af7a6d59a521157d91035604b5b7bd061d227415",
           "importNames": [
             {
               "form": "import",
@@ -31506,15 +31687,15 @@
             {
               "in": "deserializeSpriteFile",
               "kind": "catch",
-              "line": 96
+              "line": 108
             },
             {
               "in": "deserializeSpriteFile",
               "kind": "catch",
-              "line": 178
+              "line": 241
             }
           ],
-          "hash": "8aecb0e7b13027593fbdfc902b568862cd86c5f23b3a7d400e808ae27084f403",
+          "hash": "087701070710b230f2d5ff05048700be8d9c62b4ca450487a35c1a2feacc3a59",
           "importNames": [
             {
               "form": "import",
@@ -31592,7 +31773,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "4683253242f2da3a6617f97f4540f616891fc4eb5de6186917125674d07651bc",
+          "hash": "2a2654ac958a4ba629f51d7e81c491e3c5d6a563d96f9aa0792b06a7f399bba5",
           "importNames": [
             {
               "form": "import",
@@ -31647,6 +31828,7 @@
             "blitSelection",
             "bresenhamLine",
             "clearSelectionArea",
+            "clipLineToBounds",
             "clonePixelBuffer",
             "colorsEqual",
             "drawBrushDab",
@@ -31663,7 +31845,24 @@
             "setPixel",
             "silhouetteBuffer"
           ],
-          "hash": "72e4e4ae7ea3c0bee0ac5479511168ce3adef9bacbd5ba92117223b1eb566d8b",
+          "failurePaths": [
+            {
+              "in": "bresenhamLine",
+              "kind": "throw",
+              "line": 188
+            },
+            {
+              "in": "extractSelection",
+              "kind": "throw",
+              "line": 330
+            },
+            {
+              "in": "extractSelection",
+              "kind": "throw",
+              "line": 337
+            }
+          ],
+          "hash": "a3225df0961cce49df1ed5c0836a5af1470f922f8d9f1fd1553e91071783a09a",
           "importNames": [
             {
               "form": "import",
@@ -33839,7 +34038,7 @@
   ],
   "doors": [
     {
-      "checksCount": 4,
+      "checksCount": 5,
       "commands": [
         {
           "dir": "",
@@ -33994,7 +34193,7 @@
                   "range": ">=22.0.0 <23.0.0-0"
                 }
               ],
-              "step": "3",
+              "step": "2",
               "uses": "actions/setup-node",
               "version": "22"
             }
@@ -34050,6 +34249,11 @@
           "files": 1
         },
         {
+          "boundary": "api-contract",
+          "depth": 0,
+          "files": 4
+        },
+        {
           "boundary": "desktop",
           "depth": 0,
           "files": 213
@@ -34068,15 +34272,6 @@
           "boundary": "state",
           "depth": 0,
           "files": 174
-        },
-        {
-          "boundary": "api-contract",
-          "depth": 1,
-          "enters": {
-            "file": "packages/api-contract/src/index.ts",
-            "from": "apps/desktop/src/components/ValidationPanel.tsx"
-          },
-          "files": 4
         }
       ],
       "readers": [
@@ -34110,6 +34305,13 @@
           "job": "rust",
           "matched": true,
           "path": "apps/desktop/src-tauri/build.rs",
+          "runKind": "executes",
+          "via": "cargo test"
+        },
+        {
+          "job": "rust",
+          "matched": true,
+          "path": "apps/desktop/src-tauri/src/commands/ai.rs",
           "runKind": "executes",
           "via": "cargo test"
         },
@@ -34770,6 +34972,14 @@
           "path": "apps/desktop/src/workflows/definitions.test.ts",
           "runKind": "executes",
           "via": "vitest apps/desktop/vitest.config.ts"
+        },
+        {
+          "directory": true,
+          "job": "test",
+          "matched": true,
+          "path": "packages/api-contract/src/",
+          "runKind": "checks",
+          "via": "tsc packages/api-contract/tsconfig.json"
         },
         {
           "directory": true,
@@ -35488,23 +35698,9 @@
           "path": "packages/state/src/spriteExport.test.ts",
           "runKind": "executes",
           "via": "vitest"
-        },
-        {
-          "job": "test",
-          "matched": true,
-          "path": "packages/state/src/spriteHistoryEngine.test.ts",
-          "runKind": "executes",
-          "via": "vitest"
-        },
-        {
-          "job": "test",
-          "matched": true,
-          "path": "packages/state/src/spriteImportExport.test.ts",
-          "runKind": "executes",
-          "via": "vitest"
         }
       ],
-      "runsCount": 224,
+      "runsCount": 226,
       "runsCut": true,
       "secrets": [],
       "sends": {
@@ -35574,7 +35770,7 @@
         },
         {
           "dir": "apps/desktop/src-tauri",
-          "files": 21,
+          "files": 22,
           "job": "rust",
           "runner": "cargo test",
           "step": "Test Rust backend and fuzz corpus"
@@ -36253,6 +36449,15 @@
           "files": 27
         },
         {
+          "boundary": "state",
+          "depth": 3,
+          "enters": {
+            "file": "packages/state/src/index.ts",
+            "from": "packages/mcp-sprite-server/src/tools/renderTools.ts"
+          },
+          "files": 79
+        },
+        {
           "boundary": "domain",
           "depth": 4,
           "enters": {
@@ -36262,17 +36467,8 @@
           "files": 28
         },
         {
-          "boundary": "state",
-          "depth": 4,
-          "enters": {
-            "file": "packages/state/src/index.ts",
-            "from": "packages/mcp-sprite-server/src/adapters/storeAdapter.ts"
-          },
-          "files": 79
-        },
-        {
           "boundary": "api-contract",
-          "depth": 6,
+          "depth": 5,
           "enters": {
             "file": "packages/api-contract/src/index.ts",
             "from": "packages/state/src/aiStore.ts"
@@ -36349,7 +36545,7 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "7e8943325e95f8b30a178bb8e5552c8a2a007049",
+    "commit": "0030bc78e9d528b022f828b6000b5673780b34db",
     "tracked": 889
   },
   "landings": [
@@ -37777,7 +37973,7 @@
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 221,
+  "testFiles": 222,
   "unassigned": [],
   "workspaces": [
     "apps/desktop",
