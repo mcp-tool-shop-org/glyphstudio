@@ -182,7 +182,7 @@ export function VectorShapesPanel() {
           </span>
         )}
         <button
-          aria-label="New shape group"
+          aria-label="New shape group (+G)"
           className="panel-action-btn"
           title="New group"
           onClick={() => addGroup(`group ${doc.groups.length + 1}`)}

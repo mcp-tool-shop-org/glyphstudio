@@ -22,7 +22,7 @@ export function PanControls({ view, busy, onPan }: PanControlsProps) {
         onStep={(dx, dy) => onPan(dx * distance, dy * distance)}
       />
       <button type="button" className="pan-step" aria-pressed={fine}
-        aria-label={`Use one-pixel steps for ${view}`}
+        aria-label={`${distance} px — use one-pixel steps for ${view}`}
         title="Toggle between 1 and 32 pixels" onClick={() => setFine(value => !value)}>
         {distance} px
       </button>

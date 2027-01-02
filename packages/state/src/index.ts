@@ -443,7 +443,7 @@ export type {
 export type { LibraryItemKind, LibraryItem, LibraryFilterOptions, LibrarySortMode } from './libraryIndex';
 export { useLibraryStore } from './libraryStore';
 export type { LibraryViewMode } from './libraryStore';
-export type { BundleScope, BundlePlan, BundlePlanEntry, BundleExportEntry } from './bundleExport';
+export type { BundleScope, BundlePlan, BundlePlanEntry, BundleExportEntry, BundleSheetExportEntry, BundleGifExportEntry } from './bundleExport';
 export {
   serializeSpriteFile,
   deserializeSpriteFile,

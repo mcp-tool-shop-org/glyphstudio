@@ -1,16 +1,65 @@
 import { useCallback, useMemo, useState } from 'react';
-import { useSpriteEditorStore } from '@glyphstudio/state';
-import { generateBundlePlan } from '@glyphstudio/state';
-import type { BundleScope, BundlePlan } from '@glyphstudio/state';
+import { useSpriteEditorStore, generateBundlePlan, executeBundleExport } from '@glyphstudio/state';
+import type { BundleScope, BundlePlan, BundleExportEntry } from '@glyphstudio/state';
 
 type BundleFormat = 'sheet' | 'gif';
 
-export function BundlePanel() {
+interface BundlePanelProps {
+  onExport?: (entries: BundleExportEntry[]) => void;
+}
+
+function triggerDownload(blob: Blob, filename: string) {
+  if (typeof URL === 'undefined' || typeof URL.createObjectURL !== 'function') return;
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = filename;
+  link.click();
+  if (typeof URL.revokeObjectURL === 'function') {
+    URL.revokeObjectURL(url);
+  }
+}
+
+function downloadBundleEntries(entries: BundleExportEntry[]) {
+  for (const entry of entries) {
+    if (entry.format === 'gif') {
+      const bytes = new Uint8Array(entry.gif);
+      triggerDownload(new Blob([bytes], { type: 'image/gif' }), `${entry.filename}.gif`);
+    } else {
+      triggerDownload(
+        new Blob([JSON.stringify(entry.meta, null, 2)], { type: 'application/json' }),
+        `${entry.filename}.json`,
+      );
+      if (typeof document !== 'undefined') {
+        const canvas = document.createElement('canvas');
+        canvas.width = entry.sheet.width;
+        canvas.height = entry.sheet.height;
+        const ctx = canvas.getContext('2d');
+        if (ctx && typeof ImageData !== 'undefined') {
+          const imageData = new ImageData(
+            new Uint8ClampedArray(entry.sheet.data),
+            entry.sheet.width,
+            entry.sheet.height,
+          );
+          ctx.putImageData(imageData, 0, 0);
+          canvas.toBlob?.((blob) => {
+            if (blob) triggerDownload(blob, `${entry.filename}.png`);
+          }, 'image/png');
+        }
+      }
+    }
+  }
+}
+
+export function BundlePanel({ onExport }: BundlePanelProps = {}) {
   const doc = useSpriteEditorStore((s) => s.document);
+  const pixelBuffers = useSpriteEditorStore((s) => s.pixelBuffers);
 
   const [selectedDocVariants, setSelectedDocVariants] = useState<Set<string | null>>(new Set([null]));
   const [selectedPaletteSets, setSelectedPaletteSets] = useState<Set<string>>(new Set());
   const [format, setFormat] = useState<BundleFormat>('sheet');
+  const [exportStatus, setExportStatus] = useState<string | null>(null);
+  const [exportError, setExportError] = useState<string | null>(null);
 
   const variants = doc?.variants ?? [];
   const paletteSets = doc?.paletteSets ?? [];
@@ -59,6 +108,25 @@ export function BundlePanel() {
   const selectAllPaletteSets = useCallback(() => {
     setSelectedPaletteSets(new Set(paletteSets.map((ps) => ps.id)));
   }, [paletteSets]);
+
+  const handleExport = useCallback(() => {
+    if (!doc || !plan || plan.totalFiles === 0) return;
+    const result = executeBundleExport(doc, pixelBuffers, plan);
+    if ('error' in result) {
+      setExportError(result.error);
+      setExportStatus(null);
+      return;
+    }
+    setExportError(null);
+    if (onExport) {
+      onExport(result);
+    } else {
+      downloadBundleEntries(result);
+    }
+    setExportStatus(
+      `Exported ${result.length} ${format === 'gif' ? 'GIF' : 'sheet'} file${result.length !== 1 ? 's' : ''}`,
+    );
+  }, [doc, pixelBuffers, plan, onExport, format]);
 
   if (!doc) {
     return (
@@ -185,10 +253,21 @@ export function BundlePanel() {
         <button
           className="bundle-export-btn"
           disabled={!plan || plan.totalFiles === 0}
+          onClick={handleExport}
           data-testid="bundle-export"
         >
           Export {plan?.totalFiles ?? 0} File{(plan?.totalFiles ?? 0) !== 1 ? 's' : ''}
         </button>
+        {exportStatus && (
+          <div className="bundle-export-status" role="status" data-testid="bundle-export-status">
+            {exportStatus}
+          </div>
+        )}
+        {exportError && (
+          <div className="bundle-export-error" role="alert" data-testid="bundle-export-error">
+            {exportError}
+          </div>
+        )}
       </div>
     </div>
   );

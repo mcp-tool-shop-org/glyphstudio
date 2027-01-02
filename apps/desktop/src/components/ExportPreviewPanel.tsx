@@ -713,7 +713,6 @@ export function ExportPreviewPanel() {
 
         <button
           className="export-preview-btn"
-          aria-label="Preview"
           onClick={previewState === 'loading' ? undefined : handlePreview}
           disabled={scopeBlocked}
           aria-disabled={previewState === 'loading' || scopeBlocked}

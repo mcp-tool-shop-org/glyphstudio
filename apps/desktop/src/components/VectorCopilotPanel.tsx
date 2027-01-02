@@ -185,7 +185,6 @@ export function VectorCopilotPanel() {
         <button aria-pressed={activeAction === 'vision'}
           className={`copilot-action-btn vision-btn ${activeAction === 'vision' ? 'active' : ''}`}
           onClick={loading ? undefined : handleVision}
-          aria-label="What Is This?"
           aria-disabled={loading}
           title="What does this read as? (requires Ollama)"
         >

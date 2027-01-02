@@ -193,7 +193,7 @@ export function LayerPanel() {
         <span className="layer-panel-title">Layers</span>
         <div className="layer-panel-header-actions">
           <button
-            aria-label="Add sketch layer"
+            aria-label="Add sketch layer (S+)"
             className="layer-panel-add sketch"
             onClick={handleAddSketchLayer}
             title="Add sketch layer (excluded from export)"
