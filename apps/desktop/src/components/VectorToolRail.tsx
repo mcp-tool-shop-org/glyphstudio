@@ -60,7 +60,7 @@ export function VectorToolRail({
       <div className="tool-rail-section">
         {VECTOR_TOOLS.map((tool) => (
           <button aria-pressed={activeTool === tool.id} data-choice onKeyDown={navigateChoices}
-            aria-label={tool.name}
+            aria-label={`${tool.name} (${tool.label})`}
             key={tool.id}
             className={`tool-btn ${activeTool === tool.id ? 'active' : ''} vector-tool`}
             title={tool.title}

@@ -6,7 +6,7 @@
  */
 
 import type { SpriteDocument, SpritePixelBuffer, SpriteSheetMeta, SpriteFrame } from '@glyphstudio/domain';
-import { sanitizeFilename, generateSpriteSheetMeta } from './spriteExport';
+import { sanitizeFilename, generateSpriteSheetMeta, encodeAnimatedGif } from './spriteExport';
 import { buildColorMap, remapFrameBuffers } from './paletteRemap';
 import { flattenLayers } from './spriteRaster';
 import { assembleSpriteSheet } from './spriteImportExport';
@@ -40,12 +40,23 @@ export interface BundlePlan {
   totalFiles: number;
 }
 
-/** Result of executing a single bundle entry. */
-export interface BundleExportEntry {
+/** Result of executing a single sprite sheet bundle entry. */
+export interface BundleSheetExportEntry {
+  format: 'sheet';
   filename: string;
   sheet: SpritePixelBuffer;
   meta: SpriteSheetMeta;
 }
+
+/** Result of executing a single animated GIF bundle entry. */
+export interface BundleGifExportEntry {
+  format: 'gif';
+  filename: string;
+  gif: Uint8Array;
+}
+
+/** Result of executing a single bundle entry. */
+export type BundleExportEntry = BundleSheetExportEntry | BundleGifExportEntry;
 
 // ── Plan generation ──
 
@@ -75,6 +86,7 @@ export function generateBundlePlan(doc: SpriteDocument, scope: BundleScope): Bun
   const hasMultiplePalettes = paletteEntries.length > 1;
 
   const entries: BundlePlanEntry[] = [];
+  const usedFilenames = new Set<string>();
 
   for (const docVarId of docVariants) {
     let docVarName: string;
@@ -86,7 +98,15 @@ export function generateBundlePlan(doc: SpriteDocument, scope: BundleScope): Bun
     }
 
     for (const palette of paletteEntries) {
-      const filename = buildFilename(doc.name, docVarName, palette.name, hasMultipleDocVariants, hasMultiplePalettes);
+      let filename = buildFilename(doc.name, docVarName, palette.name, hasMultipleDocVariants, hasMultiplePalettes);
+      if (usedFilenames.has(filename)) {
+        let suffix = 2;
+        while (usedFilenames.has(`${filename}-${suffix}`)) {
+          suffix += 1;
+        }
+        filename = `${filename}-${suffix}`;
+      }
+      usedFilenames.add(filename);
 
       entries.push({
         filename,
@@ -119,15 +139,15 @@ function buildFilename(
   hasMultipleDocVariants: boolean,
   hasMultiplePalettes: boolean,
 ): string {
-  const base = sanitizeFilename(projectName);
+  const base = sanitizeFilename(projectName) || 'sprite';
   const parts: string[] = [base];
 
   if (hasMultipleDocVariants) {
-    parts.push(sanitizeFilename(docVariantName));
+    parts.push(sanitizeFilename(docVariantName) || 'variant');
   }
 
   if (hasMultiplePalettes) {
-    parts.push(sanitizeFilename(paletteName));
+    parts.push(sanitizeFilename(paletteName) || 'palette');
   }
 
   return parts.join('-');
@@ -176,10 +196,23 @@ export function executeBundleExport(
       }
     }
 
-    // 3. Flatten + assemble
+    // 3. Flatten + encode according to requested format
     const frameBuffers = frames.map((f) =>
       flattenLayers(f.layers, effectiveBuffers, doc.width, doc.height),
     );
+
+    if (entry.format === 'gif') {
+      const durations = frames.map((f) => f.durationMs);
+      const gif = encodeAnimatedGif(frameBuffers, durations, true);
+      if ('error' in gif) return gif;
+
+      results.push({
+        format: 'gif',
+        filename: entry.filename,
+        gif,
+      });
+      continue;
+    }
 
     const sheet = assembleSpriteSheet(frameBuffers);
     if ('error' in sheet) return sheet;
@@ -188,6 +221,7 @@ export function executeBundleExport(
     if ('error' in meta) return meta;
 
     results.push({
+      format: 'sheet',
       filename: entry.filename,
       sheet,
       meta: { ...meta, name: entry.filename },

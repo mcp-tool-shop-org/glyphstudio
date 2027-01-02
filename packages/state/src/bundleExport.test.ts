@@ -3,7 +3,7 @@ import { createSpriteDocument, createBlankPixelBuffer } from '@glyphstudio/domai
 import type { SpriteDocument, SpritePixelBuffer, DocumentVariant, PaletteSet } from '@glyphstudio/domain';
 import { setPixel, samplePixel } from './spriteRaster';
 import { generateBundlePlan, executeBundleExport } from './bundleExport';
-import type { BundleScope, BundlePlan, BundleExportEntry } from './bundleExport';
+import type { BundleScope, BundlePlan, BundleExportEntry, BundleSheetExportEntry, BundleGifExportEntry } from './bundleExport';
 
 function makeDoc(): { doc: SpriteDocument; pixelBuffers: Record<string, SpritePixelBuffer> } {
   const doc = createSpriteDocument('hero', 4, 4);
@@ -117,6 +117,65 @@ describe('bundleExport', () => {
       const plan = generateBundlePlan(doc, { documentVariants: [null], paletteSets: [], format: 'gif' });
       expect(plan.entries[0].format).toBe('gif');
     });
+
+    it('disambiguates colliding sanitized variant names', () => {
+      const { doc, pixelBuffers } = makeDoc();
+      const v1 = addVariant(doc, pixelBuffers, 'Walk Left', [255, 0, 0, 255]);
+      const v2 = addVariant(doc, pixelBuffers, 'Walk-Left', [0, 255, 0, 255]);
+      const v3 = addVariant(doc, pixelBuffers, 'Walk?Left', [0, 0, 255, 255]);
+      // Ensure third variant collides with 'walk-left' by using whitespace/punctuation
+      doc.variants![2].name = '  Walk  Left  ';
+      const plan = generateBundlePlan(doc, {
+        documentVariants: [v1, v2, v3],
+        paletteSets: [],
+        format: 'sheet',
+      });
+      expect(plan.entries.map((e) => e.filename)).toEqual([
+        'hero-walk-left',
+        'hero-walk-left-2',
+        'hero-walk-left-3',
+      ]);
+    });
+
+    it('disambiguates colliding sanitized palette names and variant named Base', () => {
+      const { doc, pixelBuffers } = makeDoc();
+      const baseNamedVar = addVariant(doc, pixelBuffers, 'Base', [255, 0, 0, 255]);
+      const p1 = addPaletteSet(doc, 'Warm?', [255, 128, 0, 255]);
+      const p2 = addPaletteSet(doc, 'Warm*', [255, 64, 0, 255]);
+      const plan = generateBundlePlan(doc, {
+        documentVariants: [null, baseNamedVar],
+        paletteSets: [p1, p2],
+        format: 'sheet',
+      });
+      const names = plan.entries.map((e) => e.filename);
+      expect(new Set(names).size).toBe(names.length);
+      expect(names).toEqual([
+        'hero-base-base',
+        'hero-base-warm',
+        'hero-base-warm-2',
+        'hero-base-base-2',
+        'hero-base-warm-3',
+        'hero-base-warm-4',
+      ]);
+    });
+
+    it('falls back cleanly when sanitized names are empty', () => {
+      const { doc, pixelBuffers } = makeDoc();
+      doc.name = '???';
+      const v1 = addVariant(doc, pixelBuffers, '***', [255, 0, 0, 255]);
+      const p1 = addPaletteSet(doc, '///', [255, 128, 0, 255]);
+      const plan = generateBundlePlan(doc, {
+        documentVariants: [null, v1],
+        paletteSets: [p1],
+        format: 'sheet',
+      });
+      expect(plan.entries.map((e) => e.filename)).toEqual([
+        'sprite-base-base',
+        'sprite-base-palette',
+        'sprite-variant-base',
+        'sprite-variant-palette',
+      ]);
+    });
   });
 
   // ── executeBundleExport ──
@@ -128,10 +187,35 @@ describe('bundleExport', () => {
       const result = executeBundleExport(doc, pixelBuffers, plan);
 
       expect(Array.isArray(result)).toBe(true);
-      const entries = result as BundleExportEntry[];
+      const entries = result as BundleSheetExportEntry[];
       expect(entries).toHaveLength(1);
+      expect(entries[0].format).toBe('sheet');
       expect(entries[0].filename).toBe('hero');
       expect(samplePixel(entries[0].sheet, 0, 0)).toEqual([0, 0, 0, 255]);
+    });
+
+    it('exports animated GIF bytes when format is gif', () => {
+      const { doc, pixelBuffers } = makeDoc();
+      addPaletteSet(doc, 'Red', [255, 0, 0, 255]);
+      const plan = generateBundlePlan(doc, {
+        documentVariants: [null],
+        paletteSets: ['ps-Red'],
+        format: 'gif',
+      });
+      const result = executeBundleExport(doc, pixelBuffers, plan);
+
+      expect(Array.isArray(result)).toBe(true);
+      const entries = result as BundleGifExportEntry[];
+      expect(entries).toHaveLength(2);
+      for (const entry of entries) {
+        expect(entry.format).toBe('gif');
+        expect(entry.gif).toBeInstanceOf(Uint8Array);
+        expect(entry.gif.length).toBeGreaterThan(6);
+        // GIF89a header bytes: 'G', 'I', 'F', '8', '9', 'a'
+        expect(String.fromCharCode(...entry.gif.slice(0, 6))).toBe('GIF89a');
+        expect('sheet' in entry).toBe(false);
+      }
+      expect(entries.map((e) => e.filename)).toEqual(['hero-base', 'hero-red']);
     });
 
     it('exports variant with remapped palette', () => {
@@ -147,7 +231,7 @@ describe('bundleExport', () => {
       const result = executeBundleExport(doc, pixelBuffers, plan);
 
       expect(Array.isArray(result)).toBe(true);
-      const entries = result as BundleExportEntry[];
+      const entries = result as BundleSheetExportEntry[];
       // 1 variant × 2 palettes (base + Red) = 2
       expect(entries).toHaveLength(2);
 
@@ -217,7 +301,7 @@ describe('bundleExport', () => {
       const result = executeBundleExport(doc, pixelBuffers, plan);
 
       expect(Array.isArray(result)).toBe(true);
-      const entries = result as BundleExportEntry[];
+      const entries = result as BundleSheetExportEntry[];
       expect(entries[0].meta.name).toBe('hero');
     });
   });

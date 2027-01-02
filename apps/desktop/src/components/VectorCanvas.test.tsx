@@ -26,7 +26,7 @@ it('pans without editing the document and keeps drawing aligned at 80% zoom', as
   const right = screen.getByRole('button', { name: 'Pan vector viewport right 32 pixels' });
   await user.click(right);
   expect(right).toHaveFocus();
-  await user.click(screen.getByRole('button', { name: 'Use one-pixel steps for vector viewport' }));
+  await user.click(screen.getByRole('button', { name: '32 px — use one-pixel steps for vector viewport' }));
   screen.getByRole('button', { name: 'Pan vector viewport down one pixel' }).focus();
   await user.keyboard('{Enter}');
   expect(editor().document).toBe(doc);

@@ -147,3 +147,64 @@ it('keeps compact desktop actions at least 24 CSS pixels across the constrained 
   floor('.color-swatch', 'height');
   assert.equal(rules.get('.color-swatch')['flex-shrink'], '0');
 });
+
+it('keeps non-disabled text rules at >= 4.5:1 contrast on panel and surface backgrounds', () => {
+  const bgPanel = rgb('bg-panel');
+  const bgSurface = rgb('bg-surface');
+  const failures = [];
+  for (const [selector, rule] of rules) {
+    if (!rule.color || /:disabled|\.disabled/.test(selector)) continue;
+    let fg;
+    try {
+      fg = rgb(rule.color);
+    } catch {
+      continue;
+    }
+    const bgDecl = rule['background-color'] ?? rule.background;
+    let explicitBg = null;
+    if (bgDecl) {
+      try {
+        explicitBg = rgb(bgDecl);
+      } catch {
+        explicitBg = null;
+      }
+    }
+    const minRatio = explicitBg
+      ? contrast(fg, explicitBg)
+      : Math.min(contrast(fg, bgPanel), contrast(fg, bgSurface));
+    if (minRatio < 4.5) {
+      failures.push(`${selector} (${rule.color}) ${minRatio.toFixed(2)}:1`);
+    }
+  }
+  assert.deepEqual(failures, []);
+});
+
+it('keeps form input and select borders at >= 3:1 contrast on panel background', () => {
+  const bgPanel = rgb('bg-panel');
+  const failures = [];
+  for (const [selector, rule] of rules) {
+    if (!/(?:input|select|textarea|field|search|num|edit|rename)/i.test(selector)) continue;
+    for (const prop of ['border', 'border-color']) {
+      const val = rule[prop];
+      if (!val) continue;
+      const match = val.match(/(var\(--[^)]+\)|#[0-9a-f]{3,6})/i);
+      if (!match) continue;
+      let borderColor;
+      try {
+        borderColor = rgb(match[1]);
+      } catch {
+        continue;
+      }
+      const ratio = contrast(borderColor, bgPanel);
+      if (ratio < 3) {
+        failures.push(`${selector} (${match[1]}) ${ratio.toFixed(2)}:1`);
+      }
+    }
+  }
+  assert.deepEqual(failures, []);
+});
+
+it('keeps camera timeline hover cards pointer-hoverable with a hover bridge', () => {
+  assert.equal(rules.get('.cam-hover-card')?.['pointer-events'], 'auto');
+  assert.ok(rules.has('.cam-hover-card::after'), 'Missing .cam-hover-card::after hover bridge');
+});

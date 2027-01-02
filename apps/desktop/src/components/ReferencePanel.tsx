@@ -48,7 +48,7 @@ function ReferenceImageRow({ image }: { image: ReferenceImage }) {
           </span>
           <div className="ref-image-actions">
             <button
-              aria-label={`${image.visible ? 'Hide' : 'Show'} reference ${image.name}`}
+              aria-label={`${image.visible ? 'Hide' : 'Show'} reference ${image.name}${image.visible ? ' (V)' : ''}`}
               className={`ref-btn ${image.visible ? '' : 'off'}`}
               onClick={(e) => { e.stopPropagation(); toggleVisible(image.id); }}
               title={image.visible ? 'Hide' : 'Show'}
@@ -56,7 +56,7 @@ function ReferenceImageRow({ image }: { image: ReferenceImage }) {
               {image.visible ? 'V' : '-'}
             </button>
             <button
-              aria-label={`${image.locked ? 'Unlock' : 'Lock'} reference ${image.name}`}
+              aria-label={`${image.locked ? 'Unlock' : 'Lock'} reference ${image.name} (L)`}
               className={`ref-btn ${image.locked ? 'on' : ''}`}
               onClick={(e) => { e.stopPropagation(); toggleLocked(image.id); }}
               title={image.locked ? 'Unlock' : 'Lock'}
@@ -64,7 +64,7 @@ function ReferenceImageRow({ image }: { image: ReferenceImage }) {
               L
             </button>
             <button
-              aria-label={`Remove reference ${image.name}`}
+              aria-label={`Remove reference ${image.name} (X)`}
               className="ref-btn danger"
               onClick={(e) => { e.stopPropagation(); removeImage(image.id); }}
               title="Remove"

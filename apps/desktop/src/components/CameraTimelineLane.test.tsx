@@ -400,6 +400,32 @@ describe('CameraTimelineLane', () => {
       expect(useScenePlaybackStore.getState().selectedKeyframeTick).toBe(24);
       expect(useScenePlaybackStore.getState().currentTick).toBe(24);
     });
+
+    it('dismisses marker hover card on Escape without losing focus', () => {
+      seedStore({ cameraKeyframes: [KF_A], totalTicks: 60 });
+      render(<CameraTimelineLane />);
+      const marker = document.querySelector('.cam-lane-marker') as HTMLElement;
+      fireEvent.focus(marker);
+      expect(screen.getByTestId('marker-card-0')).toBeInTheDocument();
+      act(() => {
+        window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+      });
+      expect(screen.queryByTestId('marker-card-0')).not.toBeInTheDocument();
+      // Re-focusing shows the card again
+      fireEvent.blur(marker);
+      fireEvent.focus(marker);
+      expect(screen.getByTestId('marker-card-0')).toBeInTheDocument();
+    });
+
+    it('keeps marker hover card visible when moving pointer over the card', () => {
+      seedStore({ cameraKeyframes: [KF_A], totalTicks: 60 });
+      render(<CameraTimelineLane />);
+      const marker = document.querySelector('.cam-lane-marker')!;
+      fireEvent.mouseEnter(marker);
+      const card = screen.getByTestId('marker-card-0');
+      fireEvent.mouseEnter(card);
+      expect(screen.getByTestId('marker-card-0')).toBeInTheDocument();
+    });
   });
 
   describe('shot hover cards', () => {
@@ -466,6 +492,21 @@ describe('CameraTimelineLane', () => {
         await userEvent.click(shots[1]!);
       });
       expect(useScenePlaybackStore.getState().selectedKeyframeTick).toBe(24);
+    });
+
+    it('dismisses shot hover card on Escape while hovered and restores on re-hover', () => {
+      seedStore({ cameraKeyframes: [KF_A, KF_B], totalTicks: 60 });
+      render(<CameraTimelineLane />);
+      const shots = document.querySelectorAll('.cam-lane-shot');
+      fireEvent.mouseEnter(shots[0]!);
+      expect(screen.getByTestId('shot-card-0')).toBeInTheDocument();
+      act(() => {
+        window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+      });
+      expect(screen.queryByTestId('shot-card-0')).not.toBeInTheDocument();
+      fireEvent.mouseLeave(shots[0]!);
+      fireEvent.mouseEnter(shots[0]!);
+      expect(screen.getByTestId('shot-card-0')).toBeInTheDocument();
     });
   });
 });

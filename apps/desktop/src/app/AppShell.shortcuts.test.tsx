@@ -25,8 +25,8 @@ it('persists the Help opt-out across remounts and re-enables both global and foc
   const first = await open();
   const toggle = () => screen.getByRole('checkbox', { name: 'Enable single-character shortcuts' });
   const help = () => screen.getByRole('button', { name: 'Show keyboard shortcuts' });
-  const select = () => screen.getByRole('button', { name: 'Select / Move' });
-  const rect = () => screen.getByRole('button', { name: 'Rectangle' });
+  const select = () => screen.getByRole('button', { name: 'Select / Move (V)' });
+  const rect = () => screen.getByRole('button', { name: 'Rectangle (R)' });
   fireEvent.keyDown(window, { key: '?', shiftKey: true });
   expect(toggle()).toBeChecked();
   await user.click(toggle());
@@ -61,5 +61,5 @@ it('leaves composing and editable keystrokes alone', async () => {
   fireEvent.keyDown(screen.getByText('Draft'), { key: '?' });
   fireEvent.keyDown(screen.getByText('Draft'), { key: 'r' });
   expect(screen.queryByRole('dialog')).toBeNull();
-  expect(screen.getByRole('button', { name: 'Select / Move' })).toHaveAttribute('aria-pressed', 'true');
+  expect(screen.getByRole('button', { name: 'Select / Move (V)' })).toHaveAttribute('aria-pressed', 'true');
 });

@@ -278,22 +278,22 @@ function MirrorToggles({ mirrorMode, onToggleH, onToggleV }: {
   return (
     <div className="mirror-toggles">
       <button aria-pressed={hActive}
-        aria-label="Horizontal mirror"
+        aria-label="Horizontal mirror (H)"
         className={`mirror-btn${hActive ? ' active' : ''}`}
         onClick={onToggleH}
         title={hActive ? 'Horizontal mirror ON — click to toggle off' : 'Enable horizontal mirror'}
         data-testid="mirror-h-btn"
       >
-        ⟺H
+        <span aria-hidden="true">⟺</span>H
       </button>
       <button aria-pressed={vActive}
-        aria-label="Vertical mirror"
+        aria-label="Vertical mirror (V)"
         className={`mirror-btn${vActive ? ' active' : ''}`}
         onClick={onToggleV}
         title={vActive ? 'Vertical mirror ON — click to toggle off' : 'Enable vertical mirror'}
         data-testid="mirror-v-btn"
       >
-        ⇕V
+        <span aria-hidden="true">⇕</span>V
       </button>
     </div>
   );

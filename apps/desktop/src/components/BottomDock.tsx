@@ -589,8 +589,8 @@ export function BottomDock({ activeMode }: BottomDockProps) {
               <button aria-label={`Move frame ${activeFrameIndex + 1} left`} className="timeline-btn" title="Move frame left" onClick={handleMoveFrameLeft} disabled={activeFrameIndex <= 0}>{'\u2190'}</button>
               <button aria-label={`Move frame ${activeFrameIndex + 1} right`} className="timeline-btn" title="Move frame right" onClick={handleMoveFrameRight} disabled={activeFrameIndex >= frames.length - 1}>{'\u2192'}</button>
               <span className="timeline-sep">|</span>
-              <button aria-label="Insert blank frame before" className="timeline-btn" title="Insert blank before" onClick={handleInsertBefore}>+B</button>
-              <button aria-label="Insert blank frame after" className="timeline-btn" title="Insert blank after" onClick={handleInsertAfter}>+A</button>
+              <button aria-label="Insert blank frame before (+B)" className="timeline-btn" title="Insert blank before" onClick={handleInsertBefore}>+B</button>
+              <button aria-label="Insert blank frame after (+A)" className="timeline-btn" title="Insert blank after" onClick={handleInsertAfter}>+A</button>
             </>
           )}
           {!playing && frames.length > 1 && (

@@ -307,7 +307,19 @@ function CamShotBar({
 }) {
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
-  const showCard = hovered || focused;
+  const [dismissed, setDismissed] = useState(false);
+  const showCard = (hovered || focused) && !dismissed;
+
+  useEffect(() => {
+    if (!showCard) return;
+    const handleEscape = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setDismissed(true);
+      }
+    };
+    window.addEventListener('keydown', handleEscape);
+    return () => window.removeEventListener('keydown', handleEscape);
+  }, [showCard]);
 
   const max = Math.max(1, totalTicks - 1);
   const left = (shot.startTick / max) * 100;
@@ -331,10 +343,10 @@ function CamShotBar({
       className={cls}
       style={{ left: `${left}%`, width: `${width}%` }}
       onClick={() => onClick(shot)}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      onFocus={() => setFocused(true)}
-      onBlur={() => setFocused(false)}
+      onMouseEnter={() => { setHovered(true); setDismissed(false); }}
+      onMouseLeave={() => { setHovered(false); setDismissed(false); }}
+      onFocus={() => { setFocused(true); setDismissed(false); }}
+      onBlur={() => { setFocused(false); setDismissed(false); }}
       tabIndex={-1}
     >
       <button type="button" className="row-select" aria-label={'Select ' + shot.name} aria-pressed={isSelected} />
@@ -344,7 +356,12 @@ function CamShotBar({
         <span className="cam-lane-shot-end">{endLabel}</span>
       )}
       {showCard && (
-        <div className="cam-hover-card" role="tooltip" data-testid={`shot-card-${shot.startTick}`}>
+        <div
+          className="cam-hover-card"
+          role="tooltip"
+          data-testid={`shot-card-${shot.startTick}`}
+          onClick={(e) => e.stopPropagation()}
+        >
           <div className="cam-hover-card-title">{shot.name}</div>
           <div className="cam-hover-card-row"><span className="cam-hover-card-label">Start</span><span>{shot.startTick}</span></div>
           <div className="cam-hover-card-row"><span className="cam-hover-card-label">End</span><span>{endTickLabel}</span></div>
@@ -371,7 +388,19 @@ function CamMarker({
 }) {
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
-  const showCard = hovered || focused;
+  const [dismissed, setDismissed] = useState(false);
+  const showCard = (hovered || focused) && !dismissed;
+
+  useEffect(() => {
+    if (!showCard) return;
+    const handleEscape = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setDismissed(true);
+      }
+    };
+    window.addEventListener('keydown', handleEscape);
+    return () => window.removeEventListener('keydown', handleEscape);
+  }, [showCard]);
 
   const max = Math.max(1, totalTicks - 1);
   const left = (marker.tick / max) * 100;
@@ -390,15 +419,20 @@ function CamMarker({
       className={cls}
       style={{ left: `${left}%` }}
       onClick={() => onClick(marker.tick)}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      onFocus={() => setFocused(true)}
-      onBlur={() => setFocused(false)}
+      onMouseEnter={() => { setHovered(true); setDismissed(false); }}
+      onMouseLeave={() => { setHovered(false); setDismissed(false); }}
+      onFocus={() => { setFocused(true); setDismissed(false); }}
+      onBlur={() => { setFocused(false); setDismissed(false); }}
       tabIndex={-1}
     >
       <button type="button" className="row-select" aria-label={'Select ' + label} aria-pressed={isSelected} />
       {showCard && (
-        <div className="cam-hover-card" role="tooltip" data-testid={`marker-card-${marker.tick}`}>
+        <div
+          className="cam-hover-card"
+          role="tooltip"
+          data-testid={`marker-card-${marker.tick}`}
+          onClick={(e) => e.stopPropagation()}
+        >
           <div className="cam-hover-card-title">{label}</div>
           <div className="cam-hover-card-row"><span className="cam-hover-card-label">Tick</span><span>{marker.tick}</span></div>
           <div className="cam-hover-card-row"><span className="cam-hover-card-label">X</span><span>{marker.x.toFixed(0)}</span></div>

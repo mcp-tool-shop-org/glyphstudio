@@ -279,7 +279,7 @@ describe('SceneCanvas', () => {
       expect(camera().cameraX).toBe(0);
       await userEvent.click(button('Redo scene change'));
       expect(camera().cameraX).toBe(-16);
-      await userEvent.click(button('Use one-pixel steps for scene camera'));
+      await userEvent.click(button('32 px — use one-pixel steps for scene camera'));
       button('Pan scene camera down one pixel').focus();
       await userEvent.keyboard('{Enter}');
       expect(camera().cameraY).toBe(0.5);

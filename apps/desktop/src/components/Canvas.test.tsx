@@ -235,7 +235,7 @@ describe('Canvas component', () => {
     expect(view().panX).toBe(-32);
     await user.click(button('Pan sprite viewport down 32 pixels'));
     expect(view().panY).toBe(-32);
-    const fine = button('Use one-pixel steps for sprite viewport');
+    const fine = button('32 px — use one-pixel steps for sprite viewport');
     await user.click(fine);
     expect(fine).toHaveAttribute('aria-pressed', 'true');
     button('Pan sprite viewport up one pixel').focus();
