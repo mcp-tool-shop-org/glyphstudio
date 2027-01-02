@@ -84,7 +84,7 @@
       "confidence": "full",
       "highWater": null,
       "name": "desktop",
-      "qualifyingSourceCommits": 30,
+      "qualifyingSourceCommits": 31,
       "rebaseline": null
     },
     {
@@ -1071,18 +1071,18 @@
         "path": "apps/desktop/src/lib/webviewPolicy.test.ts"
       },
       {
-        "commits": 5,
-        "lines": 230,
+        "commits": 6,
+        "lines": 243,
         "path": "apps/desktop/src/styles/contrast.test.mjs"
       },
       {
-        "commits": 4,
-        "lines": 68,
+        "commits": 5,
+        "lines": 76,
         "path": "apps/desktop/src/styles/globals.css"
       },
       {
-        "commits": 13,
-        "lines": 1055,
+        "commits": 14,
+        "lines": 2493,
         "path": "apps/desktop/src/styles/layout.css"
       },
       {
@@ -1091,8 +1091,8 @@
         "path": "apps/desktop/vitest.config.ts"
       },
       {
-        "commits": 32,
-        "lines": 891,
+        "commits": 33,
+        "lines": 897,
         "path": "atlas/README.md"
       },
       {
@@ -1101,18 +1101,18 @@
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 32,
-        "lines": 3728,
+        "commits": 33,
+        "lines": 3740,
         "path": "atlas/page.json"
       },
       {
-        "commits": 32,
-        "lines": 12663,
+        "commits": 33,
+        "lines": 12733,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 32,
-        "lines": 69919,
+        "commits": 33,
+        "lines": 69927,
         "path": "atlas/structure.json"
       },
       {
@@ -1431,9 +1431,9 @@
     "level": "low",
     "reason": "fewer than 25 source files reach 10 revisions in the window"
   },
-  "generatedAt": "2027-01-02T13:44:28.844Z",
+  "generatedAt": "2027-01-02T14:46:29.971Z",
   "generatedFrom": {
-    "commit": "cc11009029795b7051049b5c7a8a537b2c46e847"
+    "commit": "9e076d7b5a8b3e9df3e7ffc6fea77da1652fba8a"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -1517,43 +1517,43 @@
     {
       "a": "atlas/README.md",
       "b": "atlas/page.json",
-      "either": 28,
-      "shared": 28,
+      "either": 29,
+      "shared": 29,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/statistics.json",
-      "either": 28,
-      "shared": 28,
+      "either": 29,
+      "shared": 29,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/structure.json",
-      "either": 28,
-      "shared": 28,
+      "either": 29,
+      "shared": 29,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/statistics.json",
-      "either": 28,
-      "shared": 28,
+      "either": 29,
+      "shared": 29,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/structure.json",
-      "either": 28,
-      "shared": 28,
+      "either": 29,
+      "shared": 29,
       "strength": 1
     },
     {
       "a": "atlas/statistics.json",
       "b": "atlas/structure.json",
-      "either": 28,
-      "shared": 28,
+      "either": 29,
+      "shared": 29,
       "strength": 1
     },
     {
@@ -1609,16 +1609,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "revision-depth",
-    "headDate": "2027-01-02T08:24:00-05:00",
+    "headDate": "2027-01-02T08:50:46-05:00",
     "inScopeFiles": 894,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 59,
+    "qualifyingCommits": 60,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-07-06T13:24:00.000Z",
+    "since": "2026-07-06T13:50:46.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

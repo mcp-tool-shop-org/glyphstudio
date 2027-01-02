@@ -6,26 +6,32 @@ use crate::engine::asset_catalog::{
 use crate::engine::canvas_state::ManagedCanvasState;
 use crate::errors::AppError;
 
-/// List all assets in the catalog, with file existence checks.
+/// List all assets in the catalog, with file existence checks offloaded off the main thread.
 #[command]
-pub fn list_assets() -> Result<Vec<AssetSummary>, AppError> {
-    let catalog = AssetCatalog::load();
-    Ok(catalog.entries.iter().map(|e| e.to_summary()).collect())
+pub async fn list_assets() -> Result<Vec<AssetSummary>, AppError> {
+    super::file_task(|| {
+        let catalog = AssetCatalog::load();
+        Ok(catalog.entries.iter().map(|e| e.to_summary()).collect())
+    })
+    .await
 }
 
 /// Get a single asset catalog entry by ID.
 #[command]
-pub fn get_asset_catalog_entry(asset_id: String) -> Result<AssetSummary, AppError> {
-    let catalog = AssetCatalog::load();
-    let entry = catalog
-        .find_by_id(&asset_id)
-        .ok_or_else(|| AppError::Internal(format!("Asset '{}' not found in catalog", asset_id)))?;
-    Ok(entry.to_summary())
+pub async fn get_asset_catalog_entry(asset_id: String) -> Result<AssetSummary, AppError> {
+    super::file_task(move || {
+        let catalog = AssetCatalog::load();
+        let entry = catalog
+            .find_by_id(&asset_id)
+            .ok_or_else(|| AppError::Internal(format!("Asset '{}' not found in catalog", asset_id)))?;
+        Ok(entry.to_summary())
+    })
+    .await
 }
 
 /// Insert or update an asset catalog entry.
 #[command]
-pub fn upsert_asset_catalog_entry(
+pub async fn upsert_asset_catalog_entry(
     id: Option<String>,
     name: String,
     file_path: String,
@@ -37,85 +43,103 @@ pub fn upsert_asset_catalog_entry(
     clip_count: Option<usize>,
     thumbnail_path: Option<String>,
 ) -> Result<AssetSummary, AppError> {
-    let mut catalog = AssetCatalog::load();
+    super::file_task(move || {
+        let mut catalog = AssetCatalog::load();
 
-    let now = crate::time::utc_now_rfc3339();
-    let resolved_id = id
-        .or_else(|| catalog.find_by_path(&file_path).map(|e| e.id.clone()))
-        .unwrap_or_else(|| uuid::Uuid::new_v4().to_string());
+        let now = crate::time::utc_now_rfc3339();
+        let resolved_id = id
+            .or_else(|| catalog.find_by_path(&file_path).map(|e| e.id.clone()))
+            .unwrap_or_else(|| uuid::Uuid::new_v4().to_string());
 
-    let created_at = catalog
-        .find_by_id(&resolved_id)
-        .map(|e| e.created_at.clone())
-        .unwrap_or_else(|| now.clone());
+        let created_at = catalog
+            .find_by_id(&resolved_id)
+            .map(|e| e.created_at.clone())
+            .unwrap_or_else(|| now.clone());
 
-    let entry = AssetCatalogEntry {
-        id: resolved_id,
-        name,
-        file_path,
-        kind,
-        tags: tags.unwrap_or_default(),
-        created_at,
-        updated_at: now,
-        canvas_width: canvas_width.unwrap_or(0),
-        canvas_height: canvas_height.unwrap_or(0),
-        frame_count: frame_count.unwrap_or(0),
-        clip_count: clip_count.unwrap_or(0),
-        thumbnail_path,
-    };
+        let entry = AssetCatalogEntry {
+            id: resolved_id,
+            name,
+            file_path,
+            kind,
+            tags: tags.unwrap_or_default(),
+            created_at,
+            updated_at: now,
+            canvas_width: canvas_width.unwrap_or(0),
+            canvas_height: canvas_height.unwrap_or(0),
+            frame_count: frame_count.unwrap_or(0),
+            clip_count: clip_count.unwrap_or(0),
+            thumbnail_path,
+        };
 
-    let summary = entry.to_summary();
-    catalog.upsert(entry);
-    catalog.save().map_err(|e| AppError::Internal(e))?;
+        let summary = entry.to_summary();
+        catalog.upsert(entry);
+        catalog.save().map_err(AppError::Internal)?;
 
-    Ok(summary)
+        Ok(summary)
+    })
+    .await
 }
 
 /// Remove an asset from the catalog by ID. Does NOT delete the project file.
 #[command]
-pub fn remove_asset_catalog_entry(asset_id: String) -> Result<bool, AppError> {
-    let mut catalog = AssetCatalog::load();
-    let removed = catalog.remove(&asset_id);
-    if removed {
-        catalog.save().map_err(|e| AppError::Internal(e))?;
-    }
-    Ok(removed)
+pub async fn remove_asset_catalog_entry(asset_id: String) -> Result<bool, AppError> {
+    super::file_task(move || {
+        let mut catalog = AssetCatalog::load();
+        let removed = catalog.remove(&asset_id);
+        if removed {
+            catalog.save().map_err(AppError::Internal)?;
+        }
+        Ok(removed)
+    })
+    .await
 }
 
-/// Refresh the catalog — re-check file existence for all entries.
+/// Refresh the catalog — re-check file existence for all entries off the main thread.
 /// Returns updated summaries.
 #[command]
-pub fn refresh_asset_catalog() -> Result<Vec<AssetSummary>, AppError> {
-    let catalog = AssetCatalog::load();
-    Ok(catalog.entries.iter().map(|e| e.to_summary()).collect())
+pub async fn refresh_asset_catalog() -> Result<Vec<AssetSummary>, AppError> {
+    super::file_task(|| {
+        let catalog = AssetCatalog::load();
+        Ok(catalog.entries.iter().map(|e| e.to_summary()).collect())
+    })
+    .await
 }
 
 /// Generate a thumbnail for the currently open project and store it in app data.
-/// Returns the thumbnail file path.
+/// Releases the canvas mutex before downscaling, PNG encoding, and disk writes.
 #[command]
-pub fn generate_asset_thumbnail(
+pub async fn generate_asset_thumbnail(
     canvas_state: State<'_, ManagedCanvasState>,
 ) -> Result<String, AppError> {
-    let guard = canvas_state.0.lock().unwrap();
-    let canvas = guard
-        .as_ref()
-        .ok_or_else(|| AppError::Internal("No canvas initialized".to_string()))?;
+    let (frame_data, width, height, thumb_path) = {
+        let guard = canvas_state
+            .0
+            .lock()
+            .map_err(|e| AppError::Internal(e.to_string()))?;
+        let canvas = guard
+            .as_ref()
+            .ok_or_else(|| AppError::Internal("No canvas initialized".to_string()))?;
 
-    let frame_data = canvas
-        .composite_frame_at(0)
-        .ok_or_else(|| AppError::Internal("No frames to thumbnail".to_string()))?;
+        let frame_data = canvas
+            .composite_frame_at(0)
+            .ok_or_else(|| AppError::Internal("No frames to thumbnail".to_string()))?;
+        let thumb_path = thumbnail_path_for_canvas(canvas);
+        (frame_data, canvas.width, canvas.height, thumb_path)
+    };
 
-    let thumb = generate_thumbnail_bytes(&frame_data, canvas.width, canvas.height, 64);
-    let thumb_path = thumbnail_path_for_canvas(canvas);
+    super::file_task(move || {
+        let thumb = generate_thumbnail_bytes(&frame_data, width, height, 64);
 
-    if let Some(parent) = thumb_path.parent() {
-        std::fs::create_dir_all(parent).map_err(|e| AppError::Io(e))?;
-    }
+        if let Some(parent) = thumb_path.parent() {
+            std::fs::create_dir_all(parent).map_err(AppError::Io)?;
+        }
 
-    let png = encode_png(&thumb, 64, 64).map_err(|e| AppError::Internal(e))?;
-    std::fs::write(&thumb_path, &png).map_err(|e| AppError::Io(e))?;
+        let png = encode_png(&thumb, 64, 64).map_err(AppError::Internal)?;
+        std::fs::write(&thumb_path, &png).map_err(AppError::Io)?;
 
-    Ok(thumb_path.to_string_lossy().to_string())
+        Ok(thumb_path.to_string_lossy().to_string())
+    })
+    .await
 }
 
 // --- Internal helpers ---

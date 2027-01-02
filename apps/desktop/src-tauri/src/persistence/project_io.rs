@@ -272,6 +272,69 @@ pub fn save_to_file(doc: &ProjectDocument, path: &Path) -> Result<(), String> {
     Ok(())
 }
 
+/// Lightweight preview projection of a .pxs project file that skips
+/// deserializing and allocating per-layer RGBA pixel buffers.
+#[derive(Debug, Clone, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ProjectPreviewMetadata {
+    pub schema_version: u32,
+    pub project_id: String,
+    pub canvas_width: u32,
+    pub canvas_height: u32,
+    #[serde(default)]
+    pub frames: Vec<serde::de::IgnoredAny>,
+    #[serde(default)]
+    pub clips: Vec<crate::engine::clip::Clip>,
+}
+
+impl ProjectPreviewMetadata {
+    /// Total frame count matching `ProjectDocument::to_canvas_state()` (V1 projects have 1 frame).
+    pub fn frame_count(&self) -> usize {
+        if !self.frames.is_empty() {
+            self.frames.len()
+        } else {
+            1
+        }
+    }
+
+    pub fn validate(&self) -> Result<(), String> {
+        crate::engine::pixel_buffer::validate_canvas_dimensions(
+            self.canvas_width,
+            self.canvas_height,
+        )?;
+        if self.frames.len() > crate::engine::pixel_buffer::MAX_PROJECT_FRAMES {
+            return Err(format!(
+                "Project frame count {} exceeds maximum allowed ({})",
+                self.frames.len(),
+                crate::engine::pixel_buffer::MAX_PROJECT_FRAMES
+            ));
+        }
+        Ok(())
+    }
+}
+
+/// Load only clip definitions and frame counts from a .pxs file without decoding pixel buffers.
+pub fn load_preview_metadata(path: &Path) -> Result<ProjectPreviewMetadata, String> {
+    if !path.exists() {
+        return Err(format!("File not found: {}", path.display()));
+    }
+    let json = std::fs::read_to_string(path)
+        .map_err(|e| format!("Failed to read file: {}", e))?;
+    let meta: ProjectPreviewMetadata = serde_json::from_str(&json)
+        .map_err(|e| format!("Invalid project format: {}", e))?;
+
+    super::names::validate(&meta.project_id)?;
+    if meta.schema_version > SCHEMA_VERSION {
+        return Err(format!(
+            "Project file version {} is newer than supported version {}",
+            meta.schema_version, SCHEMA_VERSION
+        ));
+    }
+    meta.validate()?;
+
+    Ok(meta)
+}
+
 /// Load a project document from a .pxs file.
 pub fn load_from_file(path: &Path) -> Result<ProjectDocument, String> {
     if !path.exists() {
@@ -650,6 +713,65 @@ mod tests {
         let path = dir.join("bad.pxs");
         save_to_file(&doc, &path).unwrap();
         assert!(load_from_file(&path).is_err());
+        std::fs::remove_dir_all(&dir).ok();
+    }
+
+    #[test]
+    fn load_preview_metadata_reads_clips_and_frame_count_without_pixel_buffers() {
+        use crate::engine::clip::Clip;
+
+        let mut cs = CanvasState::new(16, 16);
+        cs.create_frame(None);
+        cs.create_frame(None);
+        cs.clips.push(Clip {
+            id: "c1".into(),
+            name: "Idle".into(),
+            start_frame: 0,
+            end_frame: 2,
+            loop_clip: true,
+            fps_override: None,
+            tags: Vec::new(),
+            pivot: None,
+        });
+
+        let doc = ProjectDocument::from_canvas_state(
+            &cs,
+            "preview-proj",
+            "Preview",
+            ColorMode::Rgb,
+            "2027-01-01T00:00:00Z",
+        );
+
+        let dir = std::env::temp_dir().join(format!("gs_preview_meta_{}", uuid::Uuid::new_v4()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let path = dir.join("preview.pxs");
+        save_to_file(&doc, &path).unwrap();
+
+        let meta = load_preview_metadata(&path).unwrap();
+        assert_eq!(meta.project_id, "preview-proj");
+        assert_eq!(meta.canvas_width, 16);
+        assert_eq!(meta.canvas_height, 16);
+        assert_eq!(meta.frame_count(), 3);
+        assert_eq!(meta.clips.len(), 1);
+        assert_eq!(meta.clips[0].name, "Idle");
+
+        // V1 project with empty frames reports 1 frame
+        let mut v1_doc = doc.clone();
+        v1_doc.schema_version = 1;
+        v1_doc.frames.clear();
+        let v1_path = dir.join("v1.pxs");
+        save_to_file(&v1_doc, &v1_path).unwrap();
+        let v1_meta = load_preview_metadata(&v1_path).unwrap();
+        assert_eq!(v1_meta.frame_count(), 1);
+
+        // Newer schema version and missing file are rejected
+        let mut future_doc = doc.clone();
+        future_doc.schema_version = SCHEMA_VERSION + 1;
+        let future_path = dir.join("future.pxs");
+        save_to_file(&future_doc, &future_path).unwrap();
+        assert!(load_preview_metadata(&future_path).is_err());
+        assert!(load_preview_metadata(&dir.join("missing.pxs")).is_err());
+
         std::fs::remove_dir_all(&dir).ok();
     }
 }

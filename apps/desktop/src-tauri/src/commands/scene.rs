@@ -325,96 +325,113 @@ pub fn set_scene_loop(
 }
 
 /// Get full playback state with resolved clip info for every instance.
+/// Clones instance metadata under the lock and resolves source clips off the main thread.
 #[command]
-pub fn get_scene_playback_state(
+pub async fn get_scene_playback_state(
     state: State<'_, ManagedSceneState>,
 ) -> Result<ScenePlaybackState, AppError> {
-    let guard = state.0.lock().map_err(|e| AppError::Internal(e.to_string()))?;
-    let scene = guard
-        .as_ref()
-        .ok_or_else(|| AppError::Internal("No scene is open".into()))?;
+    let (fps, looping, instances) = {
+        let guard = state.0.lock().map_err(|e| AppError::Internal(e.to_string()))?;
+        let scene = guard
+            .as_ref()
+            .ok_or_else(|| AppError::Internal("No scene is open".into()))?;
+        (
+            scene.document.playback.fps,
+            scene.document.playback.looping,
+            scene.document.instances.clone(),
+        )
+    };
 
-    let instances = scene
-        .document
-        .instances
-        .iter()
-        .map(crate::engine::scene::resolve_instance_clip)
-        .collect();
-
-    Ok(ScenePlaybackState {
-        fps: scene.document.playback.fps,
-        looping: scene.document.playback.looping,
-        instances,
+    super::file_task(move || {
+        let resolved = crate::engine::scene::resolve_scene_instances_clips(&instances);
+        Ok(ScenePlaybackState {
+            fps,
+            looping,
+            instances: resolved,
+        })
     })
+    .await
 }
 
 /// List clips available in a source .pxs project (for the clip picker).
 #[command]
-pub fn list_source_clips(
+pub async fn list_source_clips(
     source_path: String,
 ) -> Result<Vec<SourceClipInfo>, AppError> {
-    if !Path::new(&source_path).exists() {
-        return Err(AppError::ProjectNotFound(format!(
-            "Source asset not found: {}",
-            source_path
-        )));
-    }
+    super::file_task(move || {
+        if !Path::new(&source_path).exists() {
+            return Err(AppError::ProjectNotFound(format!(
+                "Source asset not found: {}",
+                source_path
+            )));
+        }
 
-    crate::engine::scene::list_source_project_clips(&source_path)
-        .map_err(|e| AppError::Internal(format!("Failed to read source clips: {}", e)))
+        crate::engine::scene::list_source_project_clips(&source_path)
+            .map_err(|e| AppError::Internal(format!("Failed to read source clips: {}", e)))
+    })
+    .await
 }
 
 /// Load composited frame images for a source asset's clip.
 /// Returns base64-encoded PNGs for each frame in the clip range.
 /// If clip_id is None, returns first frame only (static).
 #[command]
-pub fn get_source_asset_frames(
+pub async fn get_source_asset_frames(
     source_path: String,
     clip_id: Option<String>,
 ) -> Result<SourceAssetFrames, AppError> {
-    if !Path::new(&source_path).exists() {
-        return Err(AppError::ProjectNotFound(format!(
-            "Source asset not found: {}",
-            source_path
-        )));
-    }
+    super::file_task(move || {
+        if !Path::new(&source_path).exists() {
+            return Err(AppError::ProjectNotFound(format!(
+                "Source asset not found: {}",
+                source_path
+            )));
+        }
 
-    crate::engine::scene::load_source_asset_frames(&source_path, clip_id.as_deref())
-        .map_err(|e| AppError::Internal(format!("Failed to load asset frames: {}", e)))
+        crate::engine::scene::load_source_asset_frames(&source_path, clip_id.as_deref())
+            .map_err(|e| AppError::Internal(format!("Failed to load asset frames: {}", e)))
+    })
+    .await
 }
 
 // --- Timeline summary + seek ---
 
 /// Get a summary of the scene timeline — total span, timing info.
+/// Releases the scene lock before reading source project metadata off the main thread.
 #[command]
-pub fn get_scene_timeline_summary(
+pub async fn get_scene_timeline_summary(
     state: State<'_, ManagedSceneState>,
 ) -> Result<SceneTimelineSummary, AppError> {
-    let guard = state.0.lock().map_err(|e| AppError::Internal(e.to_string()))?;
-    let scene = guard
-        .as_ref()
-        .ok_or_else(|| AppError::Internal("No scene is open".into()))?;
-    Ok(SceneTimelineSummary::from_state(scene))
+    let doc = {
+        let guard = state.0.lock().map_err(|e| AppError::Internal(e.to_string()))?;
+        let scene = guard
+            .as_ref()
+            .ok_or_else(|| AppError::Internal("No scene is open".into()))?;
+        scene.document.clone()
+    };
+
+    super::file_task(move || Ok(SceneTimelineSummary::from_document(&doc))).await
 }
 
 /// Seek the scene to a specific tick. Returns the clamped tick value.
 /// This is a runtime-only operation — does not modify scene content or enter undo history.
 #[command]
-pub fn seek_scene_tick(
+pub async fn seek_scene_tick(
     tick: u32,
     state: State<'_, ManagedSceneState>,
 ) -> Result<SceneTimelineSummary, AppError> {
     // We compute the timeline summary to know the valid range,
     // but we don't store the current tick in the backend — the frontend owns that.
     // This command just validates and returns the timeline context.
-    let guard = state.0.lock().map_err(|e| AppError::Internal(e.to_string()))?;
-    let scene = guard
-        .as_ref()
-        .ok_or_else(|| AppError::Internal("No scene is open".into()))?;
-    let summary = SceneTimelineSummary::from_state(scene);
-    // The frontend will clamp the tick using summary.total_ticks
+    let doc = {
+        let guard = state.0.lock().map_err(|e| AppError::Internal(e.to_string()))?;
+        let scene = guard
+            .as_ref()
+            .ok_or_else(|| AppError::Internal("No scene is open".into()))?;
+        scene.document.clone()
+    };
     let _ = tick; // validation happens frontend-side with the returned summary
-    Ok(summary)
+    super::file_task(move || Ok(SceneTimelineSummary::from_document(&doc))).await
 }
 
 /// Set per-instance parallax factor (clamped 0.1–3.0).

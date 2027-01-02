@@ -17,7 +17,7 @@
           "path": ".github/scripts/build-submission.sh"
         },
         {
-          "hash": "aec7923fb456cc03f0137a8163692edf7f4eb3e246e24711ad89d92d68dea407",
+          "hash": "9c12477cc9fffb27704f4204495ad2d5cc9059d9aef2d6308fc421ea4c8d34cf",
           "path": ".github/workflows/ci.yml"
         },
         {
@@ -25,7 +25,7 @@
           "path": ".github/workflows/dogfood.yml"
         },
         {
-          "hash": "6f61b5fdf2c64f8050a837612c3370ae814145ddce6cd68d48b10578ae3bb74f",
+          "hash": "ac26cfd073878d6499bef4bee17da4d1a20917adff1b396c04d7a01a8af2a9cd",
           "path": ".github/workflows/handbook.yml"
         },
         {
@@ -577,8 +577,16 @@
             "remove_asset_catalog_entry",
             "upsert_asset_catalog_entry"
           ],
-          "hash": "445f8adc544a6f948166ae9a9572e9ddf8850d223fa1887003fa26aefd4a2d1b",
+          "hash": "dd6c9354cdd0f24c2c374761863d81dc7bf93b98b11406f63f19ecb55bd3fcf6",
+          "importOrder": [
+            "apps/desktop/src-tauri/src/engine/asset_catalog.rs",
+            "apps/desktop/src-tauri/src/engine/canvas_state.rs",
+            "apps/desktop/src-tauri/src/errors.rs",
+            "apps/desktop/src-tauri/src/commands/mod.rs",
+            "apps/desktop/src-tauri/src/time.rs"
+          ],
           "importsFiles": [
+            "apps/desktop/src-tauri/src/commands/mod.rs",
             "apps/desktop/src-tauri/src/engine/asset_catalog.rs",
             "apps/desktop/src-tauri/src/engine/canvas_state.rs",
             "apps/desktop/src-tauri/src/errors.rs",
@@ -615,27 +623,27 @@
               "line": 603
             },
             {
-              "in": "preview_catalog_bundle",
+              "in": "preview_catalog_bundle_for_catalog",
               "kind": "match-err",
-              "line": 856
+              "line": 878
             },
             {
               "in": "export_catalog_bundle_worker",
               "kind": "err",
-              "line": 925
+              "line": 947
             },
             {
               "in": "export_catalog_bundle_worker",
               "kind": "err",
-              "line": 935
+              "line": 957
             },
             {
               "in": "export_catalog_bundle_worker",
               "kind": "match-err",
-              "line": 956
+              "line": 978
             }
           ],
-          "hash": "bb1dcd6c16fe983e505c874b477a2739b9b257f722b3a1c3282bb5164964bf67",
+          "hash": "8e6716fd13f756db4938d87a921ed78084186bf667a0ce753fc1e6a1725bd3a3",
           "importOrder": [
             "apps/desktop/src-tauri/src/engine/canvas_state.rs",
             "apps/desktop/src-tauri/src/engine/asset_catalog.rs",
@@ -644,7 +652,8 @@
             "apps/desktop/src-tauri/src/commands/export.rs",
             "apps/desktop/src-tauri/src/engine/clip.rs",
             "apps/desktop/src-tauri/src/commands/mod.rs",
-            "apps/desktop/src-tauri/src/time.rs"
+            "apps/desktop/src-tauri/src/time.rs",
+            "apps/desktop/src-tauri/src/types/domain.rs"
           ],
           "importsFiles": [
             "apps/desktop/src-tauri/src/commands/export.rs",
@@ -654,9 +663,11 @@
             "apps/desktop/src-tauri/src/engine/clip.rs",
             "apps/desktop/src-tauri/src/errors.rs",
             "apps/desktop/src-tauri/src/persistence/project_io.rs",
-            "apps/desktop/src-tauri/src/time.rs"
+            "apps/desktop/src-tauri/src/time.rs",
+            "apps/desktop/src-tauri/src/types/domain.rs"
           ],
-          "path": "apps/desktop/src-tauri/src/commands/bundle.rs"
+          "path": "apps/desktop/src-tauri/src/commands/bundle.rs",
+          "testsInside": true
         },
         {
           "exports": [
@@ -1157,40 +1168,40 @@
             {
               "in": "list_source_clips",
               "kind": "err",
-              "line": 357
+              "line": 363
             },
             {
               "in": "get_source_asset_frames",
               "kind": "err",
-              "line": 376
+              "line": 385
             },
             {
               "in": "export_scene_frame",
               "kind": "err",
-              "line": 663
+              "line": 680
             },
             {
               "in": "unlink_scene_instance_from_source",
               "kind": "err",
-              "line": 739
+              "line": 756
             },
             {
               "in": "unlink_scene_instance_from_source",
               "kind": "err",
-              "line": 747
+              "line": 764
             },
             {
               "in": "relink_scene_instance_to_source",
               "kind": "err",
-              "line": 783
+              "line": 800
             },
             {
               "in": "relink_scene_instance_to_source",
               "kind": "err",
-              "line": 791
+              "line": 808
             }
           ],
-          "hash": "51e4dacc25dce5bf565db1057d725b9fba3e3fc6c9bee4c8923b8a3fdb35002e",
+          "hash": "b1b1a63207a1018e394aa055710df5ed5f0c503354f51aa95185f160933f8b72",
           "importOrder": [
             "apps/desktop/src-tauri/src/engine/scene.rs",
             "apps/desktop/src-tauri/src/errors.rs",
@@ -1681,50 +1692,46 @@
             "list_source_project_clips",
             "load_source_asset_frames",
             "resolve_instance_clip",
-            "resolve_scene_camera_at_tick"
+            "resolve_scene_camera_at_tick",
+            "resolve_scene_instances_clips"
           ],
           "failurePaths": [
             {
-              "in": "resolve_instance_clip",
+              "in": "composite_scene_frame",
               "kind": "match-err",
-              "line": 606
+              "line": 964
             },
             {
               "in": "composite_scene_frame",
               "kind": "match-err",
-              "line": 947
+              "line": 991
             },
             {
               "in": "composite_scene_frame",
               "kind": "match-err",
-              "line": 974
-            },
-            {
-              "in": "composite_scene_frame",
-              "kind": "match-err",
-              "line": 981
+              "line": 998
             },
             {
               "in": "resolve_instance_frame_data",
               "kind": "err",
-              "line": 1063
+              "line": 1080
             },
             {
               "in": "resolve_instance_frame_data",
               "kind": "match-err",
-              "line": 1075
+              "line": 1092
             },
             {
               "in": "resolve_instance_frame_data",
               "kind": "err",
-              "line": 1075
+              "line": 1092
             }
           ],
-          "hash": "32c50e96df5b7bd47e1c7503f3c20197e31c0039ba6188f4ff0e32b53f42d9f1",
+          "hash": "1f29513b80d06cfc3285f489b7c953ad8a7c3a7bcb5e1f1db1d8c53aabe8ee0d",
           "importOrder": [
             "apps/desktop/src-tauri/src/time.rs",
-            "apps/desktop/src-tauri/src/engine/clip.rs",
             "apps/desktop/src-tauri/src/persistence/project_io.rs",
+            "apps/desktop/src-tauri/src/engine/clip.rs",
             "apps/desktop/src-tauri/src/engine/pixel_buffer.rs",
             "apps/desktop/src-tauri/src/engine/canvas_state.rs",
             "apps/desktop/src-tauri/src/types/domain.rs"
@@ -2066,6 +2073,7 @@
         {
           "exports": [
             "load_from_file",
+            "load_preview_metadata",
             "save_to_file"
           ],
           "failurePaths": [
@@ -2095,17 +2103,32 @@
               "line": 152
             },
             {
-              "in": "load_from_file",
+              "in": "validate",
               "kind": "err",
-              "line": 278
+              "line": 306
+            },
+            {
+              "in": "load_preview_metadata",
+              "kind": "err",
+              "line": 319
+            },
+            {
+              "in": "load_preview_metadata",
+              "kind": "err",
+              "line": 328
             },
             {
               "in": "load_from_file",
               "kind": "err",
-              "line": 287
+              "line": 341
+            },
+            {
+              "in": "load_from_file",
+              "kind": "err",
+              "line": 350
             }
           ],
-          "hash": "0c8d163f2215461879a8495e862d04a908b4c28eb35f52df563760c8941ad1dc",
+          "hash": "5706c4e4c7dc2924d26f563554c9cfc47eb1b8524b6d03d757d797f79e9127e2",
           "importOrder": [
             "apps/desktop/src-tauri/src/engine/canvas_state.rs",
             "apps/desktop/src-tauri/src/types/domain.rs",
@@ -18442,14 +18465,14 @@
       "origin": "mixed",
       "outsidePlaces": [
         {
-          "reads": 18,
+          "reads": 17,
           "where": [
             "caller"
           ],
           "writes": 8
         }
       ],
-      "outsideReads": 18,
+      "outsideReads": 17,
       "outsideWrites": 8,
       "role": "code",
       "testRunners": [
@@ -18457,7 +18480,7 @@
         "node --test",
         "vitest"
       ],
-      "testedBy": 92,
+      "testedBy": 93,
       "unresolvedSites": 0
     },
     {
@@ -34335,6 +34358,13 @@
         {
           "job": "rust",
           "matched": true,
+          "path": "apps/desktop/src-tauri/src/commands/bundle.rs",
+          "runKind": "executes",
+          "via": "cargo test"
+        },
+        {
+          "job": "rust",
+          "matched": true,
           "path": "apps/desktop/src-tauri/src/commands/export.rs",
           "runKind": "executes",
           "via": "cargo test"
@@ -35708,16 +35738,9 @@
           "path": "packages/state/src/spriteEditorStore.test.ts",
           "runKind": "executes",
           "via": "vitest"
-        },
-        {
-          "job": "test",
-          "matched": true,
-          "path": "packages/state/src/spriteExport.test.ts",
-          "runKind": "executes",
-          "via": "vitest"
         }
       ],
-      "runsCount": 226,
+      "runsCount": 227,
       "runsCut": true,
       "secrets": [],
       "sends": {
@@ -35787,7 +35810,7 @@
         },
         {
           "dir": "apps/desktop/src-tauri",
-          "files": 22,
+          "files": 23,
           "job": "rust",
           "runner": "cargo test",
           "step": "Test Rust backend and fuzz corpus"
@@ -36562,7 +36585,7 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "cc11009029795b7051049b5c7a8a537b2c46e847",
+    "commit": "9e076d7b5a8b3e9df3e7ffc6fea77da1652fba8a",
     "tracked": 889
   },
   "landings": [
@@ -37990,7 +38013,7 @@
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 222,
+  "testFiles": 223,
   "unassigned": [],
   "workspaces": [
     "apps/desktop",
