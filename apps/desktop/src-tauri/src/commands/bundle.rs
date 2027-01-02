@@ -772,13 +772,35 @@ pub struct CatalogBundleExportResult {
 }
 
 /// Preview a catalog bundle — shows what each selected asset will contribute.
+/// Offloaded onto the background file-task executor and parses lightweight
+/// project metadata only, avoiding decoding or cloning RGBA pixel buffers.
 #[command]
-pub fn preview_catalog_bundle(
+pub async fn preview_catalog_bundle(
+    asset_ids: Vec<String>,
+    include_manifest: Option<bool>,
+    include_preview: Option<bool>,
+) -> Result<CatalogBundlePreviewResult, AppError> {
+    super::file_task(move || {
+        preview_catalog_bundle_worker(asset_ids, include_manifest, include_preview)
+    })
+    .await
+}
+
+fn preview_catalog_bundle_worker(
     asset_ids: Vec<String>,
     include_manifest: Option<bool>,
     include_preview: Option<bool>,
 ) -> Result<CatalogBundlePreviewResult, AppError> {
     let catalog = AssetCatalog::load();
+    preview_catalog_bundle_for_catalog(&catalog, &asset_ids, include_manifest, include_preview)
+}
+
+fn preview_catalog_bundle_for_catalog(
+    catalog: &AssetCatalog,
+    asset_ids: &[String],
+    include_manifest: Option<bool>,
+    include_preview: Option<bool>,
+) -> Result<CatalogBundlePreviewResult, AppError> {
     let manifest = include_manifest.unwrap_or(true);
     let preview = include_preview.unwrap_or(false);
 
@@ -786,7 +808,7 @@ pub fn preview_catalog_bundle(
     let mut total_files = 0usize;
     let mut warnings = Vec::new();
 
-    for id in &asset_ids {
+    for id in asset_ids {
         let entry = match catalog.find_by_id(id) {
             Some(e) => e,
             None => {
@@ -813,22 +835,22 @@ pub fn preview_catalog_bundle(
             continue;
         }
 
-        // Load project to count exportable content
-        match project_io::load_from_file(path) {
-            Ok(doc) => {
-                let canvas = doc.to_canvas_state();
+        // Load lightweight project metadata (clips + frame count) without decoding pixel buffers
+        match project_io::load_preview_metadata(path) {
+            Ok(meta) => {
+                let frame_count = meta.frame_count();
                 let mut file_count = 0usize;
                 let mut asset_warnings = Vec::new();
 
                 // Images: one sheet per valid clip, or one all_clips_sheet
-                if canvas.clips.is_empty() {
+                if meta.clips.is_empty() {
                     // No clips: single frame export
                     file_count += 1;
                     asset_warnings.push("No clips defined — will export first frame only".to_string());
                 } else {
                     // One sheet per clip
-                    for clip in &canvas.clips {
-                        let idx = resolve_clip_frame_indices(clip, canvas.frames.len());
+                    for clip in &meta.clips {
+                        let idx = resolve_clip_frame_indices(clip, frame_count);
                         if idx.is_empty() {
                             asset_warnings.push(format!("Clip '{}' has no valid frames", clip.name));
                         } else {
@@ -1091,4 +1113,95 @@ fn export_catalog_bundle_worker(
         was_suffixed,
         warnings,
     })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::engine::asset_catalog::{AssetCatalogEntry, AssetKind};
+    use crate::engine::canvas_state::CanvasState;
+    use crate::engine::clip::Clip;
+    use crate::persistence::project_io::{save_to_file, ProjectDocument};
+    use crate::types::domain::ColorMode;
+
+    #[test]
+    fn preview_catalog_bundle_counts_clips_from_lightweight_metadata() {
+        let dir = std::env::temp_dir().join(format!("gs_bundle_prev_{}", uuid::Uuid::new_v4()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let valid_path = dir.join("knight.pxs");
+
+        let mut cs = CanvasState::new(8, 8);
+        cs.create_frame(None);
+        cs.clips.push(Clip {
+            id: "idle".into(),
+            name: "Idle".into(),
+            start_frame: 0,
+            end_frame: 1,
+            loop_clip: true,
+            fps_override: None,
+            tags: Vec::new(),
+            pivot: None,
+        });
+        let doc = ProjectDocument::from_canvas_state(
+            &cs,
+            "knight-proj",
+            "Knight",
+            ColorMode::Rgb,
+            "2027-01-01T00:00:00Z",
+        );
+        save_to_file(&doc, &valid_path).unwrap();
+
+        let mut catalog = AssetCatalog::default();
+        catalog.upsert(AssetCatalogEntry {
+            id: "asset-ok".into(),
+            name: "Knight".into(),
+            file_path: valid_path.to_string_lossy().to_string(),
+            kind: AssetKind::Character,
+            tags: Vec::new(),
+            created_at: "2027-01-01T00:00:00Z".into(),
+            updated_at: "2027-01-01T00:00:00Z".into(),
+            canvas_width: 8,
+            canvas_height: 8,
+            frame_count: 2,
+            clip_count: 1,
+            thumbnail_path: None,
+        });
+        catalog.upsert(AssetCatalogEntry {
+            id: "asset-missing-file".into(),
+            name: "Ghost".into(),
+            file_path: dir.join("missing.pxs").to_string_lossy().to_string(),
+            kind: AssetKind::Prop,
+            tags: Vec::new(),
+            created_at: "2027-01-01T00:00:00Z".into(),
+            updated_at: "2027-01-01T00:00:00Z".into(),
+            canvas_width: 8,
+            canvas_height: 8,
+            frame_count: 1,
+            clip_count: 0,
+            thumbnail_path: None,
+        });
+
+        let result = preview_catalog_bundle_for_catalog(
+            &catalog,
+            &[
+                "asset-ok".into(),
+                "asset-missing-file".into(),
+                "unknown-asset-id".into(),
+            ],
+            Some(true),
+            Some(true),
+        )
+        .unwrap();
+
+        assert_eq!(result.assets.len(), 3);
+        assert_eq!(result.assets[0].status, "ok");
+        // 1 clip sheet + 1 manifest + 1 preview thumbnail
+        assert_eq!(result.assets[0].file_count, 3);
+        assert_eq!(result.assets[1].status, "missing");
+        assert_eq!(result.assets[2].status, "missing");
+        assert_eq!(result.total_files, 3);
+        assert_eq!(result.warnings.len(), 1);
+
+        std::fs::remove_dir_all(&dir).ok();
+    }
 }

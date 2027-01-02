@@ -474,18 +474,21 @@ pub struct SceneTimelineSummary {
 }
 
 impl SceneTimelineSummary {
-    /// Compute timeline summary from scene state.
-    pub fn from_state(state: &SceneState) -> Self {
-        let doc = &state.document;
+    /// Compute timeline summary from a scene document (deduplicating unique source project reads).
+    pub fn from_document(doc: &SceneDocument) -> Self {
         let fps = doc.playback.fps.max(1);
         let mut longest: u32 = 0;
         let mut contributing: u32 = 0;
+        let mut cache: std::collections::HashMap<
+            String,
+            Option<crate::persistence::project_io::ProjectPreviewMetadata>,
+        > = std::collections::HashMap::new();
 
         for inst in &doc.instances {
             if !inst.visible {
                 continue;
             }
-            let clip_state = resolve_instance_clip(inst);
+            let clip_state = resolve_instance_clip_with_cache(inst, &mut cache);
             match clip_state.status {
                 ClipResolutionStatus::Resolved => {
                     let fc = clip_state.frame_count as u32;
@@ -517,6 +520,11 @@ impl SceneTimelineSummary {
             longest_clip_frames: longest,
         }
     }
+
+    /// Compute timeline summary from scene state.
+    pub fn from_state(state: &SceneState) -> Self {
+        Self::from_document(&state.document)
+    }
 }
 
 /// Summary of a clip available in a source .pxs project.
@@ -532,16 +540,48 @@ pub struct SourceClipInfo {
     pub fps_override: Option<u32>,
 }
 
-/// Resolve clip state for a single instance by reading its source project.
+/// Resolve clip states for all scene instances, reading each unique source .pxs
+/// file at most once via lightweight metadata-only deserialization (skipping pixel buffers).
+pub fn resolve_scene_instances_clips(
+    instances: &[SceneAssetInstance],
+) -> Vec<InstanceClipState> {
+    let mut cache: std::collections::HashMap<
+        String,
+        Option<crate::persistence::project_io::ProjectPreviewMetadata>,
+    > = std::collections::HashMap::new();
+    instances
+        .iter()
+        .map(|inst| resolve_instance_clip_with_cache(inst, &mut cache))
+        .collect()
+}
+
+/// Resolve clip state for a single instance by reading its source project metadata.
 pub fn resolve_instance_clip(instance: &SceneAssetInstance) -> InstanceClipState {
-    use std::path::Path;
+    let mut cache = std::collections::HashMap::new();
+    resolve_instance_clip_with_cache(instance, &mut cache)
+}
+
+fn resolve_instance_clip_with_cache(
+    instance: &SceneAssetInstance,
+    cache: &mut std::collections::HashMap<
+        String,
+        Option<crate::persistence::project_io::ProjectPreviewMetadata>,
+    >,
+) -> InstanceClipState {
+    let meta = cache
+        .entry(instance.source_path.clone())
+        .or_insert_with(|| {
+            crate::persistence::project_io::load_preview_metadata(std::path::Path::new(
+                &instance.source_path,
+            ))
+            .ok()
+        });
 
     let clip_id = instance.clip_id.clone();
 
     // No clip assigned — static display
     if clip_id.is_none() {
-        // Try to read total frame count from source for metadata
-        let frame_count = read_source_frame_count(&instance.source_path).unwrap_or(1);
+        let frame_count = meta.as_ref().map(|m| m.frame_count()).unwrap_or(1);
         return InstanceClipState {
             instance_id: instance.instance_id.clone(),
             clip_id: None,
@@ -555,23 +595,9 @@ pub fn resolve_instance_clip(instance: &SceneAssetInstance) -> InstanceClipState
 
     let clip_id_val = clip_id.unwrap();
 
-    // Check source exists
-    if !Path::new(&instance.source_path).exists() {
-        return InstanceClipState {
-            instance_id: instance.instance_id.clone(),
-            clip_id: Some(clip_id_val),
-            clip_name: None,
-            frame_count: 0,
-            clip_fps: None,
-            clip_loop: false,
-            status: ClipResolutionStatus::MissingSource,
-        };
-    }
-
-    // Load source project clips
-    match read_source_clips(&instance.source_path) {
-        Ok(clips) => {
-            if clips.is_empty() {
+    match meta.as_ref() {
+        Some(project_meta) => {
+            if project_meta.clips.is_empty() {
                 return InstanceClipState {
                     instance_id: instance.instance_id.clone(),
                     clip_id: Some(clip_id_val),
@@ -582,7 +608,7 @@ pub fn resolve_instance_clip(instance: &SceneAssetInstance) -> InstanceClipState
                     status: ClipResolutionStatus::NoClipsInSource,
                 };
             }
-            match clips.iter().find(|c| c.id == clip_id_val) {
+            match project_meta.clips.iter().find(|c| c.id == clip_id_val) {
                 Some(clip) => InstanceClipState {
                     instance_id: instance.instance_id.clone(),
                     clip_id: Some(clip_id_val),
@@ -603,7 +629,7 @@ pub fn resolve_instance_clip(instance: &SceneAssetInstance) -> InstanceClipState
                 },
             }
         }
-        Err(_) => InstanceClipState {
+        None => InstanceClipState {
             instance_id: instance.instance_id.clone(),
             clip_id: Some(clip_id_val),
             clip_name: None,
@@ -615,21 +641,12 @@ pub fn resolve_instance_clip(instance: &SceneAssetInstance) -> InstanceClipState
     }
 }
 
-/// Read clips from a source .pxs project file (lightweight — only parses JSON, no pixel data).
+/// Read clips from a source .pxs project file via lightweight metadata-only JSON parsing.
 fn read_source_clips(source_path: &str) -> Result<Vec<crate::engine::clip::Clip>, String> {
-    let data = std::fs::read_to_string(source_path).map_err(|e| e.to_string())?;
-    // Parse just enough to extract clips — use the ProjectDocument struct
-    let doc: crate::persistence::project_io::ProjectDocument =
-        serde_json::from_str(&data).map_err(|e| e.to_string())?;
-    Ok(doc.clips)
-}
-
-/// Read total frame count from a source .pxs project file.
-fn read_source_frame_count(source_path: &str) -> Result<usize, String> {
-    let data = std::fs::read_to_string(source_path).map_err(|e| e.to_string())?;
-    let doc: crate::persistence::project_io::ProjectDocument =
-        serde_json::from_str(&data).map_err(|e| e.to_string())?;
-    Ok(doc.frames.len().max(1))
+    let meta = crate::persistence::project_io::load_preview_metadata(std::path::Path::new(
+        source_path,
+    ))?;
+    Ok(meta.clips)
 }
 
 /// List all clips available in a source .pxs project.
@@ -1390,6 +1407,82 @@ mod tests {
         assert_eq!(&rgba[0..4], &[255, 0, 0, 255]);
         // Pixel (8, 0) from inst2 is red
         assert_eq!(&rgba[8 * 4..8 * 4 + 4], &[255, 0, 0, 255]);
+
+        std::fs::remove_dir_all(&dir).ok();
+    }
+
+    #[test]
+    fn resolve_scene_instances_clips_and_timeline_use_lightweight_metadata() {
+        use crate::engine::canvas_state::CanvasState;
+        use crate::engine::clip::Clip;
+        use crate::persistence::project_io::{save_to_file, ProjectDocument};
+        use crate::types::domain::ColorMode;
+
+        let dir = std::env::temp_dir().join(format!("gs_scene_meta_{}", uuid::Uuid::new_v4()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let src_path = dir.join("hero.pxs");
+
+        let mut cs = CanvasState::new(4, 4);
+        cs.create_frame(None);
+        cs.create_frame(None);
+        cs.clips.push(Clip {
+            id: "walk".into(),
+            name: "Walk".into(),
+            start_frame: 0,
+            end_frame: 2,
+            loop_clip: true,
+            fps_override: Some(10),
+            tags: Vec::new(),
+            pivot: None,
+        });
+        let proj = ProjectDocument::from_canvas_state(
+            &cs,
+            "hero-asset",
+            "Hero",
+            ColorMode::Rgb,
+            "2027-01-01T00:00:00Z",
+        );
+        save_to_file(&proj, &src_path).unwrap();
+
+        let src_str = src_path.to_string_lossy().to_string();
+        let listed = list_source_project_clips(&src_str).unwrap();
+        assert_eq!(listed.len(), 1);
+        assert_eq!(listed[0].id, "walk");
+        assert_eq!(listed[0].frame_count, 3);
+
+        let mut inst_resolved = SceneAssetInstance::new(src_str.clone(), "Walk".into(), 0);
+        inst_resolved.clip_id = Some("walk".into());
+        let mut inst_missing_clip = SceneAssetInstance::new(src_str.clone(), "BadClip".into(), 1);
+        inst_missing_clip.clip_id = Some("run".into());
+        let inst_no_clip = SceneAssetInstance::new(src_str, "Static".into(), 2);
+        let mut inst_missing_src = SceneAssetInstance::new(
+            dir.join("absent.pxs").to_string_lossy().to_string(),
+            "Missing".into(),
+            3,
+        );
+        inst_missing_src.clip_id = Some("walk".into());
+
+        let mut doc = SceneDocument::new("Meta Scene".into(), 16, 16);
+        doc.instances = vec![
+            inst_resolved,
+            inst_missing_clip,
+            inst_no_clip,
+            inst_missing_src,
+        ];
+
+        let states = resolve_scene_instances_clips(&doc.instances);
+        assert_eq!(states.len(), 4);
+        assert!(matches!(states[0].status, ClipResolutionStatus::Resolved));
+        assert_eq!(states[0].frame_count, 3);
+        assert!(matches!(states[1].status, ClipResolutionStatus::MissingClip));
+        assert!(matches!(states[2].status, ClipResolutionStatus::NoClip));
+        assert_eq!(states[2].frame_count, 3);
+        assert!(matches!(states[3].status, ClipResolutionStatus::MissingSource));
+
+        let summary = SceneTimelineSummary::from_document(&doc);
+        assert_eq!(summary.contributing_instances, 1);
+        assert_eq!(summary.longest_clip_frames, 3);
+        assert_eq!(summary.total_ticks, 3);
 
         std::fs::remove_dir_all(&dir).ok();
     }
