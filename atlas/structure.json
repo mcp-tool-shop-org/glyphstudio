@@ -11896,7 +11896,7 @@
           "path": "apps/desktop/src/components/ShortcutStrip.tsx"
         },
         {
-          "hash": "5dd9611542ba1237e9f688a7b1aea43da9b98e3cc8f73a874c468155edd2eef3",
+          "hash": "7e17b8735919dad035ed297f40d1e81dede81f3b6093dde581db7b2cfb322fe7",
           "importNames": [
             {
               "form": "import",
@@ -12065,6 +12065,18 @@
               "purl": "pkg:npm/%40tauri-apps/api",
               "specifier": "@tauri-apps/api/core",
               "typeOnly": false
+            },
+            {
+              "form": "dynamic",
+              "line": 330,
+              "names": [
+                {
+                  "name": "invoke"
+                }
+              ],
+              "purl": "pkg:npm/%40tauri-apps/api",
+              "specifier": "@tauri-apps/api/core",
+              "typeOnly": false
             }
           ],
           "importOrder": [
@@ -12110,25 +12122,30 @@
             {
               "in": "SliceManagerPanel",
               "kind": "catch",
-              "line": 57
+              "line": 63
             },
             {
               "in": "SliceManagerPanel",
               "kind": "catch",
-              "line": 69
+              "line": 87
             },
             {
               "in": "SliceManagerPanel",
               "kind": "catch",
-              "line": 80
+              "line": 99
             },
             {
               "in": "SliceManagerPanel",
               "kind": "catch",
-              "line": 93
+              "line": 110
+            },
+            {
+              "in": "SliceManagerPanel",
+              "kind": "catch",
+              "line": 123
             }
           ],
-          "hash": "8cb33392c04f3ea747c6c3de2e389fff8a4a6301d1c33ebcd5e409145d526f59",
+          "hash": "c0723249d1ae36e4d47e5473129e94a0da03302b431de9888a84a7accf7dc294",
           "importNames": [
             {
               "form": "import",
@@ -17517,7 +17534,7 @@
           "path": "apps/desktop/src/lib/toast.ts"
         },
         {
-          "hash": "8905de2b553de473a95ba29bdea634aa931ba1a4d58c5526f226d21fe0438101",
+          "hash": "91a40d13330108a0d74c643bb09df79ef4683bc48a5e369c92ba58d1a3c84b86",
           "importNames": [
             {
               "form": "import",
@@ -17628,55 +17645,55 @@
             {
               "in": "useCanvasPointerHandlers",
               "kind": "catch",
-              "line": 172
+              "line": 173
             },
             {
               "in": "useCanvasPointerHandlers",
               "kind": "catch",
-              "line": 239
+              "line": 240
             },
             {
               "in": "useCanvasPointerHandlers",
               "kind": "catch",
-              "line": 268
+              "line": 269
             },
             {
               "in": "useCanvasPointerHandlers",
               "kind": "catch",
-              "line": 285
+              "line": 286
             },
             {
               "in": "useCanvasPointerHandlers",
               "kind": "catch",
-              "line": 303
+              "line": 304
             },
             {
               "in": "useCanvasPointerHandlers",
               "kind": "catch",
-              "line": 335
+              "line": 336
             },
             {
               "in": "useCanvasPointerHandlers",
               "kind": "catch",
-              "line": 371
+              "line": 372
             },
             {
               "in": "useCanvasPointerHandlers",
               "kind": "catch",
-              "line": 425
+              "line": 426
             },
             {
               "in": "useCanvasPointerHandlers",
               "kind": "catch",
-              "line": 671
+              "line": 676
             },
             {
               "in": "useCanvasPointerHandlers",
               "kind": "catch",
-              "line": 713
+              "line": 718
             }
           ],
-          "hash": "57d91b13a8d9c0cda5faa3569c41c85b65678bf7c3c295585cab5b60d7833938",
+          "hash": "286697a94ea8ca8020e71c6258299c2706a0782707a632f720b94c7788153d26",
           "importNames": [
             {
               "form": "import",
@@ -36545,7 +36562,7 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "0030bc78e9d528b022f828b6000b5673780b34db",
+    "commit": "f05f8e5e8fcb100bb0429e86bdb8064fee910d8c",
     "tracked": 889
   },
   "landings": [

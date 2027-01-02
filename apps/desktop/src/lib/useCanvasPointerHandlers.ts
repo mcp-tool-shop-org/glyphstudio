@@ -91,6 +91,7 @@ export function useCanvasPointerHandlers({
     { id: string; x: number; y: number; width: number; height: number; name: string }[]
   >([]);
   const [hoveredPixel, setHoveredPixel] = useState<{ x: number; y: number } | null>(null);
+  const lastHoveredPixelRef = useRef<{ x: number; y: number } | null>(null);
 
   // ---------------------------------------------------------------------------
   // Drag refs
@@ -456,8 +457,12 @@ export function useCanvasPointerHandlers({
   const handlePointerMove = useCallback(
     (e: React.PointerEvent) => {
       const pixel = toPixelClamped(e.clientX, e.clientY);
-      setHoveredPixel(pixel);
-      setCursorPixel(pixel?.x ?? null, pixel?.y ?? null);
+      const prevHovered = lastHoveredPixelRef.current;
+      if (pixel?.x !== prevHovered?.x || pixel?.y !== prevHovered?.y) {
+        lastHoveredPixelRef.current = pixel;
+        setHoveredPixel(pixel);
+        setCursorPixel(pixel?.x ?? null, pixel?.y ?? null);
+      }
 
       if (isPanningRef.current) {
         const dx = e.clientX - lastPanRef.current.x;
@@ -723,7 +728,12 @@ export function useCanvasPointerHandlers({
     sliceRegions,
     loadSliceRegions,
     hoveredPixel,
-    clearHoveredPixel: () => setHoveredPixel(null),
+    clearHoveredPixel: useCallback(() => {
+      if (lastHoveredPixelRef.current !== null) {
+        lastHoveredPixelRef.current = null;
+        setHoveredPixel(null);
+      }
+    }, []),
     isSliceDraggingRef,
     sliceStartRef,
     sliceEndRef,

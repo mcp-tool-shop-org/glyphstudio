@@ -23,6 +23,12 @@ export function SliceManagerPanel() {
   const setPan = useCanvasViewStore((s) => s.setPan);
   const [exporting, setExporting] = useState(false);
   const [exportMsg, setExportMsg] = useState('');
+  const [showManualForm, setShowManualForm] = useState(false);
+  const [manualName, setManualName] = useState('');
+  const [manualX, setManualX] = useState('0');
+  const [manualY, setManualY] = useState('0');
+  const [manualW, setManualW] = useState('16');
+  const [manualH, setManualH] = useState('16');
 
   /** Pan canvas so the given slice region is centered in the viewport. */
   const focusSlice = useCallback((region: typeof sliceRegions[number]) => {
@@ -58,6 +64,30 @@ export function SliceManagerPanel() {
       toast.error(String(err));
     }
   }, [selectionBounds, sliceRegions.length, markDirty, reload]);
+
+  const handleCreateManual = useCallback(async (e: React.FormEvent) => {
+    e.preventDefault();
+    const x = Math.max(0, Math.floor(Number(manualX) || 0));
+    const y = Math.max(0, Math.floor(Number(manualY) || 0));
+    const width = Math.max(1, Math.floor(Number(manualW) || 1));
+    const height = Math.max(1, Math.floor(Number(manualH) || 1));
+    const name = manualName.trim() || `slice_${sliceRegions.length + 1}`;
+    try {
+      await invoke<typeof sliceRegions[number]>('create_slice_region', {
+        name,
+        x,
+        y,
+        width,
+        height,
+      });
+      markDirty();
+      setManualName('');
+      setShowManualForm(false);
+      reload();
+    } catch (err) {
+      toast.error(String(err));
+    }
+  }, [manualName, manualX, manualY, manualW, manualH, sliceRegions.length, markDirty, reload]);
 
   const handleDelete = useCallback(async (id: string, e: React.MouseEvent) => {
     e.stopPropagation();
@@ -111,6 +141,16 @@ export function SliceManagerPanel() {
         >
           + From Sel
         </button>
+        <button
+          type="button"
+          className="slice-toolbar-btn"
+          aria-expanded={showManualForm}
+          onClick={() => setShowManualForm((prev) => !prev)}
+          title="Create a slice by entering numeric coordinates without dragging"
+          data-testid="slice-create-manual-toggle"
+        >
+          + Manual
+        </button>
         {sliceRegions.length > 0 && (
           <button
             className="slice-toolbar-btn slice-toolbar-btn--danger"
@@ -122,6 +162,68 @@ export function SliceManagerPanel() {
           </button>
         )}
       </div>
+
+      {showManualForm && (
+        <form
+          className="slice-manual-form"
+          onSubmit={handleCreateManual}
+          aria-label="Create slice by coordinates"
+          data-testid="slice-manual-form"
+        >
+          <label htmlFor="slice-manual-name">Name</label>
+          <input
+            id="slice-manual-name"
+            type="text"
+            placeholder={`slice_${sliceRegions.length + 1}`}
+            value={manualName}
+            onChange={(e) => setManualName(e.target.value)}
+            data-testid="slice-manual-name"
+          />
+          <label htmlFor="slice-manual-x">X</label>
+          <input
+            id="slice-manual-x"
+            type="number"
+            min={0}
+            value={manualX}
+            onChange={(e) => setManualX(e.target.value)}
+            data-testid="slice-manual-x"
+          />
+          <label htmlFor="slice-manual-y">Y</label>
+          <input
+            id="slice-manual-y"
+            type="number"
+            min={0}
+            value={manualY}
+            onChange={(e) => setManualY(e.target.value)}
+            data-testid="slice-manual-y"
+          />
+          <label htmlFor="slice-manual-w">W</label>
+          <input
+            id="slice-manual-w"
+            type="number"
+            min={1}
+            value={manualW}
+            onChange={(e) => setManualW(e.target.value)}
+            data-testid="slice-manual-w"
+          />
+          <label htmlFor="slice-manual-h">H</label>
+          <input
+            id="slice-manual-h"
+            type="number"
+            min={1}
+            value={manualH}
+            onChange={(e) => setManualH(e.target.value)}
+            data-testid="slice-manual-h"
+          />
+          <button
+            type="submit"
+            className="slice-toolbar-btn"
+            data-testid="slice-manual-submit"
+          >
+            Add Slice
+          </button>
+        </form>
+      )}
 
       {sliceRegions.length > 0 && (
         <div className="slice-export-toolbar">
