@@ -208,3 +208,16 @@ it('keeps camera timeline hover cards pointer-hoverable with a hover bridge', ()
   assert.equal(rules.get('.cam-hover-card')?.['pointer-events'], 'auto');
   assert.ok(rules.has('.cam-hover-card::after'), 'Missing .cam-hover-card::after hover bridge');
 });
+
+it('uses relative rem typography so 200% browser text resize scales UI text', () => {
+  const rootBlock = globals.match(/:root\s*\{([\s\S]*?)\}/)?.[1] ?? '';
+  assert.doesNotMatch(rootBlock, /font-size\s*:\s*[^;]*px\b/i, ':root must not lock font-size in px');
+  assert.match(globals, /body\s*\{[^}]*font-size\s*:\s*[\d.]+rem/i, 'body should declare base font-size in rem');
+
+  const combined = `${globals}\n${layout}`;
+  const pxFontDecls = combined.match(/font-size\s*:\s*[^;]*px\b/gi) ?? [];
+  assert.deepEqual(pxFontDecls, [], 'Found hardcoded px font-size rules: ' + pxFontDecls.slice(0, 5).join(', '));
+
+  const remFontDecls = combined.match(/font-size\s*:\s*[\d.]+rem\b/gi) ?? [];
+  assert.ok(remFontDecls.length >= 700, `Expected >= 700 rem font-size rules, got ${remFontDecls.length}`);
+});
