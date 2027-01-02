@@ -126,4 +126,54 @@ describe('useCanvasPointerHandlers', () => {
     expect(result.current.isPanningRef.current).toBe(false);
     expect(result.current.isDrawingRef.current).toBe(false);
   });
+
+  it('deduplicates sub-pixel pointer moves within the same sprite pixel [4353dfb2]', () => {
+    const canvasRef = makeCanvasRef();
+    const renderRef = makeRenderRef();
+    const frame = {
+      width: 16, height: 16, data: [], layers: [], activeLayerId: null,
+      canUndo: false, canRedo: false, undoDepth: 0, redoDepth: 0,
+    };
+    useCanvasFrameStore.setState({ frame });
+    useCanvasViewStore.setState({ zoom: 10, panX: 0, panY: 0, cursorPixelX: null, cursorPixelY: null });
+
+    let renderCount = 0;
+    const { result } = renderHook(() => {
+      renderCount++;
+      return useCanvasPointerHandlers({ canvasRef, renderRef });
+    });
+    const initialRenders = renderCount;
+
+    const move = (clientX: number, clientY: number) => ({
+      button: 0, pointerId: 1, clientX, clientY,
+    } as React.PointerEvent);
+
+    // First pointer move into a pixel updates state once
+    act(() => { result.current.handlePointerMove(move(101, 101)); });
+    const afterFirst = renderCount;
+    expect(afterFirst).toBe(initialRenders + 1);
+    const firstHovered = result.current.hoveredPixel;
+    expect(firstHovered).not.toBeNull();
+
+    // Sub-pixel moves staying inside the same zoomed sprite pixel must NOT re-render
+    act(() => {
+      result.current.handlePointerMove(move(102, 102));
+      result.current.handlePointerMove(move(103, 103));
+      result.current.handlePointerMove(move(104, 104));
+    });
+    expect(renderCount).toBe(afterFirst);
+    expect(result.current.hoveredPixel).toBe(firstHovered);
+
+    // Moving into a different sprite pixel updates state cleanly
+    act(() => { result.current.handlePointerMove(move(115, 101)); });
+    expect(renderCount).toBe(afterFirst + 1);
+    expect(result.current.hoveredPixel).not.toEqual(firstHovered);
+
+    // clearHoveredPixel clears once and is a no-op if already null
+    act(() => { result.current.clearHoveredPixel(); });
+    const afterClear = renderCount;
+    expect(result.current.hoveredPixel).toBeNull();
+    act(() => { result.current.clearHoveredPixel(); });
+    expect(renderCount).toBe(afterClear);
+  });
 });

@@ -324,4 +324,46 @@ describe('SliceManagerPanel', () => {
     const calls = (invoke as ReturnType<typeof vi.fn>).mock.calls;
     expect(calls.some((call) => call[0] === 'export_slice_regions')).toBe(false);
   });
+
+  it('allows creating a slice by numeric coordinates without pointer dragging [256d604f]', async () => {
+    seedPanel({ selectionBounds: null });
+    const { invoke } = await import('@tauri-apps/api/core');
+    render(<SliceManagerPanel />);
+
+    // Without a marquee selection, + From Sel is disabled, but + Manual works via single clicks / keyboard
+    expect(screen.getByTestId('slice-create-from-sel-btn')).toBeDisabled();
+    await act(async () => {
+      await userEvent.click(screen.getByTestId('slice-create-manual-toggle'));
+    });
+    expect(screen.getByTestId('slice-manual-form')).toBeInTheDocument();
+
+    const nameInput = screen.getByLabelText('Name');
+    const xInput = screen.getByLabelText('X');
+    const yInput = screen.getByLabelText('Y');
+    const wInput = screen.getByLabelText('W');
+    const hInput = screen.getByLabelText('H');
+
+    await act(async () => {
+      await userEvent.clear(nameInput);
+      await userEvent.type(nameInput, 'hero_idle');
+      await userEvent.clear(xInput);
+      await userEvent.type(xInput, '4');
+      await userEvent.clear(yInput);
+      await userEvent.type(yInput, '8');
+      await userEvent.clear(wInput);
+      await userEvent.type(wInput, '24');
+      await userEvent.clear(hInput);
+      await userEvent.type(hInput, '32');
+      await userEvent.click(screen.getByTestId('slice-manual-submit'));
+    });
+
+    expect(invoke).toHaveBeenCalledWith('create_slice_region', {
+      name: 'hero_idle',
+      x: 4,
+      y: 8,
+      width: 24,
+      height: 32,
+    });
+    expect(screen.queryByTestId('slice-manual-form')).toBeNull();
+  });
 });
