@@ -2,6 +2,7 @@
  * Tests for render, import/export adapter functions (MCP.3).
  */
 import { describe, it, expect, beforeEach } from 'vitest';
+import { validatePngSheetPayload, MAX_IMPORT_PNG_BASE64_LENGTH } from '../tools/renderTools.js';
 import {
   createHeadlessStore,
   storeNewDocument,
@@ -289,5 +290,48 @@ describe('view state exclusion', () => {
     expect(result).not.toHaveProperty('showGrid');
     expect(result.width).toBe(4);
     expect(result.height).toBe(4);
+  });
+});
+
+describe('validatePngSheetPayload', () => {
+  function makePngHeader(width: number, height: number): string {
+    const buf = Buffer.alloc(24);
+    // PNG signature
+    Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]).copy(buf, 0);
+    // IHDR length = 13, chunk type = 'IHDR'
+    buf.writeUInt32BE(13, 8);
+    buf.write('IHDR', 12, 'ascii');
+    buf.writeUInt32BE(width, 16);
+    buf.writeUInt32BE(height, 20);
+    return buf.toString('base64');
+  }
+
+  it('accepts valid PNG IHDR dimensions', () => {
+    const res = validatePngSheetPayload(makePngHeader(32, 16), 16, 16);
+    expect('error' in res).toBe(false);
+    if ('error' in res) return;
+    expect(res.width).toBe(32);
+    expect(res.height).toBe(16);
+  });
+
+  it('rejects empty, invalid signature, missing IHDR, and oversized payloads', () => {
+    expect('error' in validatePngSheetPayload('', 16, 16)).toBe(true);
+    expect('error' in validatePngSheetPayload('not-a-png', 16, 16)).toBe(true);
+    expect('error' in validatePngSheetPayload(Buffer.alloc(24).toString('base64'), 16, 16)).toBe(true);
+
+    const badChunk = Buffer.alloc(24);
+    Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]).copy(badChunk, 0);
+    badChunk.write('TEXT', 12, 'ascii');
+    expect('error' in validatePngSheetPayload(badChunk.toString('base64'), 16, 16)).toBe(true);
+
+    // PNG bomb: 1024x1024 sheet with 16x16 frames => 4096 frames (> 512 limit)
+    const bomb = validatePngSheetPayload(makePngHeader(1024, 1024), 16, 16);
+    expect('error' in bomb).toBe(true);
+
+    // PNG bomb: 65535x65535 IHDR
+    const huge = validatePngSheetPayload(makePngHeader(65535, 65535), 16, 16);
+    expect('error' in huge).toBe(true);
+
+    expect(MAX_IMPORT_PNG_BASE64_LENGTH).toBeGreaterThan(0);
   });
 });

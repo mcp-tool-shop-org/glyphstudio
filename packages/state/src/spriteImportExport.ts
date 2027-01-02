@@ -1,6 +1,18 @@
 import type { SpritePixelBuffer } from '@glyphstudio/domain';
 import { createBlankPixelBuffer } from '@glyphstudio/domain';
 
+/** Maximum allowed sprite sheet width or height in pixels. */
+export const MAX_SHEET_DIMENSION = 8192;
+
+/** Maximum allowed total pixels in a sprite sheet (16M px = 64 MB RGBA). */
+export const MAX_SHEET_PIXELS = 16_777_216;
+
+/** Maximum allowed frames sliced from a single sprite sheet. */
+export const MAX_SHEET_FRAMES = 512;
+
+/** Maximum allowed single frame width or height in pixels. */
+export const MAX_FRAME_DIMENSION = 4096;
+
 // ── Validation ──
 
 export interface SheetValidationResult {
@@ -49,6 +61,15 @@ export function validateSheetDimensions(
   if (!Number.isInteger(sheetWidth) || !Number.isInteger(sheetHeight)) {
     return fail('Sheet dimensions must be integers');
   }
+  if (frameWidth > MAX_FRAME_DIMENSION || frameHeight > MAX_FRAME_DIMENSION) {
+    return fail(`Frame dimensions ${frameWidth}x${frameHeight} exceed maximum allowed (${MAX_FRAME_DIMENSION}x${MAX_FRAME_DIMENSION})`);
+  }
+  if (sheetWidth > MAX_SHEET_DIMENSION || sheetHeight > MAX_SHEET_DIMENSION) {
+    return fail(`Sheet dimensions ${sheetWidth}x${sheetHeight} exceed maximum allowed (${MAX_SHEET_DIMENSION}x${MAX_SHEET_DIMENSION})`);
+  }
+  if (sheetWidth * sheetHeight > MAX_SHEET_PIXELS) {
+    return fail(`Sheet pixel count ${sheetWidth * sheetHeight} exceeds maximum allowed (${MAX_SHEET_PIXELS})`);
+  }
   if (sheetWidth % frameWidth !== 0) {
     return fail(`Sheet width ${sheetWidth} is not divisible by frame width ${frameWidth}`);
   }
@@ -58,7 +79,11 @@ export function validateSheetDimensions(
 
   const cols = sheetWidth / frameWidth;
   const rows = sheetHeight / frameHeight;
-  return { valid: true, cols, rows, frameCount: cols * rows };
+  const frameCount = cols * rows;
+  if (frameCount > MAX_SHEET_FRAMES) {
+    return fail(`Sheet frame count ${frameCount} exceeds maximum allowed (${MAX_SHEET_FRAMES})`);
+  }
+  return { valid: true, cols, rows, frameCount };
 }
 
 // ── Slicing ──

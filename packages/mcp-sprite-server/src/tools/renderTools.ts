@@ -9,6 +9,7 @@
 import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { z } from 'zod';
 import { encode } from 'fast-png';
+import { validateSheetDimensions } from '@glyphstudio/state';
 import type { SessionManager } from '../session/sessionManager.js';
 import { success, fail, ErrorCode } from '../schemas/result.js';
 import { sessionId, frameIndexOptional } from '../schemas/toolSchemas.js';
@@ -21,6 +22,55 @@ import {
   storeExportGif,
   storeGetDocumentSummary,
 } from '../adapters/storeAdapter.js';
+
+/** Maximum allowed base64 payload size for PNG sprite sheet imports (~12 MB raw PNG). */
+export const MAX_IMPORT_PNG_BASE64_LENGTH = 16 * 1024 * 1024;
+
+const PNG_SIGNATURE = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a] as const;
+
+/**
+ * Validate a base64-encoded PNG sprite sheet payload and its IHDR dimensions
+ * BEFORE decompressing pixel data to prevent PNG decompression bombs.
+ */
+export function validatePngSheetPayload(
+  pngBase64: string,
+  frameWidth: number,
+  frameHeight: number,
+): { buffer: Buffer; width: number; height: number } | { error: string } {
+  if (!pngBase64 || pngBase64.length > MAX_IMPORT_PNG_BASE64_LENGTH) {
+    return {
+      error: `PNG payload size exceeds maximum allowed (${MAX_IMPORT_PNG_BASE64_LENGTH} base64 chars)`,
+    };
+  }
+
+  const buffer = Buffer.from(pngBase64, 'base64');
+  if (buffer.length < 24) {
+    return { error: 'Failed to decode PNG: invalid header' };
+  }
+  for (let i = 0; i < PNG_SIGNATURE.length; i++) {
+    if (buffer[i] !== PNG_SIGNATURE[i]) {
+      return { error: 'Failed to decode PNG: invalid signature' };
+    }
+  }
+  // IHDR chunk must immediately follow the 8-byte PNG signature
+  if (
+    buffer[12] !== 0x49 ||
+    buffer[13] !== 0x48 ||
+    buffer[14] !== 0x44 ||
+    buffer[15] !== 0x52
+  ) {
+    return { error: 'Failed to decode PNG: missing IHDR chunk' };
+  }
+
+  const width = buffer.readUInt32BE(16);
+  const height = buffer.readUInt32BE(20);
+  const validation = validateSheetDimensions(width, height, frameWidth, frameHeight);
+  if (!validation.valid) {
+    return { error: validation.error! };
+  }
+
+  return { buffer, width, height };
+}
 
 /** Encode raw RGBA buffer to PNG bytes and return as base64 data URI. */
 function rgbaToPngBase64(rgba: Uint8ClampedArray, width: number, height: number): string {
@@ -130,13 +180,17 @@ export function registerRenderTools(server: McpServer, sessions: SessionManager)
       const req = requireSession(sessions, sessionId);
       if ('error' in req) return jsonResult(req.error);
 
+      const payloadCheck = validatePngSheetPayload(pngBase64, frameWidth, frameHeight);
+      if ('error' in payloadCheck) {
+        return jsonResult(fail(ErrorCode.INVALID_INPUT, payloadCheck.error));
+      }
+
       let sheetWidth: number;
       let sheetHeight: number;
       let sheetData: Uint8ClampedArray;
       try {
         const { decode } = await import('fast-png');
-        const buffer = Buffer.from(pngBase64, 'base64');
-        const decoded = decode(buffer);
+        const decoded = decode(payloadCheck.buffer);
         sheetWidth = decoded.width;
         sheetHeight = decoded.height;
         sheetData = new Uint8ClampedArray(decoded.data.buffer, decoded.data.byteOffset, decoded.data.byteLength);

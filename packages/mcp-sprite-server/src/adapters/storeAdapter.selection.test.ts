@@ -134,4 +134,14 @@ describe('Selection operations', () => {
     // Selection is editor state — doesn't persist in document frames
     expect(store.getState().document!.frames[0]).toBeDefined();
   });
+
+  it('rejects oversized or invalid selection dimensions', () => {
+    const errHuge = storeSetSelection(store, { x: 0, y: 0, width: 10_000, height: 10_000 });
+    expect(errHuge).toContain('exceed canvas bounds');
+
+    const errZero = storeSetSelection(store, { x: 0, y: 0, width: 0, height: 2 });
+    expect(errZero).toContain('valid integers');
+
+    expect(storeGetSelection(store)).toBeNull();
+  });
 });

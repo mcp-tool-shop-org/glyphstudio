@@ -7,6 +7,7 @@ import {
   setPixel,
   colorsEqual,
   drawBrushDab,
+  clipLineToBounds,
   bresenhamLine,
   floodFill,
   clonePixelBuffer,
@@ -18,6 +19,8 @@ import {
   flipBufferVertical,
   flattenLayers,
   TRANSPARENT,
+  MAX_RASTER_DIMENSION,
+  MAX_LINE_STEPS,
 } from './spriteRaster';
 import type { Rgba } from './spriteRaster';
 
@@ -547,6 +550,44 @@ describe('spriteRaster', () => {
       const result = flattenLayers(layers, { l1: bottom, l2: top }, 4, 4);
       expect(samplePixel(result, 0, 0)).toEqual(RED);
       expect(samplePixel(result, 1, 1)).toEqual(GREEN);
+    });
+  });
+
+  // ── Bounds & line-clipping guards ──
+
+  describe('clipLineToBounds', () => {
+    it('clips extreme off-canvas coordinates to buffer bounds in O(1)', () => {
+      expect(clipLineToBounds(-1_000_000_000, 3, 1_000_000_000, 3, 16, 16)).toEqual([0, 3, 15, 3]);
+      expect(clipLineToBounds(-10, -10, 20, 20, 8, 8)).toEqual([0, 0, 7, 7]);
+      expect(clipLineToBounds(2, 2, 2, 2, 8, 8)).toEqual([2, 2, 2, 2]);
+    });
+
+    it('returns null when segment is completely outside or inputs are invalid', () => {
+      expect(clipLineToBounds(-10, -10, -1, -1, 8, 8)).toBeNull();
+      expect(clipLineToBounds(-5, 2, -5, 2, 8, 8)).toBeNull();
+      expect(clipLineToBounds(0, 0, 4, 4, 0, 8)).toBeNull();
+      expect(clipLineToBounds(Number.NaN, 0, 4, 4, 8, 8)).toBeNull();
+    });
+  });
+
+  describe('bresenhamLine bounds', () => {
+    it('returns empty array for non-finite coordinates', () => {
+      expect(bresenhamLine(Number.POSITIVE_INFINITY, 0, 5, 5)).toEqual([]);
+    });
+
+    it('throws RangeError when line span exceeds MAX_LINE_STEPS', () => {
+      expect(() => bresenhamLine(0, 0, MAX_LINE_STEPS + 1, 0)).toThrow(RangeError);
+    });
+  });
+
+  describe('extractSelection bounds', () => {
+    it('throws RangeError for non-positive, non-integer, or oversized selection rects', () => {
+      const buf = createBlankPixelBuffer(4, 4);
+      expect(() => extractSelection(buf, { x: 0, y: 0, width: 0, height: 4 })).toThrow(RangeError);
+      expect(() => extractSelection(buf, { x: 0, y: 0, width: 1.5, height: 2 })).toThrow(RangeError);
+      expect(() =>
+        extractSelection(buf, { x: 0, y: 0, width: MAX_RASTER_DIMENSION + 1, height: 1 }),
+      ).toThrow(RangeError);
     });
   });
 });

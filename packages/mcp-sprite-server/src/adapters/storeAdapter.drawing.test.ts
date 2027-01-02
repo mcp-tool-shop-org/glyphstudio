@@ -183,4 +183,22 @@ describe('Drawing operations', () => {
       expect((sample as any).rgba).toEqual([0, 0, 0, 0]);
     });
   });
+
+  describe('storeDrawLine clipping bounds', () => {
+    it('clips extreme line coordinates to canvas bounds without stalling', () => {
+      const result = storeDrawLine(store, -1_000_000_000, 2, 1_000_000_000, 2, [255, 0, 0, 255]);
+      expect('error' in result).toBe(false);
+      if ('error' in result) return;
+      expect(result.bounds.pixelCount).toBe(8);
+      expect((storeSamplePixel(store, 0, 2) as any).rgba).toEqual([255, 0, 0, 255]);
+      expect((storeSamplePixel(store, 7, 2) as any).rgba).toEqual([255, 0, 0, 255]);
+    });
+
+    it('returns zero pixels for completely off-canvas lines', () => {
+      const result = storeDrawLine(store, -100, -100, -50, -50, [255, 0, 0, 255]);
+      expect('error' in result).toBe(false);
+      if ('error' in result) return;
+      expect(result.bounds.pixelCount).toBe(0);
+    });
+  });
 });

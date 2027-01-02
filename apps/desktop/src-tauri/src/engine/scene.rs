@@ -670,7 +670,9 @@ fn composite_serialized_frame(
     width: u32,
     height: u32,
 ) -> Vec<u8> {
-    let pixel_count = (width * height * 4) as usize;
+    let Ok(pixel_count) = crate::engine::pixel_buffer::validate_canvas_dimensions(width, height) else {
+        return Vec::new();
+    };
     let mut result = vec![0u8; pixel_count];
 
     for layer in layers {
@@ -739,6 +741,7 @@ pub fn load_source_asset_frames(
     let data = std::fs::read_to_string(source_path).map_err(|e| e.to_string())?;
     let doc: crate::persistence::project_io::ProjectDocument =
         serde_json::from_str(&data).map_err(|e| e.to_string())?;
+    doc.validate()?;
 
     let w = doc.canvas_width;
     let h = doc.canvas_height;
@@ -939,9 +942,16 @@ pub fn composite_scene_frame(
 ) -> (Vec<u8>, u32, u32, Vec<String>) {
     let cw = doc.canvas_width;
     let ch = doc.canvas_height;
-    let pixel_count = (cw * ch * 4) as usize;
+    let pixel_count = match crate::engine::pixel_buffer::validate_canvas_dimensions(cw, ch) {
+        Ok(len) => len,
+        Err(err) => return (Vec::new(), 0, 0, vec![err]),
+    };
     let mut canvas = vec![0u8; pixel_count];
     let mut warnings = Vec::new();
+    let mut source_cache: std::collections::HashMap<
+        String,
+        Result<crate::persistence::project_io::ProjectDocument, String>,
+    > = std::collections::HashMap::new();
 
     let resolved_cam = resolve_scene_camera_at_tick(doc, tick);
     let cam_x = resolved_cam.x;
@@ -958,7 +968,7 @@ pub fn composite_scene_frame(
         }
 
         // Resolve the frame RGBA data for this instance at the given tick
-        let frame_data = resolve_instance_frame_data(inst, tick, scene_fps);
+        let frame_data = resolve_instance_frame_data(inst, tick, scene_fps, &mut source_cache);
         let (rgba, fw, fh) = match frame_data {
             Ok(data) => data,
             Err(reason) => {
@@ -966,6 +976,17 @@ pub fn composite_scene_frame(
                 continue;
             }
         };
+        let expected_src_len = match crate::engine::pixel_buffer::validate_canvas_dimensions(fw, fh) {
+            Ok(len) => len,
+            Err(reason) => {
+                warnings.push(format!("{}: {}", inst.name, reason));
+                continue;
+            }
+        };
+        if rgba.len() < expected_src_len {
+            warnings.push(format!("{}: source RGBA buffer shorter than expected", inst.name));
+            continue;
+        }
 
         // Camera-aware instance position with parallax:
         // output_x = (inst.x - cam_x * parallax) * zoom
@@ -1022,22 +1043,37 @@ pub fn composite_scene_frame(
 }
 
 /// Resolve the RGBA frame data for an instance at a given tick.
+/// Deduplicates disk reads and JSON parsing of shared source `.pxs` files via `source_cache`.
 /// Returns (rgba_bytes, width, height) or an error reason string.
 fn resolve_instance_frame_data(
     inst: &SceneAssetInstance,
     tick: u32,
     _scene_fps: u32,
+    source_cache: &mut std::collections::HashMap<
+        String,
+        Result<crate::persistence::project_io::ProjectDocument, String>,
+    >,
 ) -> Result<(Vec<u8>, u32, u32), String> {
     use std::path::Path;
 
-    if !Path::new(&inst.source_path).exists() {
-        return Err("source file missing".into());
-    }
+    let cached = source_cache
+        .entry(inst.source_path.clone())
+        .or_insert_with(|| {
+            if !Path::new(&inst.source_path).exists() {
+                return Err("source file missing".into());
+            }
+            let data = std::fs::read_to_string(&inst.source_path)
+                .map_err(|e| format!("read error: {}", e))?;
+            let doc: crate::persistence::project_io::ProjectDocument =
+                serde_json::from_str(&data).map_err(|e| format!("parse error: {}", e))?;
+            doc.validate()?;
+            Ok(doc)
+        });
 
-    let data = std::fs::read_to_string(&inst.source_path)
-        .map_err(|e| format!("read error: {}", e))?;
-    let doc: crate::persistence::project_io::ProjectDocument =
-        serde_json::from_str(&data).map_err(|e| format!("parse error: {}", e))?;
+    let doc = match cached {
+        Ok(d) => d,
+        Err(e) => return Err(e.clone()),
+    };
 
     let w = doc.canvas_width;
     let h = doc.canvas_height;
@@ -1295,5 +1331,66 @@ mod tests {
         assert!((lerp_f64(0.0, 100.0, 0.5) - 50.0).abs() < 1e-10);
         assert!((lerp_f64(0.0, 100.0, 0.0) - 0.0).abs() < 1e-10);
         assert!((lerp_f64(0.0, 100.0, 1.0) - 100.0).abs() < 1e-10);
+    }
+
+    #[test]
+    fn composite_scene_frame_rejects_invalid_canvas_dimensions() {
+        let mut doc = make_doc(vec![]);
+        doc.canvas_width = 0;
+        let (rgba, w, h, warnings) = composite_scene_frame(&doc, 0, 12);
+        assert!(rgba.is_empty());
+        assert_eq!((w, h), (0, 0));
+        assert!(!warnings.is_empty());
+
+        doc.canvas_width = crate::engine::pixel_buffer::MAX_CANVAS_DIMENSION + 1;
+        let (rgba2, w2, h2, warnings2) = composite_scene_frame(&doc, 0, 12);
+        assert!(rgba2.is_empty());
+        assert_eq!((w2, h2), (0, 0));
+        assert!(!warnings2.is_empty());
+    }
+
+    #[test]
+    fn composite_scene_frame_deduplicates_shared_source_projects() {
+        use crate::engine::canvas_state::CanvasState;
+        use crate::persistence::project_io::{save_to_file, ProjectDocument};
+        use crate::types::domain::ColorMode;
+
+        let dir = std::env::temp_dir().join(format!("gs_scene_cache_{}", uuid::Uuid::new_v4()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let src_path = dir.join("shared.pxs");
+
+        let mut cs = CanvasState::new(4, 4);
+        cs.begin_stroke("pencil".into(), [255, 0, 0, 255]).unwrap();
+        cs.stroke_points(&[(0, 0)]).unwrap();
+        cs.end_stroke().unwrap();
+        let proj = ProjectDocument::from_canvas_state(
+            &cs,
+            "shared-asset",
+            "Shared",
+            ColorMode::Rgb,
+            "2026-01-01T00:00:00Z",
+        );
+        save_to_file(&proj, &src_path).unwrap();
+
+        let src_str = src_path.to_string_lossy().to_string();
+        let mut doc = SceneDocument::new("Shared Scene".into(), 16, 16);
+        let mut inst1 = SceneAssetInstance::new(src_str.clone(), "First".into(), 0);
+        inst1.x = 0;
+        inst1.y = 0;
+        let mut inst2 = SceneAssetInstance::new(src_str, "Second".into(), 1);
+        inst2.x = 8;
+        inst2.y = 0;
+        doc.instances.push(inst1);
+        doc.instances.push(inst2);
+
+        let (rgba, w, h, warnings) = composite_scene_frame(&doc, 0, 12);
+        assert!(warnings.is_empty());
+        assert_eq!((w, h), (16, 16));
+        // Pixel (0, 0) from inst1 is red
+        assert_eq!(&rgba[0..4], &[255, 0, 0, 255]);
+        // Pixel (8, 0) from inst2 is red
+        assert_eq!(&rgba[8 * 4..8 * 4 + 4], &[255, 0, 0, 255]);
+
+        std::fs::remove_dir_all(&dir).ok();
     }
 }

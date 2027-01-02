@@ -277,4 +277,16 @@ describe('spriteImportExport', () => {
       expect(isImportExportError(createBlankPixelBuffer(2, 2))).toBe(false);
     });
   });
+
+  describe('dimension and frame upper bounds', () => {
+    it('rejects oversized frame dimensions, sheet dimensions, pixel counts, and frame counts', () => {
+      expect(validateSheetDimensions(8192, 16, 4097, 16).valid).toBe(false);
+      expect(validateSheetDimensions(8193, 16, 16, 16).valid).toBe(false);
+      expect(validateSheetDimensions(8192, 4096, 16, 16).valid).toBe(false);
+      // 16x16 frames in a 1024x1024 sheet = 4096 frames (> MAX_SHEET_FRAMES 512)
+      const tooManyFrames = validateSheetDimensions(1024, 1024, 16, 16);
+      expect(tooManyFrames.valid).toBe(false);
+      expect(tooManyFrames.error).toContain('frame count');
+    });
+  });
 });

@@ -43,6 +43,11 @@ pub fn load_scene(path: &str) -> Result<SceneDocument, AppError> {
     let file: SceneFile = serde_json::from_str(&data).map_err(|e| {
         AppError::InvalidProjectFormat(format!("Invalid scene file: {}", e))
     })?;
+    crate::engine::pixel_buffer::validate_canvas_dimensions(
+        file.document.canvas_width,
+        file.document.canvas_height,
+    )
+    .map_err(AppError::InvalidProjectFormat)?;
     Ok(file.document)
 }
 
@@ -676,5 +681,23 @@ mod tests {
         let file: SceneFile = serde_json::from_str(json).unwrap();
         assert!(file.document.provenance.is_empty());
         assert!(file.document.provenance_drilldown.is_empty());
+    }
+
+    #[test]
+    fn load_scene_rejects_unbounded_canvas_dimensions() {
+        let dir = std::env::temp_dir().join(format!("gs_scene_val_{}", uuid::Uuid::new_v4()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let path = dir.join("bad.pscn");
+        let path_str = path.to_str().unwrap();
+
+        let bad_doc = SceneDocument::new("Oversized".into(), 99_999, 16);
+        save_scene(&bad_doc, path_str).unwrap();
+        assert!(load_scene(path_str).is_err());
+
+        let zero_doc = SceneDocument::new("Zero".into(), 0, 16);
+        save_scene(&zero_doc, path_str).unwrap();
+        assert!(load_scene(path_str).is_err());
+
+        std::fs::remove_dir_all(&dir).ok();
     }
 }

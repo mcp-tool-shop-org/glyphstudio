@@ -35,6 +35,7 @@ import {
   flattenLayers,
   setPixel,
   samplePixel,
+  clipLineToBounds,
   bresenhamLine,
   floodFill,
   extractSelection,
@@ -786,10 +787,15 @@ export function storeDrawLine(store: HeadlessStore, x0: number, y0: number, x1: 
   const resolved = resolveActiveBuffer(store, layerId);
   if ('error' in resolved) return resolved;
 
+  const clipped = clipLineToBounds(x0, y0, x1, y1, resolved.buf.width, resolved.buf.height);
+  if (!clipped) {
+    return { bounds: { minX: 0, minY: 0, maxX: 0, maxY: 0, pixelCount: 0 } };
+  }
+
   return withHistory(store, 'draw-line', () => {
     const { buf, id, doc } = resolveActiveBuffer(store, layerId) as { buf: SpritePixelBuffer; id: string; doc: SpriteDocument };
     const updated = clonePixelBuffer(buf);
-    const points = bresenhamLine(x0, y0, x1, y1);
+    const points = bresenhamLine(clipped[0], clipped[1], clipped[2], clipped[3]);
 
     let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
     let count = 0;
@@ -871,6 +877,20 @@ export function storeSetSelection(store: HeadlessStore, rect: SpriteSelectionRec
 
   const buf = state.pixelBuffers[state.activeLayerId];
   if (!buf) return 'No active layer buffer';
+
+  if (
+    !Number.isInteger(rect.x) ||
+    !Number.isInteger(rect.y) ||
+    !Number.isInteger(rect.width) ||
+    !Number.isInteger(rect.height) ||
+    rect.width < 1 ||
+    rect.height < 1
+  ) {
+    return 'Selection coordinates and dimensions must be valid integers';
+  }
+  if (rect.width > buf.width || rect.height > buf.height) {
+    return `Selection dimensions (${rect.width}x${rect.height}) exceed canvas bounds (${buf.width}x${buf.height})`;
+  }
 
   const extracted = extractSelection(buf, rect);
   store.setState({ selectionRect: rect, selectionBuffer: extracted });

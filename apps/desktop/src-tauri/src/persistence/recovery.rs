@@ -1,7 +1,35 @@
-use serde::Serialize;
+use std::path::Path;
+use serde::{Deserialize, Serialize};
 
 use crate::persistence::autosave;
-use crate::persistence::project_io;
+
+const MAX_SUPPORTED_SCHEMA_VERSION: u32 = 2;
+
+/// Lightweight metadata-only view of a recovery file so startup detection
+/// avoids deserializing full pixel arrays for every frame and layer.
+#[derive(Debug, Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct RecoveryMetadata {
+    schema_version: u32,
+    project_id: String,
+    name: String,
+    updated_at: String,
+}
+
+fn read_recovery_metadata(path: &Path) -> Result<RecoveryMetadata, String> {
+    let file = std::fs::File::open(path).map_err(|e| format!("Failed to open file: {}", e))?;
+    let reader = std::io::BufReader::new(file);
+    let meta: RecoveryMetadata = serde_json::from_reader(reader)
+        .map_err(|e| format!("Invalid recovery metadata: {}", e))?;
+    super::names::validate(&meta.project_id)?;
+    if meta.schema_version > MAX_SUPPORTED_SCHEMA_VERSION {
+        return Err(format!(
+            "Recovery file version {} is newer than supported version {}",
+            meta.schema_version, MAX_SUPPORTED_SCHEMA_VERSION
+        ));
+    }
+    Ok(meta)
+}
 
 /// A recoverable project found on disk.
 #[derive(Debug, Clone, Serialize)]
@@ -28,13 +56,13 @@ pub fn detect_recoverable_projects() -> Vec<RecoverableProject> {
             if !entry.file_type().is_ok_and(|t| t.is_file()) || path.extension().and_then(|e| e.to_str()) != Some("recovery") {
                 continue;
             }
-            if let Ok(doc) = project_io::load_from_file(&path) {
-                if autosave::recovery_path(&doc.project_id).ok().as_ref() != Some(&path) { continue; }
+            if let Ok(meta) = read_recovery_metadata(&path) {
+                if autosave::recovery_path(&meta.project_id).ok().as_ref() != Some(&path) { continue; }
                 results.push(RecoverableProject {
-                    project_id: doc.project_id,
-                    name: doc.name,
+                    project_id: meta.project_id,
+                    name: meta.name,
                     recovery_path: path.to_string_lossy().to_string(),
-                    updated_at: doc.updated_at,
+                    updated_at: meta.updated_at,
                 });
             }
         }

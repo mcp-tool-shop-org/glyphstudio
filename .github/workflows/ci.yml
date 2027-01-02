@@ -33,6 +33,7 @@ permissions: {}
 jobs:
   submission:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       contents: read
     steps:
@@ -63,6 +64,7 @@ jobs:
 
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: read
     env:
@@ -137,6 +139,7 @@ jobs:
     # Codecov-reporting packages above. No coverage/junit reporting here —
     # just a required pass before merge.
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: read
     steps:
