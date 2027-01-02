@@ -107,6 +107,58 @@ fn deserialize_layers(
 }
 
 impl ProjectDocument {
+    /// Validate canvas dimensions, frame/layer counts, and per-layer RGBA buffer lengths.
+    pub fn validate(&self) -> Result<(), String> {
+        let expected_len = crate::engine::pixel_buffer::validate_canvas_dimensions(
+            self.canvas_width,
+            self.canvas_height,
+        )?;
+        if self.frames.len() > crate::engine::pixel_buffer::MAX_PROJECT_FRAMES {
+            return Err(format!(
+                "Project frame count {} exceeds maximum allowed ({})",
+                self.frames.len(),
+                crate::engine::pixel_buffer::MAX_PROJECT_FRAMES
+            ));
+        }
+        if !self.frames.is_empty() {
+            for (fi, frame) in self.frames.iter().enumerate() {
+                if frame.layers.len() > crate::engine::pixel_buffer::MAX_LAYERS_PER_FRAME {
+                    return Err(format!(
+                        "Frame {} layer count {} exceeds maximum allowed ({})",
+                        fi,
+                        frame.layers.len(),
+                        crate::engine::pixel_buffer::MAX_LAYERS_PER_FRAME
+                    ));
+                }
+                for layer in &frame.layers {
+                    if layer.pixel_data.len() != expected_len {
+                        return Err(format!(
+                            "Frame {} layer '{}' pixel data length {} does not match {}x{} RGBA (expected {})",
+                            fi, layer.id, layer.pixel_data.len(), self.canvas_width, self.canvas_height, expected_len
+                        ));
+                    }
+                }
+            }
+        } else {
+            if self.layers.len() > crate::engine::pixel_buffer::MAX_LAYERS_PER_FRAME {
+                return Err(format!(
+                    "Project layer count {} exceeds maximum allowed ({})",
+                    self.layers.len(),
+                    crate::engine::pixel_buffer::MAX_LAYERS_PER_FRAME
+                ));
+            }
+            for layer in &self.layers {
+                if layer.pixel_data.len() != expected_len {
+                    return Err(format!(
+                        "Layer '{}' pixel data length {} does not match {}x{} RGBA (expected {})",
+                        layer.id, layer.pixel_data.len(), self.canvas_width, self.canvas_height, expected_len
+                    ));
+                }
+            }
+        }
+        Ok(())
+    }
+
     /// Build a document from live canvas state for serialization.
     pub fn from_canvas_state(
         canvas: &CanvasState,
@@ -237,6 +289,7 @@ pub fn load_from_file(path: &Path) -> Result<ProjectDocument, String> {
             doc.schema_version, SCHEMA_VERSION
         ));
     }
+    doc.validate()?;
 
     Ok(doc)
 }
@@ -550,5 +603,53 @@ mod tests {
         let json = serde_json::to_string(&doc).unwrap();
         // Empty slice_regions should be omitted from JSON (skip_serializing_if)
         assert!(!json.contains("sliceRegions"));
+    }
+
+    #[test]
+    fn validate_rejects_unbounded_dimensions_and_mismatched_pixel_data() {
+        let cs = CanvasState::new(4, 4);
+        let mut doc = ProjectDocument::from_canvas_state(
+            &cs,
+            "val-proj",
+            "Validate",
+            ColorMode::Rgb,
+            "2026-01-01T00:00:00Z",
+        );
+        assert!(doc.validate().is_ok());
+
+        // Zero dimension
+        doc.canvas_width = 0;
+        assert!(doc.validate().is_err());
+        doc.canvas_width = 4;
+
+        // Oversized dimension
+        doc.canvas_height = crate::engine::pixel_buffer::MAX_CANVAS_DIMENSION + 1;
+        assert!(doc.validate().is_err());
+        doc.canvas_height = 4;
+
+        // Mismatched V2 layer pixel_data length
+        doc.frames[0].layers[0].pixel_data = vec![0u8; 4];
+        assert!(doc.validate().is_err());
+
+        // Mismatched V1 layer pixel_data length
+        let mut v1_doc = doc.clone();
+        v1_doc.frames.clear();
+        v1_doc.layers.push(SerializedLayer {
+            id: "l1".into(),
+            name: "L1".into(),
+            visible: true,
+            locked: false,
+            opacity: 1.0,
+            pixel_data: vec![0u8; 8],
+        });
+        assert!(v1_doc.validate().is_err());
+
+        // load_from_file enforces validate()
+        let dir = std::env::temp_dir().join(format!("gs_proj_val_{}", uuid::Uuid::new_v4()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let path = dir.join("bad.pxs");
+        save_to_file(&doc, &path).unwrap();
+        assert!(load_from_file(&path).is_err());
+        std::fs::remove_dir_all(&dir).ok();
     }
 }

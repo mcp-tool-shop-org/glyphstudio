@@ -1,5 +1,42 @@
 use serde::{Deserialize, Serialize};
 
+/// Maximum allowed canvas width or height in pixels.
+pub const MAX_CANVAS_DIMENSION: u32 = 4096;
+
+/// Maximum allowed total pixels per canvas (16M px = 64 MB RGBA).
+pub const MAX_CANVAS_PIXELS: usize = (MAX_CANVAS_DIMENSION as usize) * (MAX_CANVAS_DIMENSION as usize);
+
+/// Maximum allowed frames in a single project document.
+pub const MAX_PROJECT_FRAMES: usize = 1024;
+
+/// Maximum allowed layers per frame in a project document.
+pub const MAX_LAYERS_PER_FRAME: usize = 256;
+
+/// Validate canvas dimensions and return the expected RGBA byte length.
+pub fn validate_canvas_dimensions(width: u32, height: u32) -> Result<usize, String> {
+    if width == 0 || height == 0 {
+        return Err(format!("Canvas dimensions must be positive (got {}x{})", width, height));
+    }
+    if width > MAX_CANVAS_DIMENSION || height > MAX_CANVAS_DIMENSION {
+        return Err(format!(
+            "Canvas dimensions {}x{} exceed maximum allowed ({}x{})",
+            width, height, MAX_CANVAS_DIMENSION, MAX_CANVAS_DIMENSION
+        ));
+    }
+    let pixels = (width as usize)
+        .checked_mul(height as usize)
+        .ok_or_else(|| format!("Canvas pixel count overflow for {}x{}", width, height))?;
+    if pixels > MAX_CANVAS_PIXELS {
+        return Err(format!(
+            "Canvas pixel count {} exceeds maximum allowed ({})",
+            pixels, MAX_CANVAS_PIXELS
+        ));
+    }
+    pixels
+        .checked_mul(4)
+        .ok_or_else(|| format!("Canvas byte length overflow for {}x{}", width, height))
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Color {
     pub r: u8,
@@ -72,8 +109,31 @@ impl PixelBuffer {
         &self.data
     }
 
+    /// Create from raw RGBA bytes with strict dimension and length validation.
+    pub fn try_from_bytes(width: u32, height: u32, data: Vec<u8>) -> Result<Self, String> {
+        let expected = validate_canvas_dimensions(width, height)?;
+        if data.len() != expected {
+            return Err(format!(
+                "Pixel buffer length {} does not match {}x{} RGBA (expected {})",
+                data.len(),
+                width,
+                height,
+                expected
+            ));
+        }
+        Ok(Self { width, height, data })
+    }
+
     /// Create from raw RGBA bytes (for deserialization).
-    pub fn from_bytes(width: u32, height: u32, data: Vec<u8>) -> Self {
+    /// Normalizes buffer length to match dimensions so pixel indexing cannot panic.
+    pub fn from_bytes(width: u32, height: u32, mut data: Vec<u8>) -> Self {
+        let expected = (width as usize)
+            .checked_mul(height as usize)
+            .and_then(|n| n.checked_mul(4))
+            .unwrap_or(0);
+        if data.len() != expected {
+            data.resize(expected, 0);
+        }
         Self { width, height, data }
     }
 
@@ -398,5 +458,40 @@ mod tests {
         // Expected byte offset: (1 * 3 + 2) * 4 = 20
         assert_eq!(bytes[20], 99);
         assert_eq!(bytes[23], 255);
+    }
+
+    // ── Dimension & buffer bounds validation ──────────────────────
+
+    #[test]
+    fn validate_canvas_dimensions_accepts_valid_and_rejects_invalid() {
+        assert_eq!(validate_canvas_dimensions(16, 16), Ok(16 * 16 * 4));
+        assert_eq!(
+            validate_canvas_dimensions(MAX_CANVAS_DIMENSION, MAX_CANVAS_DIMENSION),
+            Ok(MAX_CANVAS_PIXELS * 4)
+        );
+        assert!(validate_canvas_dimensions(0, 16).is_err());
+        assert!(validate_canvas_dimensions(16, 0).is_err());
+        assert!(validate_canvas_dimensions(MAX_CANVAS_DIMENSION + 1, 16).is_err());
+        assert!(validate_canvas_dimensions(16, MAX_CANVAS_DIMENSION + 1).is_err());
+        assert!(validate_canvas_dimensions(u32::MAX, u32::MAX).is_err());
+    }
+
+    #[test]
+    fn try_from_bytes_rejects_mismatched_length_and_invalid_dims() {
+        let valid = PixelBuffer::try_from_bytes(2, 2, vec![0u8; 16]);
+        assert!(valid.is_ok());
+
+        let short = PixelBuffer::try_from_bytes(2, 2, vec![0u8; 4]);
+        assert!(short.is_err());
+
+        let oversized = PixelBuffer::try_from_bytes(MAX_CANVAS_DIMENSION + 1, 1, vec![]);
+        assert!(oversized.is_err());
+    }
+
+    #[test]
+    fn from_bytes_normalizes_short_buffer_without_panic() {
+        let buf = PixelBuffer::from_bytes(4, 4, vec![1, 2, 3]);
+        assert_eq!(buf.as_bytes().len(), 4 * 4 * 4);
+        assert_eq!(buf.get_pixel(3, 3).a, 0);
     }
 }

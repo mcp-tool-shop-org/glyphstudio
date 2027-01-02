@@ -13,6 +13,8 @@ import {
   decodePixelData,
   GLYPH_FORMAT,
   GLYPH_SCHEMA_VERSION,
+  MAX_SPRITE_DIMENSION,
+  MAX_SPRITE_FRAMES,
 } from './spritePersistence';
 import { setPixel, samplePixel } from './spriteRaster';
 import type { Rgba } from './spriteRaster';
@@ -324,6 +326,46 @@ describe('spritePersistence', () => {
       expect(result.document.variants![0].name).toBe('Walk Left');
       expect(result.document.activeVariantId).toBe('var1');
       expect(samplePixel(result.pixelBuffers[variantLayerId], 2, 2)).toEqual(RED);
+    });
+
+    it('rejects oversized or invalid document dimensions, frame counts, and pixel buffers', () => {
+      const { doc, pixelBuffers, layerId } = makeTestDocWithBuffers();
+      const base = JSON.parse(serializeSpriteFile(doc, pixelBuffers));
+
+      // Non-positive dimensions
+      const zeroDims = structuredClone(base);
+      zeroDims.document.width = 0;
+      expect('error' in deserializeSpriteFile(JSON.stringify(zeroDims))).toBe(true);
+
+      // Oversized document dimensions
+      const hugeDims = structuredClone(base);
+      hugeDims.document.width = MAX_SPRITE_DIMENSION + 1;
+      expect('error' in deserializeSpriteFile(JSON.stringify(hugeDims))).toBe(true);
+
+      // Excessive frame count
+      const tooManyFrames = structuredClone(base);
+      tooManyFrames.document.frames = Array.from({ length: MAX_SPRITE_FRAMES + 1 }, (_, i) => ({
+        id: `f${i}`,
+        index: i,
+        durationMs: 100,
+        layers: [],
+      }));
+      expect('error' in deserializeSpriteFile(JSON.stringify(tooManyFrames))).toBe(true);
+
+      // Null pixel buffer entry
+      const nullBuf = structuredClone(base);
+      nullBuf.pixelBuffers[layerId] = null;
+      expect('error' in deserializeSpriteFile(JSON.stringify(nullBuf))).toBe(true);
+
+      // Oversized pixel buffer dimensions
+      const hugeBuf = structuredClone(base);
+      hugeBuf.pixelBuffers[layerId] = { width: MAX_SPRITE_DIMENSION + 1, height: 1, data: '' };
+      expect('error' in deserializeSpriteFile(JSON.stringify(hugeBuf))).toBe(true);
+
+      // Oversized base64 string for small buffer (rejected before decode)
+      const hugeBase64 = structuredClone(base);
+      hugeBase64.pixelBuffers[layerId] = { width: 1, height: 1, data: 'A'.repeat(200) };
+      expect('error' in deserializeSpriteFile(JSON.stringify(hugeBase64))).toBe(true);
     });
   });
 });

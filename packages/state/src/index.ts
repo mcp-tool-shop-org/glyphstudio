@@ -350,6 +350,7 @@ export {
   setPixel,
   colorsEqual,
   drawBrushDab,
+  clipLineToBounds,
   bresenhamLine,
   removeCorners,
   floodFill,
@@ -363,6 +364,9 @@ export {
   flattenLayers,
   silhouetteBuffer,
   TRANSPARENT,
+  MAX_RASTER_DIMENSION,
+  MAX_RASTER_PIXELS,
+  MAX_LINE_STEPS,
 } from './spriteRaster';
 export type { Rgba } from './spriteRaster';
 export {
@@ -370,6 +374,10 @@ export {
   sliceSpriteSheet,
   assembleSpriteSheet,
   isImportExportError,
+  MAX_SHEET_DIMENSION,
+  MAX_SHEET_PIXELS,
+  MAX_SHEET_FRAMES,
+  MAX_FRAME_DIMENSION,
 } from './spriteImportExport';
 export type { SheetValidationResult } from './spriteImportExport';
 export { generateSpriteSheetMeta, encodeAnimatedGif, generateVariantExports, generateDocumentVariantExports, sanitizeFilename } from './spriteExport';
@@ -451,6 +459,10 @@ export {
   decodePixelData,
   GLYPH_SCHEMA_VERSION,
   GLYPH_FORMAT,
+  MAX_SPRITE_DIMENSION,
+  MAX_SPRITE_PIXELS,
+  MAX_SPRITE_FRAMES,
+  MAX_SPRITE_PIXEL_BUFFERS,
 } from './spritePersistence';
 export {
   rotateBuffer,

@@ -78,6 +78,8 @@ pub fn init_canvas(
     height: u32,
     state: State<'_, ManagedCanvasState>,
 ) -> Result<CanvasFrame, AppError> {
+    crate::engine::pixel_buffer::validate_canvas_dimensions(width, height)
+        .map_err(AppError::InvalidProjectFormat)?;
     let canvas = CanvasState::new(width, height);
     let frame = build_frame(&canvas);
     *state.0.lock().unwrap() = Some(canvas);

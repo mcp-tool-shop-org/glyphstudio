@@ -6,6 +6,18 @@ export const GLYPH_SCHEMA_VERSION = 1;
 /** Format identifier for .glyph files. */
 export const GLYPH_FORMAT = 'glyphstudio-sprite';
 
+/** Maximum allowed sprite canvas dimension (width or height). */
+export const MAX_SPRITE_DIMENSION = 4096;
+
+/** Maximum allowed pixels per sprite canvas (16M px = 64 MB RGBA). */
+export const MAX_SPRITE_PIXELS = MAX_SPRITE_DIMENSION * MAX_SPRITE_DIMENSION;
+
+/** Maximum allowed frames in a single .glyph file. */
+export const MAX_SPRITE_FRAMES = 512;
+
+/** Maximum allowed pixel buffer entries in a single .glyph file. */
+export const MAX_SPRITE_PIXEL_BUFFERS = 2048;
+
 // ── Base64 helpers ──
 
 /** Encode a Uint8ClampedArray to a base64 string. */
@@ -147,11 +159,30 @@ export function deserializeSpriteFile(
   if (!document.name || typeof document.name !== 'string') {
     return { error: 'Document missing name' };
   }
-  if (typeof document.width !== 'number' || typeof document.height !== 'number') {
-    return { error: 'Document missing dimensions' };
+  if (
+    typeof document.width !== 'number' ||
+    typeof document.height !== 'number' ||
+    !Number.isInteger(document.width) ||
+    !Number.isInteger(document.height) ||
+    document.width < 1 ||
+    document.height < 1
+  ) {
+    return { error: 'Document dimensions must be positive integers' };
+  }
+  if (
+    document.width > MAX_SPRITE_DIMENSION ||
+    document.height > MAX_SPRITE_DIMENSION ||
+    document.width * document.height > MAX_SPRITE_PIXELS
+  ) {
+    return {
+      error: `Document dimensions ${document.width}x${document.height} exceed maximum allowed (${MAX_SPRITE_DIMENSION}x${MAX_SPRITE_DIMENSION})`,
+    };
   }
   if (!Array.isArray(document.frames) || document.frames.length === 0) {
     return { error: 'Document must have at least one frame' };
+  }
+  if (document.frames.length > MAX_SPRITE_FRAMES) {
+    return { error: `Document frame count ${document.frames.length} exceeds maximum allowed (${MAX_SPRITE_FRAMES})` };
   }
 
   // Decode pixel buffers
@@ -160,17 +191,49 @@ export function deserializeSpriteFile(
     return { error: 'Missing or invalid pixelBuffers' };
   }
 
+  const bufferEntries = Object.entries(rawBuffers as Record<string, unknown>);
+  if (bufferEntries.length > MAX_SPRITE_PIXEL_BUFFERS) {
+    return { error: `Pixel buffer count ${bufferEntries.length} exceeds maximum allowed (${MAX_SPRITE_PIXEL_BUFFERS})` };
+  }
+
   const pixelBuffers: Record<string, SpritePixelBuffer> = {};
 
-  for (const [key, val] of Object.entries(rawBuffers as Record<string, unknown>)) {
-    const buf = val as { width?: number; height?: number; data?: string };
-    if (typeof buf.width !== 'number' || typeof buf.height !== 'number' || typeof buf.data !== 'string') {
+  for (const [key, val] of bufferEntries) {
+    if (typeof val !== 'object' || val === null) {
       return { error: `Invalid pixel buffer for key "${key}"` };
+    }
+    const buf = val as { width?: number; height?: number; data?: string };
+    if (
+      typeof buf.width !== 'number' ||
+      typeof buf.height !== 'number' ||
+      typeof buf.data !== 'string' ||
+      !Number.isInteger(buf.width) ||
+      !Number.isInteger(buf.height) ||
+      buf.width < 1 ||
+      buf.height < 1
+    ) {
+      return { error: `Invalid pixel buffer for key "${key}"` };
+    }
+    if (
+      buf.width > MAX_SPRITE_DIMENSION ||
+      buf.height > MAX_SPRITE_DIMENSION ||
+      buf.width * buf.height > MAX_SPRITE_PIXELS
+    ) {
+      return {
+        error: `Pixel buffer "${key}" dimensions ${buf.width}x${buf.height} exceed maximum allowed (${MAX_SPRITE_DIMENSION}x${MAX_SPRITE_DIMENSION})`,
+      };
+    }
+
+    const expectedLength = buf.width * buf.height * 4;
+    const maxBase64Length = Math.ceil(expectedLength / 3) * 4 + 4;
+    if (buf.data.length > maxBase64Length) {
+      return {
+        error: `Pixel buffer "${key}" encoded data length ${buf.data.length} exceeds expected bounds for ${buf.width}x${buf.height}`,
+      };
     }
 
     try {
       const data = decodePixelData(buf.data);
-      const expectedLength = buf.width * buf.height * 4;
       if (data.length !== expectedLength) {
         return { error: `Pixel buffer "${key}" data length ${data.length} does not match dimensions ${buf.width}x${buf.height} (expected ${expectedLength})` };
       }

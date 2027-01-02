@@ -87,6 +87,9 @@ pub fn new_project(
     project_meta: State<'_, ManagedProjectMeta>,
     motion_state: State<'_, ManagedMotionState>,
 ) -> Result<ProjectInfo, AppError> {
+    crate::engine::pixel_buffer::validate_canvas_dimensions(input.width, input.height)
+        .map_err(AppError::InvalidProjectFormat)?;
+
     // Clear any active motion session — project topology is changing
     {
         let mut mg = motion_state.0.lock().unwrap();
@@ -184,12 +187,35 @@ pub async fn save_project(
 
 /// Open a project from disk, replacing the current canvas state.
 #[command]
-pub fn open_project(
+pub async fn open_project(
     file_path: String,
     canvas_state: State<'_, ManagedCanvasState>,
     project_meta: State<'_, ManagedProjectMeta>,
     motion_state: State<'_, ManagedMotionState>,
 ) -> Result<ProjectInfo, AppError> {
+    let fp = file_path.clone();
+    let (canvas, open_meta, frame) = super::file_task(move || {
+        let path = PathBuf::from(&fp);
+        let doc = project_io::load_from_file(&path)
+            .map_err(AppError::InvalidProjectFormat)?;
+
+        let canvas = doc.to_canvas_state();
+        let frame = build_frame(&canvas);
+
+        let open_meta = ProjectMeta {
+            revision: 0,
+            project_id: doc.project_id,
+            name: doc.name,
+            file_path: Some(fp),
+            color_mode: doc.color_mode,
+            created_at: doc.created_at,
+            is_dirty: false,
+        };
+        sync_to_catalog(&canvas, &open_meta);
+        Ok((canvas, open_meta, frame))
+    })
+    .await?;
+
     // Clear any active motion session — project topology is changing
     {
         let mut mg = motion_state.0.lock().unwrap();
@@ -197,27 +223,8 @@ pub fn open_project(
         mg.last_commit = None;
     }
 
-    let path = PathBuf::from(&file_path);
-    let doc = project_io::load_from_file(&path)
-        .map_err(|e| AppError::InvalidProjectFormat(e))?;
-
-    let canvas = doc.to_canvas_state();
-    let frame = build_frame(&canvas);
-
-    let project_id = doc.project_id.clone();
-    let name = doc.name.clone();
-
-    // Sync to asset catalog before moving canvas into state
-    let open_meta = ProjectMeta {
-        revision: 0,
-        project_id: project_id.clone(),
-        name: name.clone(),
-        file_path: Some(file_path.clone()),
-        color_mode: doc.color_mode,
-        created_at: doc.created_at.clone(),
-        is_dirty: false,
-    };
-    sync_to_catalog(&canvas, &open_meta);
+    let project_id = open_meta.project_id.clone();
+    let name = open_meta.name.clone();
 
     *canvas_state.0.lock().unwrap() = Some(canvas);
     *project_meta.0.lock().unwrap() = Some(open_meta);
@@ -341,26 +348,48 @@ pub async fn autosave_recovery(
 
 /// Check for recoverable projects from a previous session.
 #[command]
-pub fn check_recovery() -> Result<Vec<crate::persistence::recovery::RecoverableProject>, AppError> {
-    Ok(crate::persistence::recovery::detect_recoverable_projects())
+pub async fn check_recovery() -> Result<Vec<crate::persistence::recovery::RecoverableProject>, AppError> {
+    super::file_task(move || Ok(crate::persistence::recovery::detect_recoverable_projects())).await
 }
 
 /// Restore a project from a recovery file.
 #[command]
-pub fn restore_recovery(
+pub async fn restore_recovery(
     project_id: String,
     canvas_state: State<'_, ManagedCanvasState>,
     project_meta: State<'_, ManagedProjectMeta>,
     motion_state: State<'_, ManagedMotionState>,
 ) -> Result<ProjectInfo, AppError> {
-    let recovery_path = crate::persistence::autosave::recovery_path(&project_id)
-        .map_err(AppError::InvalidProjectFormat)?;
-    let doc = crate::persistence::project_io::load_from_file(&recovery_path)
-        .map_err(|e| AppError::InvalidProjectFormat(e))?;
+    let pid_for_task = project_id.clone();
+    let (canvas, restored_meta, frame) = super::file_task(move || {
+        let recovery_path = crate::persistence::autosave::recovery_path(&pid_for_task)
+            .map_err(AppError::InvalidProjectFormat)?;
+        let doc = crate::persistence::project_io::load_from_file(&recovery_path)
+            .map_err(AppError::InvalidProjectFormat)?;
 
-    if doc.project_id != project_id {
-        return Err(AppError::InvalidProjectFormat("Mismatched recovery identifier".into()));
-    }
+        if doc.project_id != pid_for_task {
+            return Err(AppError::InvalidProjectFormat("Mismatched recovery identifier".into()));
+        }
+
+        let canvas = doc.to_canvas_state();
+        let frame = build_frame(&canvas);
+
+        let restored_meta = ProjectMeta {
+            revision: 0,
+            project_id: doc.project_id,
+            name: doc.name,
+            file_path: None, // Recovery doesn't know original file path
+            color_mode: doc.color_mode,
+            created_at: doc.created_at,
+            is_dirty: true, // Recovered state is unsaved
+        };
+
+        // Clear the recovery file now that it's been restored
+        crate::persistence::autosave::clear_recovery(&pid_for_task).map_err(AppError::Internal)?;
+
+        Ok((canvas, restored_meta, frame))
+    })
+    .await?;
 
     // Clear any active motion session — project topology is changing
     {
@@ -369,25 +398,11 @@ pub fn restore_recovery(
         mg.last_commit = None;
     }
 
-    let canvas = doc.to_canvas_state();
-    let frame = build_frame(&canvas);
-
-    let name = doc.name.clone();
-    let pid = doc.project_id.clone();
+    let name = restored_meta.name.clone();
+    let pid = restored_meta.project_id.clone();
 
     *canvas_state.0.lock().unwrap() = Some(canvas);
-    *project_meta.0.lock().unwrap() = Some(ProjectMeta {
-        revision: 0,
-        project_id: pid.clone(),
-        name: name.clone(),
-        file_path: None, // Recovery doesn't know original file path
-        color_mode: doc.color_mode,
-        created_at: doc.created_at,
-        is_dirty: true, // Recovered state is unsaved
-    });
-
-    // Clear the recovery file now that it's been restored
-    crate::persistence::autosave::clear_recovery(&project_id).map_err(AppError::Internal)?;
+    *project_meta.0.lock().unwrap() = Some(restored_meta);
 
     Ok(ProjectInfo {
         project_id: pid,

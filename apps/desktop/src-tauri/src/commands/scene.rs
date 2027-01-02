@@ -18,6 +18,8 @@ pub fn new_scene(
     height: u32,
     state: State<'_, ManagedSceneState>,
 ) -> Result<SceneInfo, AppError> {
+    crate::engine::pixel_buffer::validate_canvas_dimensions(width, height)
+        .map_err(AppError::InvalidProjectFormat)?;
     let doc = SceneDocument::new(name, width, height);
     let scene_state = SceneState {
         document: doc,
@@ -641,38 +643,51 @@ pub fn delete_scene_camera_keyframe(
 /// Export the current scene frame as a PNG file.
 /// Composites all visible instances at the given tick, respecting z-order, opacity, visibility.
 #[command]
-pub fn export_scene_frame(
+pub async fn export_scene_frame(
     file_path: String,
     tick: u32,
     state: State<'_, ManagedSceneState>,
 ) -> Result<SceneExportResult, AppError> {
-    let guard = state.0.lock().map_err(|e| AppError::Internal(e.to_string()))?;
-    let scene = guard
-        .as_ref()
-        .ok_or_else(|| AppError::Internal("No scene is open".into()))?;
+    let (doc, fps) = {
+        let guard = state.0.lock().map_err(|e| AppError::Internal(e.to_string()))?;
+        let scene = guard
+            .as_ref()
+            .ok_or_else(|| AppError::Internal("No scene is open".into()))?;
+        (scene.document.clone(), scene.document.playback.fps)
+    };
 
-    let fps = scene.document.playback.fps;
-    let (rgba, w, h, warnings) =
-        crate::engine::scene::composite_scene_frame(&scene.document, tick, fps);
+    super::file_task(move || {
+        let (rgba, w, h, warnings) =
+            crate::engine::scene::composite_scene_frame(&doc, tick, fps);
+        if w == 0 || h == 0 {
+            return Err(AppError::InvalidProjectFormat(
+                warnings
+                    .into_iter()
+                    .next()
+                    .unwrap_or_else(|| "Invalid scene canvas dimensions".into()),
+            ));
+        }
 
-    let png_bytes = crate::engine::scene::encode_png_public(&rgba, w, h)
-        .map_err(|e| AppError::Internal(format!("PNG encoding failed: {}", e)))?;
+        let png_bytes = crate::engine::scene::encode_png_public(&rgba, w, h)
+            .map_err(|e| AppError::Internal(format!("PNG encoding failed: {}", e)))?;
 
-    // Ensure parent directory exists
-    if let Some(parent) = Path::new(&file_path).parent() {
-        std::fs::create_dir_all(parent)
-            .map_err(|e| AppError::Internal(format!("Failed to create directory: {}", e)))?;
-    }
+        // Ensure parent directory exists
+        if let Some(parent) = Path::new(&file_path).parent() {
+            std::fs::create_dir_all(parent)
+                .map_err(|e| AppError::Internal(format!("Failed to create directory: {}", e)))?;
+        }
 
-    std::fs::write(&file_path, &png_bytes)
-        .map_err(|e| AppError::Internal(format!("Failed to write file: {}", e)))?;
+        std::fs::write(&file_path, &png_bytes)
+            .map_err(|e| AppError::Internal(format!("Failed to write file: {}", e)))?;
 
-    Ok(SceneExportResult {
-        output_path: file_path,
-        width: w,
-        height: h,
-        warnings,
+        Ok(SceneExportResult {
+            output_path: file_path,
+            width: w,
+            height: h,
+            warnings,
+        })
     })
+    .await
 }
 
 // --- History restore command ---
