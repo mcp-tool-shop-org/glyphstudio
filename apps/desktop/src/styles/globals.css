@@ -55,9 +55,9 @@
   --topbar-height: 36px;
   --bottombar-height: 200px;
 
-  /* Typography */
+  /* Typography — keep :root at 100% so browser text resize (200%+) scales rem units */
   font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-  font-size: 13px;
+  font-size: 100%;
   line-height: 1.4;
   color: var(--text-primary);
 }
@@ -78,6 +78,10 @@ body,
   color: var(--text-primary);
   user-select: none;
   -webkit-user-select: none;
+}
+
+body {
+  font-size: 0.8125rem;
 }
 
 ::-webkit-scrollbar {
