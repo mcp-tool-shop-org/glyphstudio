@@ -7,6 +7,9 @@ on:
     paths: ['site/**', '.github/workflows/handbook.yml']
 permissions:
   contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
 jobs:
   contrast:
     runs-on: ubuntu-latest
